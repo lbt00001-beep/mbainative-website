@@ -12,5 +12,5 @@ test('Auditoría: bases completas, categorías y cambios de denominador',async()
 });
 test('Auditoría: publicación estática y límites de atribución',async()=>{
  const html=await read('index.html'),ui=await read('assets/cooking-audit.mjs'),handler=await read('deployment/next-handler.mjs'),build=await read('scripts/build.mjs');
- assert.equal((html.match(/id="cocina"/g)||[]).length,1);assert.ok(html.includes('id="help-cooking"'));assert.ok(html.includes('versión 3.13.0'));assert.ok(ui.includes('identidad de la fórmula final no demostrable'));assert.ok(ui.includes('24,4 %'));assert.ok(handler.includes("BUNDLED_DATA=['cooking-audit.json'"));assert.ok(build.includes("'data/cooking-audit.json'"));assert.ok(!ui.includes('innerHTML'));
+ assert.equal((html.match(/id="cocina"/g)||[]).length,1);assert.ok(html.includes('id="help-cooking"'));assert.match(html,/versión 3\.13\.\d+/);assert.ok(ui.includes('identidad de la fórmula final no demostrable'));assert.ok(ui.includes('24,4 %'));assert.ok(handler.includes("BUNDLED_DATA=['cooking-audit.json'"));assert.ok(build.includes("'data/cooking-audit.json'"));assert.ok(!ui.includes('innerHTML'));
 });

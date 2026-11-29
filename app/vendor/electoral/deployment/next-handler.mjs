@@ -7,7 +7,7 @@ const CSP="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inlin
 const MIME={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml'};
 const DATA=['polls.json','update-status.json','official-2023.json','territory.json','references.json','evaluation.json','polls-example.json'];
 const BUNDLED_DATA=['cooking-audit.json','microdata-3577.json','microdata-validation.json','cis-reestimation.json'];
-export function createNextHandler({packageRoot,storageRoot,origin,searchOverride,updateTtl=120000}){
+export function createNextHandler({packageRoot,storageRoot,origin,searchOverride,liveOverride,updateTtl=120000}){
  const publicUrl=new URL(origin);
  if(publicUrl.origin!==origin||!(publicUrl.protocol==='https:'||(publicUrl.protocol==='http:'&&['localhost','127.0.0.1'].includes(publicUrl.hostname))))throw Error('Origen HTTPS obligatorio, salvo pruebas locales.');
  let initialized,service,microService,adelaideService,liveService;
@@ -27,7 +27,7 @@ export function createNextHandler({packageRoot,storageRoot,origin,searchOverride
    if(!url.pathname.startsWith(BASE+'/')&&url.pathname!==BASE)return json({error:'Ruta no disponible.'},404);
    if(route==='/api/live'){
     if(!['GET','HEAD'].includes(request.method))return json({error:'Usa GET o HEAD.'},405,{Allow:'GET, HEAD'});
-    if(!liveService){const {createLiveResultsService}=await import(/* webpackIgnore: true */ pathToFileURL(path.join(packageRoot,'scripts/live-results.mjs')).href);liveService=createLiveResultsService({root:storageRoot});}
+    if(!liveService){if(liveOverride)liveService=liveOverride;else{const {createLiveResultsService}=await import(/* webpackIgnore: true */ pathToFileURL(path.join(packageRoot,'scripts/live-results.mjs')).href);liveService=createLiveResultsService({root:storageRoot});}}
     const data=await liveService();return request.method==='HEAD'?new Response(null,{headers}):json(data);
    }
    if(route==='/api/microdata'){

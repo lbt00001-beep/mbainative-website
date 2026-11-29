@@ -32,7 +32,7 @@ test('Directo: sin clave o antes del horario no hace peticiones al proveedor',as
  assert.equal((await createLiveResultsService({root,key:'',now:()=>now,fetchImpl:forbidden})()).status,'notConfigured');assert.equal((await createLiveResultsService({root,key:'x',now:()=>LIVE_START-1,fetchImpl:forbidden})()).status,'embargo');
 });
 test('Directo: endpoint público solo lectura, independiente del catálogo y con CSP intacta',async()=>{
- const root=await mkdtemp(path.join(os.tmpdir(),'live-route-')),origin='https://example.test',handle=createNextHandler({packageRoot:fileURLToPath(new URL('../',import.meta.url)),storageRoot:root,origin});
+ const root=await mkdtemp(path.join(os.tmpdir(),'live-route-')),origin='https://example.test',handle=createNextHandler({packageRoot:fileURLToPath(new URL('../',import.meta.url)),storageRoot:root,origin,liveOverride:async()=>({status:'notConfigured',rows:[]})});
  const r=await handle(new Request(origin+'/aplicaciones/observatorio-electoral/api/live'));assert.equal(r.status,200);const data=await r.json();assert.equal(data.rows.length,0);assert.ok(['notConfigured','embargo','error'].includes(data.status));assert.match(r.headers.get('cache-control'),/no-store/);
  assert.equal((await handle(new Request(origin+'/aplicaciones/observatorio-electoral/api/live',{method:'POST'}))).status,405);
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(html.indexOf('id="live-results"')<html.indexOf('class="hero"'));assert.ok(html.includes('id="help-live"'));assert.ok(html.includes('modelo de IA desconocido')===false);assert.ok(!html.includes('TEST-SECRET'));

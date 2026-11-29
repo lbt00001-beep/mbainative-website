@@ -10,7 +10,7 @@ const BUNDLED_DATA=['cooking-audit.json','microdata-3577.json','microdata-valida
 export function createNextHandler({packageRoot,storageRoot,origin,searchOverride,updateTtl=120000}){
  const publicUrl=new URL(origin);
  if(publicUrl.origin!==origin||!(publicUrl.protocol==='https:'||(publicUrl.protocol==='http:'&&['localhost','127.0.0.1'].includes(publicUrl.hostname))))throw Error('Origen HTTPS obligatorio, salvo pruebas locales.');
- let initialized,service,microService;
+ let initialized,service,microService,adelaideService;
  const headers={'Cache-Control':'no-store','Content-Security-Policy':CSP,'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'};
  const json=(body,status=200,extra={})=>Response.json(body,{status,headers:{...headers,...extra}});
  async function initialize(){
@@ -39,10 +39,16 @@ export function createNextHandler({packageRoot,storageRoot,origin,searchOverride
     if(Number(request.headers.get('content-length')||0)>1024)return json({error:'Solicitud demasiado grande.'},413);
     let bytes=0;const reader=request.body?.getReader();if(reader)while(true){const item=await reader.read();if(item.done)break;bytes+=item.value.length;if(bytes>1024){await reader.cancel();return json({error:'Solicitud demasiado grande.'},413);}}
     initialized??=initialize();await initialized;
-    const result=await service({method:'POST',origin:request.headers.get('origin'),bytes});return json(result.body,result.status,result.headers);
+   const source=url.searchParams.get('source');if(source&&source!=='adelaide')return json({error:'Fuente no reconocida.'},400);
+   let updater=service;
+   if(source==='adelaide'){
+    if(!adelaideService){const {createUpdateService}=await import(/* webpackIgnore: true */ pathToFileURL(path.join(packageRoot,'scripts/update-service.mjs')).href);const {updateAdelaide}=await import(/* webpackIgnore: true */ pathToFileURL(path.join(packageRoot,'scripts/adelaide-tracking.mjs')).href);adelaideService=createUpdateService({root:storageRoot,origin,search:updateAdelaide});}
+    updater=adelaideService;
+   }
+   const result=await updater({method:'POST',origin:request.headers.get('origin'),bytes});return json(result.body,result.status,result.headers);
    }
    if(!['GET','HEAD'].includes(request.method))return json({error:'Método no permitido.'},405,{Allow:'GET, HEAD'});
-   if(route==='/health')return json({app:'observatorio-electoral',version:'3.13.0',sourceSearch:true});
+   if(route==='/health')return json({app:'observatorio-electoral',version:'3.13.1',sourceSearch:true});
    if(route==='/')route='/index.html';
    if(!/^\/(index\.html|assets\/[a-zA-Z0-9_-]+\.(mjs|css|svg)|data\/[a-zA-Z0-9_-]+\.json)$/.test(route))return json({error:'Archivo no disponible.'},404);
    let root=packageRoot;if(route.startsWith('/data/')&&!BUNDLED_DATA.includes(path.basename(route))){initialized??=initialize();await initialized;root=storageRoot;if(!DATA.includes(path.basename(route)))return json({error:'Datos no disponibles.'},404);}

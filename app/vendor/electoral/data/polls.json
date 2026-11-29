@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-11-23",
+  "asOf": "2026-11-28",
   "polls": [
     {
       "id": "40db-202610",
@@ -2519,7 +2519,7 @@
       },
       "extraction": {
         "adapter": "1.7",
-        "sha256": "7b9d977a833bdcbe2275b9369f78b90a155f9a08d6d6dd59eb2bb0a4ddc51f80",
+        "sha256": "77dbe0df08c0af127130d4de381d1816a8b0ba641b6386219855bf77ff1c9e29",
         "checkedAt": "2026-11-24",
         "fragments": {
           "pp": "PP · barra actual data-w=32.9",
@@ -2530,6 +2530,125 @@
           "salf": "SALF · barra actual data-w=1.3",
           "junts": "JUNTS · barra actual data-w=1.1",
           "podemos": "PODEMOS · barra actual data-w=0.7"
+        }
+      }
+    },
+    {
+      "id": "gesop-20261126",
+      "publishedAt": "2026-11-27",
+      "fieldworkStart": "2026-11-24",
+      "fieldworkEnd": "2026-11-26",
+      "sample": 900,
+      "values": {
+        "pp": 33,
+        "psoe": 28,
+        "vox": 16.4,
+        "sumar": 8,
+        "podemos": 0.7,
+        "salf": 1.8,
+        "erc": 2.7,
+        "junts": 1
+      },
+      "url": "https://www.moncloa.com/2026/11/28/sondeo-australiano-vox-pp-29n-3476404/",
+      "originalUrl": "https://encuestas.adelaidereview.com.au/cuarto-sondeo-elecciones-generales-espana-2026-29n-przj-Z3c7H2d.html",
+      "secondaryUrls": [
+        "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
+        "https://vote-scope.com/es/spain/",
+        "https://agora.vedratic.com/es/polls/all/"
+      ],
+      "institute": "GESOP",
+      "verified": true,
+      "measure": "voteEstimate",
+      "denominator": "unspecified",
+      "sourceType": "secondary",
+      "sourceLabel": "Contraste secundario",
+      "retrievedAt": "2026-11-29",
+      "reviewedAt": "2026-11-29",
+      "note": "Tracking GESOP / The Adelaide Review. Transcripción secundaria contrastada el 29/11/2026: fechas, muestra y ocho cifras en Wikipedia enlazada al original; seis cifras y muestra en Vote-Scope; prensa para los principales. Original no leído íntegramente: HTTP406 o redirección a El Periódico. La fecha publicada es la del sondeo, no la de la noticia secundaria. Muestra de 900 de la ventana móvil; no se sustituye por las 3.000 acumuladas del seguimiento. Frente Amplio se armoniza con Sumar, sin añadir otra vez Compromís; desglose territorial no verificado. No se inventan valores ausentes. Denominador no contrastado en original: reducción de peso. Una sola ola por GESOP en la media.",
+      "methodology": {
+        "mode": "telephone",
+        "recruitment": "unknown",
+        "quotas": "unknown",
+        "weighting": "unknown",
+        "sourceUrl": "https://www.elperiodico.com/es/politica/20261128/encuesta-prohibida-elecciones-generales-espana-136676282",
+        "evidence": [
+          "El editor describe entrevistas telefónicas diarias; la ficha íntegra del original no se ha recuperado."
+        ]
+      },
+      "extraction": {
+        "adapter": "adelaide-reviewed-20261129",
+        "checkedAt": "2026-11-29",
+        "sha256": "f81a7f998fd822e614b86683569c76b0b0a0e5f56fa18933f2558da3cbef1007",
+        "fragments": {
+          "values": "Fila GESOP/The Adelaide Review, campo 2026-11-24 a 2026-11-26",
+          "sourceAccess": "Original bloqueado/redirigido; contraste secundario explícito.",
+          "review": {
+            "reviewedAt": "2026-11-29",
+            "wikiSha256": "f81a7f998fd822e614b86683569c76b0b0a0e5f56fa18933f2558da3cbef1007",
+            "vote-scopeSha256": "56da61da6a33ca31e55b8f584436fbf140b36cb9e5c9ded4b30a4e8c9dc9502d",
+            "agoraSha256": "b92875632e90ed1d1e01c057ee8c1a26acd2d5d81b5e13b1fa43f17786107c5c",
+            "friday-pressSha256": "bf2c42a903d435546d6ad6cc42ae1343a76ac21dfc9cb6e139c4caa577d53d6a",
+            "saturday-pressSha256": "4b52ad63991aca3055dc8360818b6edcbc3f0b5af9673b31d864974a7dceaf13"
+          }
+        }
+      }
+    },
+    {
+      "id": "gesop-20261127",
+      "publishedAt": "2026-11-28",
+      "fieldworkStart": "2026-11-25",
+      "fieldworkEnd": "2026-11-27",
+      "sample": 900,
+      "values": {
+        "pp": 32.1,
+        "psoe": 27.8,
+        "vox": 16.6,
+        "sumar": 8.7,
+        "podemos": 0.7,
+        "salf": 1.6,
+        "erc": 2.9,
+        "junts": 1.1
+      },
+      "url": "https://www.libertaddigital.com/espana/2026-11-28/ultimo-sondeo-australiano-bajan-pp-y-psoe-mientras-suben-vox-y-frente-amplio-7499005/",
+      "originalUrl": "https://encuestas.adelaidereview.com.au/quinto-sondeo-elecciones-generales-espana-2026-29n-przj-7mQ4d9W.html",
+      "secondaryUrls": [
+        "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
+        "https://vote-scope.com/es/spain/"
+      ],
+      "institute": "GESOP",
+      "verified": true,
+      "measure": "voteEstimate",
+      "denominator": "unspecified",
+      "sourceType": "secondary",
+      "sourceLabel": "Contraste secundario",
+      "retrievedAt": "2026-11-29",
+      "reviewedAt": "2026-11-29",
+      "note": "Tracking GESOP / The Adelaide Review. Transcripción secundaria contrastada el 29/11/2026: fechas, muestra y ocho cifras en Wikipedia enlazada al original; seis cifras y muestra en Vote-Scope; prensa para los principales. Original no leído íntegramente: HTTP406 o redirección a El Periódico. La fecha publicada es la del sondeo, no la de la noticia secundaria. Muestra de 900 de la ventana móvil; no se sustituye por las 3.000 acumuladas del seguimiento. Frente Amplio se armoniza con Sumar, sin añadir otra vez Compromís; desglose territorial no verificado. No se inventan valores ausentes. Denominador no contrastado en original: reducción de peso. Una sola ola por GESOP en la media.",
+      "methodology": {
+        "mode": "telephone",
+        "recruitment": "unknown",
+        "quotas": "unknown",
+        "weighting": "unknown",
+        "sourceUrl": "https://www.elperiodico.com/es/politica/20261128/encuesta-prohibida-elecciones-generales-espana-136676282",
+        "evidence": [
+          "El editor describe entrevistas telefónicas diarias; la ficha íntegra del original no se ha recuperado."
+        ]
+      },
+      "extraction": {
+        "adapter": "adelaide-reviewed-20261129",
+        "checkedAt": "2026-11-29",
+        "sha256": "f81a7f998fd822e614b86683569c76b0b0a0e5f56fa18933f2558da3cbef1007",
+        "fragments": {
+          "values": "Fila GESOP/The Adelaide Review, campo 2026-11-25 a 2026-11-27",
+          "sourceAccess": "Original bloqueado/redirigido; contraste secundario explícito.",
+          "review": {
+            "reviewedAt": "2026-11-29",
+            "wikiSha256": "f81a7f998fd822e614b86683569c76b0b0a0e5f56fa18933f2558da3cbef1007",
+            "vote-scopeSha256": "56da61da6a33ca31e55b8f584436fbf140b36cb9e5c9ded4b30a4e8c9dc9502d",
+            "agoraSha256": "b92875632e90ed1d1e01c057ee8c1a26acd2d5d81b5e13b1fa43f17786107c5c",
+            "friday-pressSha256": "bf2c42a903d435546d6ad6cc42ae1343a76ac21dfc9cb6e139c4caa577d53d6a",
+            "saturday-pressSha256": "4b52ad63991aca3055dc8360818b6edcbc3f0b5af9673b31d864974a7dceaf13"
+          }
         }
       }
     }

@@ -10,7 +10,7 @@ const BUNDLED_DATA=['cooking-audit.json','microdata-3577.json','microdata-valida
 export function createNextHandler({packageRoot,storageRoot,origin,searchOverride,updateTtl=120000}){
  const publicUrl=new URL(origin);
  if(publicUrl.origin!==origin||!(publicUrl.protocol==='https:'||(publicUrl.protocol==='http:'&&['localhost','127.0.0.1'].includes(publicUrl.hostname))))throw Error('Origen HTTPS obligatorio, salvo pruebas locales.');
- let initialized,service,microService,adelaideService;
+ let initialized,service,microService,adelaideService,liveService;
  const headers={'Cache-Control':'no-store','Content-Security-Policy':CSP,'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'};
  const json=(body,status=200,extra={})=>Response.json(body,{status,headers:{...headers,...extra}});
  async function initialize(){
@@ -25,6 +25,11 @@ export function createNextHandler({packageRoot,storageRoot,origin,searchOverride
    const url=new URL(request.url);if((request.headers.get('host')||url.host).toLowerCase()!==publicUrl.host.toLowerCase())return json({error:'Host del sitio no permitido.'},403);
    let route;try{route=decodeURIComponent(url.pathname.slice(BASE.length))||'/';}catch{return json({error:'URL inválida.'},400);}
    if(!url.pathname.startsWith(BASE+'/')&&url.pathname!==BASE)return json({error:'Ruta no disponible.'},404);
+   if(route==='/api/live'){
+    if(!['GET','HEAD'].includes(request.method))return json({error:'Usa GET o HEAD.'},405,{Allow:'GET, HEAD'});
+    if(!liveService){const {createLiveResultsService}=await import(/* webpackIgnore: true */ pathToFileURL(path.join(packageRoot,'scripts/live-results.mjs')).href);liveService=createLiveResultsService({root:storageRoot});}
+    const data=await liveService();return request.method==='HEAD'?new Response(null,{headers}):json(data);
+   }
    if(route==='/api/microdata'){
     if(!['GET','POST'].includes(request.method))return json({error:'Usa GET o POST.'},405);
     if(request.method==='POST'&&request.headers.get('origin')!==origin)return json({error:'Origen no permitido.'},403);
@@ -48,7 +53,7 @@ export function createNextHandler({packageRoot,storageRoot,origin,searchOverride
    const result=await updater({method:'POST',origin:request.headers.get('origin'),bytes});return json(result.body,result.status,result.headers);
    }
    if(!['GET','HEAD'].includes(request.method))return json({error:'Método no permitido.'},405,{Allow:'GET, HEAD'});
-   if(route==='/health')return json({app:'observatorio-electoral',version:'3.13.1',sourceSearch:true});
+   if(route==='/health')return json({app:'observatorio-electoral',version:'3.14.0',sourceSearch:true});
    if(route==='/')route='/index.html';
    if(!/^\/(index\.html|assets\/[a-zA-Z0-9_-]+\.(mjs|css|svg)|data\/[a-zA-Z0-9_-]+\.json)$/.test(route))return json({error:'Archivo no disponible.'},404);
    let root=packageRoot;if(route.startsWith('/data/')&&!BUNDLED_DATA.includes(path.basename(route))){initialized??=initialize();await initialized;root=storageRoot;if(!DATA.includes(path.basename(route)))return json({error:'Datos no disponibles.'},404);}

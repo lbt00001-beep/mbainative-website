@@ -1,0 +1,19 @@
+# Observatorio electoral 3.14.0 · Panel de escrutinio · 29/11/2026
+
+Panel independiente en la parte superior: hemiciclo de350puntos, candidaturas principales y tabla completa, votos y porcentajes, escaños oficiales disponibles, participación, blancos/nulos, hora del dato y consulta, actualización manual y pausa. Diseño responsive y sin scripts externos. Los resultados observados no alimentan ni se sustituyen por las encuestas o las simulaciones.
+
+Regla doble (servidor y cliente): sin partidos antes de21:00Europe/Madrid del29/11 ni con menos del20% del indicador de mesas escrutadas. No se equipara ese porcentaje con votos ni se presume muestra aleatoria o normalidad. Una corrección que baje de20vuelve a ocultar resultados. Se rechazan simulacros, otra elección/cámara/ámbito, fechas incoherentes, secuencias incompatibles, porcentajes/totales inválidos y escaños oficiales imposibles. Los escaños marcados como cálculo propio se muestran pendientes. No se calculan probabilidades de resultado final.
+
+GET api/live es de solo lectura y separado del catálogo persistente. Caché y una única consulta en vuelo por proceso; instantánea validada en .run/live-results.json. Reintentos limitados, Retry-After en429, respaldo del último dato válido con aviso Sin actualizar. No se divulgan claves. La página consulta cada15segundos si está visible y activa; sin configuración60segundos. La caché es por proceso Node; una instalación con múltiples instancias debe coordinar su sondeo antes de escalar.
+
+Estado real al preparar la entrega: conexión todavía no activada. La descarga automática de la web oficial respondió403; en el navegador carga, pero Descargas indica que aún no hay archivos. Interior documenta un repositorio para medios con autorización, usuario y contraseña. No se obtuvo ese acceso. La conexión implementada utiliza la API documentada de Generales29N/ColorVivo, no una API oficial abierta: devolvió401sinclave. No se contactó con el proveedor ni se aceptó un contrato en nombre del usuario.
+
+Para activarla tras obtener autorización: configurar **ELECTORAL_LIVE_API_KEY** como secreto del proceso Node en Hostinger y reiniciar/desplegar. No introducirla en el navegador, catálogo, repositorio, OpenRouter ni chat. Esta variable admite la clave de ColorVivo, no credenciales del repositorio ASCII de Interior. Si se obtiene acceso directo a Interior, debe implementarse y validarse su formato real antes de conectarlo; no se ha inventado un adaptador de esos ficheros.
+
+La API está documentada en https://generales29n.com/datos/api/. Deben revisarse y aceptarse sus condiciones al obtener acceso; requieren atribución a Interior, Generales29N y ColorVivo y enlace a noticias.madrid. El panel incluye esa atribución al usar el proveedor. Sus normalizaciones no se presentan como web oficial. Se respetan sus rutas y solo se descargan los resultados al cambiarseq; no se accede a su servidor interno ni se elude la clave. Para disponer de datos en el panel hace falta esta configuración y verificar una instantánea real; las pruebas locales con datos ficticios no la sustituyen.
+
+Documentación de Interior consultada:
+- https://www.interior.gob.es/opencms/va/detalle/articulo/Una-web-y-una-app-facilitaran-el-seguimiento-en-tiempo-real-de-los-resultados-electorales-del-29N/
+- https://www.interior.gob.es/opencms/gl/detalle/articulo/Dispositivo-de-recepcion-de-resultados-provisionales-para-las-Elecciones-Generales-del-29-de-noviembre-de-2026/
+
+Ayuda capítulo17 con ejemplos. Crédito de creación GPT6.1SolMedio2026 conservado, versión3.14.0. Pruebas de umbral, embargo, ámbito, fechas, conservación del último dato, secuencias descendentes, deduplicación de consultas y ruta Next. WebKit320/375/1280 con datos ficticios identificados; estos datos no se publican. Comprobar en producción el estado sin configurar y preservar hashes de catálogo, CIS, microdatos e informe de cocina.

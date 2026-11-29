@@ -28,7 +28,7 @@ export function renderLive(data){
  $('live-valid').textContent=format(data.validVotes);$('live-blank').textContent=format(data.blankVotes);$('live-null').textContent=format(data.nullVotes);
  $('live-turnout').textContent=Number.isFinite(data.turnoutPct)?format(data.turnoutPct,2)+' %':'Pendiente';
  $('live-hemicycle').replaceChildren(parliament(rows));$('live-parties').replaceChildren();
- for(const r of rows.slice(0,8)){const card=el('div',null,'live-party'),top=el('div',null,'live-party-top'),name=el('strong',r.name),seats=el('strong',r.seats===null?'—':format(r.seats),'live-party-seats'),bar=el('div',null,'live-bar'),fill=el('span');fill.style.width=Math.max(0,Math.min(100,r.pct))+'%';fill.style.backgroundColor=/^#[0-9a-f]{6}$/i.test(r.color)?r.color:'#8494a9';bar.append(fill);top.append(name,seats);card.append(top,bar,el('p',format(r.pct,2)+' % · '+format(r.votes)+' votos','small muted'));$('live-parties').append(card);}
+ for(const r of rows){const card=el('div',null,'live-party'),top=el('div',null,'live-party-top'),name=el('strong',r.name),seats=el('strong',r.seats===null?'—':format(r.seats),'live-party-seats'),bar=el('div',null,'live-bar'),fill=el('span');fill.style.width=Math.max(0,Math.min(100,r.pct))+'%';fill.style.backgroundColor=/^#[0-9a-f]{6}$/i.test(r.color)?r.color:'#8494a9';bar.append(fill);top.append(name,seats);card.append(top,bar,el('p',format(r.pct,2)+' % · '+format(r.votes)+' votos','small muted'));$('live-parties').append(card);}
  $('live-table').replaceChildren(rowTable(rows));
 }
 let timer=null,busy=false,last=null,paused=false;

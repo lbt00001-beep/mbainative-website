@@ -112,10 +112,11 @@ function renderObservatory(){
   $('catalog-warning').hidden=age<=7&&!state.estimate.expired; $('catalog-warning').textContent=state.estimate.expired?'No quedan sondeos dentro de los últimos 60 días. Se muestra el último escenario archivado, para exploración histórica. Actualiza las fuentes para recuperar una estimación vigente.':`El último sondeo se publicó hace ${age} días. El cálculo es de hoy, pero no se han obtenido datos nuevos por recalcular.`;
   $('help-poll-count').textContent=state.estimate.selected.length;
   const ref=state.references.references[0],actual=state.central;
-  put('reference-bars',controlled.map(id=>bar(partyLabel(id),state.estimate.values[id],40,`${fmt(state.estimate.values[id],2)} %`,color(id))));
+  put('reference-bars',MAIN_IDS.map(id=>{const v=state.estimate.values[id],covered=state.estimate.coverage[id]>0;return node('div',{},bar(partyLabel(id),covered||v>0?v:0,40,covered||v>0?`${fmt(v,2)} %`:'Sin estimación',color(id)),node('p',{class:'small muted'},covered?`${state.estimate.coverage[id]} sondeos con cifra`:v>0?'Referencia histórica de 2023; sin sondeo vigente':'Sin sondeo vigente ni base histórica para esta candidatura'));}));
   $('reference-link').href=ref.url;
   renderEstimateTrend();
-  put('official-bars',['pp','psoe','vox','sumar'].map(id=>bar(partyLabel(id),actual.counts[id],160,`${actual.counts[id]} esc.`,color(id))),bar('Otras candidaturas',350-['pp','psoe','vox','sumar'].reduce((s,id)=>s+(actual.counts[id]||0),0),160,`${350-['pp','psoe','vox','sumar'].reduce((s,id)=>s+(actual.counts[id]||0),0)} esc.`,'#8b97ac'));
+  const seatIds=[...new Set([...MAIN_IDS,...Object.keys(actual.counts).filter(id=>actual.counts[id]>0)])];
+  put('official-bars',seatIds.map(id=>bar(partyLabel(id),actual.counts[id]||0,160,`${fmt(actual.counts[id]||0)} esc.`,color(id))));
   $('official-check').textContent='Proyección propia: 52 circunscripciones; 350 escaños. Consulta supuestos y evaluación.';
   $('data-date').textContent=`Corte del catálogo: ${state.catalog.asOf.split('-').reverse().join('/')}`;
   const sources=[

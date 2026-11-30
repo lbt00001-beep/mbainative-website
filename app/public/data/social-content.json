@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-29T23:00:57.204Z",
+  "generatedAt": "2026-11-30T16:40:30.865Z",
   "scheduleSlot": "evening",
   "principle": {
-    "id": 14,
-    "title": "Global desde el día uno",
-    "icon": "🌐"
+    "id": 15,
+    "title": "Mejora continua automatizada",
+    "icon": "🔄"
   },
   "post": {
     "type": "recent_video",
-    "content": "🌐 Principio #14: Global desde el día uno\n\n🔥 Recién publicado sobre Sam Altman\n\n\"Sam Altman, Dario Amodei, Jensen Huang Quotes\"\n\n▶️ youtube.com/watch?v=5DxIYAE8TRU",
+    "content": "🔄 Principio #15: Mejora continua automatizada\n\n🔥 Recién publicado sobre Sam Altman\n\n\"Sam Altman, Dario Amodei, Jensen Huang Quotes\"\n\n▶️ youtube.com/watch?v=5DxIYAE8TRU",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",

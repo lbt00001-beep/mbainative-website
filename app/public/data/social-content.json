@@ -1,22 +1,21 @@
 {
-  "generatedAt": "2026-12-02T14:21:06.174Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-03T04:42:21.367Z",
+  "scheduleSlot": "morning",
   "principle": {
-    "id": 17,
-    "title": "Innovación acelerada",
-    "icon": "💡"
+    "id": 18,
+    "title": "Formación continua obligatoria",
+    "icon": "🎓"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "💡 Principio #17: Innovación acelerada\n\n🧠 Andrej Karpathy\n\n\"Software Documentation Needs to Change for AI Agents\"\n\n▶️ youtube.com/watch?v=Rw3V6Cf4UcQ",
+    "type": "news",
+    "content": "🎓 Principio #18: Formación continua obligatoria\n\n📰 The agentic web is here\n\nIn 2001, a decade after he invented the World Wide Web, Tim Berners-Lee articulated a new vision. Together with two coll...\n\n🔗 Más en mbai...",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "andrejkarpathy"
+      "NoticiasIA",
+      "MITTechnologyReviewAI"
     ],
-    "url": "https://youtube.com/watch?v=Rw3V6Cf4UcQ",
-    "imageUrl": "https://i.ytimg.com/vi/Rw3V6Cf4UcQ/mqdefault.jpg"
+    "url": "https://www.technologyreview.com/2026/11/02/1147846/the-agentic-web-is-here/"
   }
 }

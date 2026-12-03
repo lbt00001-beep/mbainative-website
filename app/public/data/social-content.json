@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-03T13:02:07.152Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-03T18:40:18.342Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 18,
     "title": "Formación continua obligatoria",
     "icon": "🎓"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "🎓 Principio #18: Formación continua obligatoria\n\n🧠 Yoshua Bengio\n\n\"Canada’s AI Advisor: Mass Job Loss Is Coming (UBI) | Yoshua Bengio\"\n\n▶️ youtube.com/watch?v=Mf57rRGPwQg",
+    "type": "recent_video",
+    "content": "🎓 Principio #18: Formación continua obligatoria\n\n🔥 Recién publicado sobre Sam Altman\n\n\"Sam Altman, Dario Amodei, Jensen Huang Quotes\"\n\n▶️ youtube.com/watch?v=5DxIYAE8TRU",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "yoshuabengio"
+      "UltimaHora",
+      "samaltman"
     ],
-    "url": "https://youtube.com/watch?v=Mf57rRGPwQg",
-    "imageUrl": "https://i.ytimg.com/vi/Mf57rRGPwQg/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=5DxIYAE8TRU",
+    "imageUrl": "https://i.ytimg.com/vi/5DxIYAE8TRU/mqdefault.jpg"
   }
 }

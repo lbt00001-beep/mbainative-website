@@ -22,6 +22,8 @@ const leer = async (f) => JSON.parse(await readFile(join(DATA, f), 'utf8'));
 const { compromisos } = await leer('compromisos.json');
 const estado = await leer('estado.json');
 const historial = await leer('historial.json');
+// Evidencias ya evaluadas por compromiso: una actualización pedida antes de tiempo no vuelve a pagar por ellas.
+const revisadas = await leer('revisadas.json').catch(() => ({}));
 const porId = Object.fromEntries(compromisos.map((c) => [c.id, c]));
 
 const desde = opcion('--desde') || estado.actualizado?.slice(0, 10) || estado.legislatura.elecciones;
@@ -41,7 +43,8 @@ for (const s of radar.senales) {
   }
 }
 const prioridad = (evs) => evs.filter((e) => e.tipo === 'oficial').length * 3 + evs.filter((e) => e.sentido !== 'mencion').length * 2 + evs.length;
-const cola = [...candidatos].sort((a, b) => prioridad(b[1]) - prioridad(a[1])).slice(0, MAX_DICTAMENES);
+const nuevas = ([id, evs]) => evs.some((e) => !revisadas[id]?.includes(e.url));
+const cola = [...candidatos].filter(nuevas).sort((a, b) => prioridad(b[1]) - prioridad(a[1])).slice(0, MAX_DICTAMENES);
 
 const L = estado.legislatura;
 const contexto = `Situación institucional a ${hoyISO()}: elecciones el ${L.elecciones}; investidura: ${L.investidura || 'pendiente'}; toma de posesión del Gobierno: ${L.tomaPosesion || 'pendiente'}.`;
@@ -57,10 +60,12 @@ if (SIN_IA) {
     try {
       const t = await triar({ clave, compromiso: c, evidencias });
       costeTotal += t.coste || 0;
-      if (!t.relevantes.length) continue;
+      const marcar = () => { revisadas[id] = [...new Set([...evidencias.map((e) => e.url), ...(revisadas[id] || [])])].slice(0, 40); };
+      if (!t.relevantes.length) { marcar(); continue; }
       const relevantes = t.relevantes.map((i) => evidencias[i]);
       const d = await dictaminar({ clave, compromiso: c, evidencias: relevantes, estadoActual: actual, contexto });
       costeTotal += d.coste || 0;
+      marcar();
       const usadas = d.usadas.map((i) => relevantes[i]);
       const g = aplicarGarantias(d, usadas);
       if (!g.aceptado) { console.log(`  ${id}: descartado (${g.motivo}).`); continue; }
@@ -100,4 +105,5 @@ if (previo) Object.assign(previo, entrada); else historial.push(entrada);
 await writeFile(join(DATA, 'estado.json'), JSON.stringify(estado, null, 1));
 await writeFile(join(DATA, 'historial.json'), JSON.stringify(historial, null, 1));
 await writeFile(join(DATA, 'senales.json'), JSON.stringify(radar));
+if (!SIN_IA) await writeFile(join(DATA, 'revisadas.json'), JSON.stringify(revisadas));
 console.log(`Hecho: ${cambios.length} cambios de estado, coste ${costeTotal.toFixed(4)} USD.`, conteo);

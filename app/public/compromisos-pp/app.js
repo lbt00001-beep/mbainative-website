@@ -36,13 +36,71 @@ async function iniciar() {
   S.temaPor = Object.fromEntries(datos.temas.map((t) => [t.id, t]));
   S.subPor = Object.fromEntries(datos.subtemas.map((s) => [s.id, s]));
   S.porId = Object.fromEntries(datos.compromisos.map((c) => [c.id, c]));
+  S.ultimaVisita = almacen.leer('cpp-ultima-visita');
+  almacen.guardar('cpp-ultima-visita', new Date().toISOString());
   $('#programa').textContent = `Programa «${datos.programa.split('.')[0]}» · publicado el ${fmtFecha(datos.fechaPrograma)} · Elecciones generales del 29-N`;
-  $('#fuentes-pie').innerHTML = `Compromisos: ${esc(datos.fuente.nombre)} (${esc(datos.fuente.licencia)}), con cita y página del PDF oficial del PP. Fuentes del seguimiento: BOE (datos abiertos) y prensa vía Google Noticias. Última evaluación del motor: ${S.estado.actualizado ? fmtFecha(S.estado.actualizado) : 'pendiente'}.`;
   $('#lista-estados').innerHTML = ESTADOS.map((e) => `<li>${pastilla(e.id)} ${esc(e.desc)}</li>`).join('');
-  pintarFase(); pintarKPIs(); pintarMaterias(); pintarEvolucion(); pintarCambios(); pintarPlazos(); prepararFiltros(); pintarLista();
+  prepararFiltros(); pintarTodo();
   conectarUI();
   lanzarRadar();
   abrirDesdeHash();
+}
+
+function pintarTodo() {
+  $('#fuentes-pie').innerHTML = `Compromisos: ${esc(S.datos.fuente.nombre)} (${esc(S.datos.fuente.licencia)}), con cita y página del PDF oficial del PP. Fuentes del seguimiento: BOE (datos abiertos) y prensa vía Google Noticias. Última evaluación del motor: ${S.estado.actualizado ? fmtFecha(S.estado.actualizado) : 'pendiente'}.`;
+  pintarFase(); pintarKPIs(); pintarMaterias(); pintarEvolucion(); pintarCambios(); pintarPlazos(); pintarLista();
+}
+
+async function recargarDatos() {
+  const [estado, historial] = await Promise.all([cargar('data/estado.json'), cargar('data/historial.json')]);
+  Object.assign(S, { estado, historial });
+  pintarTodo();
+}
+
+// ---------- Botón «Actualizar» ----------
+// Recarga los datos publicados, relanza el radar y pide al servidor una evaluación
+// con IA; el servidor la rechaza si la última es más reciente que la espera mínima.
+const fmtFechaHora = (iso) => new Date(iso).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+function aviso(txt, clase = '') { const a = $('#aviso-actualizacion'); a.textContent = txt; a.className = `aviso ${clase}`; a.hidden = !txt; }
+
+async function actualizarTodo() {
+  const btn = $('#btn-actualizar'); btn.disabled = true;
+  aviso('Actualizando los datos y buscando novedades en el BOE y la prensa…');
+  try { await recargarDatos(); } catch { /* se conservan los datos cargados */ }
+  if (!$('#btn-radar').disabled) lanzarRadar();
+  let r = null;
+  try { const resp = await fetch(`${API}/actualizar`, { method: 'POST' }); if (resp.ok) r = await resp.json(); } catch { /* sin servidor */ }
+  btn.disabled = false;
+  if (r?.estado === 'solicitada' || r?.estado === 'en_curso') {
+    aviso('Evaluación con IA en marcha: se revisan las novedades y se actualizan los estados. Tarda unos minutos; puedes seguir usando la página.', 'activo');
+    vigilarEvaluacion();
+  } else if (r?.estado === 'reciente') {
+    aviso(`Datos y radar actualizados. La evaluación con IA se hizo hace poco; se podrá pedir otra a partir del ${fmtFechaHora(r.disponibleDesde)}.`);
+  } else {
+    aviso('Datos y radar actualizados. La evaluación con IA se ejecuta automáticamente cada tres días.');
+  }
+}
+
+async function vigilarEvaluacion() {
+  if (S.vigilando) return; S.vigilando = true;
+  const antes = S.estado.actualizado; const previos = { ...S.estado.estados };
+  for (let i = 0; i < 40; i++) {
+    await new Promise((ok) => setTimeout(ok, 30000));
+    const nuevo = await cargar(`data/estado.json?t=${Date.now()}`).catch(() => null);
+    if (nuevo && nuevo.actualizado !== antes) {
+      await recargarDatos().catch(() => {});
+      const cambios = Object.keys(S.estado.estados).filter((id) => S.estado.estados[id]?.estado !== previos[id]?.estado).length;
+      aviso(`Evaluación completada el ${fmtFechaHora(nuevo.actualizado)}: ${cambios} ${cambios === 1 ? 'cambio' : 'cambios'} de estado.`, 'ok');
+      S.vigilando = false; return;
+    }
+    const s = await cargar(`${API}/actualizar`).catch(() => null);
+    if (s && !s.enCurso && s.resultado === 'fallo') {
+      aviso('La evaluación con IA no se pudo completar. Se reintentará en la próxima ejecución programada.', 'error');
+      S.vigilando = false; return;
+    }
+  }
+  aviso('La evaluación sigue en curso; los resultados aparecerán la próxima vez que abras o actualices la página.');
+  S.vigilando = false;
 }
 
 // ---------- Fase institucional ----------
@@ -115,13 +173,12 @@ function pintarEvolucion() {
 
 // ---------- Cambios y plazos ----------
 function pintarCambios() {
-  const ultima = almacen.leer('cpp-ultima-visita');
+  const ultima = S.ultimaVisita;
   const cambios = S.historial.flatMap((h) => h.cambios.map((c) => ({ ...c, fecha: h.fecha }))).reverse();
   const nuevos = ultima ? cambios.filter((c) => c.fecha >= ultima.slice(0, 10)).length : 0;
   $('#nota-cambios').textContent = ultima
     ? `Desde tu última visita (${fmtFecha(ultima)}): ${nuevos} ${nuevos === 1 ? 'cambio' : 'cambios'}.`
     : 'Cambios de estado confirmados por el motor de verificación.';
-  almacen.guardar('cpp-ultima-visita', new Date().toISOString());
   $('#cambios').innerHTML = cambios.length
     ? cambios.slice(0, 12).map((c) => `<li>${icono(c.a)}<button type="button" data-ir="${c.id}">${esc(c.id)} · ${esc(S.porId[c.id]?.titulo)}</button><span class="cuenta-atras">${fmtFecha(c.fecha)}</span></li>`).join('')
     : '<li class="vacio">Todavía no hay cambios verificados. Los 705 compromisos parten de «sin iniciar».</li>';
@@ -325,6 +382,7 @@ function conectarUI() {
   $('#f-senales').addEventListener('change', (e) => filtrar({ senales: e.target.checked }));
   $('#btn-csv').addEventListener('click', exportarCSV);
   $('#btn-radar').addEventListener('click', lanzarRadar);
+  $('#btn-actualizar').addEventListener('click', actualizarTodo);
   $('#btn-metodo').addEventListener('click', () => $('#dlg-metodo').showModal());
   $('#btn-ajustes').addEventListener('click', () => { $('#clave').value = almacen.leer('cpp-clave') || ''; $('#dlg-ajustes').showModal(); });
   $('#guardar-clave').addEventListener('click', () => { const v = $('#clave').value.trim(); if (v) almacen.guardar('cpp-clave', v); else almacen.borrar('cpp-clave'); $('#dlg-ajustes').close(); });

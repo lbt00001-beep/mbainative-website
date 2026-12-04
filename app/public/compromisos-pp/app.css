@@ -34,7 +34,7 @@ a { color: var(--acento); }
 .antetitulo { margin: 0 0 4px; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: var(--acento); font-weight: 700; }
 h1 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -.01em; }
 .subtitulo { margin: 4px 0 0; color: var(--tinta-2); }
-.acciones-cabecera { display: flex; gap: 8px; }
+.acciones-cabecera { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .boton { font: inherit; font-size: .88rem; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--borde); background: var(--superficie); color: var(--tinta); cursor: pointer; }
 .boton:hover { background: var(--superficie-2); }
@@ -54,6 +54,12 @@ main.envoltura { padding-top: 18px; padding-bottom: 32px; display: grid; gap: 16
 .fase { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-radius: 12px; background: var(--acento-suave); color: var(--tinta); border: 1px solid color-mix(in srgb, var(--acento) 25%, transparent); }
 .fase strong { font-size: 1rem; }
 .fase .chip { background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; padding: 2px 10px; font-size: .82rem; color: var(--tinta-2); }
+
+/* Aviso del botón Actualizar */
+.aviso { margin: 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--borde); border-left: 4px solid var(--c, var(--borde)); background: var(--superficie); color: var(--tinta-2); font-size: .9rem; }
+.aviso.activo { --c: var(--acento); }
+.aviso.ok { --c: var(--e-cumplido); }
+.aviso.error { --c: var(--e-incumplido); }
 
 /* Radar */
 .radar-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }

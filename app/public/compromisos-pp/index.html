@@ -17,6 +17,7 @@
       <p class="subtitulo" id="programa">Programa «Reconstrucción nacional» · Elecciones generales del 29-N</p>
     </div>
     <div class="acciones-cabecera">
+      <button class="boton primario" id="btn-actualizar" type="button" title="Recarga los datos, busca novedades y pide una evaluación con IA">Actualizar</button>
       <button class="boton" id="btn-metodo" type="button">Metodología</button>
       <button class="boton" id="btn-ajustes" type="button">Ajustes</button>
       <button class="boton icono" id="btn-tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro">◐</button>
@@ -26,6 +27,7 @@
 
 <main class="envoltura">
   <section class="fase" id="fase" aria-live="polite"></section>
+  <p class="aviso" id="aviso-actualizacion" role="status" hidden></p>
 
   <section class="radar tarjeta" id="radar" aria-live="polite">
     <div class="radar-cabecera">
@@ -97,7 +99,7 @@
 <footer class="pie">
   <div class="envoltura">
     <p id="fuentes-pie"></p>
-    <p class="credito">By Luis Benedicto Tuzón with Claude Opus 5.5 · versión 1.0.0 · 2026</p>
+    <p class="credito">By Luis Benedicto Tuzón with Claude Opus 5.5 · versión 1.0.1 · 2026</p>
   </div>
 </footer>
 
@@ -110,7 +112,7 @@
   <ul id="lista-estados"></ul>
   <h3>Dos motores</h3>
   <p><strong>Radar en vivo.</strong> Cada vez que abres la app consulta el BOE (API de datos abiertos, secciones I y III de Cortes, Jefatura del Estado y ministerios) desde la última evaluación y unas 26 búsquedas de prensa en Google Noticias. Cruza cada pieza con los 705 compromisos y te muestra las coincidencias como <em>señales sin verificar</em>. Nunca cambia un estado.</p>
-  <p><strong>Motor de verificación.</strong> Se ejecuta de forma programada. Un modelo rápido descarta las piezas que no tratan del compromiso y un modelo de razonamiento dictamina el estado con justificación y evidencias. Después se aplican garantías fijas: «cumplido» exige una fuente oficial; «incumplido» exige una fuente oficial o dos medios distintos, o un plazo vencido; con confianza inferior a 0,6 no se cambia nada.</p>
+  <p><strong>Motor de verificación.</strong> Se ejecuta automáticamente cada tres días y también cuando alguien pulsa «Actualizar», con un mínimo de 6 horas entre evaluaciones; solo paga por las noticias que aún no ha revisado. Entre ejecuciones, el radar en vivo muestra las señales nuevas sin cambiar ningún estado. Un modelo rápido descarta las piezas que no tratan del compromiso y un modelo de razonamiento dictamina el estado con justificación y evidencias. Después se aplican garantías fijas: «cumplido» exige una fuente oficial; «incumplido» exige una fuente oficial o dos medios distintos, o un plazo vencido; con confianza inferior a 0,6 no se cambia nada.</p>
   <p>Solo cuentan las actuaciones del Gobierno del PP, del Grupo Popular o de las Cortes a su iniciativa. Lo que haga un Gobierno anterior o en funciones es contexto.</p>
   <h3>Verificación a fondo</h3>
   <p>En cada compromiso puedes pedir una verificación con búsqueda web usando tu propia clave de OpenRouter. El resultado solo se muestra en tu navegador y no modifica el observatorio.</p>

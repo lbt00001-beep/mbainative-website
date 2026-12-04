@@ -99,6 +99,13 @@ export const categorias = [
         estado: "disponible"
       },
       {
+        nombre: "Compromisos PP 2026 — ¿Cumple el PP su programa?",
+        descripcion: "Los 705 compromisos del programa electoral del PP para el 29-N, ordenados por materia, con cita y página del PDF. Cuadro de mandos con el porcentaje cumplido, en marcha, parcial e incumplido de cada materia, un radar que revisa el BOE y la prensa cada vez que abres la app y verificación con IA.",
+        url: "/aplicaciones/compromisos-pp",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
         nombre: "Programas Electorales 2026 — Cuadro de Mandos",
         descripcion: "Desglose temático cuantificado, comparativa artículo a artículo, buscador multiprograma y encuesta de afinidad programática para las Generales 2026 con exportación a PDF y Excel.",
         url: "/aplicaciones/elecciones-generales-2026",

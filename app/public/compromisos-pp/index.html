@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compromisos PP 2026</title>
+<meta name="description" content="Seguimiento de los 705 compromisos del programa electoral del PP para las elecciones generales del 29-N de 2026: estado, evidencias y novedades del BOE y la prensa.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d5fae'/><path d='M8 17l5 5 11-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <div>
+      <p class="antetitulo">Observatorio de promesas · Legislatura 2026</p>
+      <h1>Los 705 compromisos del PP</h1>
+      <p class="subtitulo" id="programa">Programa «Reconstrucción nacional» · Elecciones generales del 29-N</p>
+    </div>
+    <div class="acciones-cabecera">
+      <button class="boton" id="btn-metodo" type="button">Metodología</button>
+      <button class="boton" id="btn-ajustes" type="button">Ajustes</button>
+      <button class="boton icono" id="btn-tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="envoltura">
+  <section class="fase" id="fase" aria-live="polite"></section>
+
+  <section class="radar tarjeta" id="radar" aria-live="polite">
+    <div class="radar-cabecera">
+      <div class="radar-titulo">
+        <span class="pulso" id="radar-pulso" aria-hidden="true"></span>
+        <h2>Radar en vivo</h2>
+        <span class="radar-estado" id="radar-estado">Preparando búsqueda…</span>
+      </div>
+      <button class="boton" id="btn-radar" type="button">Buscar de nuevo</button>
+    </div>
+    <div class="barra-progreso" aria-hidden="true"><span id="radar-barra"></span></div>
+    <p class="radar-detalle" id="radar-detalle"></p>
+    <div id="radar-resumen"></div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Situación global"></section>
+
+  <section class="rejilla-2">
+    <article class="tarjeta">
+      <div class="tarjeta-cabecera">
+        <h2>Situación por materia</h2>
+        <p class="nota">Porcentaje de compromisos de cada materia según su estado. Pulsa una fila para filtrar el listado.</p>
+      </div>
+      <div class="leyenda" id="leyenda"></div>
+      <div id="materias" class="materias" role="list"></div>
+      <details class="tabla-alternativa"><summary>Ver como tabla</summary><div id="tabla-materias"></div></details>
+    </article>
+    <div class="columna">
+      <article class="tarjeta">
+        <div class="tarjeta-cabecera">
+          <h2>Evolución del cumplimiento</h2>
+          <p class="nota">Índice = (cumplidos + ½ parciales) / 705, por fecha de evaluación.</p>
+        </div>
+        <div id="evolucion"></div>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta-cabecera">
+          <h2>Novedades verificadas</h2>
+          <p class="nota" id="nota-cambios">Cambios de estado confirmados por el motor.</p>
+        </div>
+        <ol id="cambios" class="cambios"></ol>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta-cabecera">
+          <h2>Plazos comprometidos</h2>
+          <p class="nota">Compromisos con fecha o plazo explícito en el programa. Los plazos relativos cuentan desde la toma de posesión.</p>
+        </div>
+        <ol id="plazos" class="plazos"></ol>
+      </article>
+    </div>
+  </section>
+
+  <section class="tarjeta listado" id="listado">
+    <div class="tarjeta-cabecera">
+      <h2>Listado completo</h2>
+      <p class="nota" id="contador"></p>
+    </div>
+    <div class="filtros" role="search">
+      <input id="f-texto" type="search" placeholder="Buscar en los compromisos (p. ej. IRPF, nuclear, okupación)…" aria-label="Buscar compromisos">
+      <select id="f-tema" aria-label="Filtrar por materia"><option value="">Todas las materias</option></select>
+      <select id="f-estado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+      <label class="casilla"><input type="checkbox" id="f-senales"> Solo con novedades del radar</label>
+      <button class="boton" id="btn-csv" type="button">Exportar CSV</button>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p id="fuentes-pie"></p>
+    <p class="credito">By Luis Benedicto Tuzón with Claude Opus 5.5 · versión 1.0.0 · 2026</p>
+  </div>
+</footer>
+
+<dialog id="dlg-metodo" class="dialogo">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <h2>Cómo funciona</h2>
+  <h3>Qué se mide</h3>
+  <p>Los 705 compromisos del programa del PP «Reconstrucción nacional» (10/11/2026), con su cita literal y página del PDF oficial. La extracción procede de los datos abiertos de 29N (29nov.es, licencia CC BY 4.0), reutilizados en la app Programas Electorales 2026.</p>
+  <h3>Cinco estados</h3>
+  <ul id="lista-estados"></ul>
+  <h3>Dos motores</h3>
+  <p><strong>Radar en vivo.</strong> Cada vez que abres la app consulta el BOE (API de datos abiertos, secciones I y III de Cortes, Jefatura del Estado y ministerios) desde la última evaluación y unas 26 búsquedas de prensa en Google Noticias. Cruza cada pieza con los 705 compromisos y te muestra las coincidencias como <em>señales sin verificar</em>. Nunca cambia un estado.</p>
+  <p><strong>Motor de verificación.</strong> Se ejecuta de forma programada. Un modelo rápido descarta las piezas que no tratan del compromiso y un modelo de razonamiento dictamina el estado con justificación y evidencias. Después se aplican garantías fijas: «cumplido» exige una fuente oficial; «incumplido» exige una fuente oficial o dos medios distintos, o un plazo vencido; con confianza inferior a 0,6 no se cambia nada.</p>
+  <p>Solo cuentan las actuaciones del Gobierno del PP, del Grupo Popular o de las Cortes a su iniciativa. Lo que haga un Gobierno anterior o en funciones es contexto.</p>
+  <h3>Verificación a fondo</h3>
+  <p>En cada compromiso puedes pedir una verificación con búsqueda web usando tu propia clave de OpenRouter. El resultado solo se muestra en tu navegador y no modifica el observatorio.</p>
+  <h3>Límites</h3>
+  <p>El cruce automático puede proponer coincidencias falsas y no ver medidas anunciadas con otras palabras. Los estados son una evaluación automatizada y revisable, no un juicio político.</p>
+</dialog>
+
+<dialog id="dlg-ajustes" class="dialogo">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <h2>Ajustes</h2>
+  <label for="clave">Clave de OpenRouter (opcional)</label>
+  <input id="clave" type="password" autocomplete="off" placeholder="sk-or-…">
+  <p class="nota">Solo se usa para la verificación a fondo de un compromiso. Se guarda únicamente en este navegador y se envía con cada verificación a OpenRouter a través del servidor de la app.</p>
+  <div class="fila-botones"><button class="boton primario" id="guardar-clave" type="button">Guardar</button><button class="boton" id="borrar-clave" type="button">Borrar clave</button></div>
+</dialog>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

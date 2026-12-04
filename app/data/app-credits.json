@@ -1,6 +1,6 @@
 {
   "author": "Luis Benedicto Tuzón",
-  "updatedAt": "2026-11-14",
+  "updatedAt": "2026-12-04",
   "apps": [
     {
       "id": "comparativa-ue",
@@ -151,6 +151,24 @@
       "name": "Programas Electorales 2026",
       "route": "/elecciones-2026/index.html",
       "model": "Gemini 4 Hydrogen Extra",
+      "version": "1.0.0",
+      "year": 2026,
+      "placement": "static"
+    },
+    {
+      "id": "compromisos-pp",
+      "name": "Compromisos PP 2026",
+      "route": "/aplicaciones/compromisos-pp",
+      "model": "Claude Opus 5.5",
+      "version": "1.0.0",
+      "year": 2026,
+      "placement": "inline"
+    },
+    {
+      "id": "compromisos-pp-static",
+      "name": "Compromisos PP 2026",
+      "route": "/compromisos-pp/index.html",
+      "model": "Claude Opus 5.5",
       "version": "1.0.0",
       "year": 2026,
       "placement": "static"

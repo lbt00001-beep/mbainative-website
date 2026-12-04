@@ -1,0 +1,32 @@
+{
+ "actualizado": "2026-12-04T09:40:49.601Z",
+ "motor": {
+  "modo": "señales sin IA",
+  "modelos": null,
+  "dictaminados": 0,
+  "costeUSD": 0,
+  "ventana": {
+   "desde": "2026-11-29",
+   "hasta": "2026-12-04"
+  },
+  "fuentes": {
+   "boe": {
+    "dias": 6,
+    "piezas": 124,
+    "errores": []
+   },
+   "medios": {
+    "consultas": 26,
+    "piezas": 1834,
+    "errores": []
+   }
+  }
+ },
+ "legislatura": {
+  "elecciones": "2026-11-29",
+  "investidura": null,
+  "tomaPosesion": null,
+  "nota": "Gobierno pendiente de investidura."
+ },
+ "estados": {}
+}

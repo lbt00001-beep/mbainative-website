@@ -72,7 +72,7 @@ async function actualizarTodo() {
   try { const resp = await fetch(`${API}/actualizar`, { method: 'POST' }); if (resp.ok) r = await resp.json(); } catch { /* sin servidor */ }
   btn.disabled = false;
   if (r?.estado === 'solicitada' || r?.estado === 'en_curso') {
-    aviso('Evaluación con IA en marcha: se revisan las novedades y se actualizan los estados. Tarda unos minutos; puedes seguir usando la página.', 'activo');
+    aviso('Evaluación con IA pedida: empieza en menos de media hora y tarda unos minutos. Puedes seguir usando la página; los estados se actualizarán solos.', 'activo');
     vigilarEvaluacion();
   } else if (r?.estado === 'reciente') {
     aviso(`Datos y radar actualizados. La evaluación con IA se hizo hace poco; se podrá pedir otra a partir del ${fmtFechaHora(r.disponibleDesde)}.`);
@@ -84,8 +84,8 @@ async function actualizarTodo() {
 async function vigilarEvaluacion() {
   if (S.vigilando) return; S.vigilando = true;
   const antes = S.estado.actualizado; const previos = { ...S.estado.estados };
-  for (let i = 0; i < 40; i++) {
-    await new Promise((ok) => setTimeout(ok, 30000));
+  for (let i = 0; i < 75; i++) {
+    await new Promise((ok) => setTimeout(ok, 60000));
     const nuevo = await cargar(`data/estado.json?t=${Date.now()}`).catch(() => null);
     if (nuevo && nuevo.actualizado !== antes) {
       await recargarDatos().catch(() => {});

@@ -160,7 +160,7 @@
       "name": "Compromisos PP 2026",
       "route": "/aplicaciones/compromisos-pp",
       "model": "Claude Opus 5.5",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "year": 2026,
       "placement": "inline"
     },
@@ -169,7 +169,7 @@
       "name": "Compromisos PP 2026",
       "route": "/compromisos-pp/index.html",
       "model": "Claude Opus 5.5",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "year": 2026,
       "placement": "static"
     }

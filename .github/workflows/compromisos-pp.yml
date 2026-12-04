@@ -1,0 +1,67 @@
+# Plantilla para .github/workflows/ del repositorio mbainative-website.
+# Cada 30 minutos comprueba si toca evaluar: han pasado tres días desde la última
+# evaluación o un visitante ha pulsado «Actualizar» (petición anotada en
+# /api/compromisos-pp/actualizar). Si toca, ejecuta el motor y publica el nuevo
+# estado (Hostinger redespliega al recibir el commit). Requiere el secreto
+# OPENROUTER_API_KEY en GitHub → Settings → Secrets and variables → Actions.
+name: Compromisos PP · motor de verificación
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compromisos-pp
+  cancel-in-progress: false
+
+jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      toca: ${{ steps.decidir.outputs.toca }}
+    steps:
+      - name: ¿Toca evaluar?
+        id: decidir
+        run: |
+          node -e "
+            const web = 'https://mbainative.com';
+            const leer = (ruta) => fetch(web + ruta, { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
+            Promise.all([leer('/compromisos-pp/data/estado.json?t=' + Date.now()), leer('/api/compromisos-pp/actualizar')]).then(([estado, peticion]) => {
+              const horas = estado.actualizado ? (Date.now() - new Date(estado.actualizado)) / 36e5 : 1e9;
+              const toca = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' || horas >= 72 || (peticion.pendiente === true && horas >= 6);
+              console.log('Horas desde la última evaluación:', horas.toFixed(1), '· petición:', !!peticion.pendiente, '· toca:', toca);
+              require('fs').appendFileSync(process.env.GITHUB_OUTPUT, 'toca=' + (toca ? 'si' : 'no') + '\n');
+            });
+          "
+
+  motor:
+    needs: decidir
+    if: needs.decidir.outputs.toca == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ejecutar motor
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DATOS_DIR: app/public/compromisos-pp/data
+          MAX_DICTAMENES: 40
+        run: node app/lib/compromisos-pp/motor.mjs
+      - name: Publicar estado
+        run: |
+          git config user.name "compromisos-pp-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/public/compromisos-pp/data
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: compromisos PP, evaluación $(date -u +%F\ %H:%M)"
+          # Otros workflows también publican en master: reintenta sobre la última versión.
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

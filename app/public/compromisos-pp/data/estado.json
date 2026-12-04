@@ -1,23 +1,26 @@
 {
- "actualizado": "2026-12-04T09:40:49.601Z",
+ "actualizado": "2026-12-04T15:45:28.770Z",
  "motor": {
-  "modo": "señales sin IA",
-  "modelos": null,
-  "dictaminados": 0,
-  "costeUSD": 0,
+  "modo": "IA",
+  "modelos": {
+   "triaje": "anthropic/claude-haiku-5.5",
+   "dictamen": "anthropic/claude-sonnet-5.5"
+  },
+  "dictaminados": 40,
+  "costeUSD": 0.01,
   "ventana": {
-   "desde": "2026-11-29",
+   "desde": "2026-12-02",
    "hasta": "2026-12-04"
   },
   "fuentes": {
    "boe": {
-    "dias": 6,
-    "piezas": 124,
+    "dias": 3,
+    "piezas": 99,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1834,
+    "piezas": 1507,
     "errores": []
    }
   }
@@ -28,5 +31,25 @@
   "tomaPosesion": null,
   "nota": "Gobierno pendiente de investidura."
  },
- "estados": {}
+ "estados": {
+  "T06.026": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "Las elecciones fueron el 29-N de 2026 y la investidura y la toma de posesión están pendientes, así que no hay Gobierno del PP ni iniciativa formal. La noticia sobre la paralización por comunidades del PP es contexto autonómico, no cumplimiento ni renuncia.",
+   "motivo": null,
+   "actualizado": "2026-12-04T15:44:50.688Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "EL PAÍS",
+     "titulo": "Las comunidades del PP paralizan la creación de la Agencia Estatal de Salud Pública",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbnlxSzdTbC1GdFNWMUxBT1JSTS1iNVJDY3Y4Nm8xLTJzcUVlTFhGNUVmZVRQbDRRVmd2Y25VbEF4RzRJMHJKRzZpUElyaTlldXZBZFFJa2pGS1ZoX3FoOW1rOWhYR1ZiV0JMY2RBUV83OVJNeVpGaW1LbjRBcGRqSFY0RmJtTVBtVWF2b29tSVd0N1B5UTNEa2VHcnFWeVVheEJBVGlBWTFpemdyM2VNRFBjZnBkOWVvMFZhejc5WDBrYXQwdnfSAdoBQVVfeXFMTXN4UExRSFJxamdhM2p5ZGU3WE8zWE9ZNkFhSkRvUkRHVmo5dkhnM09zc29FVE5BYTRLUEU5QU50UDJrNHhhNzg3X01lOGZnQ0FZdGNNNHVWX09RMzRQdTdsdzdSOXRaLXlqdzhxS1dKSFBJMmdlRlp3bFpBT0l5TEJfVVJkLWR6bkV1cGZVNG9GTm55aEZqbjJMTGEwOVBKVUZCQnlpNjN0Qk9fdEp0eGkxLTIwNGRyT0lpc2EyTEpSR0VZcnl5MU1rNlR4RjlyWTF0VDlvR3h0cXc?oc=5",
+     "fecha": "2026-12-04",
+     "sentido": "mencion"
+    }
+   ]
+  }
+ }
 }

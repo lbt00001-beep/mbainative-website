@@ -1,22 +1,21 @@
 {
-  "generatedAt": "2026-12-03T18:40:18.342Z",
-  "scheduleSlot": "evening",
+  "generatedAt": "2026-12-04T05:47:11.830Z",
+  "scheduleSlot": "morning",
   "principle": {
-    "id": 18,
-    "title": "Formación continua obligatoria",
-    "icon": "🎓"
+    "id": 19,
+    "title": "La empresa como plataforma",
+    "icon": "🏢"
   },
   "post": {
-    "type": "recent_video",
-    "content": "🎓 Principio #18: Formación continua obligatoria\n\n🔥 Recién publicado sobre Sam Altman\n\n\"Sam Altman, Dario Amodei, Jensen Huang Quotes\"\n\n▶️ youtube.com/watch?v=5DxIYAE8TRU",
+    "type": "news",
+    "content": "🏢 Principio #19: La empresa como plataforma\n\n📰 The agentic web is here\n\nIn 2001, a decade after he invented the World Wide Web, Tim Berners-Lee articulated a new vision. Together with two coll...\n\n🔗 Más en mbainati...",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "UltimaHora",
-      "samaltman"
+      "NoticiasIA",
+      "MITTechnologyReviewAI"
     ],
-    "url": "https://youtube.com/watch?v=5DxIYAE8TRU",
-    "imageUrl": "https://i.ytimg.com/vi/5DxIYAE8TRU/mqdefault.jpg"
+    "url": "https://www.technologyreview.com/2026/11/02/1147846/the-agentic-web-is-here/"
   }
 }

@@ -401,6 +401,13 @@ export const categorias = [
         url: "/intuiciones/radiacion-oscura",
         tipo: "interno",
         estado: "disponible"
+      },
+      {
+        nombre: "Gravedad Cuántica sin Tiempo con Materia Oscura 5×",
+        descripcion: "Simulador a cámara lenta del Rebote Cuántico (Big Bounce / Wheeler–DeWitt) sin variable t: compara el tamaño mínimo del universo con y sin materia oscura 5×, el acoplamiento cuántico 25× y una posible quinta fuerza oscura.",
+        url: "/intuiciones/gravedad-cuantica-oscura",
+        tipo: "interno",
+        estado: "disponible"
       }
     ]
   }

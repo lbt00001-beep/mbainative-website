@@ -110,6 +110,20 @@ export const INTUITION_ENTRIES: IntuitionEntry[] = [
     etiquetas: ['Materia Oscura', 'Ultra-Gamma', 'Cascada Cherenkov', 'Atenuador calorimétrico'],
   },
   {
+    id: 'gravedad-cuantica-oscura',
+    disciplina: 'cosmologia',
+    titulo: 'Gravedad Cuántica sin Tiempo con Materia Oscura 5× (Rebote Cósmico)',
+    subtitulo: '¿Qué ocurre en la ecuación atemporal de Wheeler–DeWitt si incluimos además la gravedad de una materia oscura 5× más pesada?',
+    tesis:
+      'Al sumar la materia oscura (~5,3× más densa y 5× más pesada por partícula) a la ecuación atemporal de la gravedad cuántica, el sector oscuro domina en un 84% la curvatura cuántica del espacio y modifica el radio mínimo del Rebote Cuántico (Big Bounce), además de multiplicar por 25× el acoplamiento gravitatorio individual.',
+    contraste:
+      'El simulador a cámara lenta compara el Rebote Cuántico a(φ) frente al reloj físico interno φ (sin t), contrastándolo con la singularidad clásica de Einstein, la curva sin materia oscura y una posible quinta fuerza oscura.',
+    estado: 'activo',
+    href: '/intuiciones/gravedad-cuantica-oscura',
+    fecha: '2026-12',
+    etiquetas: ['Gravedad Cuántica', 'Rebote Cósmico', 'Wheeler–DeWitt', 'Materia Oscura 5×'],
+  },
+  {
     id: 'filosofia-modelos-realidad',
     disciplina: 'filosofia',
     titulo: '¿Describimos la realidad o las unidades con que la medimos?',

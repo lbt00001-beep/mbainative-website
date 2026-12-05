@@ -389,6 +389,13 @@ export const categorias = [
         estado: "disponible"
       },
       {
+        nombre: "Ecuación de Onda Cuántica sin Tiempo (Page–Wootters)",
+        descripcion: "Reescribe la ecuación de Schrödinger eliminando t (iℏω ∂Ψ/∂θ = Ĥ_S Ψ): muestra el mapa 2D congelado del universo |Ψ(x, θ)|², la onda condicionada a cámara lenta y el efecto de un reloj cuántico finito.",
+        url: "/intuiciones/cuantica-sin-tiempo",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
         nombre: "Materia Oscura y Radiación Ultra-Gamma",
         descripcion: "Laboratorio de Cosmología a cámara lenta: pon a prueba la hipótesis de partículas oscuras ~5× más pesadas, simula atenuadores de cascada (atmósfera Cherenkov, plomo y CMB) que rebajan la energía hasta luz visible y reconstruye E₀.",
         url: "/intuiciones/radiacion-oscura",

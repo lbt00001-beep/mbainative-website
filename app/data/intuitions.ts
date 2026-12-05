@@ -82,6 +82,20 @@ export const INTUITION_ENTRIES: IntuitionEntry[] = [
     etiquetas: ['Física sin t', 'Diferenciales dx/dy', 'Invariancia', 'Mecánica relacional'],
   },
   {
+    id: 'cuantica-sin-tiempo',
+    disciplina: 'fisica',
+    titulo: 'Ecuación de Onda Cuántica sin variable tiempo (Page–Wootters)',
+    subtitulo: '¿Cómo queda la ecuación de Schrödinger si quitamos t y expresamos la evolución mediante diferenciales entre dos variables físicas (x frente a θ)?',
+    tesis:
+      'Si el tiempo no existe como sustancia externa sino como relación entre cambios, incluso la ecuación de onda de la mecánica cuántica puede escribirse sin t: el universo compuesto (sistema + reloj físico) es estático y la evolución surge del cambio de la onda respecto a otro observable físico (∂Ψ/∂θ frente a ∂²Ψ/∂x²).',
+    contraste:
+      'El laboratorio visualiza el mecanismo real de Page–Wootters y la ecuación de Wheeler–DeWitt (Ĥ_total Ψ = 0): muestra en cámara lenta el mapa estático 2D |Ψ(x, θ)|² mientras la onda condicionada ψ(x|θ) oscila sin usar t, y permite probar la borrosidad cuántica cuando el reloj físico tiene niveles de energía finitos.',
+    estado: 'activo',
+    href: '/intuiciones/cuantica-sin-tiempo',
+    fecha: '2026-12',
+    etiquetas: ['Schrödinger sin t', 'Page–Wootters', 'Wheeler–DeWitt', 'Reloj cuántico'],
+  },
+  {
     id: 'radiacion-oscura',
     disciplina: 'cosmologia',
     titulo: 'Materia Oscura y Radiación Ultra-Gamma',

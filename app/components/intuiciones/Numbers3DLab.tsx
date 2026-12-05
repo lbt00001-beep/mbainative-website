@@ -8,6 +8,7 @@ import {
   formatTriplet,
   multiply3D,
   norm3,
+  type AxiomReport,
   type CayleyRules,
   type Vec3,
 } from '@/lib/intuitions/numbers3d';
@@ -20,22 +21,86 @@ type HelpTab = 'bachillerato' | 'manual' | 'atajos' | 'acerca';
 const DEFAULT_Z1: Vec3 = [1, 1.2, 0.8];
 const DEFAULT_Z2: Vec3 = [0.6, -0.7, 1.4];
 
+const DEMO_SPEEDS: { value: number; label: string; short: string }[] = [
+  { value: 0.2, label: 'Ultra lenta (0.2×)', short: '0.2×' },
+  { value: 0.4, label: 'Cámara lenta (0.4×)', short: '0.4×' },
+  { value: 1.0, label: 'Normal (1×)', short: '1×' },
+];
+
+function lerpVec(a: Vec3, b: Vec3, t: number): Vec3 {
+  const k = Math.max(0, Math.min(1, t));
+  return [
+    a[0] + (b[0] - a[0]) * k,
+    a[1] + (b[1] - a[1]) * k,
+    a[2] + (b[2] - a[2]) * k,
+  ];
+}
+
+function build3DNarration(
+  demoProgress: number,
+  z1: Vec3,
+  z2: Vec3,
+  prod12: Vec3,
+  prod21: Vec3,
+  rules: CayleyRules,
+  report: AxiomReport,
+  decimals: number
+): { stepNum: number; phaseTitle: string; explanation: string; detail: string } {
+  if (demoProgress < 0.25) {
+    return {
+      stepNum: 1,
+      phaseTitle: 'Paso 1/4 · Trazando el primer número 3D (z₁)',
+      explanation: `Colocamos z₁ = ${formatTriplet(z1, decimals)} en el espacio tridimensional: su parte real avanza por el eje gris, la parte con i por el eje azul y la nueva componente con j sube por el eje turquesa.`,
+      detail: `Longitud (norma) de z₁: |z₁| = ${norm3(z1).toFixed(decimals)}`,
+    };
+  }
+  if (demoProgress < 0.5) {
+    return {
+      stepNum: 2,
+      phaseTitle: 'Paso 2/4 · Introduciendo z₂ y la regla de multiplicación de j',
+      explanation: `Ahora dibujamos z₂ = ${formatTriplet(z2, decimals)}. Para multiplicar z₁·z₂ aplicamos la tabla de Cayley activa: i² = (${formatTriplet(rules.ii, 1)}), j² = (${formatTriplet(rules.jj, 1)}), i·j = (${formatTriplet(rules.ij, 1)}).`,
+      detail: `Longitud de z₂: |z₂| = ${norm3(z2).toFixed(decimals)} · Producto esperado de normas: ${(norm3(z1) * norm3(z2)).toFixed(decimals)}`,
+    };
+  }
+  if (demoProgress < 0.78) {
+    return {
+      stepNum: 3,
+      phaseTitle: 'Paso 3/4 · Multiplicando y deformando la esfera unidad en 3D',
+      explanation: `Observa la nube violeta: parte de una esfera perfecta de radio 1 y se transforma al multiplicarse por z₁. En 2D (complejos) un círculo solo gira y escala; en 3D la esfera se aplasta o estira mientras nace el vector producto z₁·z₂ (amarillo).`,
+      detail: `z₁ · z₂ = ${formatTriplet(prod12, decimals)}${!report.commutative ? `  ≠  z₂ · z₁ = ${formatTriplet(prod21, decimals)}` : ''}`,
+    };
+  }
+  return {
+    stepNum: 4,
+    phaseTitle: 'Paso 4/4 · Veredicto axiomático en vivo',
+    explanation: `${report.summaryVerdict} Compara las longitudes: |z₁|·|z₂| = ${(norm3(z1) * norm3(z2)).toFixed(decimals)}, mientras que |z₁·z₂| = ${norm3(prod12).toFixed(decimals)}.`,
+    detail: `Conmutativa: ${report.commutative ? 'Sí' : 'No'} · Asociativa: ${report.associative ? 'Sí' : 'No'} · Divisores de cero: ${report.hasZeroDivisors ? 'Sí' : 'No detectados'}`,
+  };
+}
+
 export default function Numbers3DLab() {
   const [presetId, setPresetId] = useState<string>(ALGEBRA_PRESETS[0].id);
   const [rules, setRules] = useState<CayleyRules>(ALGEBRA_PRESETS[0].rules);
   const [z1, setZ1] = useState<Vec3>(DEFAULT_Z1);
   const [z2, setZ2] = useState<Vec3>(DEFAULT_Z2);
 
-  // Desktop UI state (Rule #5: single menu bar + clean canvas + modals)
+  // Desktop UI state
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('estudio');
   const [activeModal, setActiveModal] = useState<ModalId>(null);
   const [helpTab, setHelpTab] = useState<HelpTab>('bachillerato');
 
+  // Slow-motion demonstration & live narration state
+  const [demoPlaying, setDemoPlaying] = useState(true);
+  const [demoProgress, setDemoProgress] = useState(0.05); // 0..1 across 4 phases
+  const [demoSpeed, setDemoSpeed] = useState(0.4); // Default slow motion
+  const [showNarration, setShowNarration] = useState(true);
+  const [chronicle, setChronicle] = useState<string[]>([]);
+
   // Visual settings
   const [showGrid, setShowGrid] = useState(true);
   const [showSphereDeform, setShowSphereDeform] = useState(true);
-  const [autoRotate, setAutoRotate] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(true);
   const [decimals, setDecimals] = useState(2);
   const [zoom, setZoom] = useState(1.0);
   const [camera, setCamera] = useState({ yaw: 0.68, pitch: 0.42 });
@@ -43,6 +108,7 @@ export default function Numbers3DLab() {
   const menuBarRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
+  const lastStepRef = useRef<string>('');
 
   const prod12 = useMemo(() => multiply3D(z1, z2, rules), [z1, z2, rules]);
   const prod21 = useMemo(() => multiply3D(z2, z1, rules), [z1, z2, rules]);
@@ -52,6 +118,19 @@ export default function Numbers3DLab() {
     const found = ALGEBRA_PRESETS.find((p) => p.id === presetId);
     return found ? found.nombre : 'Álgebra 3D personalizada';
   }, [presetId]);
+
+  const narration = useMemo(
+    () => build3DNarration(demoProgress, z1, z2, prod12, prod21, rules, report, decimals),
+    [demoProgress, z1, z2, prod12, prod21, rules, report, decimals]
+  );
+
+  // Record milestone entries in the live chronicle as each step unfolds
+  useEffect(() => {
+    const key = `${presetId}:${narration.stepNum}`;
+    if (lastStepRef.current === key) return;
+    lastStepRef.current = key;
+    setChronicle((prev) => [`${narration.phaseTitle} — ${narration.detail}`, ...prev].slice(0, 4));
+  }, [presetId, narration.stepNum, narration.phaseTitle, narration.detail]);
 
   const selectPreset = useCallback((id: string) => {
     const found = ALGEBRA_PRESETS.find((p) => p.id === id);
@@ -63,6 +142,10 @@ export default function Numbers3DLab() {
       ij: [...found.rules.ij],
       ji: [...found.rules.ji],
     });
+    setDemoProgress(0);
+    setDemoPlaying(true);
+    setChronicle([]);
+    lastStepRef.current = '';
     setOpenMenu(null);
   }, []);
 
@@ -72,6 +155,7 @@ export default function Numbers3DLab() {
     setZ2([...DEFAULT_Z2]);
     setCamera({ yaw: 0.68, pitch: 0.42 });
     setZoom(1.0);
+    setDemoSpeed(0.4);
     setOpenMenu(null);
   }, [selectPreset]);
 
@@ -108,6 +192,9 @@ export default function Numbers3DLab() {
       if (e.key === 'Escape') {
         setOpenMenu(null);
         setActiveModal(null);
+      } else if (e.key === ' ' && activeModal === null) {
+        e.preventDefault();
+        setDemoPlaying((p) => !p);
       } else if (e.altKey && e.key === '1') {
         e.preventDefault();
         setViewMode('estudio');
@@ -129,21 +216,32 @@ export default function Numbers3DLab() {
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, []);
+  }, [activeModal]);
 
-  // Gentle auto-rotation
+  // Combined smooth animation loop for slow-motion demo + optional gentle camera rotation
   useEffect(() => {
-    if (!autoRotate) return;
+    if (!demoPlaying && !autoRotate) return;
     let rafId = 0;
-    const tick = () => {
-      setCamera((c) => ({ ...c, yaw: c.yaw + 0.0055 }));
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (demoPlaying) {
+        setDemoProgress((p) => {
+          const next = p + dt * 0.11 * demoSpeed;
+          return next > 1 ? 0 : next;
+        });
+      }
+      if (autoRotate && !dragRef.current.active) {
+        setCamera((c) => ({ ...c, yaw: c.yaw + dt * 0.22 * Math.max(0.4, demoSpeed) }));
+      }
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [autoRotate]);
+  }, [demoPlaying, demoSpeed, autoRotate]);
 
-  // 3D Canvas rendering
+  // 3D Canvas rendering with progressive slow-motion phases
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -169,10 +267,9 @@ export default function Numbers3DLab() {
     const sinP = Math.sin(camera.pitch);
 
     const project = (v: Vec3): { x: number; y: number; depth: number } => {
-      // Map mathematical (real=x, i=y, j=z_up) to camera coordinates
       const x0 = v[0];
-      const y0 = v[2]; // j vertical
-      const z0 = v[1]; // i depth
+      const y0 = v[2];
+      const z0 = v[1];
       const x1 = x0 * cosY - z0 * sinY;
       const z1p = x0 * sinY + z0 * cosY;
       const y2 = y0 * cosP - z1p * sinP;
@@ -185,11 +282,9 @@ export default function Numbers3DLab() {
       };
     };
 
-    // Background
     ctx.fillStyle = '#09111f';
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle real-i horizontal grid
     if (showGrid) {
       ctx.strokeStyle = 'rgba(71, 98, 138, 0.25)';
       ctx.lineWidth = 1;
@@ -210,7 +305,12 @@ export default function Numbers3DLab() {
       }
     }
 
-    // Deformed unit sphere cloud: shows how multiplying by z1 transforms unit vectors
+    // Progressive phase interpolation factors
+    const z1Grow = Math.min(1, demoProgress / 0.22);
+    const z2Grow = demoProgress < 0.25 ? 0 : Math.min(1, (demoProgress - 0.25) / 0.22);
+    const morphT = demoProgress < 0.5 ? 0 : Math.min(1, (demoProgress - 0.5) / 0.26);
+
+    // Smoothly morphing unit sphere -> deformed sphere (shows zero-divisor collapse visually!)
     if (showSphereDeform) {
       const n1 = Math.max(norm3(z1), 0.25);
       const pts: { x: number; y: number; depth: number; color: string }[] = [];
@@ -226,12 +326,13 @@ export default function Numbers3DLab() {
           ];
           const mapped = multiply3D(z1, u, rules);
           const normMapped: Vec3 = [mapped[0] / n1, mapped[1] / n1, mapped[2] / n1];
-          const p = project(normMapped);
+          const blended = lerpVec(u, normMapped, morphT);
+          const p = project(blended);
           pts.push({
             x: p.x,
             y: p.y,
             depth: p.depth,
-            color: 'rgba(187, 164, 252, 0.42)',
+            color: morphT > 0.05 ? 'rgba(187, 164, 252, 0.52)' : 'rgba(148, 163, 184, 0.28)',
           });
         }
       }
@@ -239,12 +340,11 @@ export default function Numbers3DLab() {
       for (const pt of pts) {
         ctx.fillStyle = pt.color;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 2.3, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    // Coordinate axes
     const drawAxis = (neg: Vec3, pos: Vec3, label: string, color: string) => {
       const p0 = project(neg);
       const p1 = project(pos);
@@ -263,8 +363,8 @@ export default function Numbers3DLab() {
     drawAxis([0, -3, 0], [0, 3, 0], 'Eje i', '#60a5fa');
     drawAxis([0, 0, -3], [0, 0, 3], 'Eje j', '#70dfc5');
 
-    // Draw vector arrow helper
     const drawVector = (v: Vec3, color: string, label: string, dashed = false) => {
+      if (norm3(v) < 1e-4) return;
       const o = project([0, 0, 0]);
       const p = project(v);
       ctx.save();
@@ -278,7 +378,6 @@ export default function Numbers3DLab() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Arrowhead
       const angle = Math.atan2(p.y - o.y, p.x - o.x);
       const head = 10;
       ctx.beginPath();
@@ -288,24 +387,26 @@ export default function Numbers3DLab() {
       ctx.closePath();
       ctx.fill();
 
-      // Label
       ctx.font = '700 12px Inter, sans-serif';
       ctx.fillText(label, p.x + 8, p.y - 6);
       ctx.restore();
     };
 
-    drawVector(z1, '#60a5fa', 'z₁');
-    drawVector(z2, '#70dfc5', 'z₂');
-    drawVector(prod12, '#fbbf24', 'z₁·z₂');
-    if (!report.commutative) {
-      drawVector(prod21, '#f472b6', 'z₂·z₁', true);
+    drawVector(lerpVec([0, 0, 0], z1, z1Grow), '#60a5fa', 'z₁');
+    if (z2Grow > 0.02) {
+      drawVector(lerpVec([0, 0, 0], z2, z2Grow), '#70dfc5', 'z₂');
+    }
+    if (morphT > 0.02) {
+      drawVector(lerpVec([0, 0, 0], prod12, morphT), '#fbbf24', 'z₁·z₂');
+      if (!report.commutative) {
+        drawVector(lerpVec([0, 0, 0], prod21, morphT), '#f472b6', 'z₂·z₁', true);
+      }
     }
 
-    // Legend overlay inside canvas
-    ctx.fillStyle = 'rgba(13, 21, 36, 0.78)';
-    ctx.fillRect(12, 12, 232, report.commutative ? 76 : 94);
+    ctx.fillStyle = 'rgba(13, 21, 36, 0.8)';
+    ctx.fillRect(12, 12, 236, report.commutative ? 76 : 94);
     ctx.strokeStyle = '#2c3c54';
-    ctx.strokeRect(12, 12, 232, report.commutative ? 76 : 94);
+    ctx.strokeRect(12, 12, 236, report.commutative ? 76 : 94);
     ctx.font = '600 11px Inter, sans-serif';
     ctx.fillStyle = '#60a5fa';
     ctx.fillText(`● z₁ = ${formatTriplet(z1, decimals)}`, 22, 32);
@@ -317,7 +418,7 @@ export default function Numbers3DLab() {
       ctx.fillStyle = '#f472b6';
       ctx.fillText(`◌ z₂·z₁ = ${formatTriplet(prod21, decimals)}`, 22, 86);
     }
-  }, [z1, z2, prod12, prod21, rules, camera, zoom, showGrid, showSphereDeform, decimals, report.commutative, viewMode]);
+  }, [z1, z2, prod12, prod21, rules, camera, zoom, showGrid, showSphereDeform, decimals, report.commutative, viewMode, demoProgress]);
 
   const updateRuleComponent = (key: keyof CayleyRules, index: 0 | 1 | 2, val: number) => {
     setPresetId('personalizada');
@@ -347,7 +448,7 @@ export default function Numbers3DLab() {
         {/* BARRA SUPERIOR DE MENÚS DE ESCRITORIO */}
         <div
           ref={menuBarRef}
-          className="h-10 bg-slate-950 border-b border-slate-800 px-3 flex items-center justify-between gap-3 select-none"
+          className="h-10 bg-slate-950 border-b border-slate-800 px-3 flex items-center justify-between gap-2 select-none"
         >
           <div className="flex items-center gap-1">
             <span className="text-xs font-bold text-blue-400 mr-2 hidden sm:inline">
@@ -509,6 +610,16 @@ export default function Numbers3DLab() {
                     type="button"
                     className={itemClass}
                     onClick={() => {
+                      setShowNarration((n) => !n);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>{showNarration ? '✓ ' : ''}Mostrar narrador paso a paso</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={itemClass}
+                    onClick={() => {
                       setCamera({ yaw: 0.68, pitch: 0.42 });
                       setZoom(1.0);
                       setOpenMenu(null);
@@ -535,9 +646,34 @@ export default function Numbers3DLab() {
                     type="button"
                     className={itemClass}
                     onClick={() => {
+                      setDemoPlaying((p) => !p);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>{demoPlaying ? 'Pausar demostración 3D' : 'Reproducir demostración 3D'}</span>
+                    <span className="text-[10px] text-slate-400">Espacio</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={itemClass}
+                    onClick={() => {
+                      setDemoProgress(0);
+                      setDemoPlaying(true);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>Reiniciar demostración paso a paso</span>
+                  </button>
+                  <div className="my-1 border-t border-slate-800" />
+                  <button
+                    type="button"
+                    className={itemClass}
+                    onClick={() => {
                       if (report.zeroDivisorExample) {
                         setZ1([...report.zeroDivisorExample.x]);
                         setZ2([...report.zeroDivisorExample.y]);
+                        setDemoProgress(0);
+                        setDemoPlaying(true);
                       }
                       setOpenMenu(null);
                     }}
@@ -655,8 +791,22 @@ export default function Numbers3DLab() {
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-400 hidden md:block truncate">
-            {activePresetName}
+          {/* BOTÓN DIRECTO DE AYUDA (NIVEL BACHILLERATO) */}
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-slate-400 hidden lg:inline truncate max-w-[260px]">
+              {activePresetName}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setHelpTab('bachillerato');
+                setActiveModal('ayuda');
+                setOpenMenu(null);
+              }}
+              className="px-2.5 py-1 rounded bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/50 text-blue-200 text-xs font-semibold transition-colors"
+            >
+              ? Ayuda (Bachillerato)
+            </button>
           </div>
         </div>
 
@@ -671,7 +821,7 @@ export default function Numbers3DLab() {
             <div
               className={`${
                 viewMode === 'estudio' ? 'lg:col-span-7 border-b lg:border-b-0 lg:border-r border-slate-800' : 'col-span-1'
-              } relative min-h-[420px] lg:min-h-[560px] flex flex-col`}
+              } relative min-h-[400px] lg:min-h-[500px] flex flex-col`}
             >
               <canvas
                 ref={canvasRef}
@@ -700,8 +850,45 @@ export default function Numbers3DLab() {
                   setZoom((z) => Math.max(0.5, Math.min(2.2, z - e.deltaY * 0.0008)));
                 }}
               />
-              <div className="absolute bottom-3 left-3 text-[11px] text-slate-400 bg-slate-950/80 border border-slate-800 px-2.5 py-1 rounded pointer-events-none">
-                Arrastra para rotar en 3D · Rueda para zoom · Puntos violeta: esfera unidad multiplicada por z₁
+
+              {/* CONTROLES DE REPRODUCCIÓN Y CÁMARA LENTA DEL LIENZO 3D */}
+              <div className="bg-slate-950/90 border-t border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setDemoPlaying((p) => !p)}
+                    className="px-2.5 py-1 rounded bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/50 text-blue-200 text-xs font-semibold"
+                  >
+                    {demoPlaying ? '⏸ Pausar' : '▶ Demostrar'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDemoPlaying(false);
+                      setDemoProgress((p) => (p < 0.25 ? 0.35 : p < 0.5 ? 0.65 : p < 0.78 ? 0.9 : 0.1));
+                    }}
+                    className="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs"
+                  >
+                    Siguiente paso →
+                  </button>
+                </div>
+                <div className="flex items-center gap-1 text-[11px]">
+                  <span className="text-slate-400 mr-1">Cámara lenta:</span>
+                  {DEMO_SPEEDS.map((sp) => (
+                    <button
+                      key={sp.value}
+                      type="button"
+                      onClick={() => setDemoSpeed(sp.value)}
+                      className={`px-2 py-0.5 rounded font-mono border transition-colors ${
+                        Math.abs(demoSpeed - sp.value) < 0.02
+                          ? 'bg-blue-600/30 border-blue-500 text-blue-200 font-bold'
+                          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {sp.short}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -735,7 +922,6 @@ export default function Numbers3DLab() {
                 </div>
               </div>
 
-              {/* TABLA DE CAYLEY ACTUAL (SOLO LECTURA RÁPIDA) */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -769,7 +955,6 @@ export default function Numbers3DLab() {
                 </div>
               </div>
 
-              {/* AUDITORÍA AXIOMÁTICA EN TIEMPO REAL */}
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                   Auditoría automática de axiomas
@@ -804,18 +989,54 @@ export default function Numbers3DLab() {
                     detail={`Error relativo máx.: ${(report.maxNormError * 100).toFixed(1)}%`}
                   />
                 </div>
-                <p className="mt-3 text-xs text-slate-300 leading-relaxed bg-blue-950/35 border border-blue-800/40 rounded-lg p-3">
-                  {report.summaryVerdict}
-                </p>
               </div>
             </div>
           )}
         </div>
 
+        {/* NARRADOR EN DIRECTO SINCRONIZADO CON LA DEMOSTRACIÓN 3D */}
+        {showNarration && (
+          <div className="border-t border-slate-800 bg-[#08101e] px-5 py-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div className="lg:col-span-8 space-y-1.5">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-block w-2 h-2 rounded-full bg-blue-400" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                    {narration.phaseTitle}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-200 leading-relaxed m-0">
+                  {narration.explanation}
+                </p>
+                <div className="font-mono text-xs text-amber-300/95">
+                  {narration.detail}
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 rounded-lg bg-slate-950/75 border border-slate-800 p-2.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Crónica paso a paso de la demostración
+                </div>
+                <ul className="space-y-1 text-[11px] font-mono text-slate-300 m-0 p-0 list-none">
+                  {chronicle.map((line, idx) => (
+                    <li
+                      key={`${line}-${idx}`}
+                      className={idx === 0 ? 'text-blue-300' : 'text-slate-400'}
+                    >
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* BARRA DE ESTADO DISCRETA */}
         <div className="h-7 bg-slate-950 border-t border-slate-800 px-3 flex items-center justify-between text-[11px] text-slate-400">
           <span>
-            Álgebra: <strong className="text-slate-200">{activePresetName}</strong>
+            Álgebra: <strong className="text-slate-200">{activePresetName}</strong> · Velocidad:{' '}
+            <strong className="text-blue-300">{demoSpeed}×</strong>
           </span>
           <span>
             {report.commutative ? 'Conmutativa' : 'No conmutativa'} ·{' '}
@@ -864,9 +1085,13 @@ export default function Numbers3DLab() {
             <button
               type="button"
               className="px-3 py-1.5 text-xs rounded bg-blue-600 text-white font-semibold"
-              onClick={() => setActiveModal(null)}
+              onClick={() => {
+                setDemoProgress(0);
+                setDemoPlaying(true);
+                setActiveModal(null);
+              }}
             >
-              Aplicar y cerrar
+              Aplicar y demostrar
             </button>
           </div>
         </ModalDialog>
@@ -883,9 +1108,13 @@ export default function Numbers3DLab() {
             <button
               type="button"
               className="px-3 py-1.5 text-xs rounded bg-blue-600 text-white font-semibold"
-              onClick={() => setActiveModal(null)}
+              onClick={() => {
+                setDemoProgress(0);
+                setDemoPlaying(true);
+                setActiveModal(null);
+              }}
             >
-              Cerrar
+              Cerrar y demostrar
             </button>
           </div>
         </ModalDialog>
@@ -920,7 +1149,7 @@ export default function Numbers3DLab() {
 
       {/* DIÁLOGO: AJUSTES */}
       {activeModal === 'ajustes' && (
-        <ModalDialog title="Ajustes de visualización y precisión" onClose={() => setActiveModal(null)}>
+        <ModalDialog title="Ajustes de visualización y cámara lenta" onClose={() => setActiveModal(null)}>
           <div className="space-y-4 text-xs text-slate-300">
             <label className="flex items-center justify-between">
               <span>Decimales mostrados</span>
@@ -933,6 +1162,17 @@ export default function Numbers3DLab() {
                 <option value={2}>2 decimales</option>
                 <option value={3}>3 decimales</option>
               </select>
+            </label>
+            <label className="flex items-center justify-between">
+              <span>Velocidad demostración ({demoSpeed.toFixed(2)}×)</span>
+              <input
+                type="range"
+                min="0.15"
+                max="1.5"
+                step="0.05"
+                value={demoSpeed}
+                onChange={(e) => setDemoSpeed(parseFloat(e.target.value))}
+              />
             </label>
             <label className="flex items-center justify-between">
               <span>Zoom del espacio 3D ({zoom.toFixed(1)}x)</span>
@@ -959,11 +1199,11 @@ export default function Numbers3DLab() {
 
       {/* DIÁLOGO: AYUDA PEDAGÓGICA (NIVEL BACHILLERATO) */}
       {activeModal === 'ayuda' && (
-        <ModalDialog title="Ayuda — Laboratorio de Números en 3D" onClose={() => setActiveModal(null)} wide>
-          <div className="flex gap-2 border-b border-slate-800 pb-2 mb-4 text-xs">
+        <ModalDialog title="Ayuda — Demostración de Números en 3D (Nivel Bachillerato)" onClose={() => setActiveModal(null)} wide>
+          <div className="flex gap-2 border-b border-slate-800 pb-2 mb-4 text-xs flex-wrap">
             {(
               [
-                ['bachillerato', 'Explicación (Nivel Bachillerato)'],
+                ['bachillerato', 'Demostración (Nivel Bachillerato)'],
                 ['manual', 'Manual paso a paso'],
                 ['atajos', 'Atajos'],
                 ['acerca', 'Acerca de'],
@@ -996,34 +1236,33 @@ export default function Numbers3DLab() {
                 <code>i·j</code> y <code>j·i</code>.
               </p>
               <p>
-                <strong>3. Qué demuestra este laboratorio:</strong> En 2D, los complejos conservan todas las reglas cómodas del álgebra
-                (orden de factores, paréntesis, división por cualquier número distinto de cero y longitud del producto igual al producto
-                de longitudes). En 3D, pruebes la regla que pruebes para <code>j</code>, <em>siempre</em> se rompe al menos una regla:
-                por ejemplo, en el álgebra cíclica 3D puedes multiplicar dos números no nulos y obtener cero (un <em>divisor de cero</em>).
+                <strong>3. Qué demuestra la animación a cámara lenta:</strong> En el Paso 3 ves cómo una esfera unidad (puntos violeta)
+                se transforma al multiplicarla por <code>z₁</code>. En 2D con números complejos una circunferencia solo gira y escala sin
+                deformarse; en 3D, pruebes la regla que pruebes para <code>j</code>, la esfera se aplasta o estira y siempre se rompe al
+                menos un axioma (asociatividad o ausencia de divisores de cero).
               </p>
               <p>
                 <strong>4. La gran lección matemática:</strong> No es que «no existan» números 3D —existen muchas álgebras 3D válidas—;
                 lo que no existe en 3D es un sistema donde puedas <em>dividir siempre</em> sin divisores de cero. Para lograr eso en el
-                espacio hubo que dar el salto a 4 dimensiones (cuaterniones).
+                espacio hubo que dar el salto a 4 dimensiones (los cuaterniones de Hamilton).
               </p>
             </div>
           )}
 
           {helpTab === 'manual' && (
             <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-300 leading-relaxed">
-              <li>Abre <strong>Archivo</strong> para alternar entre los 5 sistemas 3D predefinidos (Hamilton 1843, Álgebra Cíclica 3D, etc.).</li>
-              <li>Abre <strong>Edición → Definir tabla de multiplicación de j…</strong> para inventar tus propias reglas de <code>i·j</code> y <code>j²</code>.</li>
-              <li>Arrastra el lienzo 3D con el ratón para ver cómo el producto <code>z₁·z₂</code> (amarillo) y la nube violeta (esfera unidad deformada) cambian de forma.</li>
-              <li>Usa <strong>Herramientas → Cargar par divisor de cero</strong> para comprobar en directo cómo dos vectores no nulos se anulan al multiplicarse.</li>
+              <li>Selecciona <strong>0.2×</strong> o <strong>0.4×</strong> en los controles de cámara lenta bajo el lienzo 3D para ver con calma cómo nacen <code>z₁</code>, <code>z₂</code>, el producto y la deformación de la esfera unidad.</li>
+              <li>Lee el narrador inferior: va describiendo en directo cada uno de los 4 pasos de la demostración.</li>
+              <li>Abre <strong>Edición → Definir tabla de multiplicación de j…</strong> para probar tus propias reglas para <code>j²</code> e <code>i·j</code>.</li>
+              <li>Usa <strong>Herramientas → Cargar par divisor de cero</strong> para comprobar cómo dos números no nulos producen cero al multiplicarse.</li>
             </ol>
           )}
 
           {helpTab === 'atajos' && (
             <div className="grid grid-cols-2 gap-2 text-xs text-slate-300 font-mono">
-              <div>Alt + 1</div><div>Vista Estudio Dividida</div>
-              <div>Alt + 2</div><div>Lienzo 3D Maximizado</div>
-              <div>Alt + 3</div><div>Inspector Algebraico</div>
-              <div>F1</div><div>Abrir Ayuda</div>
+              <div>Espacio</div><div>Reproducir / Pausar demostración</div>
+              <div>Alt + 1 / 2 / 3</div><div>Cambiar vista de estudio</div>
+              <div>F1</div><div>Abrir Ayuda (Bachillerato)</div>
               <div>Esc</div><div>Cerrar menús o diálogos</div>
             </div>
           )}

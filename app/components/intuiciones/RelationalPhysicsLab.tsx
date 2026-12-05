@@ -17,15 +17,99 @@ type ViewMode = 'dual' | 'relacional' | 'ecuaciones';
 type ModalId = 'parametros' | 'ajustes' | 'ayuda' | null;
 type HelpTab = 'bachillerato' | 'manual' | 'atajos' | 'acerca';
 
+const SPEED_PRESETS: { value: number; label: string; short: string }[] = [
+  { value: 0.12, label: 'Ultra lenta (0.12×)', short: '0.12×' },
+  { value: 0.3, label: 'Cámara lenta (0.3×)', short: '0.3×' },
+  { value: 0.6, label: 'Pausada (0.6×)', short: '0.6×' },
+  { value: 1.0, label: 'Normal (1×)', short: '1×' },
+];
+
+interface LiveNarration {
+  phaseTitle: string;
+  explanation: string;
+  formulaLive: string;
+  rubberNote: string | null;
+}
+
+function buildLiveNarration(
+  systemId: PhysicsSystemId,
+  sample: PhysicsSample,
+  params: PhysicsParams,
+  progress: number,
+  rubberClockEnabled: boolean
+): LiveNarration {
+  const dxdyStr = sample.dxdy !== null ? sample.dxdy.toFixed(2) : '∞ (punto de retorno)';
+  const rubberNote = rubberClockEnabled
+    ? 'Reloj de goma ACTIVO: observa cómo el panel izquierdo deforma las ondas con el reloj τ(t), mientras el punto amarillo de la derecha recorre exactamente la misma curva relacional sin desplazarse ni un píxel.'
+    : null;
+
+  if (systemId === 'oscilador') {
+    const absX = Math.abs(sample.cause);
+    const ratio = absX / Math.max(params.amplitude, 0.01);
+    let phaseTitle = 'Tramo de aceleración/frenado elástico';
+    let explanation = `La masa está en x = ${sample.cause.toFixed(2)} m con velocidad v = ${sample.target.toFixed(2)} m/s. Por cada metro que varía la elongación del muelle, la velocidad cambia a razón de dv/dx = ${dxdyStr} (m/s)/m, sin necesidad de consultar ningún reloj.`;
+    if (ratio > 0.9) {
+      phaseTitle = 'Extremo del muelle (punto de retorno)';
+      explanation = `El muelle alcanza casi su elongación máxima (x = ${sample.cause.toFixed(2)} m). Aquí la velocidad pasa por cero (v = ${sample.target.toFixed(2)} m/s), la pendiente relacional dv/dx se hace vertical y el sistema invierte el sentido del movimiento.`;
+    } else if (ratio < 0.2) {
+      phaseTitle = 'Paso por el equilibrio (velocidad máxima)';
+      explanation = `La masa cruza el centro del muelle (x = ${sample.cause.toFixed(2)} m) a máxima rapidez (v = ${sample.target.toFixed(2)} m/s). Como la fuerza elástica es prácticamente nula aquí, la pendiente dv/dx ≈ ${dxdyStr} es horizontal.`;
+    }
+    return {
+      phaseTitle,
+      explanation,
+      formulaLive: `dv/dx = -ω²·x / v = -(${params.omega.toFixed(1)}² · ${sample.cause.toFixed(2)}) / ${sample.target.toFixed(2)} = ${dxdyStr}`,
+      rubberNote,
+    };
+  }
+
+  if (systemId === 'gravedad') {
+    let phaseTitle = 'Descenso en el potencial gravitatorio';
+    let explanation = `A altura h = ${sample.cause.toFixed(2)} m la velocidad es v = ${sample.target.toFixed(2)} m/s. El cuerpo gana rapidez no porque avancen segundos en un reloj, sino porque desciende por el campo gravitatorio: dv/dh = ${dxdyStr} (m/s)/m.`;
+    if (progress < 0.15) {
+      phaseTitle = 'Inicio de la caída libre';
+      explanation = `El objeto acaba de soltarse cerca de h₀ = ${params.h0.toFixed(1)} m (v = ${sample.target.toFixed(2)} m/s). Al ser la velocidad aún pequeña, cada metro descendido provoca un gran cambio relativo de velocidad (pendiente dv/dh muy pronunciada).`;
+    } else if (progress > 0.85) {
+      phaseTitle = 'Tramo final cerca del suelo';
+      explanation = `Cerca del suelo (h = ${sample.cause.toFixed(2)} m) la velocidad ya es alta (${sample.target.toFixed(2)} m/s). Aunque la energía cinética sigue creciendo al mismo ritmo constante por metro (dK/dh = -m·g), el incremento de velocidad por metro (dv/dh = ${dxdyStr}) es más suave.`;
+    }
+    return {
+      phaseTitle,
+      explanation,
+      formulaLive: `dv/dh = -g / v = -${params.gravity.toFixed(2)} / ${sample.target.toFixed(2)} = ${dxdyStr}`,
+      rubberNote,
+    };
+  }
+
+  // dos-relojes
+  const isTurn = sample.dxdy === null || Math.abs(sample.dxdy) > 6;
+  const phaseTitle = isTurn
+    ? 'Inversión del oscilador de referencia A'
+    : 'Correlación directa entre dos cambios físicos';
+  const explanation = isTurn
+    ? `El oscilador A alcanza un extremo (θ_A = ${sample.cause.toFixed(2)} rad) y se detiene un instante para invertir su marcha; por eso dθ_B/dθ_A se dispara mientras el oscilador B continúa avanzando (θ_B = ${sample.target.toFixed(2)} rad).`
+    : `Estamos midiendo el movimiento de B (θ_B = ${sample.target.toFixed(2)} rad) directamente respecto al movimiento de A (θ_A = ${sample.cause.toFixed(2)} rad). Por cada radián que cambia A, B cambia ${dxdyStr} rad: así funciona la física sin reloj externo.`;
+
+  return {
+    phaseTitle,
+    explanation,
+    formulaLive: `dθ_B / dθ_A = ${dxdyStr}  (θ_A = ${sample.cause.toFixed(2)} rad, θ_B = ${sample.target.toFixed(2)} rad)`,
+    rubberNote,
+  };
+}
+
 export default function RelationalPhysicsLab() {
   const [systemId, setSystemId] = useState<PhysicsSystemId>('oscilador');
   const [params, setParams] = useState<PhysicsParams>(DEFAULT_PHYSICS_PARAMS);
   const [playing, setPlaying] = useState(true);
-  const [progress, setProgress] = useState(0.22); // uNorm in [0, 1]
+  const [progress, setProgress] = useState(0.18); // uNorm in [0, 1]
   const [rubberClockEnabled, setRubberClockEnabled] = useState(false);
   const [distortion, setDistortion] = useState(0.55);
-  const [speed, setSpeed] = useState(1.0);
+  // Default to slow motion (0.3x) so the physical demonstration is easy to follow!
+  const [speed, setSpeed] = useState(0.3);
   const [showTangent, setShowTangent] = useState(true);
+  const [showNarration, setShowNarration] = useState(true);
+  const [chronicle, setChronicle] = useState<string[]>([]);
 
   // Desktop menu bar state
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
@@ -34,6 +118,7 @@ export default function RelationalPhysicsLab() {
   const [helpTab, setHelpTab] = useState<HelpTab>('bachillerato');
 
   const menuBarRef = useRef<HTMLDivElement>(null);
+  const lastPhaseRef = useRef<string>('');
 
   const spec = useMemo(
     () => PHYSICS_SYSTEMS.find((s) => s.id === systemId)!,
@@ -51,6 +136,21 @@ export default function RelationalPhysicsLab() {
     () => evaluatePhysicsSample(systemId, progress, params, activeDistortion),
     [systemId, progress, params, activeDistortion]
   );
+
+  const narration = useMemo(
+    () => buildLiveNarration(systemId, currentSample, params, progress, rubberClockEnabled),
+    [systemId, currentSample, params, progress, rubberClockEnabled]
+  );
+
+  // Append milestone lines to live chronicle whenever the physical phase changes
+  useEffect(() => {
+    const key = `${systemId}:${narration.phaseTitle}:${rubberClockEnabled ? 'rubber' : 'std'}`;
+    if (lastPhaseRef.current === key) return;
+    lastPhaseRef.current = key;
+    const pct = Math.round(progress * 100);
+    const entry = `[${pct}%] ${narration.phaseTitle} — ${spec.causeSymbol}=${currentSample.cause.toFixed(2)}, ${spec.targetSymbol}=${currentSample.target.toFixed(2)}, d${spec.targetSymbol}/d${spec.causeSymbol}=${currentSample.dxdy !== null ? currentSample.dxdy.toFixed(2) : '∞'}`;
+    setChronicle((prev) => [entry, ...prev].slice(0, 4));
+  }, [systemId, narration.phaseTitle, rubberClockEnabled, progress, spec.causeSymbol, spec.targetSymbol, currentSample.cause, currentSample.target, currentSample.dxdy]);
 
   // Animation loop
   useEffect(() => {
@@ -134,9 +234,11 @@ export default function RelationalPhysicsLab() {
     setParams({ ...DEFAULT_PHYSICS_PARAMS });
     setRubberClockEnabled(false);
     setDistortion(0.55);
-    setSpeed(1.0);
-    setProgress(0.22);
+    setSpeed(0.3);
+    setProgress(0.18);
     setPlaying(true);
+    setChronicle([]);
+    lastPhaseRef.current = '';
     setOpenMenu(null);
   }, []);
 
@@ -159,7 +261,7 @@ export default function RelationalPhysicsLab() {
         {/* BARRA SUPERIOR DE MENÚS DE ESCRITORIO */}
         <div
           ref={menuBarRef}
-          className="h-10 bg-slate-950 border-b border-slate-800 px-3 flex items-center justify-between gap-3 select-none"
+          className="h-10 bg-slate-950 border-b border-slate-800 px-3 flex items-center justify-between gap-2 select-none"
         >
           <div className="flex items-center gap-1">
             <span className="text-xs font-bold text-emerald-400 mr-2 hidden sm:inline">
@@ -187,7 +289,9 @@ export default function RelationalPhysicsLab() {
                       className={itemClass}
                       onClick={() => {
                         setSystemId(sys.id);
-                        setProgress(0.22);
+                        setProgress(0.18);
+                        setChronicle([]);
+                        lastPhaseRef.current = '';
                         setOpenMenu(null);
                       }}
                     >
@@ -234,12 +338,12 @@ export default function RelationalPhysicsLab() {
                     type="button"
                     className={itemClass}
                     onClick={() => {
-                      setProgress((p) => (p + 0.05) % 1);
+                      setProgress((p) => (p + 0.04) % 1);
                       setPlaying(false);
                       setOpenMenu(null);
                     }}
                   >
-                    <span>Avanzar un paso manual (+5%)</span>
+                    <span>Avanzar un paso manual (+4%)</span>
                   </button>
                 </div>
               )}
@@ -300,6 +404,16 @@ export default function RelationalPhysicsLab() {
                   >
                     <span>{showTangent ? '✓ ' : ''}Mostrar vector diferencial dx/dy</span>
                   </button>
+                  <button
+                    type="button"
+                    className={itemClass}
+                    onClick={() => {
+                      setShowNarration((n) => !n);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>{showNarration ? '✓ ' : ''}Mostrar crónica narrada en directo</span>
+                  </button>
                 </div>
               )}
             </div>
@@ -326,6 +440,24 @@ export default function RelationalPhysicsLab() {
                     <span>{playing ? 'Pausar evolución' : 'Reproducir evolución'}</span>
                     <span className="text-[10px] text-slate-400">Espacio</span>
                   </button>
+                  <div className="my-1 border-t border-slate-800" />
+                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Velocidad / Cámara lenta
+                  </div>
+                  {SPEED_PRESETS.map((sp) => (
+                    <button
+                      key={sp.value}
+                      type="button"
+                      className={itemClass}
+                      onClick={() => {
+                        setSpeed(sp.value);
+                        setOpenMenu(null);
+                      }}
+                    >
+                      <span>{Math.abs(speed - sp.value) < 0.02 ? '✓ ' : ''}{sp.label}</span>
+                    </button>
+                  ))}
+                  <div className="my-1 border-t border-slate-800" />
                   <button
                     type="button"
                     className={itemClass}
@@ -429,13 +561,24 @@ export default function RelationalPhysicsLab() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] text-slate-400">
+          {/* BOTÓN DIRECTO DE AYUDA (NIVEL BACHILLERATO) */}
+          <div className="flex items-center gap-2">
             {rubberClockEnabled && (
-              <span className="px-2 py-0.5 rounded bg-amber-950/80 border border-amber-700/60 text-amber-300 font-semibold">
+              <span className="px-2 py-0.5 rounded bg-amber-950/80 border border-amber-700/60 text-amber-300 text-[10px] font-semibold hidden md:inline">
                 Reloj de goma ACTIVO
               </span>
             )}
-            <span className="hidden md:inline">{spec.nombre}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setHelpTab('bachillerato');
+                setActiveModal('ayuda');
+                setOpenMenu(null);
+              }}
+              className="px-2.5 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/50 text-emerald-200 text-xs font-semibold transition-colors"
+            >
+              ? Ayuda (Bachillerato)
+            </button>
           </div>
         </div>
 
@@ -511,11 +654,46 @@ export default function RelationalPhysicsLab() {
                   />
                 </div>
 
-                <p className="text-xs text-slate-400 mt-4 leading-relaxed">
-                  {rubberClockEnabled
-                    ? 'Observa cómo las curvas azules y turquesas respecto al reloj τ se estiran y ondulan: la descripción con reloj externo depende de la unidad de tiempo elegida.'
-                    : 'Pulsa «Probar reloj de goma» (o tecla G) para deformar el paso del tiempo t y comparar qué ocurre en ambos paneles.'}
-                </p>
+                {/* CONTROLES DE REPRODUCCIÓN Y CÁMARA LENTA */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-950/75 border border-slate-800 px-3 py-2">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPlaying((p) => !p)}
+                      className="px-2.5 py-1 rounded bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/50 text-blue-200 text-xs font-semibold"
+                    >
+                      {playing ? '⏸ Pausar' : '▶ Reproducir'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPlaying(false);
+                        setProgress((p) => (p + 0.03) % 1);
+                      }}
+                      className="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs"
+                      title="Avanzar un paso"
+                    >
+                      Paso →
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-1 text-[11px]">
+                    <span className="text-slate-400 mr-1">Cámara lenta:</span>
+                    {SPEED_PRESETS.map((sp) => (
+                      <button
+                        key={sp.value}
+                        type="button"
+                        onClick={() => setSpeed(sp.value)}
+                        className={`px-2 py-0.5 rounded font-mono border transition-colors ${
+                          Math.abs(speed - sp.value) < 0.02
+                            ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 font-bold'
+                            : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {sp.short}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
 
@@ -570,16 +748,60 @@ export default function RelationalPhysicsLab() {
           </div>
         )}
 
+        {/* NARRADOR EN DIRECTO SINCRONIZADO CON LA SIMULACIÓN */}
+        {showNarration && viewMode !== 'ecuaciones' && (
+          <div className="border-t border-slate-800 bg-[#08101e] px-5 py-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div className="lg:col-span-8 space-y-1.5">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                    Qué estás viendo ahora ({Math.round(progress * 100)}% del ciclo) · {narration.phaseTitle}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-200 leading-relaxed m-0">
+                  {narration.explanation}
+                </p>
+                <div className="font-mono text-xs text-amber-300/95">
+                  {narration.formulaLive}
+                </div>
+                {narration.rubberNote && (
+                  <p className="text-xs text-amber-200 bg-amber-950/40 border border-amber-700/40 rounded px-2.5 py-1.5 m-0">
+                    {narration.rubberNote}
+                  </p>
+                )}
+              </div>
+
+              <div className="lg:col-span-4 rounded-lg bg-slate-950/75 border border-slate-800 p-2.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Crónica de hitos de la simulación
+                </div>
+                <ul className="space-y-1 text-[11px] font-mono text-slate-300 m-0 p-0 list-none">
+                  {chronicle.map((line, idx) => (
+                    <li
+                      key={`${line}-${idx}`}
+                      className={idx === 0 ? 'text-emerald-300' : 'text-slate-400'}
+                    >
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* BARRA DE ESTADO DISCRETA */}
         <div className="h-7 bg-slate-950 border-t border-slate-800 px-3 flex items-center justify-between text-[11px] text-slate-400">
           <span>
-            Sistema: <strong className="text-slate-200">{spec.nombre}</strong> ·{' '}
+            Sistema: <strong className="text-slate-200">{spec.nombre}</strong> · Velocidad:{' '}
+            <strong className="text-emerald-300">{speed}×</strong> ·{' '}
             {playing ? 'Evolucionando' : 'Pausado'}
           </span>
           <span>
             {rubberClockEnabled
               ? 'Reloj deformado: la curva relacional dx/dy permanece 100% idéntica'
-              : 'Pulsa G para probar la invariancia ante deformación del tiempo'}
+              : 'Pulsa Espacio para pausar · G para probar el reloj de goma · F1 para Ayuda'}
           </span>
         </div>
       </div>
@@ -671,14 +893,14 @@ export default function RelationalPhysicsLab() {
 
       {/* DIÁLOGO: AJUSTES */}
       {activeModal === 'ajustes' && (
-        <ModalDialog title="Ajustes de simulación" onClose={() => setActiveModal(null)}>
+        <ModalDialog title="Ajustes de simulación y cámara lenta" onClose={() => setActiveModal(null)}>
           <div className="space-y-4 text-xs text-slate-300">
             <RangeField
-              label="Velocidad de evolución"
+              label="Velocidad de evolución (0.10× = ultra cámara lenta)"
               value={speed}
-              min={0.2}
-              max={2.5}
-              step={0.1}
+              min={0.1}
+              max={2.0}
+              step={0.05}
               onChange={setSpeed}
             />
             <RangeField
@@ -695,11 +917,11 @@ export default function RelationalPhysicsLab() {
 
       {/* DIÁLOGO: AYUDA PEDAGÓGICA (NIVEL BACHILLERATO) */}
       {activeModal === 'ayuda' && (
-        <ModalDialog title="Ayuda — Física Relacional sin variable t" onClose={() => setActiveModal(null)} wide>
-          <div className="flex gap-2 border-b border-slate-800 pb-2 mb-4 text-xs">
+        <ModalDialog title="Ayuda — Demostración de Física Relacional (Nivel Bachillerato)" onClose={() => setActiveModal(null)} wide>
+          <div className="flex gap-2 border-b border-slate-800 pb-2 mb-4 text-xs flex-wrap">
             {(
               [
-                ['bachillerato', 'Explicación (Nivel Bachillerato)'],
+                ['bachillerato', 'Demostración (Nivel Bachillerato)'],
                 ['manual', 'Manual paso a paso'],
                 ['atajos', 'Atajos'],
                 ['acerca', 'Acerca de'],
@@ -726,16 +948,17 @@ export default function RelationalPhysicsLab() {
                 con el cambio de ángulo de las agujas de un reloj (o las oscilaciones de un cristal de cuarzo).
               </p>
               <p>
-                <strong>2. La herramienta matemática (regla de la cadena de Bachillerato):</strong> Si dos magnitudes físicas{' '}
-                <code>x</code> e <code>y</code> cambian a la vez, en física clásica escribimos <code>dx/dt</code> y <code>dy/dt</code>.
-                Si dividimos una entre otra, el diferencial de tiempo <code>dt</code> se cancela exactamente:{' '}
-                <code>dx/dy = (dx/dt) / (dy/dt)</code>. ¡Ya no necesitamos ningún reloj externo!
+                <strong>2. La demostración matemática (regla de la cadena de Bachillerato):</strong> Si dos magnitudes físicas{' '}
+                <code>x</code> e <code>y</code> cambian juntas, en física clásica escribimos <code>dx/dt</code> y <code>dy/dt</code>.
+                Al dividir una entre otra, el diferencial de tiempo <code>dt</code> se cancela exactamente:{' '}
+                <code>dx/dy = (dx/dt) / (dy/dt)</code>. Por ejemplo, en un muelle, <code>dv/dx = -ω²·x / v</code>; en caída libre,{' '}
+                <code>dv/dh = -g / v</code>. ¡Desaparece la variable <code>t</code>!
               </p>
               <p>
-                <strong>3. Qué demuestra la prueba del «Reloj de goma»:</strong> Imagina que tu reloj se vuelve loco y unas veces
+                <strong>3. Qué demuestra la prueba del «Reloj de goma»:</strong> Imagina un reloj defectuoso que unas veces
                 corre más deprisa y otras más despacio (<code>τ(t)</code>). Las gráficas clásicas respecto al reloj (panel izquierdo)
-                se distorsionan por completo. Sin embargo, la curva relacional <code>dx/dy</code> (panel derecho) no se mueve ni un
-                milímetro: esa es la física real, independiente del reloj que uses.
+                se deforman visiblemente. Sin embargo, la curva relacional <code>dx/dy</code> (panel derecho) no se mueve ni un
+                milímetro: esa relación directa entre magnitudes es la ley física real, independiente del reloj elegido.
               </p>
               <p>
                 <strong>4. Conexión con la física moderna:</strong> Esta intuición conecta directamente con el <em>principio de Mach</em>,
@@ -747,10 +970,10 @@ export default function RelationalPhysicsLab() {
 
           {helpTab === 'manual' && (
             <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-300 leading-relaxed">
-              <li>En <strong>Archivo</strong>, alterna entre <em>Oscilador Armónico</em>, <em>Caída Gravitatoria</em> y <em>Dos Relojes Acoplados</em>.</li>
-              <li>Pulsa <strong>Probar reloj de goma</strong> (o la tecla <code>G</code>) y observa que el panel izquierdo se deforma mientras el derecho permanece inmutable.</li>
-              <li>En <strong>Edición → Parámetros físicos</strong> cambia la gravedad, frecuencias o amplitudes y ve cómo cambia la ley diferencial <code>dx/dy</code>.</li>
-              <li>En <strong>Vista → Cuadro de Ecuaciones Diferenciales</strong> compara directamente las ecuaciones con y sin <code>t</code>.</li>
+              <li>Selecciona velocidad <strong>0.12×</strong> o <strong>0.3×</strong> en la barra de cámara lenta para seguir cada fase con calma, o pulsa <strong>Paso →</strong> para avanzar paso a paso.</li>
+              <li>Lee el panel inferior <strong>Qué estás viendo ahora</strong>: va narrando en tiempo real el significado físico de cada punto y su diferencial <code>dx/dy</code>.</li>
+              <li>Pulsa <strong>Probar reloj de goma</strong> (tecla <code>G</code>) para ver cómo el panel izquierdo se deforma mientras el derecho permanece intacto.</li>
+              <li>En <strong>Archivo</strong> puedes cambiar entre <em>Oscilador Armónico</em>, <em>Caída Gravitatoria</em> y <em>Dos Relojes Acoplados</em>.</li>
             </ol>
           )}
 
@@ -759,7 +982,7 @@ export default function RelationalPhysicsLab() {
               <div>Espacio</div><div>Reproducir / Pausar</div>
               <div>G</div><div>Activar / Desactivar reloj de goma</div>
               <div>Alt + 1 / 2 / 3</div><div>Cambiar vista de estudio</div>
-              <div>F1</div><div>Abrir Ayuda</div>
+              <div>F1</div><div>Abrir Ayuda (Bachillerato)</div>
               <div>Esc</div><div>Cerrar menús o diálogos</div>
             </div>
           )}
@@ -869,7 +1092,6 @@ function RelationalChart({
   const cx = sx(current.cause);
   const cy = sy(current.target);
 
-  // Tangent line segment from dx/dy
   let tangentEl: React.ReactNode = null;
   if (showTangent && current.dxdy !== null) {
     const dc = xSpan * 0.14;

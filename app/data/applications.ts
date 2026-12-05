@@ -94,7 +94,7 @@ export const categorias = [
       {
         nombre: "Observatorio Electoral",
         descripcion: "Sondeos contrastados, estimación ponderada, evolución del voto, proyección provincial y simulaciones de escaños. Incluye datos directos del CIS, fuentes y ayuda detallada.",
-        url: "/aplicaciones/observatorio-electoral/",
+        url: "/aplicaciones/observatorio-electoral",
         tipo: "interno",
         estado: "disponible"
       },
@@ -319,7 +319,7 @@ export const categorias = [
       {
         nombre: "Detector de Textos IA (Doctrina MBAI)",
         descripcion: "Analiza cualquier fragmento de texto para determinar mediante 10 vectores lingüísticos si ha sido escrito por un humano o generado por Inteligencia Artificial.",
-        url: "https://mbai-native-detector-2026.web.app",
+        url: "https://detector-textos-ia-mbai.web.app",
         tipo: "externo",
         estado: "disponible"
       },

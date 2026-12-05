@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-04T23:41:24.320Z",
-  "scheduleSlot": "evening",
+  "generatedAt": "2026-12-05T14:04:39.776Z",
+  "scheduleSlot": "noon",
   "principle": {
-    "id": 19,
-    "title": "La empresa como plataforma",
-    "icon": "🏢"
+    "id": 20,
+    "title": "Transformación o extinción",
+    "icon": "🚀"
   },
   "post": {
-    "type": "recent_video",
-    "content": "🏢 Principio #19: La empresa como plataforma\n\n🔥 Recién publicado sobre Sam Altman\n\n\"Sam Altman, Dario Amodei, Jensen Huang Quotes\"\n\n▶️ youtube.com/watch?v=5DxIYAE8TRU",
+    "type": "guru_quote",
+    "content": "🚀 Principio #20: Transformación o extinción\n\n🧠 Yoshua Bengio\n\n\"Canada’s AI Advisor: Mass Job Loss Is Coming (UBI) | Yoshua Bengio\"\n\n▶️ youtube.com/watch?v=Mf57rRGPwQg",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "UltimaHora",
-      "samaltman"
+      "GurusIA",
+      "yoshuabengio"
     ],
-    "url": "https://youtube.com/watch?v=5DxIYAE8TRU",
-    "imageUrl": "https://i.ytimg.com/vi/5DxIYAE8TRU/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=Mf57rRGPwQg",
+    "imageUrl": "https://i.ytimg.com/vi/Mf57rRGPwQg/mqdefault.jpg"
   }
 }

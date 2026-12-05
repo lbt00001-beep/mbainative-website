@@ -360,5 +360,34 @@ export const categorias = [
         estado: "disponible"
       }
     ]
+  },
+  {
+    id: "ideas-intuiciones",
+    nombre: "Ideas e Intuiciones (Ciencia y Filosofía)",
+    icono: "✦",
+    descripcion: "Laboratorios interactivos para poner a prueba intuiciones propias en matemáticas, física, cosmología y filosofía, con cámara lenta, narrador en directo y ayuda a nivel de Bachillerato",
+    apps: [
+      {
+        nombre: "Portal de Ideas e Intuiciones",
+        descripcion: "Espacio abierto para explorar hipótesis propias por disciplinas (Matemáticas, Física, Cosmología y Filosofía), contrastarlas con ecuaciones explícitas y probarlas en laboratorios interactivos.",
+        url: "/intuiciones",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "Números en 3 Dimensiones (a + bi + cj)",
+        descripcion: "Laboratorio 3D donde defines tu propia tabla de multiplicación para la unidad j, observas a cámara lenta la deformación de la esfera unidad y ejecutas una auditoría automática de axiomas frente a los cuaterniones 4D.",
+        url: "/intuiciones/numeros-3d",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "Física Relacional — El tiempo como medida del cambio",
+        descripcion: "Simulador a cámara lenta con narrador en vivo que elimina la variable tiempo t mediante diferenciales entre magnitudes observables (dx/dy) y demuestra su invariancia con la prueba del «Reloj de goma».",
+        url: "/intuiciones/fisica-relacional",
+        tipo: "interno",
+        estado: "disponible"
+      }
+    ]
   }
 ];

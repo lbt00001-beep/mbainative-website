@@ -3,23 +3,30 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ALGEBRA_PRESETS,
-  auditAlgebra,
-  formatTriplet,
-  multiply3D,
-  norm3,
+  auditHyperAlgebra,
+  BASIS_LABELS,
+  cloneTable,
+  formatHyper,
+  HYPER_PRESETS,
+  multiplyHyper,
+  normHyper,
+  projectHyperTo3D,
   type AxiomReport,
-  type CayleyRules,
+  type DimensionMode,
+  type HyperVec,
   type Vec3,
 } from '@/lib/intuitions/numbers3d';
 
 type MenuId = 'archivo' | 'edicion' | 'vista' | 'herramientas' | 'ajustes' | 'ayuda';
 type ViewMode = 'estudio' | 'lienzo' | 'algebra';
-type ModalId = 'vectores' | 'cayley' | 'cuaterniones' | 'ajustes' | 'ayuda' | null;
+type ModalId = 'vectores' | 'cayley' | 'escalera' | 'ajustes' | 'ayuda' | null;
 type HelpTab = 'bachillerato' | 'manual' | 'atajos' | 'acerca';
 
-const DEFAULT_Z1: Vec3 = [1, 1.2, 0.8];
-const DEFAULT_Z2: Vec3 = [0.6, -0.7, 1.4];
+const DEFAULT_VECS: Record<DimensionMode, { z1: HyperVec; z2: HyperVec }> = {
+  3: { z1: [1, 1.2, 0.8], z2: [0.6, -0.7, 1.4] },
+  4: { z1: [0.8, 0.9, 0.6, 0.5], z2: [0.5, -0.6, 1.1, 0.4] },
+  5: { z1: [0.8, 0.9, 0.6, 0.5, 0.7], z2: [0.5, -0.6, 1.0, 0.4, -0.5] },
+};
 
 const DEMO_SPEEDS: { value: number; label: string; short: string }[] = [
   { value: 0.2, label: 'Ultra lenta (0.2×)', short: '0.2×' },
@@ -27,7 +34,7 @@ const DEMO_SPEEDS: { value: number; label: string; short: string }[] = [
   { value: 1.0, label: 'Normal (1×)', short: '1×' },
 ];
 
-function lerpVec(a: Vec3, b: Vec3, t: number): Vec3 {
+function lerpVec3(a: Vec3, b: Vec3, t: number): Vec3 {
   const k = Math.max(0, Math.min(1, t));
   return [
     a[0] + (b[0] - a[0]) * k,
@@ -36,53 +43,61 @@ function lerpVec(a: Vec3, b: Vec3, t: number): Vec3 {
   ];
 }
 
-function build3DNarration(
+function buildHyperNarration(
   demoProgress: number,
-  z1: Vec3,
-  z2: Vec3,
-  prod12: Vec3,
-  prod21: Vec3,
-  rules: CayleyRules,
+  dim: DimensionMode,
+  z1: HyperVec,
+  z2: HyperVec,
+  prod12: HyperVec,
+  prod21: HyperVec,
   report: AxiomReport,
   decimals: number
 ): { stepNum: number; phaseTitle: string; explanation: string; detail: string } {
+  const labels = BASIS_LABELS[dim];
+  const axesDesc = labels.slice(1).join(', ');
+
   if (demoProgress < 0.25) {
     return {
       stepNum: 1,
-      phaseTitle: 'Paso 1/4 · Trazando el primer número 3D (z₁)',
-      explanation: `Colocamos z₁ = ${formatTriplet(z1, decimals)} en el espacio tridimensional: su parte real avanza por el eje gris, la parte con i por el eje azul y la nueva componente con j sube por el eje turquesa.`,
-      detail: `Longitud (norma) de z₁: |z₁| = ${norm3(z1).toFixed(decimals)}`,
+      phaseTitle: `Paso 1/4 · Trazando el primer número ${dim}D (z₁)`,
+      explanation: `Colocamos z₁ = ${formatHyper(z1, decimals)} en el espacio de ${dim} dimensiones (parte real + ejes imaginarios ${axesDesc}${dim > 3 ? ', proyectados al lienzo 3D' : ''}).`,
+      detail: `Norma euclídea |z₁| = ${normHyper(z1).toFixed(decimals)}`,
     };
   }
   if (demoProgress < 0.5) {
     return {
       stepNum: 2,
-      phaseTitle: 'Paso 2/4 · Introduciendo z₂ y la regla de multiplicación de j',
-      explanation: `Ahora dibujamos z₂ = ${formatTriplet(z2, decimals)}. Para multiplicar z₁·z₂ aplicamos la tabla de Cayley activa: i² = (${formatTriplet(rules.ii, 1)}), j² = (${formatTriplet(rules.jj, 1)}), i·j = (${formatTriplet(rules.ij, 1)}).`,
-      detail: `Longitud de z₂: |z₂| = ${norm3(z2).toFixed(decimals)} · Producto esperado de normas: ${(norm3(z1) * norm3(z2)).toFixed(decimals)}`,
+      phaseTitle: `Paso 2/4 · Introduciendo z₂ y aplicando la tabla ${dim}×${dim}`,
+      explanation: `Trazamos z₂ = ${formatHyper(z2, decimals)} y multiplicamos término a término usando la tabla de Cayley ${dim}D (${report.basisTriplesChecked} triples posibles para verificar asociatividad).`,
+      detail: `|z₁|·|z₂| esperado = ${(normHyper(z1) * normHyper(z2)).toFixed(decimals)}`,
     };
   }
   if (demoProgress < 0.78) {
+    const sphereBehavior =
+      report.multiplicativeNorm
+        ? '¡Mira la esfera violeta! En los cuaterniones 4D NO se aplasta ni se deforma: gira como una esfera perfecta porque |q₁·q₂| = |q₁|·|q₂|.'
+        : `Observa la nube violeta: al multiplicar por z₁ en ${dim}D la esfera unidad se deforma o aplasta porque esta álgebra no conserva la norma euclídea.`;
     return {
       stepNum: 3,
-      phaseTitle: 'Paso 3/4 · Multiplicando y deformando la esfera unidad en 3D',
-      explanation: `Observa la nube violeta: parte de una esfera perfecta de radio 1 y se transforma al multiplicarse por z₁. En 2D (complejos) un círculo solo gira y escala; en 3D la esfera se aplasta o estira mientras nace el vector producto z₁·z₂ (amarillo).`,
-      detail: `z₁ · z₂ = ${formatTriplet(prod12, decimals)}${!report.commutative ? `  ≠  z₂ · z₁ = ${formatTriplet(prod21, decimals)}` : ''}`,
+      phaseTitle: `Paso 3/4 · Transformación de la esfera unidad y producto z₁·z₂`,
+      explanation: sphereBehavior,
+      detail: `z₁·z₂ = ${formatHyper(prod12, decimals)}${!report.commutative ? `  ≠  z₂·z₁ = ${formatHyper(prod21, decimals)}` : ''}`,
     };
   }
   return {
     stepNum: 4,
-    phaseTitle: 'Paso 4/4 · Veredicto axiomático en vivo',
-    explanation: `${report.summaryVerdict} Compara las longitudes: |z₁|·|z₂| = ${(norm3(z1) * norm3(z2)).toFixed(decimals)}, mientras que |z₁·z₂| = ${norm3(prod12).toFixed(decimals)}.`,
-    detail: `Conmutativa: ${report.commutative ? 'Sí' : 'No'} · Asociativa: ${report.associative ? 'Sí' : 'No'} · Divisores de cero: ${report.hasZeroDivisors ? 'Sí' : 'No detectados'}`,
+    phaseTitle: `Paso 4/4 · Veredicto axiomático exacto en ${dim}D`,
+    explanation: `${report.summaryVerdict} Compara las longitudes: |z₁|·|z₂| = ${(normHyper(z1) * normHyper(z2)).toFixed(decimals)} frente a |z₁·z₂| = ${normHyper(prod12).toFixed(decimals)}.`,
+    detail: `Conmutativa: ${report.commutative ? 'Sí' : 'No'} · Asociativa (${report.basisTriplesChecked} triples): ${report.associative ? 'Sí' : 'No'} · Divisores de cero: ${report.hasZeroDivisors ? 'Sí' : 'No'}`,
   };
 }
 
 export default function Numbers3DLab() {
-  const [presetId, setPresetId] = useState<string>(ALGEBRA_PRESETS[0].id);
-  const [rules, setRules] = useState<CayleyRules>(ALGEBRA_PRESETS[0].rules);
-  const [z1, setZ1] = useState<Vec3>(DEFAULT_Z1);
-  const [z2, setZ2] = useState<Vec3>(DEFAULT_Z2);
+  const [dim, setDim] = useState<DimensionMode>(3);
+  const [presetId, setPresetId] = useState<string>(HYPER_PRESETS[0].id);
+  const [table, setTable] = useState<number[][][]>(() => cloneTable(HYPER_PRESETS[0].table));
+  const [z1, setZ1] = useState<HyperVec>(() => [...DEFAULT_VECS[3].z1]);
+  const [z2, setZ2] = useState<HyperVec>(() => [...DEFAULT_VECS[3].z2]);
 
   // Desktop UI state
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
@@ -92,8 +107,8 @@ export default function Numbers3DLab() {
 
   // Slow-motion demonstration & live narration state
   const [demoPlaying, setDemoPlaying] = useState(true);
-  const [demoProgress, setDemoProgress] = useState(0.05); // 0..1 across 4 phases
-  const [demoSpeed, setDemoSpeed] = useState(0.4); // Default slow motion
+  const [demoProgress, setDemoProgress] = useState(0.05);
+  const [demoSpeed, setDemoSpeed] = useState(0.4);
   const [showNarration, setShowNarration] = useState(true);
   const [chronicle, setChronicle] = useState<string[]>([]);
 
@@ -110,38 +125,35 @@ export default function Numbers3DLab() {
   const dragRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
   const lastStepRef = useRef<string>('');
 
-  const prod12 = useMemo(() => multiply3D(z1, z2, rules), [z1, z2, rules]);
-  const prod21 = useMemo(() => multiply3D(z2, z1, rules), [z1, z2, rules]);
-  const report = useMemo(() => auditAlgebra(rules), [rules]);
+  const prod12 = useMemo(() => multiplyHyper(z1, z2, table), [z1, z2, table]);
+  const prod21 = useMemo(() => multiplyHyper(z2, z1, table), [z1, z2, table]);
+  const report = useMemo(() => auditHyperAlgebra(table), [table]);
 
   const activePresetName = useMemo(() => {
-    const found = ALGEBRA_PRESETS.find((p) => p.id === presetId);
-    return found ? found.nombre : 'Álgebra 3D personalizada';
-  }, [presetId]);
+    const found = HYPER_PRESETS.find((p) => p.id === presetId);
+    return found ? found.nombre : `${dim}D · Álgebra personalizada`;
+  }, [presetId, dim]);
 
   const narration = useMemo(
-    () => build3DNarration(demoProgress, z1, z2, prod12, prod21, rules, report, decimals),
-    [demoProgress, z1, z2, prod12, prod21, rules, report, decimals]
+    () => buildHyperNarration(demoProgress, dim, z1, z2, prod12, prod21, report, decimals),
+    [demoProgress, dim, z1, z2, prod12, prod21, report, decimals]
   );
 
-  // Record milestone entries in the live chronicle as each step unfolds
   useEffect(() => {
-    const key = `${presetId}:${narration.stepNum}`;
+    const key = `${presetId}:${dim}:${narration.stepNum}`;
     if (lastStepRef.current === key) return;
     lastStepRef.current = key;
     setChronicle((prev) => [`${narration.phaseTitle} — ${narration.detail}`, ...prev].slice(0, 4));
-  }, [presetId, narration.stepNum, narration.phaseTitle, narration.detail]);
+  }, [presetId, dim, narration.stepNum, narration.phaseTitle, narration.detail]);
 
   const selectPreset = useCallback((id: string) => {
-    const found = ALGEBRA_PRESETS.find((p) => p.id === id);
+    const found = HYPER_PRESETS.find((p) => p.id === id);
     if (!found) return;
+    setDim(found.dim);
     setPresetId(found.id);
-    setRules({
-      ii: [...found.rules.ii],
-      jj: [...found.rules.jj],
-      ij: [...found.rules.ij],
-      ji: [...found.rules.ji],
-    });
+    setTable(cloneTable(found.table));
+    setZ1([...DEFAULT_VECS[found.dim].z1]);
+    setZ2([...DEFAULT_VECS[found.dim].z2]);
     setDemoProgress(0);
     setDemoPlaying(true);
     setChronicle([]);
@@ -149,21 +161,28 @@ export default function Numbers3DLab() {
     setOpenMenu(null);
   }, []);
 
+  const switchDimension = useCallback(
+    (targetDim: DimensionMode) => {
+      const firstOfDim = HYPER_PRESETS.find((p) => p.dim === targetDim);
+      if (firstOfDim) selectPreset(firstOfDim.id);
+    },
+    [selectPreset]
+  );
+
   const resetAll = useCallback(() => {
-    selectPreset(ALGEBRA_PRESETS[0].id);
-    setZ1([...DEFAULT_Z1]);
-    setZ2([...DEFAULT_Z2]);
+    switchDimension(dim);
     setCamera({ yaw: 0.68, pitch: 0.42 });
     setZoom(1.0);
     setDemoSpeed(0.4);
     setOpenMenu(null);
-  }, [selectPreset]);
+  }, [dim, switchDimension]);
 
   const exportExperimentJson = useCallback(() => {
     const payload = {
-      laboratorio: 'Números en 3 dimensiones (a + bi + cj)',
+      laboratorio: `Números Hipercomplejos (${dim}D)`,
+      dimension: dim,
       algebra: activePresetName,
-      reglas_cayley: rules,
+      tabla_cayley: table,
       z1,
       z2,
       z1_por_z2: prod12,
@@ -175,13 +194,12 @@ export default function Numbers3DLab() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `numeros-3d-${presetId}.json`;
+    a.download = `numeros-${dim}d-${presetId}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setOpenMenu(null);
-  }, [activePresetName, rules, z1, z2, prod12, prod21, report, presetId]);
+  }, [dim, activePresetName, table, z1, z2, prod12, prod21, report, presetId]);
 
-  // Close menus on outside click & keyboard shortcuts
   useEffect(() => {
     const onMouseDown = (e: MouseEvent) => {
       if (menuBarRef.current && !menuBarRef.current.contains(e.target as Node)) {
@@ -218,7 +236,6 @@ export default function Numbers3DLab() {
     };
   }, [activeModal]);
 
-  // Combined smooth animation loop for slow-motion demo + optional gentle camera rotation
   useEffect(() => {
     if (!demoPlaying && !autoRotate) return;
     let rafId = 0;
@@ -241,7 +258,7 @@ export default function Numbers3DLab() {
     return () => cancelAnimationFrame(rafId);
   }, [demoPlaying, demoSpeed, autoRotate]);
 
-  // 3D Canvas rendering with progressive slow-motion phases
+  // 3D Canvas projection for 3D, 4D, and 5D vectors + morphing unit sphere
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -305,34 +322,41 @@ export default function Numbers3DLab() {
       }
     }
 
-    // Progressive phase interpolation factors
     const z1Grow = Math.min(1, demoProgress / 0.22);
     const z2Grow = demoProgress < 0.25 ? 0 : Math.min(1, (demoProgress - 0.25) / 0.22);
     const morphT = demoProgress < 0.5 ? 0 : Math.min(1, (demoProgress - 0.5) / 0.26);
 
-    // Smoothly morphing unit sphere -> deformed sphere (shows zero-divisor collapse visually!)
     if (showSphereDeform) {
-      const n1 = Math.max(norm3(z1), 0.25);
+      const n1 = Math.max(normHyper(z1), 0.25);
       const pts: { x: number; y: number; depth: number; color: string }[] = [];
       for (let lat = -3; lat <= 3; lat++) {
         const theta = (lat / 3.5) * (Math.PI / 2);
         const steps = 16;
         for (let lon = 0; lon < steps; lon++) {
           const phi = (lon / steps) * Math.PI * 2;
-          const u: Vec3 = [
+          const u3: Vec3 = [
             Math.cos(theta) * Math.cos(phi),
             Math.cos(theta) * Math.sin(phi),
             Math.sin(theta),
           ];
-          const mapped = multiply3D(z1, u, rules);
-          const normMapped: Vec3 = [mapped[0] / n1, mapped[1] / n1, mapped[2] / n1];
-          const blended = lerpVec(u, normMapped, morphT);
+          const uHyper: HyperVec = new Array<number>(dim).fill(0);
+          uHyper[0] = u3[0];
+          uHyper[1] = u3[1];
+          uHyper[2] = u3[2];
+          const mapped = multiplyHyper(z1, uHyper, table).map((val) => val / n1);
+          const mapped3 = projectHyperTo3D(mapped);
+          const blended = lerpVec3(u3, mapped3, morphT);
           const p = project(blended);
           pts.push({
             x: p.x,
             y: p.y,
             depth: p.depth,
-            color: morphT > 0.05 ? 'rgba(187, 164, 252, 0.52)' : 'rgba(148, 163, 184, 0.28)',
+            color:
+              morphT > 0.05
+                ? report.multiplicativeNorm
+                  ? 'rgba(52, 211, 153, 0.55)'
+                  : 'rgba(187, 164, 252, 0.52)'
+                : 'rgba(148, 163, 184, 0.28)',
           });
         }
       }
@@ -345,26 +369,37 @@ export default function Numbers3DLab() {
       }
     }
 
-    const drawAxis = (neg: Vec3, pos: Vec3, label: string, color: string) => {
+    const drawAxis = (neg: Vec3, pos: Vec3, label: string, color: string, dashed = false) => {
       const p0 = project(neg);
       const p1 = project(pos);
+      ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.4;
+      if (dashed) ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(p0.x, p0.y);
       ctx.lineTo(p1.x, p1.y);
       ctx.stroke();
+      ctx.setLineDash([]);
       ctx.fillStyle = color;
       ctx.font = '600 12px Inter, sans-serif';
       ctx.fillText(label, p1.x + 6, p1.y + 4);
+      ctx.restore();
     };
 
     drawAxis([-3, 0, 0], [3, 0, 0], 'Real (1)', '#94a3b8');
     drawAxis([0, -3, 0], [0, 3, 0], 'Eje i', '#60a5fa');
     drawAxis([0, 0, -3], [0, 0, 3], 'Eje j', '#70dfc5');
+    if (dim >= 4) {
+      drawAxis([-1.4, -1.4, -1.4], [1.4, 1.4, 1.4], 'Eje k (4D)', '#c084fc', true);
+    }
+    if (dim === 5) {
+      drawAxis([1.1, -1.1, 1.4], [-1.1, 1.1, -1.4], 'Eje l (5D)', '#fb7185', true);
+    }
 
     const drawVector = (v: Vec3, color: string, label: string, dashed = false) => {
-      if (norm3(v) < 1e-4) return;
+      const len = Math.hypot(v[0], v[1], v[2]);
+      if (len < 1e-4) return;
       const o = project([0, 0, 0]);
       const p = project(v);
       ctx.save();
@@ -392,42 +427,51 @@ export default function Numbers3DLab() {
       ctx.restore();
     };
 
-    drawVector(lerpVec([0, 0, 0], z1, z1Grow), '#60a5fa', 'z₁');
+    const pZ1 = projectHyperTo3D(z1);
+    const pZ2 = projectHyperTo3D(z2);
+    const p12 = projectHyperTo3D(prod12);
+    const p21 = projectHyperTo3D(prod21);
+
+    drawVector(lerpVec3([0, 0, 0], pZ1, z1Grow), '#60a5fa', 'z₁');
     if (z2Grow > 0.02) {
-      drawVector(lerpVec([0, 0, 0], z2, z2Grow), '#70dfc5', 'z₂');
+      drawVector(lerpVec3([0, 0, 0], pZ2, z2Grow), '#70dfc5', 'z₂');
     }
     if (morphT > 0.02) {
-      drawVector(lerpVec([0, 0, 0], prod12, morphT), '#fbbf24', 'z₁·z₂');
+      drawVector(lerpVec3([0, 0, 0], p12, morphT), '#fbbf24', 'z₁·z₂');
       if (!report.commutative) {
-        drawVector(lerpVec([0, 0, 0], prod21, morphT), '#f472b6', 'z₂·z₁', true);
+        drawVector(lerpVec3([0, 0, 0], p21, morphT), '#f472b6', 'z₂·z₁', true);
       }
     }
 
-    ctx.fillStyle = 'rgba(13, 21, 36, 0.8)';
-    ctx.fillRect(12, 12, 236, report.commutative ? 76 : 94);
+    const boxW = Math.min(w - 24, dim === 5 ? 360 : dim === 4 ? 305 : 245);
+    const boxH = report.commutative ? 76 : 94;
+    ctx.fillStyle = 'rgba(13, 21, 36, 0.84)';
+    ctx.fillRect(12, 12, boxW, boxH);
     ctx.strokeStyle = '#2c3c54';
-    ctx.strokeRect(12, 12, 236, report.commutative ? 76 : 94);
+    ctx.strokeRect(12, 12, boxW, boxH);
     ctx.font = '600 11px Inter, sans-serif';
     ctx.fillStyle = '#60a5fa';
-    ctx.fillText(`● z₁ = ${formatTriplet(z1, decimals)}`, 22, 32);
+    ctx.fillText(`● z₁ = ${formatHyper(z1, decimals)}`, 22, 32);
     ctx.fillStyle = '#70dfc5';
-    ctx.fillText(`● z₂ = ${formatTriplet(z2, decimals)}`, 22, 50);
+    ctx.fillText(`● z₂ = ${formatHyper(z2, decimals)}`, 22, 50);
     ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`● z₁·z₂ = ${formatTriplet(prod12, decimals)}`, 22, 68);
+    ctx.fillText(`● z₁·z₂ = ${formatHyper(prod12, decimals)}`, 22, 68);
     if (!report.commutative) {
       ctx.fillStyle = '#f472b6';
-      ctx.fillText(`◌ z₂·z₁ = ${formatTriplet(prod21, decimals)}`, 22, 86);
+      ctx.fillText(`◌ z₂·z₁ = ${formatHyper(prod21, decimals)}`, 22, 86);
     }
-  }, [z1, z2, prod12, prod21, rules, camera, zoom, showGrid, showSphereDeform, decimals, report.commutative, viewMode, demoProgress]);
+  }, [dim, z1, z2, prod12, prod21, table, camera, zoom, showGrid, showSphereDeform, decimals, report.commutative, report.multiplicativeNorm, viewMode, demoProgress]);
 
-  const updateRuleComponent = (key: keyof CayleyRules, index: 0 | 1 | 2, val: number) => {
+  const updateTableCell = (row: number, col: number, comp: number, val: number) => {
     setPresetId('personalizada');
-    setRules((prev) => {
-      const next: Vec3 = [...prev[key]] as Vec3;
-      next[index] = Number.isFinite(val) ? val : 0;
-      return { ...prev, [key]: next };
+    setTable((prev) => {
+      const next = cloneTable(prev);
+      next[row][col][comp] = Number.isFinite(val) ? val : 0;
+      return next;
     });
   };
+
+  const labels = BASIS_LABELS[dim];
 
   const menuBtnClass = (id: MenuId) =>
     `px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer select-none ${
@@ -440,7 +484,7 @@ export default function Numbers3DLab() {
     'w-full flex items-center justify-between gap-4 px-3 py-1.5 text-left text-xs text-slate-200 hover:bg-blue-600/30 hover:text-white transition-colors';
 
   const dropdownClass =
-    'absolute left-0 top-full mt-1 min-w-[270px] rounded-md border border-slate-700 bg-slate-900 shadow-2xl py-1 z-50';
+    'absolute left-0 top-full mt-1 min-w-[295px] rounded-md border border-slate-700 bg-slate-900 shadow-2xl py-1 z-50';
 
   return (
     <div className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 pt-24 pb-8">
@@ -452,7 +496,7 @@ export default function Numbers3DLab() {
         >
           <div className="flex items-center gap-1">
             <span className="text-xs font-bold text-blue-400 mr-2 hidden sm:inline">
-              ∑ Números 3D
+              ∑ Números {dim}D
             </span>
 
             {/* ARCHIVO */}
@@ -466,18 +510,22 @@ export default function Numbers3DLab() {
               </button>
               {openMenu === 'archivo' && (
                 <div className={dropdownClass}>
-                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Cargar álgebra predefinida
-                  </div>
-                  {ALGEBRA_PRESETS.map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      className={itemClass}
-                      onClick={() => selectPreset(p.id)}
-                    >
-                      <span>{presetId === p.id ? '✓ ' : ''}{p.nombre}</span>
-                    </button>
+                  {([3, 4, 5] as DimensionMode[]).map((d) => (
+                    <div key={d}>
+                      <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Dimensión {d}D ({BASIS_LABELS[d].join(', ')})
+                      </div>
+                      {HYPER_PRESETS.filter((p) => p.dim === d).map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          className={itemClass}
+                          onClick={() => selectPreset(p.id)}
+                        >
+                          <span>{presetId === p.id ? '✓ ' : ''}{p.nombre}</span>
+                        </button>
+                      ))}
+                    </div>
                   ))}
                   <div className="my-1 border-t border-slate-800" />
                   <button type="button" className={itemClass} onClick={resetAll}>
@@ -513,7 +561,7 @@ export default function Numbers3DLab() {
                       setOpenMenu(null);
                     }}
                   >
-                    <span>Definir tabla de multiplicación de j…</span>
+                    <span>Editar tabla de multiplicación {dim}×{dim}…</span>
                     <span className="text-[10px] text-slate-400">Cayley</span>
                   </button>
                   <button
@@ -524,7 +572,7 @@ export default function Numbers3DLab() {
                       setOpenMenu(null);
                     }}
                   >
-                    <span>Editar números z₁ y z₂…</span>
+                    <span>Editar números z₁ y z₂ ({dim}D)…</span>
                   </button>
                   <button
                     type="button"
@@ -571,7 +619,7 @@ export default function Numbers3DLab() {
                       setOpenMenu(null);
                     }}
                   >
-                    <span>{viewMode === 'lienzo' ? '✓ ' : ''}Lienzo 3D Maximizado</span>
+                    <span>{viewMode === 'lienzo' ? '✓ ' : ''}Lienzo Proyectado Maximizado</span>
                     <span className="text-[10px] text-slate-400">Alt+2</span>
                   </button>
                   <button
@@ -616,17 +664,6 @@ export default function Numbers3DLab() {
                   >
                     <span>{showNarration ? '✓ ' : ''}Mostrar narrador paso a paso</span>
                   </button>
-                  <button
-                    type="button"
-                    className={itemClass}
-                    onClick={() => {
-                      setCamera({ yaw: 0.68, pitch: 0.42 });
-                      setZoom(1.0);
-                      setOpenMenu(null);
-                    }}
-                  >
-                    <span>Reiniciar cámara 3D</span>
-                  </button>
                 </div>
               )}
             </div>
@@ -650,21 +687,9 @@ export default function Numbers3DLab() {
                       setOpenMenu(null);
                     }}
                   >
-                    <span>{demoPlaying ? 'Pausar demostración 3D' : 'Reproducir demostración 3D'}</span>
+                    <span>{demoPlaying ? 'Pausar demostración' : 'Reproducir demostración'}</span>
                     <span className="text-[10px] text-slate-400">Espacio</span>
                   </button>
-                  <button
-                    type="button"
-                    className={itemClass}
-                    onClick={() => {
-                      setDemoProgress(0);
-                      setDemoPlaying(true);
-                      setOpenMenu(null);
-                    }}
-                  >
-                    <span>Reiniciar demostración paso a paso</span>
-                  </button>
-                  <div className="my-1 border-t border-slate-800" />
                   <button
                     type="button"
                     className={itemClass}
@@ -685,11 +710,11 @@ export default function Numbers3DLab() {
                     type="button"
                     className={itemClass}
                     onClick={() => {
-                      setActiveModal('cuaterniones');
+                      setActiveModal('escalera');
                       setOpenMenu(null);
                     }}
                   >
-                    <span>Comparar con Cuaterniones 4D (Hamilton)…</span>
+                    <span>Escalera de dimensiones 1D → 2D → 3D → 4D → 5D → 8D…</span>
                   </button>
                 </div>
               )}
@@ -714,7 +739,7 @@ export default function Numbers3DLab() {
                       setOpenMenu(null);
                     }}
                   >
-                    <span>Preferencias de visualización y precisión…</span>
+                    <span>Preferencias de visualización y cámara lenta…</span>
                   </button>
                   <button
                     type="button"
@@ -750,7 +775,7 @@ export default function Numbers3DLab() {
                       setOpenMenu(null);
                     }}
                   >
-                    <span>Explicación didáctica (Nivel Bachillerato)</span>
+                    <span>Demostración (Nivel Bachillerato)</span>
                     <span className="text-[10px] text-slate-400">F1</span>
                   </button>
                   <button
@@ -791,11 +816,26 @@ export default function Numbers3DLab() {
             </div>
           </div>
 
-          {/* BOTÓN DIRECTO DE AYUDA (NIVEL BACHILLERATO) */}
+          {/* CONMUTADOR RÁPIDO 3D / 4D / 5D + BOTÓN DIRECTO AYUDA */}
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-400 hidden lg:inline truncate max-w-[260px]">
-              {activePresetName}
-            </span>
+            <div className="flex items-center rounded border border-slate-700 overflow-hidden text-[11px] font-mono">
+              {([3, 4, 5] as DimensionMode[]).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => switchDimension(d)}
+                  className={`px-2 py-0.5 transition-colors ${
+                    dim === d
+                      ? d === 4
+                        ? 'bg-emerald-600 text-white font-bold'
+                        : 'bg-blue-600 text-white font-bold'
+                      : 'bg-slate-900 text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {d}D
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -851,7 +891,7 @@ export default function Numbers3DLab() {
                 }}
               />
 
-              {/* CONTROLES DE REPRODUCCIÓN Y CÁMARA LENTA DEL LIENZO 3D */}
+              {/* CONTROLES DE REPRODUCCIÓN Y CÁMARA LENTA */}
               <div className="bg-slate-950/90 border-t border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   <button
@@ -901,106 +941,97 @@ export default function Numbers3DLab() {
               } p-5 space-y-5 overflow-y-auto bg-[#0d1628]`}
             >
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-1">
-                  Resultado del producto en 3D
-                </div>
-                <div className="rounded-lg bg-slate-950/70 border border-slate-800 p-3.5 font-mono text-sm space-y-1.5">
-                  <div className="text-blue-300">z₁ = {formatTriplet(z1, decimals)}</div>
-                  <div className="text-emerald-300">z₂ = {formatTriplet(z2, decimals)}</div>
-                  <div className="border-t border-slate-800 pt-1.5 text-amber-300 font-bold">
-                    z₁ · z₂ = {formatTriplet(prod12, decimals)}
-                  </div>
-                  {!report.commutative && (
-                    <div className="text-pink-300">
-                      z₂ · z₁ = {formatTriplet(prod21, decimals)}
-                    </div>
-                  )}
-                  <div className="text-xs text-slate-400 pt-1">
-                    |z₁|·|z₂| = {(norm3(z1) * norm3(z2)).toFixed(decimals)} · |z₁·z₂| ={' '}
-                    {norm3(prod12).toFixed(decimals)}
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Regla activa para i y j
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+                    Resultado del producto en {dim}D
                   </span>
                   <button
                     type="button"
                     className="text-xs text-blue-400 hover:underline"
                     onClick={() => setActiveModal('cayley')}
                   >
-                    Editar regla de j…
+                    Editar tabla {dim}×{dim}…
                   </button>
                 </div>
-                <div className="grid grid-cols-2 gap-2 font-mono text-xs">
-                  <div className="rounded bg-slate-950/60 border border-slate-800 px-3 py-2">
-                    <span className="text-slate-400">i² = </span>
-                    <span className="text-white">{formatTriplet(rules.ii, 1)}</span>
+                <div className="rounded-lg bg-slate-950/70 border border-slate-800 p-3.5 font-mono text-xs sm:text-sm space-y-1.5">
+                  <div className="text-blue-300">z₁ = {formatHyper(z1, decimals)}</div>
+                  <div className="text-emerald-300">z₂ = {formatHyper(z2, decimals)}</div>
+                  <div className="border-t border-slate-800 pt-1.5 text-amber-300 font-bold">
+                    z₁ · z₂ = {formatHyper(prod12, decimals)}
                   </div>
-                  <div className="rounded bg-slate-950/60 border border-slate-800 px-3 py-2">
-                    <span className="text-slate-400">j² = </span>
-                    <span className="text-white">{formatTriplet(rules.jj, 1)}</span>
-                  </div>
-                  <div className="rounded bg-slate-950/60 border border-slate-800 px-3 py-2">
-                    <span className="text-slate-400">i·j = </span>
-                    <span className="text-white">{formatTriplet(rules.ij, 1)}</span>
-                  </div>
-                  <div className="rounded bg-slate-950/60 border border-slate-800 px-3 py-2">
-                    <span className="text-slate-400">j·i = </span>
-                    <span className="text-white">{formatTriplet(rules.ji, 1)}</span>
+                  {!report.commutative && (
+                    <div className="text-pink-300">
+                      z₂ · z₁ = {formatHyper(prod21, decimals)}
+                    </div>
+                  )}
+                  <div className="text-xs text-slate-400 pt-1">
+                    |z₁|·|z₂| = {(normHyper(z1) * normHyper(z2)).toFixed(decimals)} · |z₁·z₂| ={' '}
+                    {normHyper(prod12).toFixed(decimals)}
                   </div>
                 </div>
               </div>
 
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  Auditoría automática de axiomas
+                  Auditoría exacta en {dim}D ({report.basisTriplesChecked} triples comprobados)
                 </div>
                 <div className="space-y-2 text-xs">
                   <AxiomRow
                     label="Conmutatividad (x·y = y·x)"
                     ok={report.commutative}
-                    detail={report.commutative ? 'Se cumple exactamente' : 'i·j ≠ j·i'}
+                    detail={report.commutative ? 'Se cumple exactamente' : report.nonCommutativePair ?? 'No conmutativa'}
                   />
                   <AxiomRow
-                    label="Asociatividad ((x·y)·z = x·(y·z))"
+                    label={`Asociatividad (${report.basisTriplesChecked} triples de base)`}
                     ok={report.associative}
                     detail={
                       report.associative
-                        ? 'Probada en los 27 triples de la base'
+                        ? `Probada exactamente en los ${report.basisTriplesChecked} triples`
                         : report.associativeCounterexample ?? 'Falla'
                     }
                   />
                   <AxiomRow
-                    label="Sin divisores de cero (x·y = 0 ⇒ x=0 o y=0)"
+                    label="Sin divisores de cero (división exacta)"
                     ok={!report.hasZeroDivisors}
                     detail={
                       report.zeroDivisorExample
-                        ? `Contraejemplo: (${formatTriplet(report.zeroDivisorExample.x, 1)})·(${formatTriplet(report.zeroDivisorExample.y, 1)}) ≈ 0`
-                        : 'No hallado en malla discreta (Frobenius garantiza límite en 3D)'
+                        ? `Contraejemplo: (${formatHyper(report.zeroDivisorExample.x, 1)})·(${formatHyper(report.zeroDivisorExample.y, 1)}) ≈ 0`
+                        : dim === 4 && report.multiplicativeNorm
+                          ? 'Todo número no nulo tiene inverso exacto q⁻¹ = q̄/|q|²'
+                          : 'No hallado en la malla discreta'
                     }
                   />
                   <AxiomRow
                     label="Norma multiplicativa (|x·y| = |x|·|y|)"
                     ok={report.multiplicativeNorm}
-                    detail={`Error relativo máx.: ${(report.maxNormError * 100).toFixed(1)}%`}
+                    detail={`Error relativo máx.: ${(report.maxNormError * 100).toFixed(2)}%`}
                   />
                 </div>
+                <p
+                  className={`mt-3 text-xs leading-relaxed rounded-lg p-3 border ${
+                    dim === 4 && report.multiplicativeNorm && report.associative
+                      ? 'text-emerald-200 bg-emerald-950/35 border-emerald-700/50'
+                      : 'text-slate-300 bg-blue-950/35 border-blue-800/40'
+                  }`}
+                >
+                  {report.summaryVerdict}
+                </p>
               </div>
             </div>
           )}
         </div>
 
-        {/* NARRADOR EN DIRECTO SINCRONIZADO CON LA DEMOSTRACIÓN 3D */}
+        {/* NARRADOR EN DIRECTO SINCRONIZADO */}
         {showNarration && (
           <div className="border-t border-slate-800 bg-[#08101e] px-5 py-3.5">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
               <div className="lg:col-span-8 space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-block w-2 h-2 rounded-full bg-blue-400" />
+                  <span
+                    className={`inline-block w-2 h-2 rounded-full ${
+                      dim === 4 && report.multiplicativeNorm ? 'bg-emerald-400' : 'bg-blue-400'
+                    }`}
+                  />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
                     {narration.phaseTitle}
                   </span>
@@ -1015,7 +1046,7 @@ export default function Numbers3DLab() {
 
               <div className="lg:col-span-4 rounded-lg bg-slate-950/75 border border-slate-800 p-2.5">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                  Crónica paso a paso de la demostración
+                  Crónica paso a paso ({dim}D)
                 </div>
                 <ul className="space-y-1 text-[11px] font-mono text-slate-300 m-0 p-0 list-none">
                   {chronicle.map((line, idx) => (
@@ -1035,53 +1066,48 @@ export default function Numbers3DLab() {
         {/* BARRA DE ESTADO DISCRETA */}
         <div className="h-7 bg-slate-950 border-t border-slate-800 px-3 flex items-center justify-between text-[11px] text-slate-400">
           <span>
-            Álgebra: <strong className="text-slate-200">{activePresetName}</strong> · Velocidad:{' '}
+            <strong className="text-slate-200">{activePresetName}</strong> · Velocidad:{' '}
             <strong className="text-blue-300">{demoSpeed}×</strong>
           </span>
           <span>
             {report.commutative ? 'Conmutativa' : 'No conmutativa'} ·{' '}
             {report.associative ? 'Asociativa' : 'No asociativa'} ·{' '}
-            {report.hasZeroDivisors ? 'Con divisores de cero' : 'Sin divisores detectados'}
+            {report.hasZeroDivisors ? 'Con divisores de cero' : 'División exacta'}
           </span>
         </div>
       </div>
 
-      {/* DIÁLOGO: EDITAR TABLA DE CAYLEY (DEFINIR j) */}
+      {/* DIÁLOGO: EDITAR TABLA DE CAYLEY NxN */}
       {activeModal === 'cayley' && (
-        <ModalDialog title="Definir multiplicación de i y j (Tabla de Cayley 3D)" onClose={() => setActiveModal(null)}>
-          <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-            Cada producto de la base produce un número 3D <code>(Real, i, j)</code>. Modifica cualquier coeficiente y observa
-            al instante cómo cambia la geometría 3D y qué axiomas se mantienen o se rompen.
+        <ModalDialog title={`Tabla de multiplicación ${dim}×${dim} (${labels.join(', ')})`} onClose={() => setActiveModal(null)} wide>
+          <p className="text-xs text-slate-300 mb-3 leading-relaxed">
+            Define qué vector <code>({labels.join(', ')})</code> produce cada producto entre unidades imaginarias.
+            Al editar cualquier celda se recalcula al instante la auditoría en los {report.basisTriplesChecked} triples.
           </p>
-          <div className="space-y-3">
-            {(
-              [
-                ['ii', 'i · i = i²'],
-                ['jj', 'j · j = j²'],
-                ['ij', 'i · j'],
-                ['ji', 'j · i'],
-              ] as [keyof CayleyRules, string][]
-            ).map(([key, label]) => (
-              <div key={key} className="grid grid-cols-4 gap-2 items-center">
-                <span className="font-mono text-xs text-blue-300 font-semibold">{label}</span>
-                {(['Real', 'i', 'j'] as const).map((axis, idx) => (
-                  <label key={axis} className="flex flex-col text-[10px] text-slate-400">
-                    {axis}
-                    <input
-                      type="number"
-                      step="0.5"
-                      value={rules[key][idx as 0 | 1 | 2]}
-                      onChange={(e) =>
-                        updateRuleComponent(key, idx as 0 | 1 | 2, parseFloat(e.target.value))
-                      }
-                      className="mt-0.5 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono"
-                    />
-                  </label>
-                ))}
-              </div>
-            ))}
+          <div className="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1">
+            {Array.from({ length: dim - 1 }, (_, rIdx) => rIdx + 1).map((r) =>
+              Array.from({ length: dim - 1 }, (_, cIdx) => cIdx + 1).map((c) => (
+                <div key={`${r}-${c}`} className="grid gap-1.5 items-center" style={{ gridTemplateColumns: `72px repeat(${dim}, minmax(0, 1fr))` }}>
+                  <span className="font-mono text-xs text-blue-300 font-semibold">
+                    {labels[r]} · {labels[c]}
+                  </span>
+                  {labels.map((lbl, compIdx) => (
+                    <label key={lbl} className="flex flex-col text-[10px] text-slate-400">
+                      {lbl}
+                      <input
+                        type="number"
+                        step="0.5"
+                        value={table[r][c][compIdx]}
+                        onChange={(e) => updateTableCell(r, c, compIdx, parseFloat(e.target.value))}
+                        className="mt-0.5 px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white text-xs font-mono"
+                      />
+                    </label>
+                  ))}
+                </div>
+              ))
+            )}
           </div>
-          <div className="mt-5 flex justify-end gap-2">
+          <div className="mt-4 flex justify-end">
             <button
               type="button"
               className="px-3 py-1.5 text-xs rounded bg-blue-600 text-white font-semibold"
@@ -1099,10 +1125,10 @@ export default function Numbers3DLab() {
 
       {/* DIÁLOGO: EDITAR VECTORES z1 y z2 */}
       {activeModal === 'vectores' && (
-        <ModalDialog title="Editar números 3D (z₁ y z₂)" onClose={() => setActiveModal(null)}>
+        <ModalDialog title={`Editar números ${dim}D (z₁ y z₂)`} onClose={() => setActiveModal(null)}>
           <div className="space-y-4">
-            <VectorEditor label="z₁ (azul)" value={z1} onChange={setZ1} />
-            <VectorEditor label="z₂ (esmeralda)" value={z2} onChange={setZ2} />
+            <HyperVectorEditor label="z₁ (azul)" labels={labels} value={z1} onChange={setZ1} />
+            <HyperVectorEditor label="z₂ (esmeralda)" labels={labels} value={z2} onChange={setZ2} />
           </div>
           <div className="mt-5 flex justify-end">
             <button
@@ -1120,29 +1146,16 @@ export default function Numbers3DLab() {
         </ModalDialog>
       )}
 
-      {/* DIÁLOGO: COMPARACIÓN CON CUATERNIONES 4D */}
-      {activeModal === 'cuaterniones' && (
-        <ModalDialog title="Por qué 3D exige sacrificios y 4D (Cuaterniones) lo resuelve" onClose={() => setActiveModal(null)}>
-          <div className="space-y-3 text-sm text-slate-300 leading-relaxed">
-            <p>
-              Durante diez años, William Rowan Hamilton intentó exactamente tu misma idea: crear números de 3 dimensiones{' '}
-              <code>a + bi + cj</code> que permitieran rotar vectores en el espacio igual que <code>a + bi</code> rota el plano.
-            </p>
-            <p>
-              El problema aparece en el término cruzado <code>i · j</code>: si lo obligas a vivir dentro de <code>(1, i, j)</code>,
-              siempre ocurre una de estas dos cosas: o pierdes la asociatividad, o aparecen <strong>divisores de cero</strong>{' '}
-              (dos números distintos de cero cuyo producto es cero, lo que impide dividir).
-            </p>
-            <p>
-              El 16 de octubre de 1843, Hamilton comprendió que <code>i · j</code> debía abrir un <strong>cuarto eje perpendicular k</strong>{' '}
-              con la regla célebre <code>i² = j² = k² = ijk = -1</code> (y <code>ij = k = -ji</code>). Al sacrificar solo la conmutatividad y pasar a 4D,
-              se recuperan la asociatividad, la división exacta y la norma multiplicativa <code>|q₁·q₂| = |q₁|·|q₂|</code>.
-            </p>
-            <p className="text-xs text-blue-300 bg-blue-950/40 border border-blue-800/40 rounded p-3">
-              Teorema de Frobenius (1877) y Teorema de Hurwitz (1898): las únicas dimensiones donde existe un álgebra de división normada
-              sobre los reales son <strong>1 (ℝ), 2 (ℂ), 4 (ℍ, cuaterniones) y 8 (𝕆, octoniones)</strong>. Sin embargo, las álgebras 3D
-              con divisores de cero (como la cíclica <code>ℝ[x]/(x³ - 1)</code>) son herramientas reales y útiles en procesado de señales y teoría de anillos.
-            </p>
+      {/* DIÁLOGO: ESCALERA DE HURWITZ-FROBENIUS 1D..8D */}
+      {activeModal === 'escalera' && (
+        <ModalDialog title="La Escalera de Dimensiones (Teoremas de Frobenius y Hurwitz)" onClose={() => setActiveModal(null)} wide>
+          <div className="space-y-2.5 text-xs text-slate-300">
+            <LadderRow dim="1D · Reales (ℝ)" ok status="TODO SE CUMPLE" text="Ordenados (<), conmutativos, asociativos y con división exacta." />
+            <LadderRow dim="2D · Complejos (ℂ)" ok status="PIERDE EL ORDEN" text="Ya no se puede decir si i > 0, pero conservan conmutatividad, asociatividad y norma |z₁z₂|=|z₁||z₂|." />
+            <LadderRow dim="3D · Tripletes (1, i, j)" ok={false} status="MURO DE FROBENIUS" text="Imposible tener división sin divisores de cero. O falla la asociatividad o aparecen productos nulos x·y = 0." />
+            <LadderRow dim="4D · Cuaterniones (ℍ)" ok status="PIERDE CONMUTATIVIDAD" text="¡Vuelve a funcionar! Sacrificando ij = k = -ji, recuperan asociatividad, división exacta y rotaciones 3D perfectas." />
+            <LadderRow dim="5D, 6D y 7D" ok={false} status="MURO DE HURWITZ" text="Ninguna dimensión intermedia permite álgebra de división normada: al añadir el eje l en 5D reaparecen divisores de cero." />
+            <LadderRow dim="8D · Octoniones (𝕆)" ok status="PIERDE ASOCIATIVIDAD" text="Última dimensión con división normada (sacrificando también los paréntesis). En 9D o más jamás vuelve a existir." />
           </div>
         </ModalDialog>
       )}
@@ -1175,7 +1188,7 @@ export default function Numbers3DLab() {
               />
             </label>
             <label className="flex items-center justify-between">
-              <span>Zoom del espacio 3D ({zoom.toFixed(1)}x)</span>
+              <span>Zoom ({zoom.toFixed(1)}×)</span>
               <input
                 type="range"
                 min="0.6"
@@ -1199,7 +1212,7 @@ export default function Numbers3DLab() {
 
       {/* DIÁLOGO: AYUDA PEDAGÓGICA (NIVEL BACHILLERATO) */}
       {activeModal === 'ayuda' && (
-        <ModalDialog title="Ayuda — Demostración de Números en 3D (Nivel Bachillerato)" onClose={() => setActiveModal(null)} wide>
+        <ModalDialog title="Ayuda — Números en 3D, 4D y 5D (Nivel Bachillerato)" onClose={() => setActiveModal(null)} wide>
           <div className="flex gap-2 border-b border-slate-800 pb-2 mb-4 text-xs flex-wrap">
             {(
               [
@@ -1225,36 +1238,30 @@ export default function Numbers3DLab() {
           {helpTab === 'bachillerato' && (
             <div className="space-y-3 text-sm text-slate-300 leading-relaxed">
               <p>
-                <strong>1. De la recta (1D) al plano complejo (2D):</strong> En 1.º de Bachillerato aprendemos que los números reales
-                viven en una recta. Al añadir la unidad imaginaria <code>i</code> con <code>i² = -1</code>, cada número{' '}
-                <code>a + bi</code> pasa a ser un punto del plano, y multiplicar por <code>i</code> equivale a girar 90°.
+                <strong>1. ¿Por qué fallan 3D y 5D, pero 4D funciona?</strong> En 2D (complejos <code>a + bi</code>), multiplicar
+                gira y estira el plano sin aplastarlo jamás. Al probar <strong>3D</strong> (<code>a + bi + cj</code>), cualquier regla
+                que elijas para <code>i·j</code> provoca que se rompa la asociatividad o que dos números distintos de cero den producto
+                cero (<em>divisores de cero</em>).
               </p>
               <p>
-                <strong>2. La intuición natural en 3D:</strong> Si vivimos en un espacio de tres dimensiones, parece lógico añadir un
-                tercer eje <code>j</code> para formar tripletes <code>a + bi + cj</code>. Sumarlos es inmediato (componente a componente),
-                pero para multiplicarlos necesitamos decidir qué vector de 3 componentes sale de <code>i²</code>, <code>j²</code>,{' '}
-                <code>i·j</code> y <code>j·i</code>.
+                <strong>2. El milagro de 4D (Cuaterniones ℍ):</strong> Pulsa el botón <strong>4D</strong> arriba a la derecha.
+                Al añadir el cuarto eje <code>k = i·j</code> con <code>i·j = k</code> y <code>j·i = -k</code>, renuncias solo al orden
+                de los factores (ya no es conmutativa) y, a cambio, <strong>¡los otros tres axiomas se ponen en verde!</strong> La esfera
+                unidad ya no se aplasta: rota limpiamente. Por eso los videojuegos 3D y las naves espaciales usan cuaterniones 4D.
               </p>
               <p>
-                <strong>3. Qué demuestra la animación a cámara lenta:</strong> En el Paso 3 ves cómo una esfera unidad (puntos violeta)
-                se transforma al multiplicarla por <code>z₁</code>. En 2D con números complejos una circunferencia solo gira y escala sin
-                deformarse; en 3D, pruebes la regla que pruebes para <code>j</code>, la esfera se aplasta o estira y siempre se rompe al
-                menos un axioma (asociatividad o ausencia de divisores de cero).
-              </p>
-              <p>
-                <strong>4. La gran lección matemática:</strong> No es que «no existan» números 3D —existen muchas álgebras 3D válidas—;
-                lo que no existe en 3D es un sistema donde puedas <em>dividir siempre</em> sin divisores de cero. Para lograr eso en el
-                espacio hubo que dar el salto a 4 dimensiones (los cuaterniones de Hamilton).
+                <strong>3. ¿Y qué pasa al subir a 5D?</strong> Pulsa <strong>5D</strong>: al introducir un quinto eje <code>l</code>
+                sin duplicar de nuevo hasta 8 dimensiones (los <em>octoniones</em>), reaparece el muro matemático: vuelven a aparecer
+                divisores de cero o fallos de asociatividad (comprobados automáticamente en los 125 triples posibles).
               </p>
             </div>
           )}
 
           {helpTab === 'manual' && (
             <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-300 leading-relaxed">
-              <li>Selecciona <strong>0.2×</strong> o <strong>0.4×</strong> en los controles de cámara lenta bajo el lienzo 3D para ver con calma cómo nacen <code>z₁</code>, <code>z₂</code>, el producto y la deformación de la esfera unidad.</li>
-              <li>Lee el narrador inferior: va describiendo en directo cada uno de los 4 pasos de la demostración.</li>
-              <li>Abre <strong>Edición → Definir tabla de multiplicación de j…</strong> para probar tus propias reglas para <code>j²</code> e <code>i·j</code>.</li>
-              <li>Usa <strong>Herramientas → Cargar par divisor de cero</strong> para comprobar cómo dos números no nulos producen cero al multiplicarse.</li>
+              <li>Usa el selector <strong>3D | 4D | 5D</strong> arriba a la derecha (o el menú <strong>Archivo</strong>) para comparar directamente tripletes 3D, cuaterniones 4D y quintupletes 5D.</li>
+              <li>Activa cámara lenta (<strong>0.2×</strong> o <strong>0.4×</strong>) y observa cómo en 4D la esfera se mantiene intacta en color esmeralda, mientras en 3D y 5D se deforma.</li>
+              <li>Abre <strong>Edición → Editar tabla de multiplicación</strong> para inventar tus propias reglas y comprobar el veredicto axiomático exacto.</li>
             </ol>
           )}
 
@@ -1269,13 +1276,30 @@ export default function Numbers3DLab() {
 
           {helpTab === 'acerca' && (
             <p className="text-sm text-slate-300 leading-relaxed">
-              Módulo inaugural de la sección <strong>Ideas e Intuiciones</strong> de <code>mbainative.com</code>.
-              Nace de la intuición de extender los números complejos al espacio tridimensional mediante una nueva unidad <code>j</code>
-              y poner a prueba qué estructuras algebraicas emergen.
+              Laboratorio ampliado a <strong>3D, 4D y 5D</strong> de la sección <strong>Ideas e Intuiciones</strong> de{' '}
+              <code>mbainative.com</code>. Permite experimentar por ti mismo los teoremas de Frobenius y Hurwitz sobre álgebras de división.
             </p>
           )}
         </ModalDialog>
       )}
+    </div>
+  );
+}
+
+function LadderRow({ dim, ok, status, text }: { dim: string; ok: boolean; status: string; text: string }) {
+  return (
+    <div className="rounded-lg bg-slate-950/70 border border-slate-800 p-3 flex flex-col gap-1">
+      <div className="flex items-center justify-between gap-2">
+        <strong className="text-white">{dim}</strong>
+        <span
+          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+            ok ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60' : 'bg-amber-950 text-amber-300 border border-amber-700/60'
+          }`}
+        >
+          {status}
+        </span>
+      </div>
+      <p className="m-0 text-slate-300 leading-relaxed">{text}</p>
     </div>
   );
 }
@@ -1298,32 +1322,34 @@ function AxiomRow({ label, ok, detail }: { label: string; ok: boolean; detail: s
   );
 }
 
-function VectorEditor({
+function HyperVectorEditor({
   label,
+  labels,
   value,
   onChange,
 }: {
   label: string;
-  value: Vec3;
-  onChange: (v: Vec3) => void;
+  labels: string[];
+  value: HyperVec;
+  onChange: (v: HyperVec) => void;
 }) {
-  const setComp = (idx: 0 | 1 | 2, n: number) => {
-    const next: Vec3 = [...value] as Vec3;
+  const setComp = (idx: number, n: number) => {
+    const next = [...value];
     next[idx] = Number.isFinite(n) ? n : 0;
     onChange(next);
   };
   return (
     <div>
       <div className="text-xs font-semibold text-slate-200 mb-2">{label}</div>
-      <div className="grid grid-cols-3 gap-2">
-        {(['Real (a)', 'Eje i (b)', 'Eje j (c)'] as const).map((name, idx) => (
+      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}>
+        {labels.map((name, idx) => (
           <label key={name} className="text-[11px] text-slate-400 flex flex-col">
-            {name}
+            {idx === 0 ? 'Real' : `Eje ${name}`}
             <input
               type="number"
               step="0.2"
-              value={value[idx as 0 | 1 | 2]}
-              onChange={(e) => setComp(idx as 0 | 1 | 2, parseFloat(e.target.value))}
+              value={value[idx] ?? 0}
+              onChange={(e) => setComp(idx, parseFloat(e.target.value))}
               className="mt-1 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono text-xs"
             />
           </label>

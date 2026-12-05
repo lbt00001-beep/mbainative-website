@@ -56,16 +56,16 @@ export const INTUITION_ENTRIES: IntuitionEntry[] = [
   {
     id: 'numeros-3d',
     disciplina: 'matematicas',
-    titulo: 'Números en tres dimensiones (a + bi + cj)',
-    subtitulo: '¿Qué ocurre si extendemos los números complejos del plano 2D al espacio 3D añadiendo una nueva unidad j?',
+    titulo: 'Números en 3D, 4D (Cuaterniones) y 5D',
+    subtitulo: '¿Qué ocurre si extendemos los complejos a 3D (i, j), saltamos a 4D (i, j, k) y probamos en 5D (i, j, k, l)?',
     tesis:
-      'Por analogía con los números complejos (que representan el plano con una parte real y otra con i), definir números tridimensionales con tres componentes —real, i y j— debería permitir abordar problemas espaciales más ricos si escogemos adecuadamente qué significa multiplicar por j.',
+      'Por analogía con los números complejos en 2D, podemos añadir nuevos ejes imaginarios en 3D, 4D y 5D definiendo sus reglas de multiplicación para explorar qué problemas más complejos se pueden resolver en cada dimensión.',
     contraste:
-      'En el laboratorio interactivo puedes definir tu propia tabla de multiplicación para j, visualizar las transformaciones en 3D y comprobar en directo qué axiomas algebraicos se mantienen o se rompen —reviviendo el célebre problema de Hamilton que llevó a los cuaterniones 4D y al teorema de Frobenius.',
+      'El laboratorio conmuta entre 3D, 4D y 5D a cámara lenta con narrador en vivo: comprueba exactamente en los 27, 64 y 125 triples por qué 3D y 5D chocan con divisores de cero o pérdida de asociatividad, mientras 4D (cuaterniones ℍ) logra el milagro de la división exacta sacrificando solo la conmutatividad.',
     estado: 'activo',
     href: '/intuiciones/numeros-3d',
     fecha: '2026-12',
-    etiquetas: ['Álgebra 3D', 'Tabla de Cayley', 'Cuaterniones', 'Teorema de Frobenius'],
+    etiquetas: ['3D · 4D · 5D', 'Cuaterniones ℍ', 'Tabla de Cayley', 'Teorema de Hurwitz'],
   },
   {
     id: 'fisica-relacional',
@@ -82,17 +82,18 @@ export const INTUITION_ENTRIES: IntuitionEntry[] = [
     etiquetas: ['Física sin t', 'Diferenciales dx/dy', 'Invariancia', 'Mecánica relacional'],
   },
   {
-    id: 'cosmologia-entropia-cambio',
+    id: 'radiacion-oscura',
     disciplina: 'cosmologia',
-    titulo: 'Relojes cósmicos, entropía y dirección del cambio',
-    subtitulo: 'Cuaderno abierto para explorar cómo emerge la asimetría del cambio a escala cosmológica sin un reloj externo al universo.',
+    titulo: 'Materia Oscura y Radiación Ultra-Gamma',
+    subtitulo: '¿Y si la materia oscura estuviera formada por partículas ~5× más pesadas que emitieran radiación por encima de los gamma, reducible con filtros atenuadores?',
     tesis:
-      'Si el universo entero no tiene un reloj exterior que marque segundos, toda noción de evolución cósmica debe surgir de correlaciones internas entre subsistemas y gradientes de entropía.',
+      'Dado que hay unas cinco veces más masa de materia oscura que de materia ordinaria, sus partículas podrían ser mucho más pesadas y energéticas, emitiendo radiación electromagnética a frecuencias tan altas (por encima de los gamma) que escaparan a nuestros sensores —salvo si diseñamos filtros atenuadores que rebajen su energía hasta hacerla visible.',
     contraste:
-      'Próximo laboratorio planificado: mapa interactivo de horizontes cosmológicos y relación entre expansión del factor de escala y entropía.',
-    estado: 'en-cuaderno',
-    fecha: 'Próximamente',
-    etiquetas: ['Cosmología', 'Entropía', 'Escala cósmica'],
+      'El laboratorio simula a cámara lenta un atenuador de cascada electromagnética (atmósfera Cherenkov, conversor de plomo/centelleador, fondo CMB y filtro óptico común) demostrando cómo rebajar 1 fotón ultra-gamma a millones de fotones visibles reconstruyendo su energía original E₀, y contrasta la hipótesis con la Materia Oscura Asimétrica (~5 GeV) y la estabilidad de halos.',
+    estado: 'activo',
+    href: '/intuiciones/radiacion-oscura',
+    fecha: '2026-12',
+    etiquetas: ['Materia Oscura', 'Ultra-Gamma', 'Cascada Cherenkov', 'Atenuador calorimétrico'],
   },
   {
     id: 'filosofia-modelos-realidad',

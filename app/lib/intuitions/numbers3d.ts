@@ -1,4 +1,6 @@
+export type DimensionMode = 3 | 4 | 5;
 export type Vec3 = [number, number, number];
+export type HyperVec = number[]; // length 3, 4, or 5: [1, i, j, (k), (l)]
 
 export interface CayleyRules {
   ii: Vec3;
@@ -7,297 +9,424 @@ export interface CayleyRules {
   ji: Vec3;
 }
 
-export interface AlgebraPreset {
+export interface HyperAlgebraPreset {
   id: string;
+  dim: DimensionMode;
   nombre: string;
   resumen: string;
   nota: string;
-  rules: CayleyRules;
+  /** Full multiplication table for basis e_0..e_{dim-1}; e_0 = 1 */
+  table: number[][][];
 }
 
 export interface AxiomReport {
+  dim: DimensionMode;
+  basisTriplesChecked: number;
   commutative: boolean;
+  nonCommutativePair: string | null;
   associative: boolean;
   associativeCounterexample: string | null;
   multiplicativeNorm: boolean;
   maxNormError: number;
   hasZeroDivisors: boolean;
-  zeroDivisorExample: { x: Vec3; y: Vec3; product: Vec3 } | null;
+  zeroDivisorExample: { x: HyperVec; y: HyperVec; product: HyperVec } | null;
   summaryVerdict: string;
 }
 
-export const ALGEBRA_PRESETS: AlgebraPreset[] = [
+export const BASIS_LABELS: Record<DimensionMode, string[]> = {
+  3: ['1', 'i', 'j'],
+  4: ['1', 'i', 'j', 'k'],
+  5: ['1', 'i', 'j', 'k', 'l'],
+};
+
+function makeEmptyTable(dim: DimensionMode): number[][][] {
+  const table: number[][][] = [];
+  for (let a = 0; a < dim; a++) {
+    const row: number[][] = [];
+    for (let b = 0; b < dim; b++) {
+      const vec = new Array<number>(dim).fill(0);
+      if (a === 0) vec[b] = 1;
+      else if (b === 0) vec[a] = 1;
+      row.push(vec);
+    }
+    table.push(row);
+  }
+  return table;
+}
+
+export function buildTableFrom3DRules(rules: CayleyRules): number[][][] {
+  const t = makeEmptyTable(3);
+  t[1][1] = [...rules.ii];
+  t[2][2] = [...rules.jj];
+  t[1][2] = [...rules.ij];
+  t[2][1] = [...rules.ji];
+  return t;
+}
+
+export function extract3DRules(table: number[][][]): CayleyRules {
+  return {
+    ii: [table[1][1][0], table[1][1][1], table[1][1][2]],
+    jj: [table[2][2][0], table[2][2][1], table[2][2][2]],
+    ij: [table[1][2][0], table[1][2][1], table[1][2][2]],
+    ji: [table[2][1][0], table[2][1][1], table[2][1][2]],
+  };
+}
+
+function buildQuaternions4D(): number[][][] {
+  const t = makeEmptyTable(4);
+  // i^2 = j^2 = k^2 = -1
+  t[1][1] = [-1, 0, 0, 0];
+  t[2][2] = [-1, 0, 0, 0];
+  t[3][3] = [-1, 0, 0, 0];
+  // ij = k, ji = -k
+  t[1][2] = [0, 0, 0, 1];
+  t[2][1] = [0, 0, 0, -1];
+  // jk = i, kj = -i
+  t[2][3] = [0, 1, 0, 0];
+  t[3][2] = [0, -1, 0, 0];
+  // ki = j, ik = -j
+  t[3][1] = [0, 0, 1, 0];
+  t[1][3] = [0, 0, -1, 0];
+  return t;
+}
+
+function buildBicomplex4D(): number[][][] {
+  // Commutative 4D: i^2 = -1, j^2 = -1, k = ij => k^2 = 1, ik = -j, jk = -i
+  const t = makeEmptyTable(4);
+  t[1][1] = [-1, 0, 0, 0];
+  t[2][2] = [-1, 0, 0, 0];
+  t[3][3] = [1, 0, 0, 0];
+  t[1][2] = [0, 0, 0, 1];
+  t[2][1] = [0, 0, 0, 1];
+  t[1][3] = [0, 0, -1, 0];
+  t[3][1] = [0, 0, -1, 0];
+  t[2][3] = [0, -1, 0, 0];
+  t[3][2] = [0, -1, 0, 0];
+  return t;
+}
+
+function buildQuintupletHamilton5D(): number[][][] {
+  // Extend 4D quaternions with a 5th axis l: l^2 = -1, products with l vanish -> breaks associativity & creates zero divisors
+  const q4 = buildQuaternions4D();
+  const t = makeEmptyTable(5);
+  for (let a = 1; a < 4; a++) {
+    for (let b = 1; b < 4; b++) {
+      t[a][b] = [q4[a][b][0], q4[a][b][1], q4[a][b][2], q4[a][b][3], 0];
+    }
+  }
+  t[4][4] = [-1, 0, 0, 0, 0];
+  return t;
+}
+
+function buildCyclic5D(): number[][][] {
+  // R[x]/(x^5 - 1): e_a * e_b = e_{(a+b) mod 5} -> commutative & associative, but has zero divisors!
+  const t = makeEmptyTable(5);
+  for (let a = 0; a < 5; a++) {
+    for (let b = 0; b < 5; b++) {
+      const vec = [0, 0, 0, 0, 0];
+      vec[(a + b) % 5] = 1;
+      t[a][b] = vec;
+    }
+  }
+  return t;
+}
+
+function buildQuaternionDual5D(): number[][][] {
+  // Associative 5D: quaternions + nilpotent 5th axis l with l^2 = 0 and il = li = 0, etc.
+  const q4 = buildQuaternions4D();
+  const t = makeEmptyTable(5);
+  for (let a = 1; a < 4; a++) {
+    for (let b = 1; b < 4; b++) {
+      t[a][b] = [q4[a][b][0], q4[a][b][1], q4[a][b][2], q4[a][b][3], 0];
+    }
+  }
+  t[4][4] = [0, 0, 0, 0, 0];
+  return t;
+}
+
+export const HYPER_PRESETS: HyperAlgebraPreset[] = [
+  // 3D
   {
     id: 'hamilton-1843',
-    nombre: 'Triplete de Hamilton (1843, sin k)',
+    dim: 3,
+    nombre: '3D · Triplete de Hamilton (1843, sin k)',
     resumen: 'i² = -1, j² = -1, ij = ji = 0',
-    nota: 'El primer intento natural de Hamilton antes de inventar los cuaterniones 4D: al hacer ij = 0 aparecen divisores de cero y se rompe la asociatividad.',
-    rules: {
+    nota: 'El primer intento natural de Hamilton antes de saltar a 4D: al hacer ij = 0 aparecen divisores de cero y se rompe la asociatividad.',
+    table: buildTableFrom3DRules({
       ii: [-1, 0, 0],
       jj: [-1, 0, 0],
       ij: [0, 0, 0],
       ji: [0, 0, 0],
-    },
+    }),
   },
   {
     id: 'ciclica-3d',
-    nombre: 'Álgebra Cíclica 3D · ℝ[x]/(x³ - 1)',
+    dim: 3,
+    nombre: '3D · Álgebra Cíclica ℝ[x]/(x³ - 1)',
     resumen: 'i² = j, j² = i, ij = ji = 1',
-    nota: 'Es perfectamente conmutativa y asociativa (como los números complejos), pero posee divisores de cero: (1 + i + j)·(1 - i) = 0.',
-    rules: {
+    nota: 'Conmutativa y asociativa, pero con divisores de cero: (1 + i + j)·(1 - i) = 0.',
+    table: buildTableFrom3DRules({
       ii: [0, 0, 1],
       jj: [0, 1, 0],
       ij: [1, 0, 0],
       ji: [1, 0, 0],
-    },
+    }),
   },
   {
     id: 'simetrica-unitaria',
-    nombre: 'Triplete Simétrico (ij = ji = 1)',
+    dim: 3,
+    nombre: '3D · Triplete Simétrico (ij = ji = 1)',
     resumen: 'i² = -1, j² = -1, ij = ji = 1',
-    nota: 'Conmutativa y con i² = j² = -1, pero (i - j)(i + j) = 0 y además (i·i)·j = -j ≠ i·(i·j) = i.',
-    rules: {
+    nota: 'Conmutativa, pero (i - j)(i + j) = 0 y (i·i)·j = -j ≠ i·(i·j) = i.',
+    table: buildTableFrom3DRules({
       ii: [-1, 0, 0],
       jj: [-1, 0, 0],
       ij: [1, 0, 0],
       ji: [1, 0, 0],
-    },
+    }),
+  },
+  // 4D
+  {
+    id: 'cuaterniones-4d',
+    dim: 4,
+    nombre: '4D · Cuaterniones de Hamilton (ℍ)',
+    resumen: 'i² = j² = k² = ijk = -1 (ij = k = -ji)',
+    nota: '¡El salto milagroso a 4D! Sacrifica solo la conmutatividad y recupera asociatividad, división exacta sin divisores de cero y norma multiplicativa perfecta |q₁·q₂| = |q₁|·|q₂|.',
+    table: buildQuaternions4D(),
   },
   {
-    id: 'complejo-dual',
-    nombre: 'Complejo-Dual 3D (j² = 0)',
-    resumen: 'i² = -1, j² = 0, ij = ji = 0',
-    nota: 'Conmutativa y asociativa; la componente j actúa como un infinitesimal (j² = 0), útil para derivación automática pero no invertible.',
-    rules: {
-      ii: [-1, 0, 0],
-      jj: [0, 0, 0],
-      ij: [0, 0, 0],
-      ji: [0, 0, 0],
-    },
+    id: 'bicomplejos-4d',
+    dim: 4,
+    nombre: '4D · Números Bicomplejos (Conmutativos)',
+    resumen: 'i² = -1, j² = -1, k = ij = ji, k² = +1',
+    nota: 'Si en 4D te niegas a sacrificar la conmutatividad, mantienes asociatividad pero reaparecen divisores de cero: (1 + k)(1 - k) = 0.',
+    table: buildBicomplex4D(),
+  },
+  // 5D
+  {
+    id: 'quintuplete-hamilton-5d',
+    dim: 5,
+    nombre: '5D · Cuaternión + 5º eje l (l² = -1, il = 0)',
+    resumen: 'ℍ + eje l con l² = -1 e i·l = j·l = k·l = 0',
+    nota: 'Al intentar añadir una 5ª dimensión sin llegar a 8D (octoniones), reaparecen inmediatamente los divisores de cero y se rompe la asociatividad.',
+    table: buildQuintupletHamilton5D(),
   },
   {
-    id: 'anticonmutativa-j',
-    nombre: 'Anticonmutativa en 3D (ij = j, ji = -j)',
-    resumen: 'i² = -1, j² = -1, ij = j, ji = -j',
-    nota: 'Explora qué sucede si renunciamos a la conmutatividad en 3D sin añadir un cuarto eje k: aun así se pierde la asociatividad.',
-    rules: {
-      ii: [-1, 0, 0],
-      jj: [-1, 0, 0],
-      ij: [0, 0, 1],
-      ji: [0, 0, -1],
-    },
+    id: 'ciclica-5d',
+    dim: 5,
+    nombre: '5D · Álgebra Cíclica ℝ[x]/(x⁵ - 1)',
+    resumen: 'e_a · e_b = e_(a+b mod 5)',
+    nota: 'Conmutativa y asociativa en los 125 triples de la base, pero con divisores de cero: (1 + i + j + k + l)·(1 - i) = 0.',
+    table: buildCyclic5D(),
+  },
+  {
+    id: 'cuaternion-dual-5d',
+    dim: 5,
+    nombre: '5D · Cuaternión + eje nilpotente l (l² = 0)',
+    resumen: 'ℍ + eje infinitesimal l con l² = 0',
+    nota: 'Extensión 5D con l como divisor de cero (l·l = 0): no se puede dividir por l ni conservar la norma.',
+    table: buildQuaternionDual5D(),
   },
 ];
 
-export function add3(u: Vec3, v: Vec3): Vec3 {
-  return [u[0] + v[0], u[1] + v[1], u[2] + v[2]];
+export function cloneTable(table: number[][][]): number[][][] {
+  return table.map((row) => row.map((vec) => [...vec]));
 }
 
-export function scale3(u: Vec3, s: number): Vec3 {
-  return [u[0] * s, u[1] * s, u[2] * s];
+export function normHyper(v: HyperVec): number {
+  let sum = 0;
+  for (let i = 0; i < v.length; i++) sum += v[i] * v[i];
+  return Math.sqrt(sum);
 }
 
-export function norm3(u: Vec3): number {
-  return Math.hypot(u[0], u[1], u[2]);
+export function distHyper(u: HyperVec, v: HyperVec): number {
+  let sum = 0;
+  for (let i = 0; i < u.length; i++) {
+    const d = u[i] - v[i];
+    sum += d * d;
+  }
+  return Math.sqrt(sum);
 }
 
-export function dist3(u: Vec3, v: Vec3): number {
-  return Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]);
+export function multiplyHyper(x: HyperVec, y: HyperVec, table: number[][][]): HyperVec {
+  const dim = table.length;
+  const out = new Array<number>(dim).fill(0);
+  for (let a = 0; a < dim; a++) {
+    const xa = x[a];
+    if (xa === 0) continue;
+    for (let b = 0; b < dim; b++) {
+      const yb = y[b];
+      if (yb === 0) continue;
+      const coeff = xa * yb;
+      const basisProd = table[a][b];
+      for (let c = 0; c < dim; c++) {
+        out[c] += coeff * basisProd[c];
+      }
+    }
+  }
+  return out;
 }
 
-export function multiply3D(x: Vec3, y: Vec3, rules: CayleyRules): Vec3 {
-  const [a1, b1, c1] = x;
-  const [a2, b2, c2] = y;
-
-  // Base terms with 1: (a1*a2) + (a1*b2 + b1*a2)i + (a1*c2 + c1*a2)j
-  let r = a1 * a2;
-  let i = a1 * b2 + b1 * a2;
-  let j = a1 * c2 + c1 * a2;
-
-  const bb = b1 * b2;
-  const cc = c1 * c2;
-  const bc = b1 * c2;
-  const cb = c1 * b2;
-
-  r += bb * rules.ii[0] + cc * rules.jj[0] + bc * rules.ij[0] + cb * rules.ji[0];
-  i += bb * rules.ii[1] + cc * rules.jj[1] + bc * rules.ij[1] + cb * rules.ji[1];
-  j += bb * rules.ii[2] + cc * rules.jj[2] + bc * rules.ij[2] + cb * rules.ji[2];
-
-  return [r, i, j];
-}
-
-export function formatTriplet(v: Vec3, decimals = 2): string {
+export function formatHyper(v: HyperVec, decimals = 2): string {
+  const dim = (v.length as DimensionMode) in BASIS_LABELS ? (v.length as DimensionMode) : 3;
+  const labels = BASIS_LABELS[dim];
   const fmt = (n: number) => {
     const clean = Math.abs(n) < 1e-9 ? 0 : n;
     return clean.toFixed(decimals);
   };
-  const a = fmt(v[0]);
-  const bSign = v[1] >= -1e-9 ? '+' : '-';
-  const cSign = v[2] >= -1e-9 ? '+' : '-';
-  return `${a} ${bSign} ${fmt(Math.abs(v[1]))}i ${cSign} ${fmt(Math.abs(v[2]))}j`;
+  let out = fmt(v[0]);
+  for (let idx = 1; idx < v.length; idx++) {
+    const sign = v[idx] >= -1e-9 ? '+' : '-';
+    out += ` ${sign} ${fmt(Math.abs(v[idx]))}${labels[idx]}`;
+  }
+  return out;
 }
 
-function det3x3(m: number[][]): number {
-  return (
-    m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
-    m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
-    m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
-  );
+/** Gaussian elimination determinant + kernel check for NxN matrix */
+function analyzeMatrixSingularity(m: number[][]): { det: number; nullVec: HyperVec | null } {
+  const n = m.length;
+  const a = m.map((row) => [...row]);
+  let det = 1;
+  let pivotRow = 0;
+  const pivotCols: number[] = [];
+
+  for (let col = 0; col < n && pivotRow < n; col++) {
+    let best = pivotRow;
+    for (let r = pivotRow + 1; r < n; r++) {
+      if (Math.abs(a[r][col]) > Math.abs(a[best][col])) best = r;
+    }
+    if (Math.abs(a[best][col]) < 1e-7) continue;
+    if (best !== pivotRow) {
+      const tmp = a[pivotRow];
+      a[pivotRow] = a[best];
+      a[best] = tmp;
+      det = -det;
+    }
+    const piv = a[pivotRow][col];
+    det *= piv;
+    pivotCols.push(col);
+    for (let r = pivotRow + 1; r < n; r++) {
+      const factor = a[r][col] / piv;
+      for (let c = col; c < n; c++) a[r][c] -= factor * a[pivotRow][c];
+    }
+    pivotRow++;
+  }
+
+  if (pivotRow < n) {
+    // Singular! Find a non-zero vector in the kernel by setting the first free variable = 1
+    det = 0;
+    const freeCol = Array.from({ length: n }, (_, i) => i).find((c) => !pivotCols.includes(c));
+    if (freeCol === undefined) return { det: 0, nullVec: null };
+    const x = new Array<number>(n).fill(0);
+    x[freeCol] = 1;
+    for (let r = pivotRow - 1; r >= 0; r--) {
+      const pCol = pivotCols[r];
+      let sum = 0;
+      for (let c = pCol + 1; c < n; c++) sum += a[r][c] * x[c];
+      x[pCol] = -sum / a[r][pCol];
+    }
+    const len = normHyper(x) || 1;
+    return { det: 0, nullVec: x.map((v) => v / len) };
+  }
+
+  return { det, nullVec: null };
 }
 
-function leftMultiplicationMatrix(x: Vec3, rules: CayleyRules): number[][] {
-  const col0 = multiply3D(x, [1, 0, 0], rules);
-  const col1 = multiply3D(x, [0, 1, 0], rules);
-  const col2 = multiply3D(x, [0, 0, 1], rules);
-  return [
-    [col0[0], col1[0], col2[0]],
-    [col0[1], col1[1], col2[1]],
-    [col0[2], col1[2], col2[2]],
-  ];
+function leftMulMatrix(x: HyperVec, table: number[][][]): number[][] {
+  const n = table.length;
+  const cols: HyperVec[] = [];
+  for (let b = 0; b < n; b++) {
+    const eb = new Array<number>(n).fill(0);
+    eb[b] = 1;
+    cols.push(multiplyHyper(x, eb, table));
+  }
+  const m: number[][] = [];
+  for (let r = 0; r < n; r++) {
+    const row: number[] = [];
+    for (let c = 0; c < n; c++) row.push(cols[c][r]);
+    m.push(row);
+  }
+  return m;
 }
 
-function nullVectorOfSingular3x3(m: number[][]): Vec3 | null {
-  const r0: Vec3 = [m[0][0], m[0][1], m[0][2]];
-  const r1: Vec3 = [m[1][0], m[1][1], m[1][2]];
-  const r2: Vec3 = [m[2][0], m[2][1], m[2][2]];
-  const cross = (u: Vec3, v: Vec3): Vec3 => [
-    u[1] * v[2] - u[2] * v[1],
-    u[2] * v[0] - u[0] * v[2],
-    u[0] * v[1] - u[1] * v[0],
-  ];
-  const candidates = [cross(r0, r1), cross(r0, r2), cross(r1, r2)];
-  for (const c of candidates) {
-    const n = norm3(c);
-    if (n > 1e-6) {
-      return [c[0] / n, c[1] / n, c[2] / n];
+export function auditHyperAlgebra(table: number[][][]): AxiomReport {
+  const dim = table.length as DimensionMode;
+  const labels = BASIS_LABELS[dim];
+  const EPS = 1e-6;
+
+  // 1. Exact commutativity check on all basis pairs
+  let commutative = true;
+  let nonCommutativePair: string | null = null;
+  for (let a = 1; a < dim && commutative; a++) {
+    for (let b = a + 1; b < dim; b++) {
+      if (distHyper(table[a][b], table[b][a]) > EPS) {
+        commutative = false;
+        nonCommutativePair = `${labels[a]}·${labels[b]} = (${formatHyper(table[a][b], 0)}) ≠ ${labels[b]}·${labels[a]} = (${formatHyper(table[b][a], 0)})`;
+        break;
+      }
     }
   }
-  return null;
-}
 
-export function auditAlgebra(rules: CayleyRules): AxiomReport {
-  const EPS = 1e-6;
-  const commutative = dist3(rules.ij, rules.ji) < EPS;
-
-  // Exact associativity proof via all 27 basis triples (e_a * e_b) * e_c == e_a * (e_b * e_c)
-  const basis: { label: string; vec: Vec3 }[] = [
-    { label: '1', vec: [1, 0, 0] },
-    { label: 'i', vec: [0, 1, 0] },
-    { label: 'j', vec: [0, 0, 1] },
-  ];
+  // 2. Exact associativity proof on all dim^3 basis triples (27, 64, or 125)
+  const basisVecs: HyperVec[] = Array.from({ length: dim }, (_, idx) => {
+    const v = new Array<number>(dim).fill(0);
+    v[idx] = 1;
+    return v;
+  });
   let associative = true;
   let associativeCounterexample: string | null = null;
-  for (const a of basis) {
-    for (const b of basis) {
-      for (const c of basis) {
-        const left = multiply3D(multiply3D(a.vec, b.vec, rules), c.vec, rules);
-        const right = multiply3D(a.vec, multiply3D(b.vec, c.vec, rules), rules);
-        if (dist3(left, right) > EPS) {
+  for (let a = 0; a < dim && associative; a++) {
+    for (let b = 0; b < dim && associative; b++) {
+      for (let c = 0; c < dim; c++) {
+        const left = multiplyHyper(multiplyHyper(basisVecs[a], basisVecs[b], table), basisVecs[c], table);
+        const right = multiplyHyper(basisVecs[a], multiplyHyper(basisVecs[b], basisVecs[c], table), table);
+        if (distHyper(left, right) > EPS) {
           associative = false;
-          associativeCounterexample = `(${a.label}·${b.label})·${c.label} = ${formatTriplet(left, 1)} ≠ ${a.label}·(${b.label}·${c.label}) = ${formatTriplet(right, 1)}`;
+          associativeCounterexample = `(${labels[a]}·${labels[b]})·${labels[c]} = (${formatHyper(left, 1)}) ≠ ${labels[a]}·(${labels[b]}·${labels[c]}) = (${formatHyper(right, 1)})`;
           break;
         }
       }
-      if (!associative) break;
     }
-    if (!associative) break;
   }
 
-  // Deterministic set of test vectors to check multiplicative norm & zero divisors
-  const probes: Vec3[] = [
-    [0, 1, 0],
-    [0, 0, 1],
-    [1, 1, 0],
-    [1, -1, 0],
-    [1, 0, 1],
-    [1, 0, -1],
-    [0, 1, 1],
-    [0, 1, -1],
-    [1, 1, 1],
-    [1, -1, 1],
-    [1, 1, -1],
-    [2, -1, 1],
-    [1, 2, -1],
-    [-1, 1, 2],
-  ];
+  // 3. Deterministic probes for zero divisors & multiplicative norm
+  const probes: HyperVec[] = [];
+  for (let i = 1; i < dim; i++) probes.push(basisVecs[i]);
+  for (let i = 0; i < dim; i++) {
+    for (let j = i + 1; j < dim; j++) {
+      const plus = new Array<number>(dim).fill(0);
+      plus[i] = 1;
+      plus[j] = 1;
+      probes.push(plus);
+      const minus = new Array<number>(dim).fill(0);
+      minus[i] = 1;
+      minus[j] = -1;
+      probes.push(minus);
+    }
+  }
+  probes.push(new Array<number>(dim).fill(1));
+  probes.push(Array.from({ length: dim }, (_, i) => (i % 2 === 0 ? 1 : -1)));
+  probes.push(Array.from({ length: dim }, (_, i) => i + 1));
 
-  let zeroDivisorExample: { x: Vec3; y: Vec3; product: Vec3 } | null = null;
+  let zeroDivisorExample: { x: HyperVec; y: HyperVec; product: HyperVec } | null = null;
   for (const x of probes) {
-    const m = leftMultiplicationMatrix(x, rules);
-    if (Math.abs(det3x3(m)) < 1e-5) {
-      const y = nullVectorOfSingular3x3(m);
-      if (y) {
-        const prod = multiply3D(x, y, rules);
-        if (norm3(prod) < 1e-4) {
-          zeroDivisorExample = { x, y, product: prod };
-          break;
-        }
+    const { det, nullVec } = analyzeMatrixSingularity(leftMulMatrix(x, table));
+    if (Math.abs(det) < 1e-5 && nullVec) {
+      const prod = multiplyHyper(x, nullVec, table);
+      if (normHyper(prod) < 1e-4) {
+        zeroDivisorExample = { x, y: nullVec, product: prod };
+        break;
       }
-    }
-  }
-
-  // If still not found on discrete probes, scan a small angle grid in 3D sphere for det(L_x) sign change
-  if (!zeroDivisorExample) {
-    let prevX: Vec3 | null = null;
-    let prevDet = 0;
-    for (let step = 0; step <= 24; step++) {
-      const theta = (step / 24) * Math.PI;
-      const phi = (step / 24) * Math.PI * 1.7;
-      const x: Vec3 = [
-        Math.cos(theta),
-        Math.sin(theta) * Math.cos(phi),
-        Math.sin(theta) * Math.sin(phi),
-      ];
-      const d = det3x3(leftMultiplicationMatrix(x, rules));
-      if (Math.abs(d) < 1e-4) {
-        const y = nullVectorOfSingular3x3(leftMultiplicationMatrix(x, rules));
-        if (y) {
-          const prod = multiply3D(x, y, rules);
-          if (norm3(prod) < 1e-3) {
-            zeroDivisorExample = { x, y, product: prod };
-            break;
-          }
-        }
-      }
-      if (prevX && prevDet * d < 0) {
-        // Bisection to locate exact zero-divisor direction on the sphere
-        let lo: Vec3 = prevX;
-        let hi: Vec3 = x;
-        let loDet = prevDet;
-        for (let iter = 0; iter < 24; iter++) {
-          const midRaw = add3(lo, hi);
-          const midLen = norm3(midRaw) || 1;
-          const mid: Vec3 = [midRaw[0] / midLen, midRaw[1] / midLen, midRaw[2] / midLen];
-          const midDet = det3x3(leftMultiplicationMatrix(mid, rules));
-          if (loDet * midDet <= 0) {
-            hi = mid;
-          } else {
-            lo = mid;
-            loDet = midDet;
-          }
-        }
-        const m = leftMultiplicationMatrix(lo, rules);
-        const y = nullVectorOfSingular3x3(m);
-        if (y) {
-          const prod = multiply3D(lo, y, rules);
-          if (norm3(prod) < 1e-2) {
-            zeroDivisorExample = { x: lo, y, product: prod };
-            break;
-          }
-        }
-      }
-      prevX = x;
-      prevDet = d;
     }
   }
 
   let maxNormError = 0;
   for (let idx = 0; idx < probes.length; idx++) {
-    for (let jdx = idx; jdx < probes.length; jdx++) {
-      const p = multiply3D(probes[idx], probes[jdx], rules);
-      const expected = norm3(probes[idx]) * norm3(probes[jdx]);
+    for (let jdx = idx; jdx < Math.min(probes.length, idx + 8); jdx++) {
+      const p = multiplyHyper(probes[idx], probes[jdx], table);
+      const expected = normHyper(probes[idx]) * normHyper(probes[jdx]);
       if (expected > EPS) {
-        const relErr = Math.abs(norm3(p) - expected) / expected;
+        const relErr = Math.abs(normHyper(p) - expected) / expected;
         if (relErr > maxNormError) maxNormError = relErr;
       }
     }
@@ -307,22 +436,25 @@ export function auditAlgebra(rules: CayleyRules): AxiomReport {
   const hasZeroDivisors = zeroDivisorExample !== null;
 
   let summaryVerdict = '';
-  if (commutative && associative && hasZeroDivisors) {
+  if (dim === 4 && associative && !hasZeroDivisors && multiplicativeNorm) {
     summaryVerdict =
-      'Álgebra 3D conmutativa y asociativa válida, pero con divisores de cero (no se puede dividir por todos los elementos no nulos).';
+      '¡Éxito en 4D (Cuaterniones ℍ)! Al sacrificar únicamente la conmutatividad (ij = k = -ji), se mantienen intactas la asociatividad, la división exacta sin divisores de cero y la norma multiplicativa perfecta |q₁·q₂| = |q₁|·|q₂|.';
+  } else if (dim === 5) {
+    summaryVerdict =
+      'En 5D vuelve a actuar el teorema de Hurwitz–Frobenius: cualquier intento de añadir un 5º eje l sin saltar a 8D (octoniones) rompe la asociatividad, introduce divisores de cero o destruye la norma multiplicativa.';
+  } else if (commutative && associative && hasZeroDivisors) {
+    summaryVerdict = `Álgebra ${dim}D conmutativa y asociativa válida, pero con divisores de cero (no es posible dividir por todos los elementos no nulos).`;
   } else if (!associative) {
-    summaryVerdict =
-      'Esta regla rompe la asociatividad: el orden de los paréntesis cambia el resultado. Por eso Hamilton necesitó añadir un 4º eje k.';
-  } else if (hasZeroDivisors) {
-    summaryVerdict =
-      'Existen números no nulos cuyo producto da cero, lo que impide definir una división general en 3D.';
+    summaryVerdict = `Esta regla ${dim}D rompe la asociatividad: el orden de los paréntesis altera el resultado.`;
   } else {
-    summaryVerdict =
-      'Por el teorema de Frobenius/Hurwitz, ninguna álgebra de división normada existe en dimensión 3 (solo en dimensiones 1, 2, 4 y 8).';
+    summaryVerdict = `Por el teorema de Hurwitz (1898), las únicas dimensiones con álgebra de división normada son 1, 2, 4 y 8 (nunca 3 ni 5).`;
   }
 
   return {
+    dim,
+    basisTriplesChecked: dim * dim * dim,
     commutative,
+    nonCommutativePair,
     associative,
     associativeCounterexample,
     multiplicativeNorm,
@@ -331,4 +463,18 @@ export function auditAlgebra(rules: CayleyRules): AxiomReport {
     zeroDivisorExample,
     summaryVerdict,
   };
+}
+
+/** Project a 3D, 4D, or 5D vector smoothly onto 3D display coordinates (Real, i, j) + oblique folds for k and l */
+export function projectHyperTo3D(v: HyperVec): Vec3 {
+  const a = v[0] ?? 0;
+  const b = v[1] ?? 0;
+  const c = v[2] ?? 0;
+  const d = v[3] ?? 0; // 4th axis k folded diagonally
+  const e = v[4] ?? 0; // 5th axis l folded diagonally
+  return [
+    a + d * 0.55 - e * 0.45,
+    b + d * 0.55 + e * 0.45,
+    c + d * 0.55 - e * 0.55,
+  ];
 }

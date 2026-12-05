@@ -375,8 +375,8 @@ export const categorias = [
         estado: "disponible"
       },
       {
-        nombre: "Números en 3 Dimensiones (a + bi + cj)",
-        descripcion: "Laboratorio 3D donde defines tu propia tabla de multiplicación para la unidad j, observas a cámara lenta la deformación de la esfera unidad y ejecutas una auditoría automática de axiomas frente a los cuaterniones 4D.",
+        nombre: "Números en 3D, 4D (Cuaterniones) y 5D",
+        descripcion: "Laboratorio hipercomplejo a cámara lenta con narrador en vivo: conmuta entre 3D, 4D y 5D, edita la tabla de Cayley y comprueba en los 27, 64 y 125 triples el teorema de Hurwitz–Frobenius.",
         url: "/intuiciones/numeros-3d",
         tipo: "interno",
         estado: "disponible"
@@ -385,6 +385,13 @@ export const categorias = [
         nombre: "Física Relacional — El tiempo como medida del cambio",
         descripcion: "Simulador a cámara lenta con narrador en vivo que elimina la variable tiempo t mediante diferenciales entre magnitudes observables (dx/dy) y demuestra su invariancia con la prueba del «Reloj de goma».",
         url: "/intuiciones/fisica-relacional",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "Materia Oscura y Radiación Ultra-Gamma",
+        descripcion: "Laboratorio de Cosmología a cámara lenta: pon a prueba la hipótesis de partículas oscuras ~5× más pesadas, simula atenuadores de cascada (atmósfera Cherenkov, plomo y CMB) que rebajan la energía hasta luz visible y reconstruye E₀.",
+        url: "/intuiciones/radiacion-oscura",
         tipo: "interno",
         estado: "disponible"
       }

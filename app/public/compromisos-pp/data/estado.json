@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T15:45:28.770Z",
+ "actualizado": "2026-12-07T23:28:48.324Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.01,
+  "costeUSD": 0.017,
   "ventana": {
-   "desde": "2026-12-02",
-   "hasta": "2026-12-04"
+   "desde": "2026-12-04",
+   "hasta": "2026-12-07"
   },
   "fuentes": {
    "boe": {
-    "dias": 3,
-    "piezas": 99,
+    "dias": 4,
+    "piezas": 94,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1507,
+    "piezas": 1716,
     "errores": []
    }
   }
@@ -48,6 +48,64 @@
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbnlxSzdTbC1GdFNWMUxBT1JSTS1iNVJDY3Y4Nm8xLTJzcUVlTFhGNUVmZVRQbDRRVmd2Y25VbEF4RzRJMHJKRzZpUElyaTlldXZBZFFJa2pGS1ZoX3FoOW1rOWhYR1ZiV0JMY2RBUV83OVJNeVpGaW1LbjRBcGRqSFY0RmJtTVBtVWF2b29tSVd0N1B5UTNEa2VHcnFWeVVheEJBVGlBWTFpemdyM2VNRFBjZnBkOWVvMFZhejc5WDBrYXQwdnfSAdoBQVVfeXFMTXN4UExRSFJxamdhM2p5ZGU3WE8zWE9ZNkFhSkRvUkRHVmo5dkhnM09zc29FVE5BYTRLUEU5QU50UDJrNHhhNzg3X01lOGZnQ0FZdGNNNHVWX09RMzRQdTdsdzdSOXRaLXlqdzhxS1dKSFBJMmdlRlp3bFpBT0l5TEJfVVJkLWR6bkV1cGZVNG9GTm55aEZqbjJMTGEwOVBKVUZCQnlpNjN0Qk9fdEp0eGkxLTIwNGRyT0lpc2EyTEpSR0VZcnl5MU1rNlR4RjlyWTF0VDlvR3h0cXc?oc=5",
      "fecha": "2026-12-04",
      "sentido": "mencion"
+    }
+   ]
+  },
+  "T13.007": {
+   "estado": "sin_iniciar",
+   "confianza": 0.9,
+   "justificacion": "Las elecciones fueron el 29-N y la investidura y la toma de posesión están pendientes. La única evidencia es un titular sobre el calendario de un pacto PP-Vox y la publicación de su programa. No hay iniciativa formal ni norma que obligue a publicar los acuerdos de investidura.",
+   "motivo": null,
+   "actualizado": "2026-12-07T23:28:17.553Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "MONCLOA.COM",
+     "titulo": "Feijóo pone fecha al acuerdo PP-Vox: 23 de diciembre y publicación íntegra del programa",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwMnBDNkpKRXhvd0NBZ3dUeUJTZHg4VktVN1YzRHBiTi1ROW80Z05SS0ZLemtxVS1uTEdFb3c5cFNWY1VsbE1XekhNUnFYU1NjNGl5eFJucmpyWG9iRjFXbjBKOVVNNGZoWkJkYVVWMXhSU3FCNUVQdGhEaw?oc=5",
+     "fecha": "2026-12-06",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T10.004": {
+   "estado": "sin_iniciar",
+   "confianza": 0.96,
+   "justificacion": "Las elecciones fueron el 29-N de 2026 y la investidura y la toma de posesión están pendientes. No hay iniciativa formal del Gobierno ni del Grupo Popular. La única evidencia es un artículo de prensa de contexto sobre PP y Vox, que no acredita ningún paso verificable.",
+   "motivo": null,
+   "actualizado": "2026-12-07T23:28:28.832Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Infobae",
+     "titulo": "El desafío del PP ante Vox en igualdad: cómo sostener el Pacto de Estado contra la violencia machista con un socio que la niega y quiere derogar las “leyes de género”",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQYzNBX3dTbzJFNnFaTUR3akNxbXVtM1VqNXZwcGRFa3BjX2w5VUNBQjN0MTVlbmtYZ29Jd1kwWjdwZjJvbUl0M1BmQmNYUjJIQ1hkUlRqQ0lwTnZudjd4a01jT2FNVjJTZS1LR1pvZUZFdTloT20yVktpOWt5NlFFbjJHcjByOWtMSE9ES3owTG5JMWJ1VVpST2VUNEdlVUx0Ui01VjV5YTRzcGtQVzUzMVhwRTNYZV9XZTVhUmZxMDExSVlPZUVKaWJrcjZ1X0FCUXZ1TUlEVUl5a0dtS3pjLTczbGxWamJYNDBRVXRuQTktLWo2MnFxeFpnVzJKaVNDd2VwZzlzZmo4QUViZUlwUDVDY2N3Uk9iNkdDUktlXzVIUUpKbTVubU1DMzJFTGfSAcoCQVVfeXFMT2dKMlJqc0dIV1g1aU5jMlNqYWJ5YjJDVVhUbTFjRzNyb3k0Tzk5ZzVBS0pOQ1RhaEw5MkZDTXlRc1JUZlZBOUNjZkFBT3RUQ3NYT2JwQnRnNDVmVW1scTdDMUtKMTdtWnZWWkF3U1BxTnFPcnhOWmtpdndXUjNFV0VQWHExTlZDUTc3TkU2ZE11eE5sNlF1NjlEUXNSbk9ubzkzaHR0SG03dWs3UE5pNlZRSFJ0enFZZmtSQ3E2Mld4ZUIyZjZOM2FkdXJKZm1MOGdyTU1SdzhkbmhyOWtSMWxzMEVseFRrNVlrXzZnMUM0cGMzdDE5dlNPamgyeUJTVjd0MG93NklfZldRUFFWcV80X3luWVU1bDRwOU5GSkdSemJHSUJQaTdlTWdNS2JTVmxlRExyZDNFTzBuZ2NDcnhxWlV3MlBHY1F3?oc=5",
+     "fecha": "2026-12-06",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T13.003": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "El Gobierno aún no está constituido (investidura y toma de posesión pendientes). La única evidencia es una adenda de un Gobierno en funciones que prorroga ayudas directas; es contexto y no cuenta como cumplimiento ni como incumplimiento.",
+   "motivo": null,
+   "actualizado": "2026-12-07T23:28:41.579Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "oficial",
+     "fuente": "BOE",
+     "organismo": "MINISTERIO DE SANIDAD",
+     "titulo": "Resolución de 26 de noviembre de 2026, de la Secretaría de Estado de Sanidad, por la que se publica la Adenda de prórroga y modificación del Convenio con el Consejo General de Colegios de Ópticos-Optometristas, por el que se regulan las condiciones de colaboración entre ambas partes en el marco del programa de ayudas directas para la obtención de equipos de ayuda visual dirigido a la población menor de dieciséis años inclusive con problemas de refracción.",
+     "extracto": "Convenios",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25723",
+     "fecha": "2026-12-07",
+     "sentido": "avance"
     }
    ]
   }

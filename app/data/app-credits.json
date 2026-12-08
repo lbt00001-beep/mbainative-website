@@ -1,6 +1,6 @@
 {
   "author": "Luis Benedicto Tuzón",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-08",
   "apps": [
     {
       "id": "comparativa-ue",
@@ -170,6 +170,15 @@
       "route": "/compromisos-pp/index.html",
       "model": "Claude Opus 5.5",
       "version": "1.0.2",
+      "year": 2026,
+      "placement": "static"
+    },
+    {
+      "id": "pensiones-sostenibilidad",
+      "name": "PensionesLab España",
+      "route": "/pensiones-sostenibilidad/index.html",
+      "model": "Gemini 4 Neon (High)",
+      "version": "1.0.0",
       "year": 2026,
       "placement": "static"
     }

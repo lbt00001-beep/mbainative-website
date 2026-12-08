@@ -6,6 +6,13 @@ export const categorias = [
     descripcion: "Herramientas de análisis financiero y estimación de inversiones",
     apps: [
       {
+        nombre: "PensionesLab España — Sostenibilidad de las Pensiones (2026–2070)",
+        descripcion: "Estudio completo y simulador interactivo de la Seguridad Social española: cuentas en miles de millones de €, regla de gasto del 13,3% del PIB, impacto del Baby Boom hasta 2070, calculadora por tramos salariales (MEI, destope y Cuota de Solidaridad) y simulador de Cuentas Nocionales (modelo sueco). Incluye pop-ups explicativos y Ayuda.",
+        url: "/pensiones-sostenibilidad/index.html",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
         nombre: "Observatorio CCAA — España en perspectiva",
         descripcion: "Compara las 17 comunidades autónomas con fuentes oficiales: gasto por habitante, sanidad, educación, protección social, contexto territorial e Índice General con pesos editables. Incluye medias, series históricas, descargas y Ayuda detallada.",
         url: "/observatorio-ccaa/index.html",

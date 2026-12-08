@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio en Profundidad: Sostenibilidad de las Pensiones en España (2026–2070)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --fg: #15202e;
+      --muted: #526277;
+      --border: #d5dfec;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --good: #059669;
+      --warn: #d97706;
+      --crit: #e11d48;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f141c;
+      --surface: #171f2c;
+      --surface-2: #1f2b3d;
+      --fg: #e8eef7;
+      --muted: #94a3b8;
+      --border: #2c3a4f;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --crit: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.62;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar strong { color: var(--primary); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .container {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 38px;
+    }
+    @media (max-width: 720px) {
+      .container { margin: 12px; padding: 20px 18px; }
+    }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+    h2 {
+      font-size: 20px;
+      margin: 30px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--primary);
+    }
+    h3 { font-size: 16px; margin: 20px 0 8px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 12px 22px; }
+    li { margin-bottom: 5px; }
+    .callout {
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+    .callout.warn { border-left-color: var(--warn); }
+    .callout.good { border-left-color: var(--good); }
+    .formula {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 13.5px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 700; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .crit { color: var(--crit); font-weight: 700; }
+    .good { color: var(--good); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media print {
+      .topbar { display: none; }
+      body { background: #fff; color: #000; }
+      .container { border: 0; margin: 0; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>📄 Estudio Técnico · Sostenibilidad de las Pensiones en España (2026–2070)</strong>
+    <div class="actions">
+      <a class="btn primary" href="index.html">← Volver al Simulador Interactivo</a>
+      <a class="btn" href="ESTUDIO_SOSTENIBILIDAD_PENSIONES.md" download>⬇️ Descargar Markdown (.md)</a>
+      <button class="btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      <button class="btn" onclick="toggleTheme()">🌓 Tema</button>
+    </div>
+  </header>
+
+  <article class="container">
+    <h1>Estudio en Profundidad sobre la Sostenibilidad del Sistema Público de Pensiones en España (Horizonte 2026–2070)</h1>
+
+    <div class="callout">
+      <strong>Tesis Central del Estudio:</strong> El sistema público de pensiones español, basado en un modelo de <strong>reparto (<em>pay-as-you-go</em>) de prestación definida</strong>, afronta entre 2026 y 2050 su mayor prueba de estrés demográfico por la jubilación masiva de la generación del <em>baby boom</em> (nacidos entre 1958 y 1977). Aunque las reformas de 2021–2023 (Ley 21/2021 y RDL 2/2023) permiten superar formalmente la <strong>regla de gasto nacional</strong> (13,0 % del PIB frente al límite del 13,3 % según la AIReF en 2025–2026), <strong>el cumplimiento normativo no equivale a sostenibilidad fiscal real</strong>. El equilibrio descansa de forma creciente en transferencias tributarias del Estado (que cubren un déficit básico de <strong>~58.000–64.000 M€ anuales</strong>) y proyecta un pico de gasto bruto del <strong>16,5 % del PIB</strong> hacia 2048 y una deuda pública hacia el <strong>123 % del PIB en 2050</strong> a políticas constantes.
+    </div>
+
+    <h2>1. Las 3 Grandes Preguntas Clave: De la Intuición a los Números Reales</h2>
+
+    <h3>1.1. ¿Cuánto recauda y cuánto gasta realmente la Seguridad Social?</h3>
+    <p>Actualizando las cifras al bienio <strong>2025–2026</strong> (con récord histórico superior a 21,3 millones de cotizantes y las primeras subidas del MEI y bases máximas), la contabilidad real en miles de millones de euros anuales muestra un desfase estructural evidente:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Concepto Presupuestario (Anualizado 2025–2026)</th>
+          <th>Importe Aproximado</th>
+          <th>Explicación Clara</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Ingresos por Cotizaciones Sociales efectivas (caja pura)</strong></td>
+          <td class="num"><strong>~162.000 – 168.000 M€</strong></td>
+          <td>Lo que realmente pagan empresas, trabajadores y autónomos en nóminas y cuotas.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Gasto en Pensiones Contributivas de la Seguridad Social</strong></td>
+          <td class="num">~200.000 – 204.000 M€</td>
+          <td>Nómina mensual ordinaria (~14.540 M€ × 14 pagas): jubilación, viudedad, incapacidad y orfandad.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Pensiones de Clases Pasivas (Funcionarios)</strong></td>
+          <td class="num">~21.000 – 22.000 M€</td>
+          <td>Maestros, militares, policías, jueces y funcionarios del Estado jubilados.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Pensiones No Contributivas y Complementos a Mínimos</strong></td>
+          <td class="num">~11.000 – 12.000 M€</td>
+          <td>Personas sin cotización suficiente o cuyas pensiones no alcanzan el mínimo legal.</td>
+        </tr>
+        <tr>
+          <td><strong>= TOTAL GASTO PÚBLICO EN PENSIONES (2 + 3 + 4)</strong></td>
+          <td class="num"><strong>~224.000 – 228.000 M€</strong></td>
+          <td>Supera ampliamente los 200.000 M€ anuales (~13,4 % del PIB español).</td>
+        </tr>
+        <tr>
+          <td><strong>5. Otras prestaciones contributivas (bajas médicas, permisos)</strong></td>
+          <td class="num">~23.000 – 25.000 M€</td>
+          <td>Incapacidad Temporal (&gt;15.000 M€), maternidad/paternidad y gestión.</td>
+        </tr>
+        <tr>
+          <td><strong>= AGUJERO REAL (Déficit Contributivo Básico)</strong></td>
+          <td class="num crit">-58.000 a -64.000 M€ / año</td>
+          <td>Cubierto cada año mediante transferencias de impuestos generales (IRPF, IVA) y deuda del Estado.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>1.2. ¿Por qué se cumple la regla del 13,3 % del PIB por los pelos?</h3>
+    <p>La regla de salvaguarda del RDL 2/2023 se cumple formalmente por apenas <strong>3 décimas (13,0 % frente a 13,3 %)</strong> debido a su diseño contable:</p>
+    <ol>
+      <li><strong>Promedia 29 años (2022–2050):</strong> Mezcla años actuales más bajos (~13,0 %–13,5 % del PIB) con el pico de 2045–2050 (~16,1 %–16,5 % del PIB), obteniendo un gasto bruto medio del <strong>14,6 % del PIB</strong>.</li>
+      <li><strong>Descuenta las subidas de cotizaciones:</strong> La ley permite restar las nuevas cargas (MEI, destope de bases máximas, cuota de solidaridad y reforma del RETA), valoradas por la AIReF en <strong>1,6 % del PIB</strong>.</li>
+      <li><strong>Resultado normativo:</strong> <code>14,6 % − 1,6 % = 13,0 % ≤ 13,3 %</code>. Como advierte la AIReF, cumplir el indicador formal no impide que el gasto bruto alcance cotas muy elevadas ni evita que la deuda escale hacia el 123 % del PIB en 2050.</li>
+    </ol>
+
+    <h3>1.3. ¿Mejorará la situación después de 2050, cuando pase el Baby Boom?</h3>
+    <div class="callout warn">
+      <strong>La Trampa Post-Baby Boom (2050–2070):</strong> Es cierto que hacia 2048–2050 se alcanza el pico máximo (~16 millones de pensiones) y después fallecerán progresivamente los nacidos entre 1958 y 1977 (cuando nacían <strong>670.000 niños/año</strong>). Sin embargo, el problema <strong>no desaparece</strong>: hoy en España apenas nacen <strong>320.000 niños al año (1,12 hijos/mujer)</strong>. En 2060–2065 habrá menos jubilados que en 2048, pero también habrá <strong>muchos menos trabajadores jóvenes</strong> sosteniéndolos, y los jubilados vivirán ~24 años cobrando pensión. El gasto se estanca por encima del <strong>15 % del PIB</strong> incluso en 2065–2070.
+    </div>
+
+    <h2>2. Ecuación de Equilibrio Actuarial y Radiografía 2025–2026</h2>
+    <p>En un sistema de reparto sin transferencias externas ni endeudamiento, los ingresos por cotizaciones deben igualar el gasto en prestaciones en cada ejercicio:</p>
+    <div class="formula">
+      N_t × W_t × c_t = P_t × B_t   ⇒   c_t* = (P_t / N_t) × (B_t / W_t)
+    </div>
+    <ul>
+      <li><strong>Nómina mensual contributiva (2026):</strong> ~14.540 M€/mes (14 pagas), creciendo un ~6,3 % interanual.</li>
+      <li><strong>Pensión media del sistema / jubilación:</strong> ~1.376 €/mes (sistema) y ~1.577 €/mes (jubilación; Régimen General &gt;1.735 €/mes vs. Autónomos ~1.063 €/mes).</li>
+      <li><strong>Efecto sustitución:</strong> Las nuevas altas de jubilación superan los <strong>1.710 €/mes</strong>, un 20 %–30 % por encima de las pensiones que causan baja.</li>
+      <li><strong>Tasa de sustitución bruta (OCDE):</strong> ~75 %–80 % del último salario en España frente al ~50 %–58 % de media en la UE/OCDE.</li>
+      <li><strong>Ratio cotizantes / pensionista:</strong> ~2,51 actual (máximo desde 2011), proyectada a caer por debajo de 1,5 hacia 2050.</li>
+    </ul>
+
+    <h2>3. Impacto Microeconómico por Tramos Salariales y Autónomos (2026–2050)</h2>
+    <p>El RDL 2/2023 articula tres subidas contributivas: el <strong>MEI</strong> (hasta el 1,2 % en 2029–2050 sin generar pensión), el <strong>Destope asimétrico de Bases Máximas</strong> (+38 % real hasta ~84.500 €/año en 2050 frente a solo +3 % real en la pensión máxima, que pasa de ~47.034 € a ~48.450 €) y la <strong>Cuota de Solidaridad</strong> (5,5 % a 7 % sobre el exceso de base máxima en 2045).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Perfil (Euros constantes de 2026)</th>
+          <th>Cotización Anual 2026</th>
+          <th>Sobrecoste Anual 2045–2050</th>
+          <th>Pensión 2026 (% Sueldo)</th>
+          <th>Pensión 2050 (% Sueldo)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Salario Frecuente (24.000 €)</strong></td>
+          <td class="num">8.928 €/año</td>
+          <td class="num warn">+72 €/año (MEI)</td>
+          <td class="num">19.200 € (80 %)</td>
+          <td class="num">18.500 € (77 %)</td>
+        </tr>
+        <tr>
+          <td><strong>2. Salario Cualificado Medio (45.000 €)</strong></td>
+          <td class="num">16.740 €/año</td>
+          <td class="num warn">+135 €/año (MEI)</td>
+          <td class="num">35.550 € (79 %)</td>
+          <td class="num">33.750 € (75 %)</td>
+        </tr>
+        <tr>
+          <td><strong>3. Técnico / Mando Intermedio (75.000 €)</strong></td>
+          <td class="num">22.937 €/año</td>
+          <td class="num crit">+5.095 €/año (+22 %)</td>
+          <td class="num">47.034 € (62,7 %)</td>
+          <td class="num">48.450 € (64,6 %)</td>
+        </tr>
+        <tr>
+          <td><strong>4. Alta Dirección (120.000 €)</strong></td>
+          <td class="num">23.560 €/año</td>
+          <td class="num crit">+10.350 €/año (+44 %)</td>
+          <td class="num">47.034 € (39,2 %)</td>
+          <td class="num">48.450 € (40,3 %)</td>
+        </tr>
+        <tr>
+          <td><strong>5. Autónomo RETA (45.000 € netos)</strong></td>
+          <td class="num">~5.800 €/año</td>
+          <td class="num warn">+3.800 a +5.500 €/año</td>
+          <td class="num">~16.500 € (36 %)</td>
+          <td class="num good">~29.500 € (65 %)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Transición a Cuentas Nocionales (Modelo Sueco / Italiano)</h2>
+    <p>Frente al modelo actual de prestación definida, organismos como FEDEA y expertos del Banco de España proponen transitar gradualmente hacia un sistema de <strong>Cuentas Nocionales de Contribución Definida (NDC)</strong>:</p>
+    <ul>
+      <li><strong>Sigue siendo público y de reparto:</strong> Las cotizaciones actuales pagan a los jubilados actuales, pero cada trabajador tiene una <em>Hucha Virtual Personal</em> donde se acredita todo lo cotizado (por ejemplo, el 24 % anual) revalorizado al ritmo del PIB.</li>
+      <li><strong>Fórmula actuarial automática al retiro:</strong> <code>Pensión Anual = Saldo Acumulado / Factor Divisor según Esperanza de Vida</code>.</li>
+      <li><strong>Ejemplo (30.000 €/año medios en euros constantes, 38 años cotizados a los 65):</strong> Saldo acumulado ~365.000 € → Pensión pública sostenible de ~1.390 €/mes (65 %) a los 65 años, ~1.195 €/mes si se retira a los 63, o ~1.630 €/mes (76 %) si se retira a los 67. Complementada con un Plan de Empleo (Pilar 2 del 3 %), iguala la pensión española actual con <strong>déficit público cero</strong>.</li>
+      <li><strong>Transición justa sin recortar derechos adquiridos (Pro-rata):</strong> Mayores de 55 años permanecen al 100 % en el sistema actual; trabajadores de 35 a 55 años combinan proporcionalmente años antiguos y años nuevos; menores de 35 años entran directamente en Cuenta Nocional + Pilar 2 por defecto.</li>
+    </ul>
+
+    <h2>5. Matriz de Escenarios a 2050</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Escenario</th>
+          <th>Supuestos Clave</th>
+          <th>Gasto Bruto 2048–2050</th>
+          <th>Transferencias Estado</th>
+          <th>Deuda Pública 2050</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Central (AIReF)</strong></td>
+          <td>PIB ~1,3 %; Inmigración ~300k/año; Políticas constantes.</td>
+          <td class="num">16,1 % – 16,5 % PIB</td>
+          <td class="num">5,0 % – 6,0 % PIB</td>
+          <td class="num warn">~123 % PIB</td>
+        </tr>
+        <tr>
+          <td><strong>2. Optimista</strong></td>
+          <td>Productividad &gt;1,8 %; Paro &lt;7 %; Retiro &gt;66,5 años.</td>
+          <td class="num">14,5 % – 15,0 % PIB</td>
+          <td class="num">~3,5 % PIB</td>
+          <td class="num good">~95 % – 100 % PIB</td>
+        </tr>
+        <tr>
+          <td><strong>3. Estrés</strong></td>
+          <td>PIB &lt;1,0 %; Menor flujo laboral; Tipos reales altos.</td>
+          <td class="num crit">17,5 % – 18,2 % PIB</td>
+          <td class="num crit">&gt;7,0 % PIB</td>
+          <td class="num crit">&gt;145 % PIB</td>
+        </tr>
+        <tr>
+          <td><strong>4. Reforma Estructural</strong></td>
+          <td>Cuentas Nocionales + Pilar 2 automático + ajuste longevidad.</td>
+          <td class="num good">13,0 % – 13,5 % PIB</td>
+          <td class="num good">~2,0 % PIB (mínimas)</td>
+          <td class="num good">&lt;85 % PIB</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout good">
+      <strong>Conclusión Ejecutiva:</strong> El sistema público español no quebrará nominalmente porque cuenta con el respaldo tributario del Estado, pero el modelo actual traslada una factura fiscal creciente a los impuestos generales y a las generaciones jóvenes. Sostener el bienestar de los jubilados sin asfixiar a los trabajadores exige combinar <strong>mayor productividad y empleo</strong>, una <strong>regla actuarial transparente (Cuentas Nocionales)</strong> y el desarrollo real de un <strong>segundo pilar de ahorro de empleo</strong>.
+    </div>
+
+    <footer>
+      <span>Fuentes: AIReF (2025–2026), Comisión Europea (Ageing Report), Banco de España, FEDEA, Ministerio de Inclusión, Seguridad Social y Migraciones.</span>
+      <span>By Luis Benedicto Tuzón with Gemini 4 Neon (High) · versión 1.0.0 · 2026</span>
+    </footer>
+  </article>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+  </script>
+</body>
+</html>

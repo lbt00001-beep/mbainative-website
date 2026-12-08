@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Sostenibilidad de las Pensiones en España (2026–2070)</title>
+  <style>
+    :root {
+      --bg: #0f141c;
+      --surface: #171f2c;
+      --surface-2: #1e293b;
+      --surface-3: #263449;
+      --fg: #e8eef7;
+      --muted: #94a3b8;
+      --border: #2c3a4f;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --crit: #f43f5e;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+    :root[data-theme="light"] {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f4f7fb;
+      --surface-3: #e6ecf5;
+      --fg: #131b26;
+      --muted: #526277;
+      --border: #cfd8e5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --good: #059669;
+      --warn: #d97706;
+      --crit: #e11d48;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 13px;
+      line-height: 1.4;
+      overflow: hidden;
+    }
+
+    /* Desktop App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-rows: 34px 1fr 26px;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* 1. Top Menu Bar (Rule 5 Desktop Architecture) */
+    .menubar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      user-select: none;
+      z-index: 100;
+    }
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .app-brand {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary);
+      padding-right: 10px;
+      margin-right: 6px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .menu-item {
+      position: relative;
+    }
+    .menu-btn {
+      background: transparent;
+      border: 0;
+      color: var(--fg);
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .menu-btn:hover, .menu-item.open .menu-btn {
+      background: var(--surface-3);
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 5px;
+      z-index: 200;
+    }
+    .menu-item.open .dropdown {
+      display: block;
+    }
+    .drop-item {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--fg);
+      padding: 7px 10px;
+      text-align: left;
+      border-radius: 5px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .drop-item:hover {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .drop-item small {
+      opacity: 0.75;
+      font-size: 11px;
+    }
+    .drop-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .menu-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .pill-btn:hover { opacity: 0.9; }
+
+    /* 2. Main Workspace (Clean Canvas) */
+    .workspace {
+      padding: 10px 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100vh; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Concept Hover Indicator */
+    [data-tip-title] {
+      position: relative;
+      cursor: help;
+    }
+    .tip-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-left: 4px;
+      border: 1px solid var(--primary);
+    }
+    .dotted-concept {
+      border-bottom: 1px dashed var(--primary);
+    }
+
+    /* Controls & Sliders */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .control-group {
+      margin-bottom: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .control-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .control-val {
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+    .control-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Right Workspace Area */
+    .right-canvas {
+      display: grid;
+      gap: 10px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .tag-good { background: rgba(16, 185, 129, 0.16); color: var(--good); }
+    .tag-warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .tag-crit { background: rgba(244, 63, 94, 0.16); color: var(--crit); }
+    .kpi-foot {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Chart & Accounting Grid */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 1150px) {
+      .mid-grid { grid-template-columns: 1fr; }
+    }
+
+    .legend-bar {
+      display: flex;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      align-items: center;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 3px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .acct-box {
+      display: grid;
+      gap: 6px;
+    }
+    .acct-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .acct-row strong {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bottom Dual Simulators: Micro & Nocional */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 1100px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .mini-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .mini-box .m-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+    .mini-box .m-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* 3. Status Bar */
+    .statusbar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Floating Hover Pop-up (Tooltip) */
+    #hover-popup {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      max-width: 340px;
+      background: var(--surface);
+      color: var(--fg);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    #hover-popup.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pop-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .pop-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--fg);
+    }
+    .pop-body {
+      font-size: 12px;
+      color: var(--fg);
+      opacity: 0.92;
+      line-height: 1.45;
+    }
+    .pop-example {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--good);
+      font-weight: 500;
+    }
+
+    /* Modal Dialogs (Help & Tools) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-win {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 86vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+    }
+    .modal-head h3 { font-size: 15px; font-weight: 700; }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      space-y: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .modal-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .help-section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .help-section h4 {
+      color: var(--primary);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) {
+      .help-grid { grid-template-columns: 1fr; }
+    }
+    .formula-box {
+      background: var(--bg);
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12.5px;
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. BARRA DE MENÚS SUPERIOR (Arquitectura de Escritorio) -->
+    <header class="menubar">
+      <div class="menu-left">
+        <div class="app-brand"
+             data-tip-cat="Aplicación Interactiva"
+             data-tip-title="Simulador de Sostenibilidad de las Pensiones (2026–2070)"
+             data-tip-body="Laboratorio económico interactivo que modela las cuentas de la Seguridad Social española, el retiro del Baby Boom, el impacto en tu nómina y el sistema de Cuentas Nocionales."
+             data-tip-example="Pasa el ratón por cualquier concepto o control para ver su explicación.">
+          <span>📊 PensionesLab España</span>
+        </div>
+
+        <!-- Menú Archivo -->
+        <div class="menu-item">
+          <button class="menu-btn" onclick="toggleMenu(event, this)">Archivo</button>
+          <div class="dropdown">
+            <button class="drop-item" onclick="applyPreset('base'); closeMenus()"
+                    data-tip-cat="Menú Archivo"
+                    data-tip-title="Restablecer Escenario Oficial AIReF"
+                    data-tip-body="Devuelve todos los controles a los valores oficiales previstos por la Autoridad Independiente de Responsabilidad Fiscal (AIReF) para 2026.">
+              <span>Nuevo / Restablecer escenario base</span><small>Ctrl+R</small>
+            </button>
+            <div class="drop-sep"></div>
+            <button class="drop-item" onclick="exportJSON(); closeMenus()"
+                    data-tip-cat="Menú Archivo"
+                    data-tip-title="Exportar Simulación (JSON)"
+                    data-tip-body="Descarga un archivo con los parámetros exactos que has configurado y los resultados proyectados hasta 2070.">
+              <span>Exportar escenario en JSON...</span><small>Ctrl+S</small>
+            </button>
+            <button class="drop-item" onclick="exportCSV(); closeMenus()"
+                    data-tip-cat="Menú Archivo"
+                    data-tip-title="Exportar Serie Temporal (CSV Excel)"
+                    data-tip-body="Descarga una tabla compatible con Excel con la evolución del gasto bruto, neto y déficit entre 2022 y 2070.">
+              <span>Exportar tabla 2022–2070 (CSV)...</span><small>Excel</small>
+            </button>
+            <div class="drop-sep"></div>
+            <button class="drop-item" onclick="window.open('estudio.html', '_blank'); closeMenus()"
+                    data-tip-cat="Estudio Completo"
+                    data-tip-title="Leer el Estudio Técnico en Profundidad"
+                    data-tip-body="Abre en una nueva pestaña el informe completo con las cuentas reales en euros, ecuaciones actuariales, tablas por tramos salariales y transición a Cuentas Nocionales.">
+              <span>📄 Abrir Estudio Completo (HTML)</span><small>Informe</small>
+            </button>
+            <button class="drop-item" onclick="window.open('ESTUDIO_SOSTENIBILIDAD_PENSIONES.md', '_blank'); closeMenus()"
+                    data-tip-cat="Estudio Completo"
+                    data-tip-title="Descargar Estudio en Markdown"
+                    data-tip-body="Abre o descarga el documento original del estudio en formato Markdown.">
+              <span>⬇️ Descargar Estudio (.md)</span><small>MD</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menú Escenarios (Edición) -->
+        <div class="menu-item">
+          <button class="menu-btn" onclick="toggleMenu(event, this)">Escenarios</button>
+          <div class="dropdown">
+            <button class="drop-item" onclick="applyPreset('base'); closeMenus()">1. Escenario Central AIReF (Actual)</button>
+            <button class="drop-item" onclick="applyPreset('optimista'); closeMenus()">2. Escenario Optimista (Pleno Empleo)</button>
+            <button class="drop-item" onclick="applyPreset('estres'); closeMenus()">3. Escenario Estrés Demográfico</button>
+            <button class="drop-item" onclick="applyPreset('nocional'); closeMenus()">4. Reforma Cuentas Nocionales (Suecia)</button>
+          </div>
+        </div>
+
+        <!-- Menú Vista -->
+        <div class="menu-item">
+          <button class="menu-btn" onclick="toggleMenu(event, this)">Vista</button>
+          <div class="dropdown">
+            <button class="drop-item" onclick="setLayoutMode('all'); closeMenus()">Vista Estudio Completa (Macro + Nómina + Nocional)</button>
+            <button class="drop-item" onclick="setLayoutMode('macro'); closeMenus()">Enfocar Macroeconomía y Regla 13,3%</button>
+            <button class="drop-item" onclick="setLayoutMode('micro'); closeMenus()">Enfocar Calculadora de Nómina y Cuentas Nocionales</button>
+            <div class="drop-sep"></div>
+            <button class="drop-item" onclick="toggleTheme(); closeMenus()">Cambiar Tema Claro / Oscuro</button>
+            <button class="drop-item" onclick="toggleFullScreen(); closeMenus()">Pantalla Completa <small>F11</small></button>
+          </div>
+        </div>
+
+        <!-- Menú Herramientas -->
+        <div class="menu-item">
+          <button class="menu-btn" onclick="toggleMenu(event, this)">Herramientas</button>
+          <div class="dropdown">
+            <button class="drop-item" onclick="openModal('modal-comparador'); closeMenus()">Comparador de Perfiles Salariales (Tabla Completa)</button>
+            <button class="drop-item" onclick="openModal('modal-glosario'); closeMenus()">Glosario Rápido de Conceptos Clave</button>
+          </div>
+        </div>
+
+        <!-- Menú Ayuda -->
+        <div class="menu-item">
+          <button class="menu-btn" onclick="toggleMenu(event, this)">Ayuda</button>
+          <div class="dropdown">
+            <button class="drop-item" onclick="openModal('modal-ayuda'); closeMenus()">📘 Ayuda <small>F1</small></button>
+            <button class="drop-item" onclick="openModal('modal-manual'); closeMenus()">🧭 Manual Paso a Paso del Simulador</button>
+            <button class="drop-item" onclick="window.open('estudio.html', '_blank'); closeMenus()">📄 Leer Estudio en Profundidad</button>
+            <div class="drop-sep"></div>
+            <button class="drop-item" onclick="openModal('modal-acerca'); closeMenus()">ℹ️ Acerca de este Estudio</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-right">
+        <button class="pill-btn" onclick="window.open('estudio.html', '_blank')"
+                data-tip-cat="Informe en Profundidad"
+                data-tip-title="Abrir Estudio Completo"
+                data-tip-body="Consulta el estudio completo sobre la sostenibilidad de las pensiones en España (2026–2070): ingresos vs. gasto, regla del 13,3%, tramos salariales y Cuentas Nocionales.">
+          📄 Estudio
+        </button>
+        <button class="pill-btn" onclick="toggleTheme()"
+                data-tip-cat="Funcionalidad de Interfaz"
+                data-tip-title="Conmutador de Tema Visual"
+                data-tip-body="Alterna entre modo oscuro (descanso visual) y modo claro (ideal para proyectar en clase o imprimir)."
+                data-tip-example="Haz clic para cambiar inmediatamente los colores del simulador.">
+          🌓 Tema
+        </button>
+        <button class="pill-btn primary" onclick="openModal('modal-ayuda')"
+                data-tip-cat="Guía Explicativa"
+                data-tip-title="Abrir Ayuda (F1)"
+                data-tip-body="Abre una guía explicativa clara, rigurosa y con ejemplos cotidianos sobre cómo funcionan las pensiones, por qué hay déficit y qué significan las reformas."
+                data-tip-example="También puedes pasar el cursor sobre cualquier palabra subrayada o botón '?' para ver un pop-up al instante.">
+          📘 Ayuda
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. ÁREA DE TRABAJO PRINCIPAL -->
+    <main class="workspace">
+      <!-- PANEL IZQUIERDO: CONTROLES Y PALANCAS -->
+      <section class="panel">
+        <div class="panel-title">
+          <span data-tip-cat="Panel de Control"
+                data-tip-title="Palancas Macroeconómicas y Demográficas"
+                data-tip-body="Mueve estos 5 deslizadores para comprobar qué ocurre con el gasto en pensiones, el déficit anual y la deuda pública de España hasta el año 2070."
+                data-tip-example="Prueba a pulsar los 4 botones rápidos de arriba para cargar escenarios preconfigurados.">
+            1. Palancas del Sistema <span class="tip-badge">?</span>
+          </span>
+          <button class="pill-btn" onclick="applyPreset('base')"
+                  data-tip-cat="Funcionalidad"
+                  data-tip-title="Reiniciar valores"
+                  data-tip-body="Vuelve a colocar todos los deslizadores en los datos oficiales de España en 2026.">↺ Reset</button>
+        </div>
+
+        <div class="preset-grid">
+          <button id="pre-base" class="preset-btn active" onclick="applyPreset('base')"
+                  data-tip-cat="Escenario Preconfigurado"
+                  data-tip-title="Escenario Central AIReF (Políticas Actuales)"
+                  data-tip-body="Refleja la previsión oficial: PIB creciendo al 1,3%, jubilación real a los 65,2 años y pensión inicial del 77% del último sueldo."
+                  data-tip-example="Resultado: Se cumple por los pelos la regla del 13,3% (da 13,0%), pero el gasto real sube al 16,5% en 2048 y la deuda al 123%.">
+            Central AIReF
+          </button>
+          <button id="pre-optimista" class="preset-btn" onclick="applyPreset('optimista')"
+                  data-tip-cat="Escenario Preconfigurado"
+                  data-tip-title="Escenario Optimista (Alta Productividad)"
+                  data-tip-body="Simula un milagro económico: pleno empleo, productividad creciendo al 1,9% anual y jubilación efectiva retrasada a los 66,2 años."
+                  data-tip-example="Resultado: El crecimiento del PIB amortigua gran parte del golpe del Baby Boom.">
+            Optimista
+          </button>
+          <button id="pre-estres" class="preset-btn" onclick="applyPreset('estres')"
+                  data-tip-cat="Escenario Preconfigurado"
+                  data-tip-title="Escenario de Estrés (Estancamiento)"
+                  data-tip-body="Simula qué ocurre si la economía española crece solo al 0,8% anual y se frena la llegada de nuevos trabajadores cotizantes."
+                  data-tip-example="Resultado: El gasto supera el 17,6% del PIB en 2048 y la deuda pública se dispara por encima del 145% del PIB.">
+            Estrés Fiscal
+          </button>
+          <button id="pre-nocional" class="preset-btn" onclick="applyPreset('nocional')"
+                  data-tip-cat="Escenario Preconfigurado"
+                  data-tip-title="Reforma Estructural: Cuentas Nocionales (Modelo Sueco)"
+                  data-tip-body="Ajusta la pensión inicial de forma matemática a lo aportado durante toda la vida laboral y a la esperanza de vida, complementada con un plan de ahorro en la empresa."
+                  data-tip-example="Resultado: Estabiliza el gasto público en torno al 13,5% del PIB y reduce la deuda hacia el 88% del PIB en 2050.">
+            Cuentas Nocionales
+          </button>
+        </div>
+
+        <!-- Slider 1: PIB -->
+        <div class="control-group"
+             data-tip-cat="Concepto Macroeconómico"
+             data-tip-title="Crecimiento Real del PIB y Productividad"
+             data-tip-body="El PIB (Producto Interior Bruto) es el valor de todo lo que produce España en un año. Si los trabajadores producen más valor por hora (mayor productividad), los salarios suben y la Seguridad Social recauda más sin tener que subir el porcentaje de impuestos."
+             data-tip-example="En España el PIB potencial crece en torno al 1,3% anual. Subirlo al 2,0% requeriría mejorar la tecnología, la educación y el tamaño de las empresas.">
+          <div class="control-header">
+            <span class="dotted-concept">1. Crecimiento PIB real anual</span>
+            <span id="lbl-pib" class="control-val">1,3 %</span>
+          </div>
+          <input id="in-pib" type="range" min="0.5" max="2.5" step="0.1" value="1.3" oninput="calcAll()" />
+          <div class="control-sub">Media histórica: ~1,3%. Más PIB = salarios más altos y menor peso de las pensiones.</div>
+        </div>
+
+        <!-- Slider 2: Edad -->
+        <div class="control-group"
+             data-tip-cat="Parámetro Laboral y Demográfico"
+             data-tip-title="Edad Efectiva Media de Jubilación"
+             data-tip-body="No es la edad legal escrita en el BOE (que sube hacia los 67 años para quien cotizó menos de 38 años y medio), sino la edad real promedio a la que se retiran los españoles contando las jubilaciones anticipadas y las demoradas."
+             data-tip-example="Hoy ronda los 65,2 años. Por cada año que se retrasa de media, el trabajador cotiza 1 año más y cobra pensión 1 año menos (ahorra ~0,75 puntos de PIB).">
+          <div class="control-header">
+            <span class="dotted-concept">2. Edad efectiva de retiro</span>
+            <span id="lbl-edad" class="control-val">65,2 años</span>
+          </div>
+          <input id="in-edad" type="range" min="64.0" max="68.0" step="0.2" value="65.2" oninput="calcAll()" />
+          <div class="control-sub">Hoy: 65,2 años. Retrasarla suma cotizaciones y reduce años de pago.</div>
+        </div>
+
+        <!-- Slider 3: Tasa de Sustitución -->
+        <div class="control-group"
+             data-tip-cat="Concepto Clave de Generosidad Actuarial"
+             data-tip-title="Tasa de Sustitución (o Tasa de Reemplazo)"
+             data-tip-body="Es el porcentaje que representa tu primera pensión respecto a tu último sueldo antes de jubilarte. España tiene una de las tasas más altas del mundo (~77%-80%), mientras que la media de la Unión Europea y la OCDE ronda el 50%-58%."
+             data-tip-example="Ejemplo: Si tu último sueldo era de 2.000 €/mes y tu primera pensión es de 1.540 €/mes, tu tasa de sustitución es del 77%.">
+          <div class="control-header">
+            <span class="dotted-concept">3. Tasa de sustitución (Pensión/Sueldo)</span>
+            <span id="lbl-tasa" class="control-val">77 %</span>
+          </div>
+          <input id="in-tasa" type="range" min="55" max="82" step="1" value="77" oninput="calcAll()" />
+          <div class="control-sub">España hoy: ~77% (Media UE: ~55%). Con Cuentas Nocionales bajaría al ~64%.</div>
+        </div>
+
+        <!-- Slider 4: Demografía / Inmigración -->
+        <div class="control-group"
+             data-tip-cat="Vector Demográfico"
+             data-tip-title="Flujo Migratorio Neto y Natalidad"
+             data-tip-body="España tiene una natalidad de solo 1,12 hijos por mujer (harían falta 2,1 para relevar a cada generación). Para que no caiga el número de trabajadores, las previsiones oficiales asumen la entrada de unos 300.000 inmigrantes netos al año."
+             data-tip-example="Ojo: La inmigración aumenta los cotizantes durante 20-25 años, pero cuando esos trabajadores cumplen 65 años también pasan a cobrar pensión.">
+          <div class="control-header">
+            <span class="dotted-concept">4. Inmigración neta / Natalidad</span>
+            <span id="lbl-demo" class="control-val">300k/año (1,15 hijos)</span>
+          </div>
+          <input id="in-demo" type="range" min="100" max="500" step="50" value="300" oninput="calcAll()" />
+          <div class="control-sub">Alivia la ratio de cotizantes hasta 2045, pero genera pensiones tras 2055.</div>
+        </div>
+
+        <!-- Slider 5: Subida de Cotizaciones -->
+        <div class="control-group"
+             data-tip-cat="Política Fiscal y Regla de Gasto"
+             data-tip-title="Subidas de Cotizaciones (MEI + Destope + Solidaridad)"
+             data-tip-body="Mide cuántos puntos del PIB adicionales recauda el Estado subiendo las cotizaciones a empresas, trabajadores y autónomos (Reforma Escrivá 2021-2023). La ley permite restar esta cifra del gasto bruto para cumplir la regla del 13,3%."
+             data-tip-example="La AIReF estima que estas subidas recaudarán un 1,6% del PIB adicional de media hasta 2050 (~26.000 M€ anuales en euros de hoy).">
+          <div class="control-header">
+            <span class="dotted-concept">5. Recargos de cotización (Ingresos)</span>
+            <span id="lbl-ing" class="control-val">1,6 % PIB</span>
+          </div>
+          <input id="in-ing" type="range" min="0.5" max="2.5" step="0.1" value="1.6" oninput="calcAll()" />
+          <div class="control-sub">Se resta del gasto bruto medio para calcular la regla legal del 13,3%.</div>
+        </div>
+      </section>
+
+      <!-- ÁREA DERECHA: INDICADORES, GRÁFICO Y CALCULADORAS -->
+      <section class="right-canvas">
+        <!-- FILA DE 4 KPIs CON EXPLICACIÓN EMERGENTE -->
+        <div id="sec-kpis" class="kpi-row">
+          <div class="kpi-card"
+               data-tip-cat="Indicador Legal (Cláusula de Salvaguarda)"
+               data-tip-title="Regla de Gasto Neto (Media 2022–2050 ≤ 13,3% PIB)"
+               data-tip-body="¿Por qué se cumple la regla dando 13,0% si gastamos tanto? Porque tiene 'truco contable': promedia los años 2022-2050 (dando 14,6% de gasto bruto) y la ley permite restarle las subidas de cotizaciones (1,6%)."
+               data-tip-example="Fórmula: 14,6% (Gasto Bruto medio) − 1,6% (Subida cotizaciones) = 13,0% ≤ 13,3%. Si superase el 13,3%, habría que subir aún más las cotizaciones o recortar gasto.">
+            <div class="kpi-label">
+              <span class="dotted-concept">Regla de Gasto (Media 22–50)</span>
+              <span class="tip-badge">?</span>
+            </div>
+            <div class="kpi-main">
+              <span id="k-regla" class="kpi-num">13,0 %</span>
+              <span id="k-regla-tag" class="kpi-tag tag-good">Cumple ≤13,3%</span>
+            </div>
+            <div id="k-regla-sub" class="kpi-foot">Bruto: 14,6% − Ingresos: 1,6%</div>
+          </div>
+
+          <div class="kpi-card"
+               data-tip-cat="Demografía: El Retiro del Baby Boom"
+               data-tip-title="Pico Máximo de Gasto en 2048 (% del PIB)"
+               data-tip-body="Entre 1958 y 1977 nacieron en España casi 14 millones de niños (unos 670.000 al año). En torno al año 2048 todos ellos estarán jubilados al mismo tiempo, pasando de los 10,3 millones de pensiones actuales a más de 16 millones."
+               data-tip-example="En ese momento el gasto real llegará al 16,5% del PIB y faltarán unos 98.000 millones de € cada año que habrá que pagar con impuestos.">
+            <div class="kpi-label">
+              <span class="dotted-concept">Pico Baby Boom (Año 2048)</span>
+              <span class="tip-badge">?</span>
+            </div>
+            <div class="kpi-main">
+              <span id="k-pico" class="kpi-num">16,5 %</span>
+              <span id="k-pico-tag" class="kpi-tag tag-crit">-98.000 M€</span>
+            </div>
+            <div class="kpi-foot">Máxima tensión (~16M de pensiones)</div>
+          </div>
+
+          <div class="kpi-card"
+               data-tip-cat="Demografía: ¿Qué pasa después de 2050?"
+               data-tip-title="La Trampa Post-Baby Boom (Año 2065)"
+               data-tip-body="Muchos piensan que cuando fallezca la generación del Baby Boom (después de 2050) el problema desaparecerá. Pero no es así: en 2065 habrá menos jubilados que en 2048, pero quienes trabajarán para pagarles serán los nacidos entre 2000 y 2040 (cuando solo nacen 320.000 niños al año)."
+               data-tip-example="Al haber muchos menos jóvenes trabajando y vivir los jubilados casi 25 años tras retirarse, el gasto apenas baja del 16,5% al 15,2% del PIB.">
+            <div class="kpi-label">
+              <span class="dotted-concept">Post-Baby Boom (Año 2065)</span>
+              <span class="tip-badge">?</span>
+            </div>
+            <div class="kpi-main">
+              <span id="k-post" class="kpi-num">15,2 %</span>
+              <span class="kpi-tag tag-warn">Pirámide invertida</span>
+            </div>
+            <div class="kpi-foot">No vuelve al 13% por baja natalidad</div>
+          </div>
+
+          <div class="kpi-card"
+               data-tip-cat="Sostenibilidad de las Cuentas Públicas"
+               data-tip-title="Deuda Pública Proyectada en 2050 (% del PIB)"
+               data-tip-body="Como las cotizaciones sociales no bastan para pagar las pensiones, el Estado cubre el agujero transfiriendo impuestos generales y emitiendo Deuda Pública. La AIReF calcula que ese déficit acumulado llevará la deuda del ~102% actual al 123% del PIB en 2050."
+               data-tip-example="La Unión Europea exige que la deuda pública baje hacia el 60% del PIB. Una deuda del 123% obliga a pagar decenas de miles de millones en intereses cada año.">
+            <div class="kpi-label">
+              <span class="dotted-concept">Deuda Pública (Año 2050)</span>
+              <span class="tip-badge">?</span>
+            </div>
+            <div class="kpi-main">
+              <span id="k-deuda" class="kpi-num">123 %</span>
+              <span id="k-deuda-tag" class="kpi-tag tag-warn">Tensión Alta</span>
+            </div>
+            <div class="kpi-foot">Escenario AIReF a políticas constantes</div>
+          </div>
+        </div>
+
+        <!-- FILA INTERMEDIA: GRÁFICO 2022-2070 + CUENTAS EN MILES DE MILLONES -->
+        <div id="sec-macro" class="mid-grid">
+          <div class="panel"
+               data-tip-cat="Gráfico de Evolución (2022–2070)"
+               data-tip-title="Curva de Gasto Bruto Real vs. Gasto Neto de la Regla"
+               data-tip-body="• Línea Azul (Gasto Bruto Real): Lo que realmente cuestan las pensiones en % del PIB. Sube hasta 2048 y luego apenas baja un poco hacia 2070.\n• Línea Verde (Gasto Neto): El resultado tras restar las subidas de cotizaciones.\n• Línea Roja Discontinua: El tope legal del 13,3% del PIB."
+               data-tip-example="Mueve los deslizadores de la izquierda y observa cómo cambia la curva en tiempo real.">
+            <div class="panel-title">
+              <span class="dotted-concept">Evolución del Gasto en Pensiones (2022–2070, % del PIB)</span>
+              <div class="legend-bar">
+                <span><i class="dot" style="background:#3b82f6"></i>Bruto Real</span>
+                <span><i class="dot" style="background:#10b981"></i>Neto (Regla)</span>
+                <span><i class="dot" style="background:#f43f5e"></i>Tope 13,3%</span>
+              </div>
+            </div>
+            <svg id="macro-svg" viewBox="0 0 540 165" style="width:100%; height:158px; display:block;"></svg>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span class="dotted-concept"
+                    data-tip-cat="Las Cuentas Claras en Euros"
+                    data-tip-title="¿Cuánto recauda y cuánto gasta realmente la Seguridad Social?"
+                    data-tip-body="Muestra en miles de millones de euros de hoy la diferencia entre lo que entra por cotizaciones (nóminas de trabajadores y cuotas de autónomos) y lo que sale en pensiones (contributivas + funcionarios de Clases Pasivas + mínimas)."
+                    data-tip-example="Hoy entran unos 165.000 M€ por cotizaciones y salen unos 225.000 M€ en pensiones: el agujero de ~60.000 M€ lo paga el Estado con impuestos generales (IRPF, IVA).">
+                Cuentas en Miles de Millones (€ de hoy) <span class="tip-badge">?</span>
+              </span>
+            </div>
+            <div class="acct-box">
+              <div class="acct-row"
+                   data-tip-cat="Situación Actual (2025–2026)"
+                   data-tip-title="El Agujero Actual: ~60.000 Millones €/año"
+                   data-tip-body="Con más de 21,3 millones de afiliados trabajando, las cotizaciones recaudan ~165.000 M€, pero el gasto total en pensiones suma ~225.000 M€ (203.000 M€ contributivas + 22.000 M€ Clases Pasivas y no contributivas)."
+                   data-tip-example="Y si sumáramos las bajas médicas (Incapacidad Temporal), el gasto total de la Seguridad Social supera los 250.000 M€ anuales.">
+                <div>
+                  <span style="color:var(--muted); display:block; font-size:11px;">HOY (2025–2026): Cotiz. 165k M€ vs Gasto 225k M€</span>
+                  <strong>Déficit Básico Cubierto con Impuestos:</strong>
+                </div>
+                <strong style="color:var(--crit); font-size:14px;">-60.000 M€/año</strong>
+              </div>
+
+              <div class="acct-row"
+                   data-tip-cat="Proyección en el Pico del Baby Boom (2048)"
+                   data-tip-title="El Agujero en el Pico de 2048"
+                   data-tip-body="Aunque las nuevas subidas de cotizaciones (MEI, destope y cuota de solidaridad) eleven los ingresos contributivos, el gasto en pensiones crecerá mucho más rápido cuando estén jubilados todos los nacidos entre 1958 y 1977."
+                   data-tip-example="El Estado tendrá que inyectar casi 100.000 millones de € anuales de impuestos generales (IRPF/IVA) en el escenario base.">
+                <div>
+                  <span id="ac-sub-48" style="color:var(--muted); display:block; font-size:11px;">PICO 2048: Cotiz. 190k M€ vs Gasto 288k M€</span>
+                  <strong>Agujero Anual en 2048 (en € de hoy):</strong>
+                </div>
+                <strong id="ac-val-48" style="color:var(--crit); font-size:14px;">-98.000 M€/año</strong>
+              </div>
+
+              <div class="acct-row"
+                   data-tip-cat="Proyección Post-Baby Boom (2065)"
+                   data-tip-title="¿Por qué sigue habiendo agujero en 2065?"
+                   data-tip-body="En 2065 ya habrá fallecido gran parte de la generación del Baby Boom, pero como en España hoy solo nacen 320.000 niños al año (frente a 670.000 en los años 70), habrá muchos menos trabajadores activos cotizando."
+                   data-tip-example="Por eso el déficit mejora un poco respecto a 2048, pero sigue siendo enorme (~77.000 M€/año en el escenario base).">
+                <div>
+                  <span id="ac-sub-65" style="color:var(--muted); display:block; font-size:11px;">POST-BOOM 2065: Cotiz. 188k M€ vs Gasto 265k M€</span>
+                  <strong>Agujero Anual en 2065 (en € de hoy):</strong>
+                </div>
+                <strong id="ac-val-65" style="color:var(--warn); font-size:14px;">-77.000 M€/año</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILA INFERIOR: SIMULADOR DE NÓMINA (MICRO) + SIMULADOR DE CUENTA NOCIONAL -->
+        <div id="sec-micro" class="bottom-grid">
+          <!-- Calculadora de Nómina 2026 vs 2050 -->
+          <div class="panel">
+            <div class="panel-title">
+              <span class="dotted-concept"
+                    data-tip-cat="Impacto en tu Bolsillo (2026 vs 2050)"
+                    data-tip-title="Calculadora de Nómina y Pensión por Sueldo"
+                    data-tip-body="Calcula cómo te afectan las 3 subidas de cotizaciones aprobadas hasta 2050: el MEI (1,2% para todos), el Destope de la Base Máxima (+38% real para sueldos >61.214€) y la Cuota de Solidaridad (hasta el 7% extra), mientras la Pensión Máxima queda casi congelada (+3% real)."
+                    data-tip-example="Mueve el deslizador de sueldo para ver a partir de qué salario se dispara el sobrecoste sin recibir más pensión.">
+                2. Tu Nómina y Pensión (2026 vs 2050) <span class="tip-badge">?</span>
+              </span>
+              <div style="display:flex; gap:4px;">
+                <button id="b-gen" class="pill-btn primary" onclick="setReg('gen')"
+                        data-tip-cat="Régimen Laboral"
+                        data-tip-title="Trabajador Asalariado (Régimen General)"
+                        data-tip-body="Trabajadores contratados por cuenta ajena. Entre empresa y trabajador cotizan hoy un ~37,2% del sueldo bruto (hasta la base máxima de 61.214 €/año).">Asalariado</button>
+                <button id="b-aut" class="pill-btn" onclick="setReg('aut')"
+                        data-tip-cat="Régimen Laboral"
+                        data-tip-title="Trabajador Autónomo (RETA por Ingresos Reales)"
+                        data-tip-body="Desde 2023 los autónomos cotizan en función de sus rendimientos netos. Pagarán más cuota progresivamente, pero a cambio mejorarán su futura pensión (que hoy es un 40% más baja que en el Régimen General).">Autónomo</button>
+              </div>
+            </div>
+
+            <div class="control-header">
+              <span>Sueldo Bruto Anual (€ constantes de 2026)</span>
+              <span id="lbl-sal" class="control-val">68.000 € / año</span>
+            </div>
+            <input id="in-sal" type="range" min="16000" max="150000" step="1000" value="68000" oninput="calcMicro()" />
+            <div class="control-sub" style="display:flex; justify-content:space-between;">
+              <span>SMI: 16,5k€</span>
+              <span class="dotted-concept"
+                    data-tip-cat="Concepto Legal"
+                    data-tip-title="Base Máxima Actual (61.214 €/año en 2026)"
+                    data-tip-body="Es el techo salarial hasta el que se cotiza hoy de forma ordinaria (5.101 €/mes). Con la reforma, este techo subirá un +38% por encima de la inflación hasta llegar a ~84.500 €/año en 2050.">Tope hoy: 61,2k€</span>
+              <span class="dotted-concept"
+                    data-tip-cat="Concepto Legal"
+                    data-tip-title="Base Máxima en 2050 (~84.500 €/año)"
+                    data-tip-body="Al subir la base máxima a 84.500 € mientras la pensión máxima se queda en ~48.450 €, todos los sueldos entre 61.214 € y 84.500 € pagarán hasta 5.000–8.500 €/año más de cotización sin subir apenas su pensión.">Tope 2050: 84,5k€</span>
+              <span>150k€</span>
+            </div>
+
+            <div class="mini-stats">
+              <div class="mini-box"
+                   data-tip-cat="Coste de Cotización"
+                   data-tip-title="Sobrecoste Real de Cotización en 2050"
+                   data-tip-body="Diferencia anual (en euros de hoy, descontada la inflación) entre lo que cotizan empresa y trabajador en 2026 y lo que cotizarán cuando estén desplegados el MEI, el destope y la Cuota de Solidaridad.">
+                <span class="m-lbl dotted-concept">Sobrecoste Cotiz. 2050</span>
+                <span id="m-cdiff" class="m-val" style="color:var(--warn);">+2.640 €/año</span>
+                <span id="m-csub" class="m-lbl">Hoy: 22,8k€ → 25,5k€</span>
+              </div>
+              <div class="mini-box"
+                   data-tip-cat="Desglose de Recargos"
+                   data-tip-title="MEI (1,2%) + Destope + Cuota de Solidaridad"
+                   data-tip-body="• MEI: Mecanismo de Equidad Intergeneracional (1,2% del sueldo).\n• Destope: Cotizar al 37,5% por el tramo entre 61.214€ y 84.500€.\n• Solidaridad: Impuesto del 5,5% al 7% sobre el sueldo que pase de la base máxima.">
+                <span class="m-lbl dotted-concept">MEI + Destope + Solid.</span>
+                <span id="m-desg" class="m-val">816€ + 2,5k€ + 0€</span>
+                <span class="m-lbl">Recargos sin más pensión</span>
+              </div>
+              <div class="mini-box"
+                   data-tip-cat="Prestación Futura"
+                   data-tip-title="Pensión Inicial Bruta y Tasa de Sustitución"
+                   data-tip-body="Muestra qué porcentaje de tu sueldo bruto representará tu primera pensión. Como la pensión máxima está topada en ~47.034 €/año hoy (~48.450 € en 2050), cuanto más alto es el sueldo, menor es el % que cubre la pensión pública.">
+                <span class="m-lbl dotted-concept">Pensión (% de tu sueldo)</span>
+                <span id="m-ptasa" class="m-val" style="color:var(--good);">69% → 71%</span>
+                <span id="m-psub" class="m-lbl">Topada en ~48.450€/año</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulador de Cuenta Nocional (Modelo Sueco) -->
+          <div class="panel">
+            <div class="panel-title">
+              <span class="dotted-concept"
+                    data-tip-cat="Alternativa de Reforma (Modelo Sueco / Italiano)"
+                    data-tip-title="3. Simulador de Cuenta Nocional Personal"
+                    data-tip-body="En Suecia cada trabajador tiene una 'Hucha Virtual Pública': todo lo que cotizas para jubilación (24% de tu sueldo) se guarda en tu cuenta virtual y crece cada año al ritmo del PIB. El día que eliges jubilarte, tu saldo se divide entre los años de esperanza de vida que te quedan."
+                    data-tip-example="Ventaja clave: Nunca genera déficit al Estado y premia de forma justa cada año extra trabajado.">
+                3. Tu Cuenta Nocional (Modelo Sueco) <span class="tip-badge">?</span>
+              </span>
+              <span style="font-size:11.5px; color:var(--good); font-weight:700;">Déficit Público = 0 €</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+              <div data-tip-cat="Parámetro Nocional"
+                   data-tip-title="Salario Medio de tu Vida Laboral"
+                   data-tip-body="En el sistema de Cuentas Nocionales cuenta absolutamente todo lo que has cotizado desde tu primer empleo a los 22 años hasta el último, no solo los últimos 25 años.">
+                <div class="control-header"><span>Sueldo medio</span><span id="lbl-nsal" class="control-val">32k€</span></div>
+                <input id="in-nsal" type="range" min="18000" max="75000" step="1000" value="32000" oninput="calcNoc()" />
+              </div>
+              <div data-tip-cat="Parámetro Nocional"
+                   data-tip-title="Años Totales Cotizados"
+                   data-tip-body="Cuantos más años trabajes y cotices, más dinero se acumula en tu hucha virtual y más intereses genera al ritmo del crecimiento económico del país.">
+                <div class="control-header"><span>Años cotiz.</span><span id="lbl-nanos" class="control-val">38 a.</span></div>
+                <input id="in-nanos" type="range" min="20" max="45" step="1" value="38" oninput="calcNoc()" />
+              </div>
+              <div data-tip-cat="Libertad de Elección de Retiro"
+                   data-tip-title="Edad a la que Decides Jubilarte"
+                   data-tip-body="En el modelo sueco no hay una edad obligatoria rígida: puedes jubilarte a los 62, 65 o 68 años. Si te jubilas antes, tu hucha se divide entre más años de esperanza de vida; si te jubilas después, tienes más hucha y se divide entre menos años."
+                   data-tip-example="Prueba a mover este control de 63 a 67 años y verás cómo sube tu pensión mensual sin causar pérdidas a la Seguridad Social.">
+                <div class="control-header"><span class="dotted-concept">Edad retiro</span><span id="lbl-nedad" class="control-val">65 a.</span></div>
+                <input id="in-nedad" type="range" min="62" max="70" step="1" value="65" oninput="calcNoc()" />
+              </div>
+            </div>
+
+            <div class="mini-stats">
+              <div class="mini-box"
+                   data-tip-cat="Capital Virtual Acumulado"
+                   data-tip-title="Saldo en tu Hucha Virtual al Jubilarte"
+                   data-tip-body="Es la suma de todas tus cotizaciones de jubilación (24% anual) revalorizadas cada año con la inflación más el crecimiento real del PIB.">
+                <span class="m-lbl dotted-concept">Hucha Virtual Acum.</span>
+                <span id="n-saldo" class="m-val">389.400 €</span>
+                <span id="n-aport" class="m-lbl">Aportado: 291.840 €</span>
+              </div>
+              <div class="mini-box"
+                   data-tip-cat="Pensión Pública Sostenible"
+                   data-tip-title="Pensión Mensual con Cuenta Nocional (14 pagas)"
+                   data-tip-body="Resultado de dividir tu Hucha Virtual entre tu esperanza de vida restante a la edad elegida. Es 100% sostenible por diseño matemático.">
+                <span class="m-lbl dotted-concept">Pensión Nocional Pura</span>
+                <span id="n-pen" class="m-val" style="color:var(--primary);">1.485 €/mes</span>
+                <span id="n-vida" class="m-lbl">Divisor: 21,5 años vida</span>
+              </div>
+              <div class="mini-box"
+                   data-tip-cat="Sistema Mixto (Pilar 1 + Pilar 2)"
+                   data-tip-title="Cuenta Nocional + Plan de Empleo en la Empresa (3%)"
+                   data-tip-body="En Suecia o Países Bajos, además de la Cuenta Nocional pública, cada trabajador acumula un 3%-4% de su sueldo en un fondo de empleo invertido en la economía global. Sumando ambos, consigues la misma pensión alta que hoy en España (~77%), pero sin dejar deuda a tus hijos.">
+                <span class="m-lbl dotted-concept">Nocional + Plan Empleo</span>
+                <span id="n-mix" class="m-val" style="color:var(--good);">1.765 €/mes</span>
+                <span id="n-esp" class="m-lbl">Actual España: 1.790€/mes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. BARRA DE ESTADO INFERIOR -->
+    <footer class="statusbar">
+      <div>
+        <strong>Ayuda contextual:</strong> Pasa el puntero sobre cualquier concepto subrayado, tarjeta o control para abrir su explicación. · <span class="credit">By Luis Benedicto Tuzón with Gemini 4 Neon (High) · versión 1.0.0 · 2026</span>
+      </div>
+      <div id="status-summary">
+        Escenario Central AIReF | Cotizaciones: ~165.000 M€ | Gasto Pensiones: ~225.000 M€ | Regla 2022–50: 13,0% PIB
+      </div>
+    </footer>
+  </div>
+
+  <!-- POP-UP FLOTANTE AL PASAR EL PUNTERO (TOOLTIP PEDAGÓGICO) -->
+  <div id="hover-popup" role="tooltip">
+    <div id="pop-cat" class="pop-cat">Concepto Económico</div>
+    <div id="pop-title" class="pop-title">Título</div>
+    <div id="pop-body" class="pop-body">Explicación...</div>
+    <div id="pop-example" class="pop-example">Ejemplo...</div>
+  </div>
+
+  <!-- MODAL 1: AYUDA -->
+  <div id="modal-ayuda" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-ayuda')">
+    <div class="modal-win">
+      <div class="modal-head">
+        <h3>📘 Ayuda: ¿Son Sostenibles las Pensiones en España?</h3>
+        <button class="pill-btn" onclick="closeModal('modal-ayuda')">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-section">
+          <h4>1. ¿Cómo funciona nuestro sistema de pensiones? (El Sistema de Reparto)</h4>
+          <p>
+            Mucha gente cree que el dinero que le descuentan de su nómina cada mes para la Seguridad Social se guarda en una cuenta bancaria a su nombre para cuando sea mayor. <strong>Eso no es así.</strong> España tiene un <strong>sistema de reparto</strong> (en inglés, <em>pay-as-you-go</em>):
+          </p>
+          <ul style="margin-left:18px; margin-top:6px;">
+            <li>El dinero que cotizan <strong>hoy</strong> los trabajadores en activo (~21,3 millones de personas) se gasta <strong>este mismo mes</strong> en pagar las pensiones de quienes están jubilados hoy (~10,3 millones de pensiones).</li>
+            <li>A cambio, el Estado te promete que cuando tú te jubiles dentro de 20, 30 o 40 años, los jóvenes que trabajen entonces pagarán tu pensión.</li>
+          </ul>
+          <div class="formula-box">
+            Ecuación básica: (Nº de Trabajadores × Salario Medio × % Cotización) = (Nº de Pensionistas × Pensión Media)
+          </div>
+        </div>
+
+        <div class="help-section">
+          <h4>2. Las 3 grandes cifras que debes tener claras en la cabeza</h4>
+          <div class="help-grid">
+            <div>
+              <strong>A) ¿Cuánto entra y cuánto sale hoy (2025–2026)?</strong>
+              <p style="margin-top:4px;">
+                • <strong>Ingresos por cotizaciones:</strong> ~165.000 millones €/año.<br/>
+                • <strong>Gasto total en pensiones:</strong> ~225.000 millones €/año (sumando las contributivas de la Seguridad Social, las Clases Pasivas de funcionarios como profesores o policías y las pensiones mínimas).<br/>
+                • <strong>El Agujero (~60.000 millones €/año):</strong> Como las cotizaciones no llegan, el Estado cubre esos 60.000 M€ cada año sacando dinero de los impuestos generales (IVA, IRPF) y emitiendo deuda.
+              </p>
+            </div>
+            <div>
+              <strong>B) El "truco" de la Regla del 13,3 % del PIB</strong>
+              <p style="margin-top:4px;">
+                La ley dice que el gasto en pensiones no debe pasar del <strong>13,3 % del PIB</strong> de media entre 2022 y 2050. ¿Cómo se consigue cumplir si en 2048 gastaremos el <strong>16,5 % del PIB</strong>?<br/>
+                1) Se hace la media con los años actuales (que son más bajos), dando un <strong>14,6 % del PIB</strong> de gasto bruto.<br/>
+                2) La ley permite <strong>restar las subidas de cotizaciones</strong> (1,6 % del PIB). Así: <strong>14,6 % − 1,6 % = 13,0 %</strong>. Cumple en el papel por 3 décimas, pero el gasto real sigue subiendo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-section">
+          <h4>3. El Choque del Baby Boom (2026–2050) y por qué NO se arregla solo después de 2050</h4>
+          <p>
+            Entre <strong>1958 y 1977</strong> nacieron en España casi <strong>670.000 bebés al año</strong> (la generación del <em>Baby Boom</em>). Todos ellos se están empezando a jubilar ahora y estarán cobrando pensión a la vez hacia <strong>2045–2050</strong>.
+          </p>
+          <p style="margin-top:6px;">
+            <strong>¿Irán mucho mejor las cosas después de 2050 cuando fallezca la generación del Baby Boom?</strong> Solo dejarán de empeorar, pero el problema no desaparece. ¿Por qué? Porque en los años 70 nacían 670.000 niños al año, pero hoy en España apenas nacen <strong>320.000 niños al año (1,12 hijos por mujer)</strong>. En 2060 habrá menos abuelos cobrando pensión que en 2048, pero también habrá <strong>muchísimos menos jóvenes en edad de trabajar</strong> para sostenerlos, y además los jubilados vivirán casi 25 años cobrando pensión.
+          </p>
+        </div>
+
+        <div class="help-section">
+          <h4>4. ¿Qué han hecho las últimas reformas (2021–2023) y qué son las Cuentas Nocionales?</h4>
+          <div class="help-grid">
+            <div>
+              <strong>Las 3 subidas de cotizaciones actuales:</strong>
+              <p style="margin-top:4px;">
+                1. <strong>MEI (Mecanismo de Equidad Intergeneracional):</strong> Un 1,2 % extra de cotización en todas las nóminas (1 % la empresa y 0,2 % el trabajador) que no da derecho a más pensión.<br/>
+                2. <strong>Destope de bases máximas:</strong> Los sueldos altos (más de 61.214 €/año) verán subir su base de cotización un +38 % real hasta 2050, pero la pensión máxima solo subirá un +3 % real.<br/>
+                3. <strong>Cuota de Solidaridad:</strong> Un recargo extra del 5,5 % al 7 % para la parte del sueldo que supere la base máxima.
+              </p>
+            </div>
+            <div>
+              <strong>La alternativa europea: Cuentas Nocionales (Suecia)</strong>
+              <p style="margin-top:4px;">
+                Sigue siendo un sistema público de reparto, pero cada trabajador tiene una <strong>"Hucha Virtual"</strong> donde se apunta cada euro cotizado durante toda su vida y crece al ritmo del PIB. Al jubilarte, tu hucha se divide entre los años de esperanza de vida que te quedan. Así <strong>jamás hay déficit</strong>, cada generación recibe lo que aporta y se complementa con un plan de ahorro en la empresa (Pilar 2).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="pill-btn primary" onclick="closeModal('modal-ayuda')">Entendido, volver al simulador</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MANUAL PASO A PASO -->
+  <div id="modal-manual" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-manual')">
+    <div class="modal-win">
+      <div class="modal-head">
+        <h3>🧭 Manual Paso a Paso: Cómo utilizar todas las funciones del Simulador</h3>
+        <button class="pill-btn" onclick="closeModal('modal-manual')">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-section">
+          <h4>Paso 1: Usa los Pop-ups Interactivos (Puntero del Ratón)</h4>
+          <p>Coloca el cursor sobre cualquier término con línea punteada, tarjeta de indicador, gráfico o deslizador. Aparecerá automáticamente una ventana flotante explicando qué significa ese concepto y un ejemplo con datos reales de España.</p>
+        </div>
+        <div class="help-section">
+          <h4>Paso 2: Experimenta con los 4 Escenarios Macroeconómicos (Panel Izquierdo)</h4>
+          <p>Haz clic en los botones <strong>Central AIReF</strong>, <strong>Optimista</strong>, <strong>Estrés Fiscal</strong> o <strong>Cuentas Nocionales</strong>, o mueve libremente los 5 deslizadores (PIB, Edad de retiro, Tasa de sustitución, Inmigración y Cotizaciones) para ver cómo cambian la curva azul (Gasto Bruto), la curva verde (Regla del 13,3 %) y el agujero en miles de millones de euros en 2048 y 2065.</p>
+        </div>
+        <div class="help-section">
+          <h4>Paso 3: Calcula tu caso en "Tu Nómina y Pensión (2026 vs 2050)"</h4>
+          <p>En el cuadro inferior izquierdo, elige entre <strong>Asalariado</strong> o <strong>Autónomo</strong> y desliza el sueldo bruto anual desde 16.000 € hasta 150.000 €. Comprobarás cómo a partir de 61.214 € se activa el destope de bases máximas y la Cuota de Solidaridad.</p>
+        </div>
+        <div class="help-section">
+          <h4>Paso 4: Prueba tu "Cuenta Nocional" al estilo sueco</h4>
+          <p>En el cuadro inferior derecho, ajusta tu sueldo medio, los años cotizados y cambia la <strong>Edad de retiro</strong> entre 62 y 70 años para ver cómo se calcula matemáticamente la pensión en Suecia o Italia sin generar deuda pública.</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="pill-btn primary" onclick="closeModal('modal-manual')">Cerrar manual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: COMPARADOR DE PERFILES SALARIALES -->
+  <div id="modal-comparador" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-comparador')">
+    <div class="modal-win">
+      <div class="modal-head">
+        <h3>📋 Tabla Comparativa de Impacto por Tramos Salariales (Euros Constantes de 2026)</h3>
+        <button class="pill-btn" onclick="closeModal('modal-comparador')">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:10px;">Comparativa del coste total de cotizaciones (empresa + trabajador) y de la pensión inicial resultante entre 2026 y el despliegue completo de la reforma en 2045–2050:</p>
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead>
+            <tr style="background:var(--surface-2); text-align:left; border-bottom:2px solid var(--border);">
+              <th style="padding:8px;">Perfil Salarial (€ de 2026)</th>
+              <th style="padding:8px;">Cotización 2026</th>
+              <th style="padding:8px;">Sobrecoste 2050</th>
+              <th style="padding:8px;">Pensión 2026 (% Sueldo)</th>
+              <th style="padding:8px;">Pensión 2050 (% Sueldo)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px;"><strong>1. Salario Frecuente (24.000 €)</strong></td>
+              <td style="padding:8px;">8.928 €/año</td>
+              <td style="padding:8px; color:var(--warn);">+72 €/año (MEI)</td>
+              <td style="padding:8px;">19.200 € (80%)</td>
+              <td style="padding:8px;">18.500 € (77%)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px;"><strong>2. Salario Medio-Alto (45.000 €)</strong></td>
+              <td style="padding:8px;">16.740 €/año</td>
+              <td style="padding:8px; color:var(--warn);">+135 €/año (MEI)</td>
+              <td style="padding:8px;">35.550 € (79%)</td>
+              <td style="padding:8px;">33.750 € (75%)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px;"><strong>3. Mando / Técnico (75.000 €)</strong></td>
+              <td style="padding:8px;">22.937 €/año</td>
+              <td style="padding:8px; color:var(--crit);"><strong>+5.095 €/año (+22%)</strong></td>
+              <td style="padding:8px;">47.034 € (62,7%)</td>
+              <td style="padding:8px;">48.450 € (64,6%)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px;"><strong>4. Alta Dirección (120.000 €)</strong></td>
+              <td style="padding:8px;">23.560 €/año</td>
+              <td style="padding:8px; color:var(--crit);"><strong>+10.350 €/año (+44%)</strong></td>
+              <td style="padding:8px;">47.034 € (39,2%)</td>
+              <td style="padding:8px;">48.450 € (40,3%)</td>
+            </tr>
+            <tr>
+              <td style="padding:8px;"><strong>5. Autónomo RETA (45.000 € netos)</strong></td>
+              <td style="padding:8px;">~5.800 €/año</td>
+              <td style="padding:8px; color:var(--warn);">+4.500 €/año (Tramos)</td>
+              <td style="padding:8px;">~16.500 € (36%)</td>
+              <td style="padding:8px; color:var(--good);">~29.500 € (65%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-foot">
+        <button class="pill-btn primary" onclick="closeModal('modal-comparador')">Cerrar tabla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: GLOSARIO DE CONCEPTOS -->
+  <div id="modal-glosario" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-glosario')">
+    <div class="modal-win">
+      <div class="modal-head">
+        <h3>📖 Glosario Esencial de las Pensiones</h3>
+        <button class="pill-btn" onclick="closeModal('modal-glosario')">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-grid">
+          <div class="help-section">
+            <h4>Sistema de Reparto vs. Capitalización</h4>
+            <p>En el <strong>reparto</strong> (España), tus cotizaciones pagan hoy a los actuales jubilados. En la <strong>capitalización</strong> (fondos privados o de empleo), tu dinero se invierte en acciones y bonos a tu nombre para el futuro.</p>
+          </div>
+          <div class="help-section">
+            <h4>Déficit Contributivo Básico</h4>
+            <p>Es el desfase puro entre lo que recauda la Seguridad Social por cotizaciones (~165.000 M€) y lo que gasta en prestaciones contributivas y pensiones (~225.000 M€). Hoy ronda los <strong>60.000 M€ anuales</strong>.</p>
+          </div>
+          <div class="help-section">
+            <h4>Efecto Sustitución</h4>
+            <p>Aunque la inflación fuera 0 %, el gasto en pensiones sube cada año un ~1,5 % porque los nuevos jubilados que entran (con sueldos altos y carreras largas) cobran un 25 % más que los pensionistas muy mayores que fallecen.</p>
+          </div>
+          <div class="help-section">
+            <h4>Factor Divisor Actuarial</h4>
+            <p>En las Cuentas Nocionales, es el número por el que se divide tu hucha acumulada al jubilarte, calculado según cuántos años de esperanza de vida le quedan a tu generación a esa edad exacta.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="pill-btn primary" onclick="closeModal('modal-glosario')">Cerrar glosario</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ACERCA DE -->
+  <div id="modal-acerca" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-acerca')">
+    <div class="modal-win" style="max-width:520px;">
+      <div class="modal-head">
+        <h3>ℹ️ Acerca de PensionesLab España</h3>
+        <button class="pill-btn" onclick="closeModal('modal-acerca')">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Simulador de Sostenibilidad del Sistema Público de Pensiones en España (Horizonte 2026–2070)</strong></p>
+        <p style="margin-top:8px; color:var(--muted);">
+          Elaborado a partir de las series y proyecciones de la <strong>AIReF (Evaluaciones 2025 y 2026)</strong>, el <strong>Ageing Report de la Comisión Europea</strong>, el <strong>Banco de España</strong>, <strong>FEDEA</strong> y el <strong>Ministerio de Inclusión, Seguridad Social y Migraciones</strong>.
+        </p>
+        <p style="margin-top:8px;">
+          Incluye explicaciones emergentes (Pop-up al pasar el ratón), guía de Ayuda y acceso directo al Estudio Técnico Completo.
+        </p>
+        <p style="margin-top:10px; font-size:12px; color:var(--muted);">
+          By Luis Benedicto Tuzón with Gemini 4 Neon (High) · versión 1.0.0 · 2026
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button class="pill-btn primary" onclick="closeModal('modal-acerca')">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentReg = 'gen';
+    let lastSeries = { years: [], gross: [], net: [] };
+
+    /* --- SISTEMA DE MENÚS Y MODALES --- */
+    function toggleMenu(e, btn) {
+      e.stopPropagation();
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) item.classList.add('open');
+    }
+    function closeMenus() {
+      document.querySelectorAll('.menu-item.open').forEach(el => el.classList.remove('open'));
+    }
+    document.addEventListener('click', closeMenus);
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function setLayoutMode(mode) {
+      document.getElementById('sec-macro').style.display = (mode === 'micro') ? 'none' : 'grid';
+      document.getElementById('sec-micro').style.display = (mode === 'macro') ? 'none' : 'grid';
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'F1') { e.preventDefault(); openModal('modal-ayuda'); }
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    /* --- SISTEMA DE POP-UPS EMERGENTES AL PASAR EL PUNTERO --- */
+    const popup = document.getElementById('hover-popup');
+    const popCat = document.getElementById('pop-cat');
+    const popTitle = document.getElementById('pop-title');
+    const popBody = document.getElementById('pop-body');
+    const popExample = document.getElementById('pop-example');
+
+    document.addEventListener('mouseover', e => {
+      const target = e.target.closest('[data-tip-title]');
+      if (!target) {
+        popup.classList.remove('visible');
+        return;
+      }
+      popCat.textContent = target.getAttribute('data-tip-cat') || 'Concepto / Funcionalidad';
+      popTitle.textContent = target.getAttribute('data-tip-title') || '';
+      popBody.innerHTML = (target.getAttribute('data-tip-body') || '').replace(/\\n/g, '<br/>');
+      const ex = target.getAttribute('data-tip-example');
+      if (ex) {
+        popExample.style.display = 'block';
+        popExample.textContent = '💡 ' + ex;
+      } else {
+        popExample.style.display = 'none';
+      }
+      popup.classList.add('visible');
+      positionPopup(e);
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (popup.classList.contains('visible')) {
+        positionPopup(e);
+      }
+    });
+
+    document.addEventListener('mouseout', e => {
+      const related = e.relatedTarget ? e.relatedTarget.closest('[data-tip-title]') : null;
+      if (!related) popup.classList.remove('visible');
+    });
+
+    function positionPopup(e) {
+      const pad = 14;
+      const pw = popup.offsetWidth || 320;
+      const ph = popup.offsetHeight || 150;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + pw > window.innerWidth - 10) x = e.clientX - pw - pad;
+      if (y + ph > window.innerHeight - 10) y = e.clientY - ph - pad;
+      popup.style.left = Math.max(8, x) + 'px';
+      popup.style.top = Math.max(8, y) + 'px';
+    }
+
+    /* --- MOTOR MATEMÁTICO DEL SIMULADOR --- */
+    function applyPreset(p) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('pre-' + p);
+      if (btn) btn.classList.add('active');
+
+      const sPib = document.getElementById('in-pib');
+      const sEdad = document.getElementById('in-edad');
+      const sTasa = document.getElementById('in-tasa');
+      const sDemo = document.getElementById('in-demo');
+      const sIng = document.getElementById('in-ing');
+
+      if (p === 'base') {
+        sPib.value = 1.3; sEdad.value = 65.2; sTasa.value = 77; sDemo.value = 300; sIng.value = 1.6;
+      } else if (p === 'optimista') {
+        sPib.value = 1.9; sEdad.value = 66.2; sTasa.value = 75; sDemo.value = 400; sIng.value = 1.8;
+      } else if (p === 'estres') {
+        sPib.value = 0.8; sEdad.value = 64.8; sTasa.value = 78; sDemo.value = 150; sIng.value = 1.3;
+      } else if (p === 'nocional') {
+        sPib.value = 1.5; sEdad.value = 66.4; sTasa.value = 64; sDemo.value = 300; sIng.value = 1.6;
+      }
+      calcAll();
+    }
+
+    function calcAll() {
+      const pib = +document.getElementById('in-pib').value;
+      const edad = +document.getElementById('in-edad').value;
+      const tasa = +document.getElementById('in-tasa').value;
+      const demo = +document.getElementById('in-demo').value;
+      const ing = +document.getElementById('in-ing').value;
+
+      document.getElementById('lbl-pib').textContent = pib.toFixed(1).replace('.', ',') + ' %';
+      document.getElementById('lbl-edad').textContent = edad.toFixed(1).replace('.', ',') + ' años';
+      document.getElementById('lbl-tasa').textContent = tasa + ' %';
+      const fec = (0.95 + (demo / 1000) * 0.65).toFixed(2).replace('.', ',');
+      document.getElementById('lbl-demo').textContent = demo + 'k/año (' + fec + ' hijos)';
+      document.getElementById('lbl-ing').textContent = ing.toFixed(1).replace('.', ',') + ' % PIB';
+
+      const yrs = [2022, 2026, 2032, 2040, 2048, 2056, 2065, 2070];
+      const base = [12.9, 13.4, 14.4, 15.9, 16.5, 15.8, 15.2, 15.0];
+
+      const dPib = (1.3 - pib) * 1.85;
+      const dEdad = (65.2 - edad) * 0.75;
+      const dTasa = (tasa - 77) * 0.14;
+      const dDemoPre = ((300 - demo) / 100) * 0.45;
+      const dDemoPost = ((300 - demo) / 100) * 0.55;
+
+      const gross = base.map((v, i) => {
+        if (i <= 1) return v;
+        const prog = Math.min(1, (yrs[i] - 2026) / 22);
+        const dm = yrs[i] <= 2050 ? dDemoPre : dDemoPost;
+        return Math.max(10.8, +(v + (dPib + dEdad + dTasa + dm) * prog).toFixed(1));
+      });
+
+      const net = gross.map((g, i) => i === 0 ? g : +(g - ing * Math.min(1, i / 2.5)).toFixed(1));
+      lastSeries = { years: yrs, gross, net };
+
+      const avgGross = +((gross[0]*4 + gross[1]*5 + gross[2]*7 + gross[3]*7 + gross[4]*6) / 29).toFixed(1);
+      const netRule = +(avgGross - ing).toFixed(1);
+      const pico48 = gross[4];
+      const post65 = gross[6];
+      const deuda50 = Math.round(123 + (netRule - 13.0) * 14 + (1.3 - pib) * 12);
+
+      // Update KPIs
+      document.getElementById('k-regla').textContent = netRule.toFixed(1).replace('.', ',') + ' %';
+      document.getElementById('k-regla-sub').textContent =
+        'Bruto: ' + avgGross.toFixed(1).replace('.', ',') + '% − Ingresos: ' + ing.toFixed(1).replace('.', ',') + '%';
+      const rTag = document.getElementById('k-regla-tag');
+      if (netRule <= 13.3) {
+        rTag.textContent = 'Cumple ≤13,3%'; rTag.className = 'kpi-tag tag-good';
+      } else {
+        rTag.textContent = 'Incumple >13,3%'; rTag.className = 'kpi-tag tag-crit';
+      }
+
+      const gdpToday = 1680000;
+      const cot48 = Math.round(165000 + (ing - 0.4) * (gdpToday / 100));
+      const gas48 = Math.round((pico48 / 100) * gdpToday + 12000);
+      const def48 = Math.max(0, gas48 - cot48);
+
+      const cot65 = Math.round(164000 + (ing - 0.5) * (gdpToday / 100));
+      const gas65 = Math.round((post65 / 100) * gdpToday + 10000);
+      const def65 = Math.max(0, gas65 - cot65);
+
+      document.getElementById('k-pico').textContent = pico48.toFixed(1).replace('.', ',') + ' %';
+      document.getElementById('k-pico-tag').textContent = '-' + Math.round(def48/1000) + '.000 M€';
+      document.getElementById('k-post').textContent = post65.toFixed(1).replace('.', ',') + ' %';
+      document.getElementById('k-deuda').textContent = deuda50 + ' %';
+
+      const dTag = document.getElementById('k-deuda-tag');
+      if (deuda50 <= 95) { dTag.textContent = 'Sostenible'; dTag.className = 'kpi-tag tag-good'; }
+      else if (deuda50 <= 125) { dTag.textContent = 'Tensión Alta'; dTag.className = 'kpi-tag tag-warn'; }
+      else { dTag.textContent = 'Crítico UE'; dTag.className = 'kpi-tag tag-crit'; }
+
+      document.getElementById('ac-sub-48').textContent =
+        `PICO 2048: Cotiz. ${Math.round(cot48/1000)}k M€ vs Gasto ${Math.round(gas48/1000)}k M€`;
+      document.getElementById('ac-val-48').textContent = '-' + def48.toLocaleString('es-ES') + ' M€/año';
+
+      document.getElementById('ac-sub-65').textContent =
+        `POST-BOOM 2065: Cotiz. ${Math.round(cot65/1000)}k M€ vs Gasto ${Math.round(gas65/1000)}k M€`;
+      document.getElementById('ac-val-65').textContent = '-' + def65.toLocaleString('es-ES') + ' M€/año';
+
+      document.getElementById('status-summary').textContent =
+        `PIB: ${pib.toFixed(1)}% | Retiro: ${edad.toFixed(1)} a. | Regla 2022–50: ${netRule.toFixed(1)}% PIB | Pico 2048: ${pico48.toFixed(1)}% PIB | Deuda 2050: ${deuda50}%`;
+
+      drawMacroChart(yrs, gross, net);
+    }
+
+    function drawMacroChart(yrs, gross, net) {
+      const svg = document.getElementById('macro-svg');
+      const w = 540, h = 165, pL = 38, pR = 18, pT = 18, pB = 24;
+      const minY = 10.5, maxY = 18.8;
+      const xP = i => pL + (i / (yrs.length - 1)) * (w - pL - pR);
+      const yP = v => pT + ((maxY - v) / (maxY - minY)) * (h - pT - pB);
+
+      let s = '';
+      [11, 13, 15, 17].forEach(v => {
+        const y = yP(v);
+        s += `<line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1"/>`;
+        s += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.65">${v}%</text>`;
+      });
+
+      const y133 = yP(13.3);
+      s += `<line x1="${pL}" y1="${y133}" x2="${w - pR}" y2="${y133}" stroke="#f43f5e" stroke-width="1.4" stroke-dasharray="4,3"/>`;
+      s += `<text x="${w - pR - 2}" y="${y133 - 4}" text-anchor="end" font-size="10.5" fill="#f43f5e" font-weight="700">Regla 13,3%</text>`;
+
+      const nPts = net.map((v, i) => `${xP(i)},${yP(v)}`).join(' ');
+      const gPts = gross.map((v, i) => `${xP(i)},${yP(v)}`).join(' ');
+      s += `<polyline fill="none" stroke="#10b981" stroke-width="2.2" points="${nPts}"/>`;
+      s += `<polyline fill="none" stroke="#3b82f6" stroke-width="2.8" points="${gPts}"/>`;
+
+      yrs.forEach((yr, i) => {
+        const x = xP(i), y = yP(gross[i]);
+        s += `<circle cx="${x}" cy="${y}" r="3.8" fill="#3b82f6"/>`;
+        s += `<text x="${x}" y="${y - 7}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${gross[i].toFixed(1).replace('.', ',')}%</text>`;
+        s += `<text x="${x}" y="${h - 6}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">${yr}</text>`;
+      });
+      svg.innerHTML = s;
+    }
+
+    function setReg(r) {
+      currentReg = r;
+      document.getElementById('b-gen').className = r === 'gen' ? 'pill-btn primary' : 'pill-btn';
+      document.getElementById('b-aut').className = r === 'aut' ? 'pill-btn primary' : 'pill-btn';
+      calcMicro();
+    }
+
+    function calcMicro() {
+      const sal = +document.getElementById('in-sal').value;
+      document.getElementById('lbl-sal').textContent = sal.toLocaleString('es-ES') + ' € / año';
+      const bMax26 = 61214, bMax50 = 84500, pMax26 = 47034, pMax50 = 48450;
+
+      if (currentReg === 'gen') {
+        const b26 = Math.min(sal, bMax26), b50 = Math.min(sal, bMax50);
+        const sol26 = sal > bMax26 ? (sal - bMax26) * 0.0125 : 0;
+        const sol50 = sal > bMax50 ? (sal - bMax50) * 0.06 : 0;
+        const c26 = Math.round(b26 * 0.372 + sol26);
+        const c50 = Math.round(b50 * 0.375 + sol50);
+        const p26 = Math.round(Math.min(pMax26, b26 * 0.80));
+        const p50 = Math.round(Math.min(pMax50, b50 * 0.76));
+
+        const mei = Math.round(b50 * 0.012);
+        const dest = Math.round(Math.max(0, b50 - b26) * 0.375);
+
+        document.getElementById('m-cdiff').textContent = '+' + (c50 - c26).toLocaleString('es-ES') + ' €/año';
+        document.getElementById('m-csub').textContent = `Hoy: ${(c26/1000).toFixed(1)}k€ → ${(c50/1000).toFixed(1)}k€`;
+        document.getElementById('m-desg').textContent = `${mei}€ + ${(dest/1000).toFixed(1)}k€ + ${Math.round(sol50)}€`;
+        document.getElementById('m-ptasa').textContent = `${Math.round(p26/sal*100)}% → ${Math.round(p50/sal*100)}%`;
+        document.getElementById('m-psub').textContent = `Pensión 2050: ${p50.toLocaleString('es-ES')}€/año`;
+      } else {
+        const b26 = Math.min(bMax26, Math.max(11500, sal * 0.52));
+        const b50 = Math.min(bMax50, Math.max(12000, sal * 0.78));
+        const c26 = Math.round(b26 * 0.315), c50 = Math.round(b50 * 0.318);
+        const p26 = Math.round(Math.min(pMax26, b26 * 0.78)), p50 = Math.round(Math.min(pMax50, b50 * 0.76));
+        document.getElementById('m-cdiff').textContent = '+' + (c50 - c26).toLocaleString('es-ES') + ' €/año';
+        document.getElementById('m-csub').textContent = `Cuota: ${(c26/1000).toFixed(1)}k€ → ${(c50/1000).toFixed(1)}k€`;
+        document.getElementById('m-desg').textContent = 'Equiparación por tramos RETA';
+        document.getElementById('m-ptasa').textContent = `${Math.round(p26/sal*100)}% → ${Math.round(p50/sal*100)}%`;
+        document.getElementById('m-psub').textContent = `Pensión 2050: ${p50.toLocaleString('es-ES')}€/año`;
+      }
+    }
+
+    function calcNoc() {
+      const sal = +document.getElementById('in-nsal').value;
+      const anos = +document.getElementById('in-nanos').value;
+      const edad = +document.getElementById('in-nedad').value;
+      const pib = +document.getElementById('in-pib').value / 100;
+
+      document.getElementById('lbl-nsal').textContent = Math.round(sal/1000) + 'k€';
+      document.getElementById('lbl-nanos').textContent = anos + ' a.';
+      document.getElementById('lbl-nedad').textContent = edad + ' a.';
+
+      const ap = sal * 0.24;
+      const saldo = Math.round(ap * ((Math.pow(1 + pib, anos) - 1) / pib));
+      const vida = +(21.5 + (65 - edad) * 0.9).toFixed(1);
+      const penAnual = saldo / (vida * 0.88);
+      const penMes = Math.round(penAnual / 14);
+
+      const p2Saldo = (sal * 0.03) * ((Math.pow(1.035, anos) - 1) / 0.035);
+      const pMixMes = penMes + Math.round((p2Saldo / (vida * 0.85)) / 14);
+
+      const cEdad = edad < 65 ? 1 - (65 - edad)*0.07 : 1 + (edad - 65)*0.04;
+      const pEspAnual = Math.min(47034, sal * 0.85 * Math.min(1, 0.5 + Math.max(0, anos-15)/43) * cEdad);
+      const pEspMes = Math.round(pEspAnual / 14);
+
+      document.getElementById('n-saldo').textContent = saldo.toLocaleString('es-ES') + ' €';
+      document.getElementById('n-aport').textContent = 'Aportado: ' + Math.round(ap * anos).toLocaleString('es-ES') + ' €';
+      document.getElementById('n-pen').textContent = penMes.toLocaleString('es-ES') + ' €/mes';
+      document.getElementById('n-vida').textContent = `Divisor: ${vida.toFixed(1).replace('.', ',')} años vida`;
+      document.getElementById('n-mix').textContent = pMixMes.toLocaleString('es-ES') + ' €/mes';
+      document.getElementById('n-esp').textContent = `Actual España: ${pEspMes.toLocaleString('es-ES')}€/mes`;
+    }
+
+    function exportJSON() {
+      const data = {
+        proyecto: "Simulador Sostenibilidad Pensiones España (2026-2070)",
+        parametros: {
+          pibReal: +document.getElementById('in-pib').value,
+          edadEfectiva: +document.getElementById('in-edad').value,
+          tasaSustitucion: +document.getElementById('in-tasa').value,
+          inmigracionAnualMiles: +document.getElementById('in-demo').value,
+          recargoIngresosPIB: +document.getElementById('in-ing').value
+        },
+        series: lastSeries
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'simulacion_pensiones_espana.json';
+      a.click();
+    }
+
+    function exportCSV() {
+      let csv = 'Año;Gasto_Bruto_PIB;Gasto_Neto_Regla_PIB\n';
+      lastSeries.years.forEach((y, i) => {
+        csv += `${y};${lastSeries.gross[i].toString().replace('.', ',')};${lastSeries.net[i].toString().replace('.', ',')}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'trayectoria_pensiones_2022_2070.csv';
+      a.click();
+    }
+
+    calcAll();
+    calcMicro();
+    calcNoc();
+  </script>
+</body>
+</html>

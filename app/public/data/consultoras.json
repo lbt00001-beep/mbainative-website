@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-02T13:03:42.056Z",
+  "lastUpdated": "2026-12-08T16:11:08.093Z",
   "totalArticles": 20,
   "consultoras": [
     {
@@ -7,7 +7,7 @@
       "name": "McKinsey & Company",
       "logo": "/images/consultoras/mckinsey.png",
       "website": "https://www.mckinsey.com/",
-      "articleCount": 36
+      "articleCount": 32
     },
     {
       "id": "bcg",
@@ -26,184 +26,184 @@
   ],
   "articles": [
     {
-      "title": "McKinsey research shows AI creating more jobs than automation displaces — but 11 million American workers will need help this decade",
-      "link": "https://www.mckinsey.com/mgi/media-center/mckinsey-research-shows-ai-creating-more-jobs-than-automation-displaces-but-11-million-american-workers-will-need-help-this-decade",
-      "description": "While debates about AI’s impact on the workforce dominate headlines, the biggest challenge ahead will be helping workers find the most direct pathway into growing jobs, write Eric Kutcher and Tanguy C...",
-      "pubDate": "Sun, 11 Oct 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 12
-    },
-    {
-      "title": "Waniwani’s CEO on the agentic future of insurance distribution",
-      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/waniwanis-ceo-on-the-agentic-future-of-insurance-distribution",
-      "description": "AI agents could fundamentally change the economics of insurance distribution. Waniwani CEO Robin Diligent explains the opportunities, risks, and implications for insurers....",
-      "pubDate": "Fri, 30 Oct 2026",
+      "title": "Where trailblazer meets tradition: Figen Ulgen at Daiichi Life Group",
+      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/where-trailblazer-meets-tradition-figen-ulgen-at-daiichi-life-group",
+      "description": "Daiichi’s group chief data and AI officer talks about trading speed for stewardship, protecting lifetime employment in the age of AI, and why success by 2030 means no one will notice the AI at all....",
+      "pubDate": "Mon, 07 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 9
     },
     {
-      "title": "The UK’s regional talent trap and how it restricts regional growth: UK Productivity Series, part 2",
-      "link": "https://www.mckinsey.com/uk/our-insights/the-uks-regional-talent-trap-and-how-it-restricts-regional-growth-uk-productivity-series-part-2",
-      "description": "The regional distribution of Britain’s economy traps operational leadership talent in London and the South East and prevents businesses across the country from improving their competitiveness. But act...",
-      "pubDate": "Thu, 22 Oct 2026",
+      "title": "How M Group built a platform-led operating model to deliver better and faster outcomes for its clients",
+      "link": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients/how-m-group-built-a-platform-led-operating-model-to-deliver-better-and-faster-outcomes-for-its-clients",
+      "description": "Working with McKinsey, UK infrastructure services company M Group redesigned its operating model to improve productivity, service quality, and scalability. By standardizing operational support while p...",
+      "pubDate": "Mon, 30 Nov 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 9
     },
     {
-      "title": "Overcoming the R&D bottleneck: Building a causal decision system",
-      "link": "https://www.mckinsey.com/industries/life-sciences/our-insights/overcoming-the-r-and-d-bottleneck-building-a-causal-decision-system",
-      "description": "Tackling stalled development productivity requires sharp decision making. Leading biopharma are replacing fragmented analysis with connected, causal decision systems to optimize speed, cost, and succe...",
-      "pubDate": "Fri, 30 Oct 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 8
-    },
-    {
-      "title": "The rise of the agentic coworker: A banking CIO’s guide to the next wave of AI",
-      "link": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-rise-of-the-agentic-coworker-a-banking-cios-guide-to-the-next-wave-of-ai",
-      "description": "AI agents can increasingly make decisions, act, and collaborate across workflows. Deploying them at scale requires new approaches to governance, architecture, and accountability....",
-      "pubDate": "Mon, 26 Oct 2026",
+      "title": "Agentic supply chain: A new operating model for a volatile world",
+      "link": "https://www.mckinsey.com/capabilities/operations/our-insights/agentic-supply-chain-a-new-operating-model-for-a-volatile-world",
+      "description": "Resilience doesn’t mean redundancy everywhere. Leaders can keep core operations lean, make structural moves to target the biggest risks, and use AI agents to act before shortages hit....",
+      "pubDate": "Tue, 01 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 7
     },
     {
-      "title": "Agentic AI in transaction monitoring: How banks can scale AI in compliance",
-      "link": "https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/agentic-ai-in-transaction-monitoring-how-banks-can-scale-ai-in-compliance",
-      "description": "Applying AI to transaction monitoring shows how agents can transform compliance tasks and processes, turning cost centers into drivers of advantage....",
-      "pubDate": "Mon, 26 Oct 2026",
+      "title": "Building pharma’s laboratory of the future",
+      "link": "https://www.mckinsey.com/industries/life-sciences/our-insights/building-pharmas-laboratory-of-the-future",
+      "description": "Leading biopharma organizations are integrating artificial intelligence and physical automation into their laboratories to escape the R&D productivity trap....",
+      "pubDate": "Thu, 19 Nov 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 7
     },
     {
-      "title": "Turning executive judgment into organizational intelligence: Leveraging AI in CEO leadership",
-      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/turning-executive-judgment-into-organizational-intelligence-leveraging-ai-in-ceo-leadership",
-      "description": "The judgment of the CEO and top leaders is one of the most valuable sources of knowledge in the organization. AI can now codify that tacit wisdom and make it available to everyone, for the first time....",
-      "pubDate": "Mon, 02 Nov 2026",
+      "title": "The pharma operations reset: Choosing what matters",
+      "link": "https://www.mckinsey.com/industries/life-sciences/our-insights/the-pharma-operations-reset-choosing-what-matters",
+      "description": "Faster launches, regionalized networks, and AI are expanding pharma’s operational agenda. Portfolio economics can help leaders concentrate capital, talent, and attention....",
+      "pubDate": "Mon, 30 Nov 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 6
+    },
+    {
+      "title": "Where physical and digital AI meet: A talk with Trimble CEO Rob Painter",
+      "link": "https://www.mckinsey.com/industries/engineering-construction-and-building-materials/our-insights/where-physical-and-digital-ai-meet-a-talk-with-trimble-ceo-rob-painter",
+      "description": "The leader reflects on his company’s evolution from GPS pioneer to construction technology leader and on how AI could transform the way the built world is designed and constructed....",
+      "pubDate": "Tue, 08 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Closing banking’s AI value gap: A CEO guide",
-      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/closing-bankings-ai-value-gap-a-ceo-guide",
-      "description": "As AI adoption races ahead, great value is being left behind. Leaders need an operating model that turns investment into AI capital that can be deployed again and again....",
-      "pubDate": "Fri, 30 Oct 2026",
+      "title": "More than machines: Building community on the gym floor",
+      "link": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/more-than-machines-building-community-on-the-gym-floor",
+      "description": "Informed customers aren’t always loyal ones. Life Fitness / Hammer Strength CEO Jim Pisani explains why his executives spend time in the field and what that’s taught him about keeping people engaged....",
+      "pubDate": "Tue, 08 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Wärtsilä CEO Håkan Agnevall: Focus, flexibility, and the next wave of growth",
-      "link": "https://www.mckinsey.com/industries/industrials/our-insights/wartsila-ceo-hakan-agnevall-focus-flexibility-and-the-next-wave-of-growth",
-      "description": "Industrial leaders can turn disruption into growth by sharpening their focus, scaling to meet surging data-center power demand, and putting AI and continuous improvement to work....",
-      "pubDate": "Fri, 30 Oct 2026",
+      "title": "‘Guardrails before scale’ key to speed in agentic software development",
+      "link": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/guardrails-before-scale-key-to-speed-in-agentic-software-development",
+      "description": "Sonatype CEO Bhagwat Swaroop makes a case for redesigning software development around continuous verification, developer-native governance, and machine-speed guardrails....",
+      "pubDate": "Mon, 07 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Bob Bowman on winning: Show up and do your work",
-      "link": "https://www.mckinsey.com/featured-insights/bob-bowman-on-winning-show-up-and-do-your-work",
-      "description": "The coach who guided Michael Phelps to 23 Olympic gold medals explains why consistency beats motivation and what leaders can borrow from how he builds championship teams....",
-      "pubDate": "Fri, 30 Oct 2026",
+      "title": "The new CPG growth equation: Global scale, local relevance",
+      "link": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/the-new-cpg-growth-equation-global-scale-local-relevance",
+      "description": "As discovery moves from the shelf to social feeds and AI platforms, local brands are outcompeting global CPG companies on relevance. Learning from three types of local winners, and from one global CEO...",
+      "pubDate": "Mon, 07 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "The algorithm isn’t the advantage–the team is",
-      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/the-algorithm-isnt-the-advantage-the-team-is",
-      "description": "FICO CEO Will Lansing says a strong ownership culture, not a smarter computational method, will set the data analytics company apart from competitors in this AI era....",
-      "pubDate": "Thu, 29 Oct 2026",
+      "title": "2026: Overall top ten insights",
+      "link": "https://www.mckinsey.com/featured-insights/year-in-review/year-in-insights",
+      "description": "McKinsey’s most-read insights of 2026 reveal where AI creates real value—and how leadership adapted to make it happen....",
+      "pubDate": "Mon, 07 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Banking on AI: How a new operating model can transform distressed credit management",
-      "link": "https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/banking-on-ai-how-a-new-operating-model-can-transform-distressed-credit-management",
-      "description": "Banks increasingly deploy AI in distressed credit management. But few have adjusted their operating models to deliver distinctive customer experiences and optimize financial outcomes and recovery cost...",
-      "pubDate": "Thu, 29 Oct 2026",
+      "title": "Fit for the race: The anatomy of an AI-native organization",
+      "link": "https://www.mckinsey.com/capabilities/people-and-organization/fit-for-the-race-the-anatomy-of-an-ai-native-organization",
+      "description": "The structure of AI-native companies provides established organizations with valuable insights as they rethink their operating models for an agentic future....",
+      "pubDate": "Mon, 07 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Who wins when AI does the shopping? New evidence on agentic commerce",
-      "link": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/who-wins-when-ai-does-the-shopping-new-evidence-on-agentic-commerce",
-      "description": "Analysis of about 21,000 consumers indicates how AI shopping behavior is growing and evolving, with early evidence showing companies are not yet equipped to meet the rising demand....",
-      "pubDate": "Wed, 28 Oct 2026",
+      "title": "Heeding the call to serve: An interview with Doug Beck",
+      "link": "https://www.mckinsey.com/industries/public-sector/our-insights/heeding-the-call-to-serve-an-interview-with-doug-beck",
+      "description": "The former Apple executive, combat veteran, and Defense Innovation Unit director discusses service-oriented leadership, AI’s fundamental questions, and how collaboration can shape America’s future....",
+      "pubDate": "Fri, 04 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Agentic AI in strategic sourcing: Hype or hero?",
-      "link": "https://www.mckinsey.com/capabilities/operations/our-insights/agentic-ai-in-strategic-sourcing-hype-or-hero",
-      "description": "As more procurement functions invest in agentic AI to capture savings and drive efficiency, the question is increasingly: Is it worth it?...",
-      "pubDate": "Wed, 28 Oct 2026",
+      "title": "Bridging the AI value gap",
+      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/bridging-the-ai-value-gap",
+      "description": "Capturing value from AI isn’t a technology problem—it’s an organizational one. Business leaders need to move away from scattered experiments to a full redesign of their operating model....",
+      "pubDate": "Fri, 04 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Rewiring securities services for a new era of competition and growth",
-      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/rewiring-securities-services-for-a-new-era-of-competition-and-growth",
-      "description": "Disruptive forces—from real-time settlement to agentic AI—are changing the dynamics of the securities services industry. How can leaders capture the next horizon of growth?...",
-      "pubDate": "Wed, 28 Oct 2026",
+      "title": "AI is changing the way consumers shop. Are CMOs ready?",
+      "link": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/ai-is-changing-the-way-consumers-shop-are-cmos-ready",
+      "description": "The era of campaign-centric marketing is fast becoming obsolete—yet fewer than 10 percent of marketing functions have rebuilt their work to keep pace. Five capabilities can help CMOs close the gap....",
+      "pubDate": "Thu, 03 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "‘Hold course and adapt as you go’: An interview with Manon van Beek",
-      "link": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/hold-course-and-adapt-as-you-go-an-interview-with-manon-van-beek",
-      "description": "As she prepares to step down, the CEO of leading European grid operator TenneT reflects on scaling energy infrastructure, navigating geopolitical shocks, and building resilience amid uncertainty....",
-      "pubDate": "Tue, 27 Oct 2026",
+      "title": "Not too big or too small: The Goldilocks level for rewiring government",
+      "link": "https://www.mckinsey.com/industries/public-sector/our-insights/not-too-big-or-too-small-the-goldilocks-level-for-rewiring-government",
+      "description": "The key to scaling government digital transformations may lie in choosing the right unit of change: end-to-end domains rather than individual use cases or entire agencies....",
+      "pubDate": "Thu, 03 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "What AI can’t replace—and why it matters for value",
-      "link": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/what-ai-cant-replace-and-why-it-matters-for-value",
-      "description": "AI may be deepening our crisis of connection, says Stanford research psychologist Jamil Zaki. Managing change with empathy helps leaders build trust, strengthen relationships, and get the most out of ...",
-      "pubDate": "Tue, 27 Oct 2026",
+      "title": "Insurance’s moonshot: Automated, end-to-end claims processing",
+      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/insurances-moonshot-automated-end-to-end-claims-processing",
+      "description": "Assured CEO and Cofounder Justin Lewis-Weber weighs in on how AI could move the efficient frontier in claims and achieve a goal long thought to be impossible....",
+      "pubDate": "Thu, 03 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "Getting real about AI: How AI agents are changing the economics of software engineering",
-      "link": "https://www.mckinsey.com/uk/our-insights/getting-real-about-ai-how-ai-agents-are-changing-the-economics-of-software-engineering",
-      "description": "Cognition co-founder and President Russell Kaplan explains why the next frontier of AI in software engineering is about more than writing code faster and what it takes to turn autonomous agents into m...",
-      "pubDate": "Fri, 16 Oct 2026",
+      "title": "The AI value gap: Adoption everywhere, value still emerging",
+      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-ai-value-gap-adoption-everywhere-value-still-emerging",
+      "description": "AI adoption is widespread, but its impact has yet to appear in most companies’ earnings. Closing that gap requires more than deploying new technology: organizations need to rethink how they operate to...",
+      "pubDate": "Wed, 02 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "The AI value curve: The economics of applying AI to existing work",
-      "link": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-ai-value-curve-the-economics-of-applying-ai-to-existing-work",
-      "description": "Many organizations are still measuring AI adoption instead of value. The AI value curve helps identify where AI’s automation potential can be deployed most cost-effectively....",
-      "pubDate": "Wed, 14 Oct 2026",
+      "title": "Stefan Latuski on transforming public sector services at scale",
+      "link": "https://www.mckinsey.com/industries/public-sector/our-insights/stefan-latuski-on-transforming-public-sector-services-at-scale",
+      "description": "The chief information officer of Germany’s Federal Employment Agency shares how his organization has reimagined customer communication by simplifying and standardizing processes—not just by replacing ...",
+      "pubDate": "Thu, 19 Nov 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 5
+    },
+    {
+      "title": "A bold vision for Belgium",
+      "link": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/a-bold-vision-for-belgium",
+      "description": "A productivity revolution could more than double the country’s economic growth and ensure future prosperity....",
+      "pubDate": "Thu, 19 Nov 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 4
     },
     {
-      "title": "Rewiring capital projects to boost construction productivity",
-      "link": "https://www.mckinsey.com/capabilities/operations/our-insights/rewiring-capital-projects-to-boost-construction-productivity",
-      "description": "McKinsey’s Capital Excellence experts discuss how AI and technology can boost construction productivity, address labor shortages, and accelerate delivery of complex capital projects....",
-      "pubDate": "Wed, 14 Oct 2026",
+      "title": "Fixing the AI bottleneck: Get more value from the compute you already have",
+      "link": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/fixing-the-ai-bottleneck-get-more-value-from-the-compute-you-already-have",
+      "description": "Smarter allocation of compute could be worth $68 billion of additional economic value....",
+      "pubDate": "Tue, 01 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 4
+      "score": 3
     }
   ]
 }

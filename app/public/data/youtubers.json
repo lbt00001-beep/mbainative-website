@@ -1,11 +1,32 @@
 {
-  "lastUpdated": "2026-11-02T13:12:02.109Z",
+  "lastUpdated": "2026-12-08T16:19:28.201Z",
   "youtubers": {
     "lex-fridman": {
       "name": "Lex Fridman",
       "description": "Investigador de MIT. Entrevistas profundas sobre IA, ciencia y filosofía.",
       "photo": "/images/gurus/lex-fridman.jpg",
       "videos": [
+        {
+          "videoId": "69lmLakvDdE",
+          "title": "Danger of AI Superintelligence and the Future of Human Civilization | Lex Fridman Podcast #506",
+          "description": "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author of AI 2040, detailed scenarios of how the transition to superintelligent AI cou...",
+          "thumbnail": "https://i.ytimg.com/vi/69lmLakvDdE/hqdefault.jpg",
+          "publishedAt": "2026-12-01T20:53:53Z"
+        },
+        {
+          "videoId": "v1X9Fqs5a14",
+          "title": "GTA 6, Crime, Jewel Heists, Prison, Corrupt Cops, Mafia, Miami & Money | Lex Fridman Podcast #505",
+          "description": "Larry Lawton is one of the most notorious and prolific jewelry thieves in US history, who was eventually caught by the FBI, spent more than a decade in prison, including a lot of time in the hole, and...",
+          "thumbnail": "https://i.ytimg.com/vi/v1X9Fqs5a14/hqdefault.jpg",
+          "publishedAt": "2026-11-19T03:15:09Z"
+        },
+        {
+          "videoId": "2hJkprFnzhY",
+          "title": "Russia-Ukraine War: Putin, Zelenskyy, Drones and the Future of Warfare | Lex Fridman Podcast #504",
+          "description": "Preston Stewart is a West Point graduate and Afghanistan veteran who covers the Ukraine war extensively on his YouTube channel, his podcast called War and Conflict, and his newsletter called Defense T...",
+          "thumbnail": "https://i.ytimg.com/vi/2hJkprFnzhY/hqdefault.jpg",
+          "publishedAt": "2026-11-10T23:52:20Z"
+        },
         {
           "videoId": "ZAzWPE9CItg",
           "title": "AI Crisis in Math: Navier-Stokes, Riemann Hypothesis & Complexity Theory | Lex Fridman Podcast #503",
@@ -15,7 +36,7 @@
         },
         {
           "videoId": "FGCP2F_7rQk",
-          "title": "Taiwan: The Most Epic Night Market Experience w/ Jensen Huang | Lex Fridman",
+          "title": "Taiwan's AI Revolution w/ Jensen Huang | Lex Fridman",
           "description": "I've been traveling the world a bit. One of the most incredible experiences was getting to visit Taiwan with Jensen Huang. It was wild 🤯 Huge crowds, insanely good street food at night markets, and o...",
           "thumbnail": "https://i.ytimg.com/vi/FGCP2F_7rQk/hqdefault.jpg",
           "publishedAt": "2026-10-13T21:26:16Z"
@@ -54,27 +75,6 @@
           "description": "Anthony Kaldellis is a historian of the Roman Empire and author of \"The New Roman Empire\", a comprehensive history of the Byzantine Empire (Eastern Roman Empire).\nThank you for listening ❤ Check out o...",
           "thumbnail": "https://i.ytimg.com/vi/pv1TUJSEM2k/hqdefault.jpg",
           "publishedAt": "2026-06-30T21:16:13Z"
-        },
-        {
-          "videoId": "1M3Vdl6DRkU",
-          "title": "Biggest Mysteries in Physics: Antimatter, Dark Energy & ToE - Don Lincoln | Lex Fridman Podcast #497",
-          "description": "Don Lincoln is a particle physicist at Fermilab who has spent decades working at the frontiers of high energy physics.\nThank you for listening ❤ Check out our sponsors: https://lexfridman.com/sponsors...",
-          "thumbnail": "https://i.ytimg.com/vi/1M3Vdl6DRkU/hqdefault.jpg",
-          "publishedAt": "2026-05-29T16:18:31Z"
-        },
-        {
-          "videoId": "nepKKz-MzFM",
-          "title": "FFmpeg: The Incredible Technology Behind Video on the Internet | Lex Fridman Podcast #496",
-          "description": "Jean-Baptiste Kempf is lead developer of VLC and president of VideoLAN. Kieran Kunhya is a longtime FFmpeg contributor, codec engineer, and the person behind the now-infamous FFmpeg account on X.\nThan...",
-          "thumbnail": "https://i.ytimg.com/vi/nepKKz-MzFM/hqdefault.jpg",
-          "publishedAt": "2026-05-06T22:03:16Z"
-        },
-        {
-          "videoId": "iKx3gAODybU",
-          "title": "Vikings, Ragnar, Berserkers, Valhalla & the Warriors of the Viking Age | Lex Fridman Podcast #495",
-          "description": "Lars Brownworth is a historian, teacher, podcaster, and author specializing in Viking history, medieval Europe, and the Byzantine Empire.\nThank you for listening ❤ Check out our sponsors: https://lexf...",
-          "thumbnail": "https://i.ytimg.com/vi/iKx3gAODybU/hqdefault.jpg",
-          "publishedAt": "2026-04-09T17:35:20Z"
         }
       ]
     }

@@ -1,57 +1,57 @@
 {
-  "lastUpdated": "2026-11-02T13:03:39.755Z",
-  "totalVideos": 68,
+  "lastUpdated": "2026-12-08T16:10:41.626Z",
+  "totalVideos": 66,
   "gurus": {
     "demis-hassabis": [
       {
-        "videoId": "RSAZpGgzedM",
-        "title": "AI Agents Could Become a Cybersecurity Nightmare — Here&#39;s Why | Strategy Minds | #strategyminds",
-        "description": "AI agents are moving beyond answering questions and starting to perform real-world digital tasks. But what happens when an ......",
-        "thumbnail": "https://i.ytimg.com/vi/RSAZpGgzedM/mqdefault.jpg",
-        "publishedAt": "2026-10-15T03:56:47Z",
-        "channelTitle": "Strategic Minds"
+        "videoId": "9Hr_bJtSGmM",
+        "title": "Demis Hassabis says today&#39;s AI agents are pretty primitive",
+        "description": "Demis Hassabis gave AI agents a deadline to become reliable. Google DeepMind - The future of intelligence | Demis Hassabis ......",
+        "thumbnail": "https://i.ytimg.com/vi/9Hr_bJtSGmM/mqdefault.jpg",
+        "publishedAt": "2026-12-05T18:13:39Z",
+        "channelTitle": "Frontier Report"
       },
       {
-        "videoId": "1LRvMRC_pfY",
-        "title": "The Biggest Launch Since ChatGPT (Muse)",
-        "description": "What's happening right now is a big deal. For more HUGE* Conversations with the most important leaders in science and tech, ......",
-        "thumbnail": "https://i.ytimg.com/vi/1LRvMRC_pfY/mqdefault.jpg",
-        "publishedAt": "2026-10-07T16:19:40Z",
-        "channelTitle": "Cleo Abram"
+        "videoId": "68cSUP5hows",
+        "title": "They Promised Us the Future. Now AI Agents Get to Work.",
+        "description": "The leaders of AI made the promises on camera. Cures for disease. A cancer vaccine. Clean, free energy. Better jobs. An end to ......",
+        "thumbnail": "https://i.ytimg.com/vi/68cSUP5hows/mqdefault.jpg",
+        "publishedAt": "2026-12-05T06:29:01Z",
+        "channelTitle": "Dave Zak"
       },
       {
-        "videoId": "Tolv8DUelE8",
-        "title": "Demis Hassabis on AI Agents | The Leader&#39;s Take",
-        "description": "Demis Hassabis, co-founder and Chair of Google DeepMind and Chief Scientist at Alphabet, argues that AI agents are the path to ......",
-        "thumbnail": "https://i.ytimg.com/vi/Tolv8DUelE8/mqdefault.jpg",
-        "publishedAt": "2026-10-07T07:00:00Z",
-        "channelTitle": "Velocity Insights"
+        "videoId": "buOTDWCIoQg",
+        "title": "What AI Insiders Actually Expect In 2027",
+        "description": "Subscribe To My Newsletter - https://aigrid.beehiiv.com/subscribe Learn AI With Me For Free ......",
+        "thumbnail": "https://i.ytimg.com/vi/buOTDWCIoQg/mqdefault.jpg",
+        "publishedAt": "2026-11-29T20:00:12Z",
+        "channelTitle": "TheAIGRID"
       },
       {
-        "videoId": "qQ91wRysPXQ",
-        "title": "DeepMind CEO: The Real Future of AI Isn&#39;t What You Think",
-        "description": "FREE — LLM Security Cheat Sheet (the prompt-injection & AI-agent attacks every defender should know): ......",
-        "thumbnail": "https://i.ytimg.com/vi/qQ91wRysPXQ/mqdefault.jpg",
-        "publishedAt": "2026-09-15T11:13:22Z",
-        "channelTitle": "LufSec Cyber Security"
+        "videoId": "43auweSbOoc",
+        "title": "DeepMind CEO: You Have No Idea What&#39;s Coming With AGI",
+        "description": "Go to https://buyraycon.com/THENEURALNUTSHELLCLIP to get up to 50% off sitewide. Thanks to Raycon for sponsoring!...",
+        "thumbnail": "https://i.ytimg.com/vi/43auweSbOoc/mqdefault.jpg",
+        "publishedAt": "2026-11-21T16:15:24Z",
+        "channelTitle": "Neural Nutshell"
       },
       {
-        "videoId": "MiOh_vg7jf8",
-        "title": "What Happens When AI Becomes Cheaper Than You?",
-        "description": "AI is becoming cheaper, faster and more capable. Human labor is not. So what happens when companies can scale intelligence ......",
-        "thumbnail": "https://i.ytimg.com/vi/MiOh_vg7jf8/mqdefault.jpg",
-        "publishedAt": "2026-08-24T15:50:39Z",
-        "channelTitle": "FORECAST ZERO"
+        "videoId": "zl--Iv1I0ik",
+        "title": "Demis Hassabis: flip education for the AGI era",
+        "description": "Demis Hassabis on AGI and education: school should be about people skills, projects, creativity and judgement. The rote learning ......",
+        "thumbnail": "https://i.ytimg.com/vi/zl--Iv1I0ik/mqdefault.jpg",
+        "publishedAt": "2026-11-14T08:13:56Z",
+        "channelTitle": "Project Flux"
       }
     ],
     "yann-lecun": [
       {
-        "videoId": "a9akDPtsuCM",
-        "title": "AI in 5 Years: Even Experts Totally Disagree #crisper #science",
-        "description": "A survey of 2778 AI researchers (Grace et al., surveyed 2023, published 2024) put a 50% chance on machines outperforming ......",
-        "thumbnail": "https://i.ytimg.com/vi/a9akDPtsuCM/mqdefault.jpg",
-        "publishedAt": "2026-10-23T23:46:35Z",
-        "channelTitle": "CRISPER Science"
+        "videoId": "QR08IGu896Y",
+        "title": "See what Godfather says",
+        "description": "AI is changing everything. As AI gets better, the cost of programming, training models and automating work could drop ......",
+        "thumbnail": "https://i.ytimg.com/vi/QR08IGu896Y/mqdefault.jpg",
+        "publishedAt": "2026-11-08T13:47:41Z",
+        "channelTitle": "ZERO NOISE"
       },
       {
         "videoId": "3MhCih20vTE",
@@ -70,14 +70,6 @@
         "channelTitle": "Unfiltered Us | Carron & Dr. Rob"
       },
       {
-        "videoId": "1cYHHcGsYTs",
-        "title": "Geoff Hinton ‘Godfather of AI’ on Job Loss &amp; UBI",
-        "description": "Dr. Geoff Hinton, the “Godfather of AI,” warns that superintelligent AI could cause massive job loss, widening inequality, and force ......",
-        "thumbnail": "https://i.ytimg.com/vi/1cYHHcGsYTs/mqdefault.jpg",
-        "publishedAt": "2025-09-02T19:12:30Z",
-        "channelTitle": "UBI Works"
-      },
-      {
         "videoId": "5lI_prM9psM",
         "title": "The Future of AI:  level b2 esl reading, listening and vocabulary practice",
         "description": "B2 Level Article (Intermediate) The Future of AI: Ethics, Sentience, and Human Relationships Artificial Intelligence (AI) is changing ......",
@@ -88,20 +80,20 @@
     ],
     "yoshua-bengio": [
       {
+        "videoId": "2I4qMBiK6hg",
+        "title": "AI out of control? - Why Artificial Intelligence experts are sounding the alarm | DW Documentary",
+        "description": "Artificial Intelligence is permeating our everyday lives at breathtaking speed. It is taking on more tasks that were previously the ......",
+        "thumbnail": "https://i.ytimg.com/vi/2I4qMBiK6hg/mqdefault.jpg",
+        "publishedAt": "2026-11-21T17:00:02Z",
+        "channelTitle": "DW Documentary"
+      },
+      {
         "videoId": "Tc0diMRdU6c",
         "title": "Yoshua Bengio Warns AI Automation Could Trigger Economic Catastrophe on AI Futures",
         "description": "On AI Futures with AnirudhSuri, Professor Yoshua Bengio, Turing Award winner and one of the world's most influential AI ......",
         "thumbnail": "https://i.ytimg.com/vi/Tc0diMRdU6c/mqdefault.jpg",
         "publishedAt": "2026-02-24T10:54:16Z",
         "channelTitle": "Hindustan Times"
-      },
-      {
-        "videoId": "0fXGtQoJgNo",
-        "title": "Godfather of AI: The next 5 years Will Change Humanity Forever | Yoshua Bengio",
-        "description": "FREE guide: Turn AI Agent Skills Into Cash — 5 paths to monetize AI in 30 days: https://clickhubspot.com/d203f6 In this episode of ......",
-        "thumbnail": "https://i.ytimg.com/vi/0fXGtQoJgNo/mqdefault.jpg",
-        "publishedAt": "2026-02-16T15:00:05Z",
-        "channelTitle": "Silicon Valley Girl"
       },
       {
         "videoId": "VyIexIkfi1c",
@@ -130,44 +122,44 @@
     ],
     "geoffrey-hinton": [
       {
-        "videoId": "QSvgdfGQhi8",
-        "title": "The Nobel-Winning Godfather of AI Has Been Warning Us for Years. What’s the Last Job Left?",
-        "description": "The Nobel-winning godfather of AI says train to be a plumber. Musk says no job will be needed. So if they're right, what's the last ......",
-        "thumbnail": "https://i.ytimg.com/vi/QSvgdfGQhi8/mqdefault.jpg",
-        "publishedAt": "2026-10-28T17:34:06Z",
-        "channelTitle": "Singularity Window"
+        "videoId": "3FLD99iUZts",
+        "title": "AI Godfather Geoffrey Hinton Warns: The Biggest Dangers of Artificial Intelligence",
+        "description": "THE GODFATHER OF AI IS WARNING HUMANITY. ARE WE LISTENING?** Geoffrey Hinton, Nobel Prize-winning scientist and ......",
+        "thumbnail": "https://i.ytimg.com/vi/3FLD99iUZts/mqdefault.jpg",
+        "publishedAt": "2026-11-24T12:03:29Z",
+        "channelTitle": "AI Failsafe"
       },
       {
-        "videoId": "5IXiI3nA9Bs",
-        "title": "Hinton’s AI Warning Goes Beyond Job Losses",
-        "description": "GeoffreyHinton #ArtificialIntelligence #AIInequality #FutureOfWork #DMNewsEnglish Geoffrey Hinton warns that artificial ......",
-        "thumbnail": "https://i.ytimg.com/vi/5IXiI3nA9Bs/mqdefault.jpg",
-        "publishedAt": "2026-10-07T22:20:02Z",
-        "channelTitle": "DM News English"
+        "videoId": "rZEsLmusz50",
+        "title": "Keynes on AI job loss: temporary maladjustment explained",
+        "description": "John Maynard Keynes called technological unemployment a temporary phase of maladjustment. The video traces the concept ......",
+        "thumbnail": "https://i.ytimg.com/vi/rZEsLmusz50/mqdefault.jpg",
+        "publishedAt": "2026-11-18T00:02:06Z",
+        "channelTitle": "Smartology"
       },
       {
-        "videoId": "O7dGVElXZP0",
-        "title": "The &quot;Godfather of AI&quot; Issues Terrifying Warning on Massive Unemployment",
-        "description": "Geoffrey Hinton, widely recognized as one of the founding \"Godfathers of AI,\" has issued an urgent warning regarding the future of ......",
-        "thumbnail": "https://i.ytimg.com/vi/O7dGVElXZP0/mqdefault.jpg",
-        "publishedAt": "2026-09-07T07:11:48Z",
-        "channelTitle": "Unfiltered With S.A.M."
+        "videoId": "0ZVCxq5E0Eo",
+        "title": "The Jobs AI Was Supposed To Kill: What Actually Happened To Radiologists And Truck Drivers",
+        "description": "This is Curiosity Verse. We map hidden money systems and what they mean for you. This episode is educational general ......",
+        "thumbnail": "https://i.ytimg.com/vi/0ZVCxq5E0Eo/mqdefault.jpg",
+        "publishedAt": "2026-11-09T12:00:13Z",
+        "channelTitle": "Curiosity Verse"
       },
       {
-        "videoId": "BfKAXZCxCEc",
-        "title": "Geoffrey Hinton’s TERRIFYING AI Warning: “We May Lose Control”",
-        "description": "Geoffrey Hinton helped create the technology behind modern artificial intelligence. Now the Nobel Laureate and so-called ......",
-        "thumbnail": "https://i.ytimg.com/vi/BfKAXZCxCEc/mqdefault.jpg",
-        "publishedAt": "2026-08-28T22:11:56Z",
-        "channelTitle": "Dukta Feelgood"
+        "videoId": "ucI4v6fj1MI",
+        "title": "Godfather of AI Geoffrey Hinton Warns: The Dangers of Artificial Intelligence",
+        "description": "THE GODFATHER OF AI IS WARNING HUMANITY ABOUT ARTIFICIAL INTELLIGENCE.** Geoffrey Hinton, the pioneering ......",
+        "thumbnail": "https://i.ytimg.com/vi/ucI4v6fj1MI/mqdefault.jpg",
+        "publishedAt": "2026-11-06T15:06:36Z",
+        "channelTitle": "AI Failsafe"
       },
       {
-        "videoId": "H5-79rx___g",
-        "title": "AI in the 2030s: The Man Who Built It and Then Ran — Professor Anthony Haddad",
-        "description": "AI in the 2030s: The Man Who Built It and Then Ran — Professor Anthony Haddad Welcome to The Ancient Dog. In 2015, Bill ......",
-        "thumbnail": "https://i.ytimg.com/vi/H5-79rx___g/mqdefault.jpg",
-        "publishedAt": "2026-08-20T19:22:02Z",
-        "channelTitle": "The Ancient Dog"
+        "videoId": "Fy9DYeK7ANM",
+        "title": "AI మనల్ని అంతం చేస్తుందా? 😱 Geoffrey Hinton&#39;s 10–20% WARNING 🤖 | Telugu | The Hemu Mark",
+        "description": "AI మనుషులనే అంతం చేస్తుందా? | GODFATHER OF AI'S SHOCKING WARNING! 10–20% RISK?...",
+        "thumbnail": "https://i.ytimg.com/vi/Fy9DYeK7ANM/mqdefault.jpg",
+        "publishedAt": "2026-11-06T13:30:18Z",
+        "channelTitle": "The Hemu Mark"
       }
     ],
     "gary-marcus": [
@@ -188,14 +180,6 @@
         "channelTitle": "Daily Q&A"
       },
       {
-        "videoId": "LZcLEOCmmNE",
-        "title": "Gary Marcus Makes the Strongest Case Yet That AI Is a Bubble",
-        "description": "Gary Marcus tells Taylor Owen why he thinks we are living through an AI bubble. Marcus believes that if we're going to build ......",
-        "thumbnail": "https://i.ytimg.com/vi/LZcLEOCmmNE/mqdefault.jpg",
-        "publishedAt": "2026-01-20T17:31:21Z",
-        "channelTitle": "Machines Like Us"
-      },
-      {
         "videoId": "DeSXnESGxr4",
         "title": "AI IN THE DOCK (Sam Altman, Gary Marcus)",
         "description": "AI Senate Hearing - Executive Summary (Sam Altman, Gary Marcus) Support us! ⁠https://www.patreon.com/mlst⁠ MLST Discord: ......",
@@ -206,47 +190,55 @@
     ],
     "sam-altman": [
       {
-        "videoId": "5DxIYAE8TRU",
-        "title": "Sam Altman, Dario Amodei, Jensen Huang Quotes",
-        "description": "Sam Altman, OpenAI: Anyone in 2035 should be able to marshal the intellectual capacity equivalent to everyone in 2025....",
-        "thumbnail": "https://i.ytimg.com/vi/5DxIYAE8TRU/mqdefault.jpg",
-        "publishedAt": "2026-11-01T04:00:25Z",
+        "videoId": "jxyFcagcMUE",
+        "title": "Sam Altman Finally Said It: These Jobs Are Going Away",
+        "description": "My guide \"How to Survive in AI\": your first 72 hours, which paths are safe from AI, and a 30-day comeback plan ......",
+        "thumbnail": "https://i.ytimg.com/vi/jxyFcagcMUE/mqdefault.jpg",
+        "publishedAt": "2026-12-07T08:23:10Z",
+        "channelTitle": "Sal Explains"
+      },
+      {
+        "videoId": "IGkxrcfAOak",
+        "title": "Sam Altman Warns: AI Will Shock the Job Market! Are You Ready? 🤖",
+        "description": "Will AI replace your job? OpenAI CEO Sam Altman has a serious message about the future of work. Speaking at the HOPE Global ......",
+        "thumbnail": "https://i.ytimg.com/vi/IGkxrcfAOak/mqdefault.jpg",
+        "publishedAt": "2026-12-05T20:53:28Z",
+        "channelTitle": "Unminded coder"
+      },
+      {
+        "videoId": "ynaZF3YR9Xw",
+        "title": "Will AI take your job? Sam Altman, Carissa Véliz and the Thanksgiving Turkey",
+        "description": "Will AI take your job? Sam Altman, Dario Amodei and Jensen Huang have all made big predictions about AI and the future of work ......",
+        "thumbnail": "https://i.ytimg.com/vi/ynaZF3YR9Xw/mqdefault.jpg",
+        "publishedAt": "2026-12-05T14:07:56Z",
         "channelTitle": "Thinking On Paper"
       },
       {
-        "videoId": "O1QnCnZZKZo",
-        "title": "AI Killed My App in One Weekend. Are Our Jobs Next?",
-        "description": "I've been working in tech for 20 years. I've never felt this uncertain about tech jobs. AI layoffs are everywhere, software stocks are ......",
-        "thumbnail": "https://i.ytimg.com/vi/O1QnCnZZKZo/mqdefault.jpg",
-        "publishedAt": "2026-10-29T05:35:36Z",
-        "channelTitle": "Vibe Coding Dad"
+        "videoId": "buOTDWCIoQg",
+        "title": "What AI Insiders Actually Expect In 2027",
+        "description": "Subscribe To My Newsletter - https://aigrid.beehiiv.com/subscribe Learn AI With Me For Free ......",
+        "thumbnail": "https://i.ytimg.com/vi/buOTDWCIoQg/mqdefault.jpg",
+        "publishedAt": "2026-11-29T20:00:12Z",
+        "channelTitle": "TheAIGRID"
       },
       {
-        "videoId": "q_KRnIThRpc",
-        "title": "Sam Altman Reveals AI’s Impact on Jobs",
-        "description": "OpenAI CEO Sam Altman discusses AI, automation, and the difficult reality of technology replacing jobs while transforming the ......",
-        "thumbnail": "https://i.ytimg.com/vi/q_KRnIThRpc/mqdefault.jpg",
-        "publishedAt": "2026-10-18T18:00:20Z",
-        "channelTitle": "Foundry Capital"
-      },
-      {
-        "videoId": "JtK9IKpoStE",
-        "title": "Sam Altman Warns the AI Job Transition Will Be Rough",
-        "description": "In this clip from Big Technology Podcast, Sam Altman discusses the future of employment as artificial intelligence evolves....",
-        "thumbnail": "https://i.ytimg.com/vi/JtK9IKpoStE/mqdefault.jpg",
-        "publishedAt": "2026-10-17T17:37:25Z",
-        "channelTitle": "AI News Daily"
-      },
-      {
-        "videoId": "1LRvMRC_pfY",
-        "title": "The Biggest Launch Since ChatGPT (Muse)",
-        "description": "What's happening right now is a big deal. For more HUGE* Conversations with the most important leaders in science and tech, ......",
-        "thumbnail": "https://i.ytimg.com/vi/1LRvMRC_pfY/mqdefault.jpg",
-        "publishedAt": "2026-10-07T16:19:40Z",
-        "channelTitle": "Cleo Abram"
+        "videoId": "h-FEjl9ZoG0",
+        "title": "Sam Altman Reveals OpenAI&#39;s DOTS! 🤯 The Future of Personal AI Agents? #Shorts",
+        "description": "Sam Altman is talking about the future of AI, and OpenAI's Dots could be an interesting development! Imagine having a personal ......",
+        "thumbnail": "https://i.ytimg.com/vi/h-FEjl9ZoG0/mqdefault.jpg",
+        "publishedAt": "2026-11-21T13:56:31Z",
+        "channelTitle": "TechFrontier"
       }
     ],
     "ilya-sutskever": [
+      {
+        "videoId": "LCB6GkPm-eg",
+        "title": "Geoffrey Hinton: A CEO Cut 7,000 Staff to 3,000 With AI Agents #shorts",
+        "description": "As promised: Geoffrey Hinton - Nobel laureate, 'Godfather of AI' - tells Steven Bartlett what a CEO confessed to him in his DMs....",
+        "thumbnail": "https://i.ytimg.com/vi/LCB6GkPm-eg/mqdefault.jpg",
+        "publishedAt": "2026-11-03T01:00:20Z",
+        "channelTitle": "Studio Pinggir Kasur"
+      },
       {
         "videoId": "SPZFH1fLm48",
         "title": "OpenAI’s Ex-Chief Scientist Is Building Something Insane #shorts #ai #technology #video #youtube",
@@ -254,6 +246,14 @@
         "thumbnail": "https://i.ytimg.com/vi/SPZFH1fLm48/mqdefault.jpg",
         "publishedAt": "2026-10-18T18:08:38Z",
         "channelTitle": "AI shorts "
+      },
+      {
+        "videoId": "ZRuIEB1x4u4",
+        "title": "Ilya Sutskever’s New AI Superintelligence  Is About to Change A..I Forever?",
+        "description": "https://www.entropiauniverse.com/#home Learn AI With Me For Free - https://www.skool.com/the-aigrid-community-1726 ......",
+        "thumbnail": "https://i.ytimg.com/vi/ZRuIEB1x4u4/mqdefault.jpg",
+        "publishedAt": "2026-08-21T12:32:48Z",
+        "channelTitle": "TheAIGRID"
       },
       {
         "videoId": "py-TwipD8nk",
@@ -270,74 +270,58 @@
         "thumbnail": "https://i.ytimg.com/vi/1wzGsfT7nxc/mqdefault.jpg",
         "publishedAt": "2026-07-30T05:00:08Z",
         "channelTitle": "Saleh Hamed"
-      },
-      {
-        "videoId": "mu23NMn-FV4",
-        "title": "AI Agent Guardrails/Safeguards for Claude Code &amp; Codex Day 55 Vibecoding TOKENMAXXING $2.476M/$1B",
-        "description": "This YouTube Video & Live Stream is a very special case. Because as developers we traditionally write software ourselves, ......",
-        "thumbnail": "https://i.ytimg.com/vi/mu23NMn-FV4/mqdefault.jpg",
-        "publishedAt": "2026-06-20T13:18:32Z",
-        "channelTitle": "WatchSigma"
-      },
-      {
-        "videoId": "hK94qNhpj1k",
-        "title": "AI Agent Guardrails for Claude Code and Codex DAY 50 - $2.287M/$1B",
-        "description": "This YouTube Video & Live Stream is a very special case. Because as developers we traditionally write software ourselves, ......",
-        "thumbnail": "https://i.ytimg.com/vi/hK94qNhpj1k/mqdefault.jpg",
-        "publishedAt": "2026-06-15T18:53:31Z",
-        "channelTitle": "WatchSigma"
       }
     ],
     "dario-amodei": [
       {
-        "videoId": "02SGkMlr_8g",
-        "title": "Anthropic&#39;s CEO Says This Skill Is Going Away",
-        "description": "Dario Amodei (CEO, Anthropic) on which moats survive AI, and why domain knowledge matters more. Audio excerpt from his ......",
-        "thumbnail": "https://i.ytimg.com/vi/02SGkMlr_8g/mqdefault.jpg",
-        "publishedAt": "2026-10-26T20:55:35Z",
-        "channelTitle": "The Edge Analyst"
+        "videoId": "NgKS6SJAh6c",
+        "title": "DARIO AMODEI | The Human&#39;s Job Is to Check the Agent&#39;s Work",
+        "description": "Dario Amodei, CEO of Anthropic, on Stripe's A Cheeky Pint with John Collison: as we move towards agents, the AI model can do ......",
+        "thumbnail": "https://i.ytimg.com/vi/NgKS6SJAh6c/mqdefault.jpg",
+        "publishedAt": "2026-12-06T18:00:30Z",
+        "channelTitle": "DeepWingAI"
       },
       {
-        "videoId": "lFzOTIvR6DE",
-        "title": "Why AI Should Enhance, Not Replace | Dario Amodei",
-        "description": "Dario Amodei on why Anthropic collaborates with Indian companies to enhance what they already do best. Futurelab Studios is ......",
-        "thumbnail": "https://i.ytimg.com/vi/lFzOTIvR6DE/mqdefault.jpg",
-        "publishedAt": "2026-10-08T12:45:25Z",
-        "channelTitle": "Futurelab Studios"
+        "videoId": "81PA4CGmzWM",
+        "title": "Why AI Keeps Getting Better at Everything | Dario Amodei on Scaling Laws",
+        "description": "How fast is enterprise AI actually growing? According to Anthropic CEO Dario Amodei at The New York Times DealBook Summit, ......",
+        "thumbnail": "https://i.ytimg.com/vi/81PA4CGmzWM/mqdefault.jpg",
+        "publishedAt": "2026-11-26T09:51:12Z",
+        "channelTitle": "Novosapien | Agentic AI Workforces"
       },
       {
-        "videoId": "lhEX25FlvU0",
-        "title": "Dreamforce 2026 Day 1 Recap: Agentic Identity &amp; Guardian Explained ☁️ #salesforce",
-        "description": "At Dreamforce 2026? Come find the Cyntexa team at Booth 540, or scan the QR code to book a time with us: ......",
-        "thumbnail": "https://i.ytimg.com/vi/lhEX25FlvU0/mqdefault.jpg",
-        "publishedAt": "2026-09-22T13:40:43Z",
-        "channelTitle": "Cyntexa"
+        "videoId": "r0MjVKC-THA",
+        "title": "Dario Amodei: Anthropic chose enterprise for safety #shorts",
+        "description": "Dario Amodei says Anthropic chose enterprise customers on purpose, because of safety. His reasoning: enterprises care about ......",
+        "thumbnail": "https://i.ytimg.com/vi/r0MjVKC-THA/mqdefault.jpg",
+        "publishedAt": "2026-11-24T04:38:47Z",
+        "channelTitle": "Moonshot Daily"
       },
       {
-        "videoId": "Jxt6bQDHEEg",
-        "title": "What If AI Can Never Be Made Corporate Safe? What Is The Productivity Plan B? - The MEBS Podcast",
-        "description": "What if AI can never be made corporate safe? What would the Productivity Plan B look like? There is an interesting conversation ......",
-        "thumbnail": "https://i.ytimg.com/vi/Jxt6bQDHEEg/mqdefault.jpg",
-        "publishedAt": "2026-09-19T20:37:56Z",
-        "channelTitle": "Model Executable Business System (MEBS)"
+        "videoId": "ytx32pShD-8",
+        "title": "Anthropic CEO Amodei on keeping AI agents from running wild",
+        "description": "Anthropic CEO Dario Amodei, asked by Bloomberg what regulated companies need before they point AI agents at sensitive ......",
+        "thumbnail": "https://i.ytimg.com/vi/ytx32pShD-8/mqdefault.jpg",
+        "publishedAt": "2026-11-21T08:05:37Z",
+        "channelTitle": "Quarterly Earnings"
       },
       {
-        "videoId": "QDsenEcAJIk",
-        "title": "Anthropic’s CEO: How to Build a 1 Person Business with Claude",
-        "description": "Get qualified and enriched leads with Clay: ......",
-        "thumbnail": "https://i.ytimg.com/vi/QDsenEcAJIk/mqdefault.jpg",
-        "publishedAt": "2026-09-18T13:01:25Z",
-        "channelTitle": "Nate Herk | AI Automation"
+        "videoId": "npUvrQkCoz8",
+        "title": "Anthropic CEO Dario Amodei explains that AI agents are already capable of handling complex software",
+        "description": "Anthropic CEO Dario Amodei explains that AI agents are already capable of handling complex software and life sciences tasks, ......",
+        "thumbnail": "https://i.ytimg.com/vi/npUvrQkCoz8/mqdefault.jpg",
+        "publishedAt": "2026-11-16T16:12:37Z",
+        "channelTitle": "MarketClue"
       }
     ],
     "karen-hao": [
       {
-        "videoId": "owpOxCFqIo4",
-        "title": "The Jobs AI Companies Went After First",
-        "description": "Karen Hao points to real usage data and argues the disruption pattern is not random — it matches where AI companies aimed for ......",
-        "thumbnail": "https://i.ytimg.com/vi/owpOxCFqIo4/mqdefault.jpg",
-        "publishedAt": "2026-09-24T22:14:45Z",
-        "channelTitle": "Future of Work Training Institute "
+        "videoId": "3lW7gLKLwEg",
+        "title": "Will AI Take Your Job? 6 Experts Give The Real Answer",
+        "description": "Will AI take your job? Six experts disagree on jobs, AGI and the hype, and explain which work is most exposed first. Geoffrey ......",
+        "thumbnail": "https://i.ytimg.com/vi/3lW7gLKLwEg/mqdefault.jpg",
+        "publishedAt": "2026-11-24T18:00:36Z",
+        "channelTitle": "The Diary Of A CEO Masterclass"
       },
       {
         "videoId": "j721VYEClz0",
@@ -364,15 +348,31 @@
         "channelTitle": "NPR"
       },
       {
-        "videoId": "GFwKmSqBndI",
-        "title": "AI Billionaires Want to Control EVERY Aspect of Your Life | Aaron Bastani Meets Karen Hao",
-        "description": "It has been a year since Aaron Bastani first met with AI investigative journalist Karen Hao, to discuss her book Empire of AI. A year ......",
-        "thumbnail": "https://i.ytimg.com/vi/GFwKmSqBndI/mqdefault.jpg",
-        "publishedAt": "2026-06-07T14:00:06Z",
-        "channelTitle": "Novara Media"
+        "videoId": "FQVV0LTUy7w",
+        "title": "Has AI Been Overhyped? | 30 with Guyon Espiner S5 Ep5 | RNZ",
+        "description": "Artificial intelligence has been hailed as the biggest technological revolution in decades. But has it been oversold?...",
+        "thumbnail": "https://i.ytimg.com/vi/FQVV0LTUy7w/mqdefault.jpg",
+        "publishedAt": "2026-06-23T17:00:12Z",
+        "channelTitle": "RNZ"
       }
     ],
     "mustafa-suleyman": [
+      {
+        "videoId": "tyNbZSEKlpA",
+        "title": "MAI Code 2 vs Claude Opus 5.5: 96% Performance at 5% of the Cost",
+        "description": "At Microsoft Ignite 2026 in San Francisco, Microsoft AI unveiled seven new in-house MAI models designed to reshape enterprise ......",
+        "thumbnail": "https://i.ytimg.com/vi/tyNbZSEKlpA/mqdefault.jpg",
+        "publishedAt": "2026-11-27T08:27:58Z",
+        "channelTitle": "Education Tech Stories"
+      },
+      {
+        "videoId": "ZR4v1c4CClc",
+        "title": "Microsoft Ignite: Opening Keynote 2026",
+        "description": "Catch Microsoft Chairman and CEO Satya Nadella live from Microsoft Ignite 2026 as he shares the latest innovations and a look at ......",
+        "thumbnail": "https://i.ytimg.com/vi/ZR4v1c4CClc/mqdefault.jpg",
+        "publishedAt": "2026-11-17T20:38:29Z",
+        "channelTitle": "Microsoft"
+      },
       {
         "videoId": "KKCQA9LPKt4",
         "title": "Why Microsoft Dissolved Its Own Copilot",
@@ -380,14 +380,6 @@
         "thumbnail": "https://i.ytimg.com/vi/KKCQA9LPKt4/mqdefault.jpg",
         "publishedAt": "2026-07-25T00:00:33Z",
         "channelTitle": "Venture State"
-      },
-      {
-        "videoId": "OvLIae4HCeM",
-        "title": "Microsoft AI CEO unveils 7 new AI models | Mustafa Suleyman at Microsoft Build 2026",
-        "description": "Our goal is Humanist Superintelligence — AI designed to serve people, not replace them. At Microsoft Build 2026, Microsoft AI ......",
-        "thumbnail": "https://i.ytimg.com/vi/OvLIae4HCeM/mqdefault.jpg",
-        "publishedAt": "2026-06-03T16:30:56Z",
-        "channelTitle": "Microsoft"
       },
       {
         "videoId": "FFMm454fxNA",
@@ -404,17 +396,17 @@
         "thumbnail": "https://i.ytimg.com/vi/15aaC5m5LIY/mqdefault.jpg",
         "publishedAt": "2026-05-31T20:30:40Z",
         "channelTitle": "ApiTechTips"
-      },
-      {
-        "videoId": "OR-c0dsza-w",
-        "title": "Why AI Rollouts Stall at Week Eight: The Governance Gap",
-        "description": "We explore why enterprise AI implementations often fail not at launch, but around week eight when adoption plateaus. We discuss ......",
-        "thumbnail": "https://i.ytimg.com/vi/OR-c0dsza-w/mqdefault.jpg",
-        "publishedAt": "2026-05-29T12:54:36Z",
-        "channelTitle": "Reflect w/ Ed Fassio"
       }
     ],
     "fei-fei-li": [
+      {
+        "videoId": "J_pRv6wCWhM",
+        "title": "What skills will matter in the age of AI",
+        "description": "Welcome to Round Table's video podcast! In this episode, Fei Fei and Yushan are joined by Singapore-based climate tech ......",
+        "thumbnail": "https://i.ytimg.com/vi/J_pRv6wCWhM/mqdefault.jpg",
+        "publishedAt": "2026-12-08T02:00:30Z",
+        "channelTitle": "Round Table"
+      },
       {
         "videoId": "jDnu0moYN74",
         "title": "The 2 Types of Workers AI Could Reward | Fei-Fei Li on the Future of Work",
@@ -432,14 +424,6 @@
         "channelTitle": "AI is changing the world"
       },
       {
-        "videoId": "FJ8VXXQJGsI",
-        "title": "AI Replacing Everyone?! Fei-Fei Li Reveals the Ultimate Survival Guide for the Workforce Shockwave!",
-        "description": "Terrified that AI will make your job obsolete? Stop panicking and watch this! AI pioneer Fei-Fei Li and Masterclass founder David ......",
-        "thumbnail": "https://i.ytimg.com/vi/FJ8VXXQJGsI/mqdefault.jpg",
-        "publishedAt": "2026-06-25T01:54:48Z",
-        "channelTitle": "LittleCodeHero"
-      },
-      {
         "videoId": "WcWSs6IhvbI",
         "title": "AI&#39;s Impact: Human Agency &amp; the Future of Work #shorts",
         "description": "Talent supply chains will include both humans and AI, presenting new operational and governance challenges. Fei-Fei Li from ......",
@@ -449,6 +433,14 @@
       }
     ],
     "jensen-huang": [
+      {
+        "videoId": "BgejM60D2ao",
+        "title": "Nvidia CEO Jensen Huang returns — and more enterprise AI news",
+        "description": "Have your staff passwords leaked online? Free check at ......",
+        "thumbnail": "https://i.ytimg.com/vi/BgejM60D2ao/mqdefault.jpg",
+        "publishedAt": "2026-12-01T18:28:15Z",
+        "channelTitle": "Enterprise Tech News"
+      },
       {
         "videoId": "FYl2tqn4a-g",
         "title": "Will AI Agents Really Replace Humans?",
@@ -474,104 +466,96 @@
         "channelTitle": "The AI Entrepreneurs"
       },
       {
-        "videoId": "iQGfExaMM2k",
-        "title": "NVIDIA &amp; ServiceNow&#39;s Project ARK: AI Agents That Code &amp; Work Autonomously",
-        "description": "NVIDIA and ServiceNow announced Project ARK, an autonomous AI agent designed to code, reason, and operate within ......",
-        "thumbnail": "https://i.ytimg.com/vi/iQGfExaMM2k/mqdefault.jpg",
-        "publishedAt": "2026-05-07T06:05:39Z",
-        "channelTitle": "TheMarkets"
-      },
-      {
-        "videoId": "uMUnXvy6rdo",
-        "title": "Jensen Huang: AI Digital Workers Are Here To Solve Labor Shortages! #shorts",
-        "description": "Jensen Huang unveils agentic AI as digital workers to combat labor shortages. He explores how IT will adapt to manage these AI ......",
-        "thumbnail": "https://i.ytimg.com/vi/uMUnXvy6rdo/mqdefault.jpg",
-        "publishedAt": "2026-04-20T05:00:39Z",
-        "channelTitle": "DPN Creative"
+        "videoId": "YIwgsQXKlCY",
+        "title": "Enterprise AI backbone: Anthropic locks in Fortune 500 in May 2026",
+        "description": "Anthropic moved from startup to enterprise infrastructure backbone in a single month — Hitachi, KPMG, Dell, and Cloudflare all ......",
+        "thumbnail": "https://i.ytimg.com/vi/YIwgsQXKlCY/mqdefault.jpg",
+        "publishedAt": "2026-05-19T15:30:43Z",
+        "channelTitle": "Architect Ledger TV"
       }
     ],
     "andrew-ng": [
       {
-        "videoId": "gmSiifKe0yg",
-        "title": "AI Is Getting Smarter, But Can It Really Think? #Shorts",
-        "description": "Can AI really think, or is it simply getting better at solving problems with clear answers? In this YouTube Short, we explore insights ......",
-        "thumbnail": "https://i.ytimg.com/vi/gmSiifKe0yg/mqdefault.jpg",
-        "publishedAt": "2026-10-21T04:00:18Z",
-        "channelTitle": "AI Frontier Research"
+        "videoId": "Z8CmNk-KvzQ",
+        "title": "회사가 AI를 들이는 진짜 이유, 감원이 아니라 천 배 더 하려는 거예요 (AI 석학 앤드류 응)",
+        "description": "딥러닝AI 창업자이자 스탠퍼드 겸임교수 앤드류 응은 그가 보는 기업 AI 프로젝트 상당수가 사람이 할 수 있는 일을 자동화하려는 ......",
+        "thumbnail": "https://i.ytimg.com/vi/Z8CmNk-KvzQ/mqdefault.jpg",
+        "publishedAt": "2026-12-02T09:00:20Z",
+        "channelTitle": "인공사회"
       },
       {
-        "videoId": "R7QPI_tXgM0",
-        "title": "Andrew Ng: Jensen Huang Says We Have AGI, I Say It Is Decades Away",
-        "description": "Subscribe for weekly AI automation tutorials Andrew Ng on why people announce AGI at such different times. They use different ......",
-        "thumbnail": "https://i.ytimg.com/vi/R7QPI_tXgM0/mqdefault.jpg",
-        "publishedAt": "2026-10-20T16:00:22Z",
-        "channelTitle": "Smart AI Workspace"
+        "videoId": "8rT4dGzAS0M",
+        "title": "Stanford&#39;s AI agents course: 13 lectures free on YouTube 🎓 Comment CAMPUS #ai #aiautomation #chatgpt",
+        "description": "Stanford's course Engineering AI Agents (CS 329Z) has 13 lectures free on YouTube. These are the four I'd watch first: a chat with ......",
+        "thumbnail": "https://i.ytimg.com/vi/8rT4dGzAS0M/mqdefault.jpg",
+        "publishedAt": "2026-11-30T20:00:19Z",
+        "channelTitle": "Jawher Dridi"
       },
       {
-        "videoId": "hB0vuUuPpNs",
-        "title": "This Free AI Does Your Boring Tasks 24/7 🐻",
-        "description": "You need this now: IrisGo is a free AI operating system for your computer — show it a boring routine once with Watch and Learn, ......",
-        "thumbnail": "https://i.ytimg.com/vi/hB0vuUuPpNs/mqdefault.jpg",
-        "publishedAt": "2026-10-20T14:16:51Z",
-        "channelTitle": "AI Tool Vault"
+        "videoId": "ELna-RzMQG0",
+        "title": "The AI Agent Revolution: Andrew Ng&#39;s Million Dollar Prediction",
+        "description": "Andrew Ng explains how AI agents are managing his daily tasks. Learn how shifting your approach to automation impacts ......",
+        "thumbnail": "https://i.ytimg.com/vi/ELna-RzMQG0/mqdefault.jpg",
+        "publishedAt": "2026-11-28T19:00:34Z",
+        "channelTitle": "Trillionaire Style - WEALTH • TECH • SUCCESS"
       },
       {
-        "videoId": "Cm86eOSzQpA",
-        "title": "Andrew Ng: One AI Company Keeps Quietly Changing Its Terms of Service",
-        "description": "Subscribe for weekly AI automation tutorials Andrew Ng on AI and privacy. He trusts the large hyperscalers to follow their terms of ......",
-        "thumbnail": "https://i.ytimg.com/vi/Cm86eOSzQpA/mqdefault.jpg",
-        "publishedAt": "2026-10-19T16:00:07Z",
-        "channelTitle": "Smart AI Workspace"
+        "videoId": "hVLSDUUzkGs",
+        "title": "Best AI Automation Courses 2026? This NEW Agent OS Course Builds Them For You 🤯",
+        "description": "Best AI Automation Courses? Join the AI Profit Boardroom https://go.aiprofitboardroom.com/ai-automation-courses The best AI ......",
+        "thumbnail": "https://i.ytimg.com/vi/hVLSDUUzkGs/mqdefault.jpg",
+        "publishedAt": "2026-11-23T09:47:42Z",
+        "channelTitle": "AI Evolution"
       },
       {
-        "videoId": "WS2jSN2WhGY",
-        "title": "Andrew Ng: Why Stay in Your Swim Lane Is Becoming Bad Career Advice",
-        "description": "Subscribe for weekly AI automation tutorials Andrew Ng says people will have much more autonomy and creativity with AI....",
-        "thumbnail": "https://i.ytimg.com/vi/WS2jSN2WhGY/mqdefault.jpg",
-        "publishedAt": "2026-10-18T16:00:14Z",
-        "channelTitle": "Smart AI Workspace"
+        "videoId": "uRN14rBcJHU",
+        "title": "Best AI Course for Business Owners 2026: NEW Agent OS + Hermes Kit Inside Is INSANE 🔥",
+        "description": "Best AI Course for Business Owners? Join the AI Profit Boardroom https://go.aiprofitboardroom.com/ai-course-business-owners ......",
+        "thumbnail": "https://i.ytimg.com/vi/uRN14rBcJHU/mqdefault.jpg",
+        "publishedAt": "2026-11-23T09:34:17Z",
+        "channelTitle": "AI Evolution"
       }
     ],
     "andrej-karpathy": [
       {
-        "videoId": "RLfJYT28Hi4",
-        "title": "CLAUDE.md: Karpathy ke 4 rules 🧪",
-        "description": "Vibe coding karte ho? Ye CLAUDE.md file AI ko 4 rules deti hai: code se pehle socho, simple rakho, sirf wahi chhuo jo bola, goal ......",
-        "thumbnail": "https://i.ytimg.com/vi/RLfJYT28Hi4/mqdefault.jpg",
-        "publishedAt": "2026-10-30T16:35:59Z",
-        "channelTitle": "AI Prayogshala"
+        "videoId": "GWrRNXdbK-I",
+        "title": "Hill climbing: how to make your AI better",
+        "description": "Karpathy's AI agent tried about 700 changes on its own and kept about 20. That's hill climbing: one of the oldest ideas in AI....",
+        "thumbnail": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg",
+        "publishedAt": "2026-12-08T05:39:17Z",
+        "channelTitle": "andobit"
       },
       {
-        "videoId": "Rw3V6Cf4UcQ",
-        "title": "Software Documentation Needs to Change for AI Agents",
-        "description": "Most software documentation is designed for people to read and interpret. But what happens when an AI agent needs to use a ......",
-        "thumbnail": "https://i.ytimg.com/vi/Rw3V6Cf4UcQ/mqdefault.jpg",
-        "publishedAt": "2026-10-29T02:00:38Z",
-        "channelTitle": "Frontier Feed"
+        "videoId": "0NZvdTG-Lvc",
+        "title": "Karpathy Ran Claude Code 7 Hours (The Catch)",
+        "description": "Andrej Karpathy ran Claude Code autonomously for 7 hours generating 10000+ lines of code—highlighting the 2026 engineering ......",
+        "thumbnail": "https://i.ytimg.com/vi/0NZvdTG-Lvc/mqdefault.jpg",
+        "publishedAt": "2026-12-05T13:00:00Z",
+        "channelTitle": "JP TECH"
       },
       {
-        "videoId": "dSbyOryJ0rM",
-        "title": "andrej-karpathy-skills: Fix Claude Code AI Mistakes",
-        "description": "Drop Andrej Karpathy's proven rules into your project using a single CLAUDE.md file. Eliminate overengineered code and ......",
-        "thumbnail": "https://i.ytimg.com/vi/dSbyOryJ0rM/mqdefault.jpg",
-        "publishedAt": "2026-10-27T00:30:34Z",
-        "channelTitle": "AI Shortcut"
+        "videoId": "4odWgEAr0L0",
+        "title": "Andrej Karpathy: You Can Outsource Thinking, Not Understanding",
+        "description": "Andrej Karpathy keeps coming back to a line from a tweet that stuck with him: you can outsource your thinking, but you can't ......",
+        "thumbnail": "https://i.ytimg.com/vi/4odWgEAr0L0/mqdefault.jpg",
+        "publishedAt": "2026-12-04T15:00:37Z",
+        "channelTitle": "DigitalFoundry"
       },
       {
-        "videoId": "9GmM5tGp7mQ",
-        "title": "Inside Anthropic&#39;s Claude Cowork Plugins (Plus Karpathy&#39;s Coding Rules)",
-        "description": "Anthropic open-sourced its knowledge work plugins for Claude Cowork while Andrej Karpathy's coding pitfalls inspired a curated ......",
-        "thumbnail": "https://i.ytimg.com/vi/9GmM5tGp7mQ/mqdefault.jpg",
-        "publishedAt": "2026-10-26T11:01:09Z",
-        "channelTitle": "Cayman AI Automation"
+        "videoId": "nfx7j-Cn38E",
+        "title": "Andrej Karpathy Why Vibe Coding Is Not Enough For 10X Engineers #Shorts",
+        "description": "Andrej Karpathy Why Vibe Coding Is Not Enough For 10X Engineers Drop your take in the comments. #AI #Solopreneur ......",
+        "thumbnail": "https://i.ytimg.com/vi/nfx7j-Cn38E/mqdefault.jpg",
+        "publishedAt": "2026-12-03T11:57:08Z",
+        "channelTitle": "Alfo Tech"
       },
       {
-        "videoId": "TkQz7aAWjss",
-        "title": "Karpathy Coding Skills for Claude Code",
-        "description": "Karpathy Coding Skills for Claude Code. • Total Stars: 223952 • Stars Today: 2937 • stars gained today Daily AI news from ......",
-        "thumbnail": "https://i.ytimg.com/vi/TkQz7aAWjss/mqdefault.jpg",
-        "publishedAt": "2026-10-26T11:01:08Z",
-        "channelTitle": "Cayman AI Automation"
+        "videoId": "ystn3XK28co",
+        "title": "ANDREJ KARPATHY | LLMs Automate What You Can Verify",
+        "description": "Andrej Karpathy, founder of Eureka Labs, speaking at Sequoia Capital's AI Ascent 2026 (April 29, 2026): traditional computers ......",
+        "thumbnail": "https://i.ytimg.com/vi/ystn3XK28co/mqdefault.jpg",
+        "publishedAt": "2026-12-02T14:00:01Z",
+        "channelTitle": "DeepWingAI"
       }
     ]
   }

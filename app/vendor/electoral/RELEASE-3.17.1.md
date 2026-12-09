@@ -1,0 +1,3 @@
+# Observatorio electoral 3.17.1 · Fuente primaria40dB y cobertura ·09/12/2026
+
+Corrige Frente Amplio del informe final40dB. (n7.500):3,9%, frente al4,4% incorporado anteriormente. Fuente primaria, página6, enlazada en el detalle. Conserva los otros cinco porcentajes y la agrupación de El País por separado; no altera la media congelada del29N. La cobertura6/15 indica porcentajes separados contrastados e incorporados, no partidos preguntados ni escaños publicados. Ayuda con ejemplo y nota de fuente explican las diferencias con intención directa y escaños. Sin cambios en los cinco partidos de la nueva pestaña ni en resultados provisionales. Crédito y versión coherentes.

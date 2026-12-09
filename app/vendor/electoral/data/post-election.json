@@ -2043,10 +2043,11 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (4.4) + Compromís-Front Valencià (1.3), publicados por separado",
+      "note": "Informe final 40dB. publicado el23/11, campo10–21/11, n=7.500. Página6: PP31,8; PSOE30,9; Vox17,3; Frente Amplio3,9; SALF1,3; Podemos1,1. El3,9 de Frente Amplio sustituye el4,4 transcrito anteriormente de la tabla agregada. Se conserva Frentes5,7 como categoría publicada en El País, pero no se usa como porcentaje de Frente Amplio. La cobertura6/15 describe los porcentajes separados contrastados e incorporados para los partidos de nuestra predicción, no el número de partidos encuestados ni los escaños publicados. El informe agrupa el resto en otras coaliciones territoriales1,8 y Otro+Blanco11,9; sus escaños regionales no se convierten en porcentajes. No se usan las respuestas individuales de intención directa como si fueran estimación de voto.",
       "namedPartyValues": {
-        "sumar": 4.4
-      }
+        "sumar": 3.9
+      },
+      "namedPartySourceUrl": "https://ep00.epimg.net/infografias/encuestas40db/2026/11-preelectoral2/PE2-cbe680f8658575bfec9654dda53767bbd334f392/2026_11_preelectoral2_voto.pdf"
     },
     {
       "id": "ep-cluster17",

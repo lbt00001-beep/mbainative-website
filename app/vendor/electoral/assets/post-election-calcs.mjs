@@ -23,3 +23,7 @@ export function comparePostElection(d,f,key){
  const expectedSeats=f.seats?.[key],actualSeats=observed(d,ids,'seats');return {estimate,actual,error:estimate-actual,expectedSeats:expectedSeats??null,actualSeats,seatError:Number.isFinite(expectedSeats)&&actualSeats!==null?expectedSeats-actualSeats:null,note:scope.note||''};
 }
 export function commonError(d,f){const errors=['psoe','vox'].map(k=>comparePostElection(d,f,k).error);return errors.every(Number.isFinite)?sum(errors.map(Math.abs))/errors.length:null;}
+export function rankPostElection(d,records){
+ const ranked=records.map(record=>({record,score:commonError(d,record)})).sort((a,b)=>(a.score===null?Infinity:a.score)-(b.score===null?Infinity:b.score)||a.record.name.localeCompare(b.record.name,'es'));
+ let previous=null,position=null;return ranked.map((entry,i)=>{if(entry.score===null)return {...entry,position:null};if(previous===null||Math.abs(entry.score-previous)>1e-10)position=i+1;previous=entry.score;return {...entry,position};});
+}

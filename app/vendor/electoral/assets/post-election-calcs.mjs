@@ -1,5 +1,5 @@
 const sum=a=>a.reduce((s,v)=>s+v,0);
-export const POST_CATEGORIES={pp:'PP',psoe:'PSOE / PSC',vox:'Vox',frentes:'Frentes · agrupación de El País',sumar:'Frente Amplio',podemos:'Podemos en solitario',salf:'SALF',aa:'Adelante Andalucía',erc:'ERC',junts:'Junts',bildu:'EH Bildu',pnv:'PNV',bng:'BNG',cc:'Coalición Canaria',upn:'UPN-PP',compromis:'Compromís: Front Valencià',arames:'Aramés',nc:'NC-BC, Podemos, IU, Sumar',blank:'Blanco'};
+export const POST_CATEGORIES={pp:'PP',psoe:'PSOE / PSC',vox:'Vox',frentes:'Frentes · agrupación de El País',sumar:'Frente Amplio',podemos:'Podemos en solitario',salf:'SALF',aa:'Adelante Andalucía',erc:'ERC',junts:'Junts',bildu:'EH Bildu',pnv:'PNV',bng:'BNG',cc:'Coalición Canaria',upn:'UPN · estimación separada',compromis:'Compromís: Front Valencià',arames:'Aramés',nc:'NC-BC, Podemos, IU, Sumar',blank:'Blanco',ac:'Aliança Catalana · hipótesis',others:'Otras candidaturas · residuo'};
 export function validatePostElection(d){
  if(d?.schemaVersion!==1||d.electionDate!=='2026-11-29'||!d.result||!Array.isArray(d.records)||!Array.isArray(d.result.rows))throw Error('Informe no reconocido.');
  const r=d.result,ids=new Set();for(const p of r.rows){if(!p.id||ids.has(p.id)||!Number.isSafeInteger(p.votes)||p.votes<0||!Number.isInteger(p.seats)||p.seats<0||p.seats>350)throw Error('Resultado inválido.');ids.add(p.id);}
@@ -14,10 +14,11 @@ export function observed(d,ids,kind='votes'){
  return kind==='seats'?sum(rows.map(r=>r.seats)):sum(rows.map(r=>r.votes))/d.result.validVotes*100;
 }
 export function comparePostElection(d,f,key){
- const estimate=f.values[key];if(!Number.isFinite(estimate))return {estimate:null,actual:null,error:null,note:'Sin cifra publicada.'};
+ const seatFields={expectedSeats:f.seats?.[key]??null,actualSeats:null,seatError:null};
+ const estimate=f.values[key];if(!Number.isFinite(estimate))return {...seatFields,estimate:null,actual:null,error:null,note:'Sin cifra publicada.'};
  const scope=f.scopes?.[key];
- if(scope?.alternatives){const vals=scope.alternatives.map(ids=>observed(d,ids));if(vals.some(v=>v===null))throw Error('Ámbito de comparación inexistente.');const low=Math.min(...vals),high=Math.max(...vals);return {estimate,actual:null,error:null,actualLow:low,actualHigh:high,errorLow:estimate-high,errorHigh:estimate-low,note:scope.note||'Ámbito electoral no documentado.'};}
- const ids=scope?.ids;if(!ids)return {estimate,actual:null,error:null,note:scope?.note||'Agrupación no comparable: no se fuerza una equivalencia.'};
+ if(scope?.alternatives){const vals=scope.alternatives.map(ids=>observed(d,ids));if(vals.some(v=>v===null))throw Error('Ámbito de comparación inexistente.');const low=Math.min(...vals),high=Math.max(...vals);return {...seatFields,estimate,actual:null,error:null,actualLow:low,actualHigh:high,errorLow:estimate-high,errorHigh:estimate-low,note:scope.note||'Ámbito electoral no documentado.'};}
+ const ids=scope?.ids;if(!ids)return {...seatFields,estimate,actual:null,error:null,note:scope?.note||'Agrupación no comparable: no se fuerza una equivalencia.'};
  const actual=observed(d,ids);if(actual===null)return {estimate,actual:null,error:null,note:'Sin resultado homologable.'};
  const expectedSeats=f.seats?.[key],actualSeats=observed(d,ids,'seats');return {estimate,actual,error:estimate-actual,expectedSeats:expectedSeats??null,actualSeats,seatError:Number.isFinite(expectedSeats)&&actualSeats!==null?expectedSeats-actualSeats:null,note:scope.note||''};
 }

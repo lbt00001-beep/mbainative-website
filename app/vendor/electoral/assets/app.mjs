@@ -332,7 +332,7 @@ function renderCis(){
   }));
 }
 function refreshEstimate(){
-  state.estimate=estimateForDate(state.catalog,state.official);state.evaluation=evaluateHistory(state.catalog);state.targets={...state.estimate.targets};
+  state.estimate=estimateForDate(state.catalog,state.official,madridDate()>'2026-11-29'?'2026-11-29':madridDate());state.evaluation=evaluateHistory(state.catalog);state.targets={...state.estimate.targets};
   invalidateSimulation();createNationalControls();updateCentral();
 }
 function renderPolls(polls){
@@ -391,7 +391,7 @@ async function initialize(){try{
   $('transfer-form').addEventListener('submit',compareTransfer);$('transfer-form').addEventListener('input',()=>put('transfer-result'));$('export-province').addEventListener('click',csvProvince);
   $('province-form').addEventListener('input',()=>{$('export-province').disabled=true;status('province-status','Hay cambios pendientes. Recalcula el reparto antes de exportar.');put('transfer-result');});
   $('export-scenario').addEventListener('click',()=>{clearTimeout(centralTimer);updateCentral();if(state.valid)download('escenario-electoral.json',scenarioExport());});$('export-simulation').addEventListener('click',()=>download('simulaciones-electorales.json',scenarioExport()));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.estimate.calculatedAt!==madridDate()){refreshEstimate();renderObservatory();renderPolls(state.catalog.polls);}});$('update-polls').addEventListener('click',updatePublishedCatalog);$('poll-import').addEventListener('change',importPolls);renderPolls(state.catalog.polls);getJSON('./data/update-status.json').then(renderSearchReport).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.estimate.calculatedAt!==(madridDate()>'2026-11-29'?'2026-11-29':madridDate())){refreshEstimate();renderObservatory();renderPolls(state.catalog.polls);}});$('update-polls').addEventListener('click',updatePublishedCatalog);$('poll-import').addEventListener('change',importPolls);renderPolls(state.catalog.polls);getJSON('./data/update-status.json').then(renderSearchReport).catch(()=>{});
   $('open-ai').addEventListener('click',()=>$('ai-dialog').showModal());$('clear-key').addEventListener('click',()=>{$('api-key').value='';status('ai-status','Clave borrada de esta sesión.');});$('load-models').addEventListener('click',loadModels);$('ask-ai').addEventListener('click',askAI);$('cancel-ai').addEventListener('click',()=>aiController?.abort());installTooltips();enhanceParameterHelp(document);
   state.microRender=await initializeMicrodata({official:state.official,getEstimate:()=>state.estimate});state.cisModelRender=await initializeCisEstimator({getConsensus:date=>date?estimate(state.catalog,state.official,date):state.estimate});$('loading').hidden=true;$('application').hidden=false;if(location.hash==='#cocina')switchTab('cocina');
 }catch(error){$('loading').hidden=true;$('app-error').hidden=false;$('app-error').textContent=`No se puede iniciar el observatorio: ${error.message}. Comprueba la conexión y vuelve a cargar. Si lo usas en local, arranca con EJECUTAR.bat o npm start.`;}}

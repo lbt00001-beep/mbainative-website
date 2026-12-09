@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.cre
 const format=(v,d=0)=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}).format(v);
 const time=s=>s?new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date(s)):'Sin dato';
 const svgNS='http://www.w3.org/2000/svg';
-function parliament(rows){
+export function parliament(rows){
  const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('viewBox','0 0 700 380');svg.setAttribute('role','img');svg.setAttribute('aria-label','Escaños provisionales del Congreso. Orden por votos, sin agrupación ideológica.');
  const positions=[];for(let ring=0;ring<10;ring++){const n=17+ring*4,r=120+ring*21;for(let j=0;j<n;j++){const a=Math.PI-Math.PI*j/(n-1);positions.push({a,r,x:350+r*Math.cos(a),y:335-r*Math.sin(a)});}}
  positions.sort((a,b)=>b.a-a.a||a.r-b.r);const colors=[];for(const r of rows)for(let i=0;i<(r.seats||0);i++)colors.push(r.color);
@@ -40,6 +40,6 @@ async function refresh(force=false){
 }
 function schedule(seconds=15){clearTimeout(timer);if(!paused&&!document.hidden)timer=setTimeout(refresh,Math.max(15,Math.min(3600,seconds))*1000);}
 export function initializeLiveResults(){
- if(!$('live-results'))return;$('live-update').addEventListener('click',()=>{clearTimeout(timer);refresh(true);});$('live-pause').addEventListener('click',()=>{paused=!paused;$('live-pause').textContent=paused?'Reanudar seguimiento':'Pausar seguimiento';$('live-pause').setAttribute('aria-pressed',String(paused));if(paused){clearTimeout(timer);$('live-badge').textContent='PAUSADO';$('live-badge').classList.remove('is-live');}else refresh();});document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else refresh();});refresh();
+ if(!$('live-results')||$('post-results'))return;$('live-update').addEventListener('click',()=>{clearTimeout(timer);refresh(true);});$('live-pause').addEventListener('click',()=>{paused=!paused;$('live-pause').textContent=paused?'Reanudar seguimiento':'Pausar seguimiento';$('live-pause').setAttribute('aria-pressed',String(paused));if(paused){clearTimeout(timer);$('live-badge').textContent='PAUSADO';$('live-badge').classList.remove('is-live');}else refresh();});document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else refresh();});refresh();
 }
 initializeLiveResults();

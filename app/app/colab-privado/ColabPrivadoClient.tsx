@@ -37,7 +37,23 @@ const TEMPLATES: Record<TemplateKey, { title: string; defaultGpu: GpuKey; summar
 
 const STORAGE_UNLOCK_KEY = 'mbai_colab_privado_unlocked_v1';
 const STORAGE_DRIVE_URL_KEY = 'mbai_colab_drive_folder_url_v1';
+const STORAGE_NOTEBOOK_URL_KEY = 'mbai_colab_notebook_url_v1';
 const DEFAULT_PIN = 'mbai-colab';
+
+function toDirectColabUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return 'https://colab.research.google.com/#create=true';
+  if (trimmed.includes('colab.research.google.com')) return trimmed;
+  const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch?.[1]) {
+    return `https://colab.research.google.com/drive/${fileMatch[1]}`;
+  }
+  const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (trimmed.includes('drive.google.com') && idMatch?.[1]) {
+    return `https://colab.research.google.com/drive/${idMatch[1]}`;
+  }
+  return trimmed;
+}
 
 function sanitizeFolder(input: string): string {
   return input.trim().replace(/[^a-zA-Z0-9_-]/g, '_') || 'Proyecto_Video';
@@ -190,6 +206,8 @@ export default function ColabPrivadoClient() {
       }
       const savedDrive = window.localStorage.getItem(STORAGE_DRIVE_URL_KEY);
       if (savedDrive) setDriveFolderUrl(savedDrive);
+      const savedNb = window.localStorage.getItem(STORAGE_NOTEBOOK_URL_KEY);
+      if (savedNb) setColabNotebookUrl(savedNb);
     } catch {
       // ignore storage errors
     }
@@ -229,6 +247,15 @@ export default function ColabPrivadoClient() {
     }
   }
 
+  function saveNotebookUrl(val: string) {
+    setColabNotebookUrl(val);
+    try {
+      window.localStorage.setItem(STORAGE_NOTEBOOK_URL_KEY, val);
+    } catch {
+      // ignore
+    }
+  }
+
   function handleDownloadBundle() {
     const slug = sanitizeFolder(projectTitle).toLowerCase().slice(0, 36);
     const ipynb = buildIpynbJson(projectTitle, template, gpu, driveSubfolder, notes, autoShutdown);
@@ -251,13 +278,13 @@ export default function ColabPrivadoClient() {
   }
 
   async function handleOpenAndRenderInColab() {
+    const targetUrl = toDirectColabUrl(colabNotebookUrl);
     try {
       await navigator.clipboard.writeText(previewCode);
-      setFeedback('Código con cierre automático copiado al portapapeles y abriendo Google Colab. Pega en una celda o sube el .ipynb descargado.');
+      setFeedback(`Abriendo directamente en Google Colab (${targetUrl}). Código con cierre automático también copiado al portapapeles.`);
     } catch {
-      setFeedback('Abriendo Google Colab. Sube el archivo .ipynb descargado para ejecutar con cierre automático.');
+      setFeedback(`Abriendo directamente en Google Colab (${targetUrl}).`);
     }
-    const targetUrl = colabNotebookUrl.trim() || 'https://colab.research.google.com/#create=true';
     window.open(targetUrl, '_blank', 'noopener,noreferrer');
   }
 
@@ -400,8 +427,8 @@ export default function ColabPrivadoClient() {
             <input
               id="p-colab-url"
               value={colabNotebookUrl}
-              onChange={(e) => setColabNotebookUrl(e.target.value)}
-              placeholder="Vacío = abre un nuevo notebook en Google Colab"
+              onChange={(e) => saveNotebookUrl(e.target.value)}
+              placeholder="Pega enlace de Drive o Colab (se convierte automáticamente a colab.research.google.com/drive/…)"
               className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2.5 text-slate-100"
             />
           </div>

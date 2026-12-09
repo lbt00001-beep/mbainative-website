@@ -1,0 +1,11 @@
+# Observatorio electoral 3.16.0 · Los partidos de nuestra predicción · 09/12/2026
+
+Por instrucción del usuario, el universo de evaluación queda fijado exactamente a las15claves nominales del promedio propio del29N: PP,PSOE,Vox,FrenteAmplio,Podemos,SALF,ERC,Junts,Bildu,PNV,BNG,CC,UPN,AC,AA. No se incluyen blanco ni residuoOtros, ni se añaden Compromís/Aramés/Frentes como agrupaciones alternativas. Se conserva el vector pronosticado, sin reajustarlo.
+
+La diferencia se calcula por etiqueta original: FA contra FA, PP contra PP sin sumarUPN. Cuando el archivo de El País documenta una cifra separada de FA en su desglose, se conserva como namedPartyValues y se usa esa cifra, no el totalFrentes; paraCIS5,7 se cita el documento nativo3587. Una fuente que combina expresamentePPconUPN sin desglose no se usa comoPP separado. Donde solo hay Frentes sinFA separado, falta dato paraFA. UPN separado y la hipótesisAC no tienen un resultado separado equivalente en la instantánea: no se inventan ceros. Nuestra media tiene13/15partidos evaluables, incluidoFA6,5181715 contraFA4,8024aprox, además de todos los territoriales con dato compatible.
+
+El error absoluto medio suma las magnitudes de las diferencias de todos los partidos evaluables y divide por su número. Se muestran cobertura, suma absoluta y detalle de las15filas en cada entrada, incluso ausentes. El orden es menor error primero; un mínimo de3partidos da acceso a puesto. Se advierte visiblemente que coberturas distintas no constituyen una comparación idéntica de calidad. Se mantienen los empates, posición sin privilegio de nuestra media, filtros yCSV en el mismo orden. ElCSV contiene exactamente15filas por entrada.
+
+El indicador anterior limitado aPSOE/Vox deja de usarse en la clasificación; se conserva como método anterior en los metadatos de auditoría. Los scopes previos de fuentes siguen documentados pero no sustituyen el universo fijo solicitado. Ayuda y método actualizados. Resultados provisionales30/11a03:12,49candidaturas,350escaños,cuatro promedios y44entradas conservados. Crédito GPT 6.1 Sol Medio · versión3.16.0 ·2026.
+
+Pruebas:12postelectorales, con lista fija,13/15propios,FA sin sumar otras listas,ausentes no convertidos en cero,cifra separada40dB4,4 yCIS5,7,empates y orden. Verificar enWebKit y producción antes de declarar publicado.

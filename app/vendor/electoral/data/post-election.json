@@ -3052,6 +3052,16 @@
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
       "note": "Frente Amplio (6.4) + Compromís-Front Valencià (1.8), publicados por separado",
       "namedPartyValues": {
+        "pp": 24.7,
+        "psoe": 34.4,
+        "vox": 15.6,
+        "podemos": 0.8,
+        "salf": 1.8,
+        "junts": 1,
+        "bildu": 1.8,
+        "pnv": 0.7,
+        "bng": 1.1,
+        "aa": 1.7,
         "sumar": 5.7
       },
       "namedPartySourceUrl": "https://www.cis.es/documents/d/guest/3587_estimacion-pdf"

@@ -5,7 +5,7 @@ export const metadata = pageMetadata('/intuiciones');
 
 export default function IntuicionesPage() {
   return (
-    <section className="site-shell page-content">
+    <section className="site-shell page-content" style={{ paddingTop: 48 }}>
       <p className="eyebrow">
         <span className="status-dot" />
         Laboratorio de Ideas e Intuiciones

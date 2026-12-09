@@ -494,7 +494,7 @@ export default function TradingAlpha() {
   const quoteAgeDays = chartMeta?.regularMarketTime ? Math.max(0, Math.floor((Date.now() - chartMeta.regularMarketTime * 1000) / 86400000)) : null;
 
   return (
-    <div id="tradingalpha-root" className="min-h-screen bg-[#070d18] text-slate-100 font-sans p-4 pt-28 sm:p-6 sm:pt-28 lg:p-8 lg:pt-32 space-y-6 print:p-0 print:m-0 print:bg-white print:text-slate-900 print:min-h-0">
+    <div id="tradingalpha-root" className="min-h-screen bg-[#070d18] text-slate-100 font-sans p-4 pt-6 sm:p-6 sm:pt-6 lg:p-8 lg:pt-8 space-y-6 print:p-0 print:m-0 print:bg-white print:text-slate-900 print:min-h-0">
       <ContextHelp />
       {/* 1. Header & Asset Selector Bar */}
       <div className="bg-[#0e1626] border border-[#1e293b] rounded-2xl p-5 shadow-2xl space-y-4 print:hidden">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './journey.css';
 import Header from '@/components/Header';
+import AppExitBar from '@/components/AppExitBar';
 import Footer from '@/components/Footer';
 import PageAssistant from '@/components/assistant/PageAssistant';
 import { SITE_URL } from '@/lib/seo';
@@ -16,6 +17,6 @@ export const metadata: Metadata = {
 export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
   return <html lang="es"><body>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    <Header /><main id="contenido" tabIndex={-1}>{children}</main><Footer /><PageAssistant />
+    <Header /><main id="contenido" tabIndex={-1}><AppExitBar />{children}</main><Footer /><PageAssistant />
   </body></html>;
 }

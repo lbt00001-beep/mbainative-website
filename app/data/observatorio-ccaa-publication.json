@@ -1,99 +1,99 @@
 {
-  "app": "Observatorio CCAA",
-  "version": "1.3.2",
-  "creationModel": "GPT-6 (Codex)",
-  "publishedRoute": "/observatorio-ccaa/index.html",
-  "sourceCommit": "c68a237ec66bc2fc6267560dcf9d26c1d3573762",
-  "files": [
-    {
-      "path": "app.mjs",
-      "bytes": 27928,
-      "sha256": "fbbc540781059437ca254bed2c1941dce07cc32b742c0e68a40ccc4361e4f64f"
-    },
-    {
-      "path": "averages.mjs",
-      "bytes": 1664,
-      "sha256": "e07584f0bb91c646d7aec1e7ab3dd020b3cfb568f1593652cc9b272563701a17"
-    },
-    {
-      "path": "catalog.mjs",
-      "bytes": 5350,
-      "sha256": "72c63526471399786e9a35f758a640b7b4689bf06f8bc340bab48eb9e7d3f65f"
-    },
-    {
-      "path": "composite-engine.mjs",
-      "bytes": 4770,
-      "sha256": "05feda7c17b649ce5dff7d39c9707e029b141b1b0914b240747f10d7f183411f"
-    },
-    {
-      "path": "context-indicators.mjs",
-      "bytes": 5674,
-      "sha256": "7df7922c41429faa8b3be68297518ea121ffdbd4b0c6b558fedc86efc7398627"
-    },
-    {
-      "path": "context-view.mjs",
-      "bytes": 6615,
-      "sha256": "d7dd0d1aae9e955bfd2d1797a515f56f8465a3e2d94511129170a156bba089d4"
-    },
-    {
-      "path": "data-engine.mjs",
-      "bytes": 12162,
-      "sha256": "4e3689654c682c95ad977e60e52139175af37a6763b203d8acd3cf41dc071214"
-    },
-    {
-      "path": "help.mjs",
-      "bytes": 17611,
-      "sha256": "c614df5fd8757c926706139cf64491ea9dfa955a3273eb2cccc23e6b782fd034"
-    },
-    {
-      "path": "income-view.mjs",
-      "bytes": 4707,
-      "sha256": "da003a2d647f6cdba8e7ba78a17d3d65ea085b6ebb6e41dfcc0460d30229b131"
-    },
-    {
-      "path": "index-view.mjs",
-      "bytes": 13595,
-      "sha256": "96d6c79948709d124e2a054cfecbf768851478cf1e5eccd000d61c1f62e03b2e"
-    },
-    {
-      "path": "index.html",
-      "bytes": 4796,
-      "sha256": "81591c628731fee50642b5968750a1b5cf4203560c5ffd05a421492f63c4a445"
-    },
-    {
-      "path": "manual-indicators.mjs",
-      "bytes": 5209,
-      "sha256": "81081348923982e890c36f01a5ac6b76a7c48ccf033ec0bd179fa74e7359d68d"
-    },
-    {
-      "path": "number-format.mjs",
-      "bytes": 1024,
-      "sha256": "bd6328ff20fe2ffb0dd9260df58f66044a7a1a103319274facee9805a4a59d0a"
-    },
-    {
-      "path": "scatter.mjs",
-      "bytes": 4963,
-      "sha256": "087039b65a1296d86549ae4a73e129910739a1d8920ca897a9b442751372b3fb"
-    },
-    {
-      "path": "snapshot.json",
-      "bytes": 3310516,
-      "sha256": "d3102e2cea8619cde115d824ea863f1d8bd74f79c19cf3dd2485f9892f5352c4"
-    },
-    {
-      "path": "spending-indicators.mjs",
-      "bytes": 27987,
-      "sha256": "1f28d3709a1d0ffd38202ac7c889a4f34e72d7e6803f0dda736e700933a931ad"
-    },
-    {
-      "path": "spending.mjs",
-      "bytes": 8702,
-      "sha256": "ed506e8eb7b93318aed0b043f172648e129e44cc71a031212192fdf82f6c9a7c"
-    },
-    {
-      "path": "style.css",
-      "bytes": 16020,
-      "sha256": "785e9424f30eb7db8ac4895198948c93440c50053552eaedcf779fbb1d940656"
-    }
-  ]
+    "app":  "Observatorio CCAA",
+    "version":  "1.3.2",
+    "creationModel":  "GPT-6 (Codex)",
+    "publishedRoute":  "/observatorio-ccaa/index.html",
+    "sourceCommit":  "c68a237ec66bc2fc6267560dcf9d26c1d3573762",
+    "files":  [
+                  {
+                      "path":  "app.mjs",
+                      "bytes":  27928,
+                      "sha256":  "fbbc540781059437ca254bed2c1941dce07cc32b742c0e68a40ccc4361e4f64f"
+                  },
+                  {
+                      "path":  "averages.mjs",
+                      "bytes":  1664,
+                      "sha256":  "e07584f0bb91c646d7aec1e7ab3dd020b3cfb568f1593652cc9b272563701a17"
+                  },
+                  {
+                      "path":  "catalog.mjs",
+                      "bytes":  5350,
+                      "sha256":  "72c63526471399786e9a35f758a640b7b4689bf06f8bc340bab48eb9e7d3f65f"
+                  },
+                  {
+                      "path":  "composite-engine.mjs",
+                      "bytes":  4770,
+                      "sha256":  "05feda7c17b649ce5dff7d39c9707e029b141b1b0914b240747f10d7f183411f"
+                  },
+                  {
+                      "path":  "context-indicators.mjs",
+                      "bytes":  5674,
+                      "sha256":  "7df7922c41429faa8b3be68297518ea121ffdbd4b0c6b558fedc86efc7398627"
+                  },
+                  {
+                      "path":  "context-view.mjs",
+                      "bytes":  6615,
+                      "sha256":  "d7dd0d1aae9e955bfd2d1797a515f56f8465a3e2d94511129170a156bba089d4"
+                  },
+                  {
+                      "path":  "data-engine.mjs",
+                      "bytes":  12162,
+                      "sha256":  "4e3689654c682c95ad977e60e52139175af37a6763b203d8acd3cf41dc071214"
+                  },
+                  {
+                      "path":  "help.mjs",
+                      "bytes":  17611,
+                      "sha256":  "c614df5fd8757c926706139cf64491ea9dfa955a3273eb2cccc23e6b782fd034"
+                  },
+                  {
+                      "path":  "income-view.mjs",
+                      "bytes":  4707,
+                      "sha256":  "da003a2d647f6cdba8e7ba78a17d3d65ea085b6ebb6e41dfcc0460d30229b131"
+                  },
+                  {
+                      "path":  "index-view.mjs",
+                      "bytes":  13595,
+                      "sha256":  "96d6c79948709d124e2a054cfecbf768851478cf1e5eccd000d61c1f62e03b2e"
+                  },
+                  {
+                      "path":  "index.html",
+                      "bytes":  5042,
+                      "sha256":  "c1cda85407774374bfb6f5c7930e879ded0aa5aed34c3d17c38e022ee896791f"
+                  },
+                  {
+                      "path":  "manual-indicators.mjs",
+                      "bytes":  5209,
+                      "sha256":  "81081348923982e890c36f01a5ac6b76a7c48ccf033ec0bd179fa74e7359d68d"
+                  },
+                  {
+                      "path":  "number-format.mjs",
+                      "bytes":  1024,
+                      "sha256":  "bd6328ff20fe2ffb0dd9260df58f66044a7a1a103319274facee9805a4a59d0a"
+                  },
+                  {
+                      "path":  "scatter.mjs",
+                      "bytes":  4963,
+                      "sha256":  "087039b65a1296d86549ae4a73e129910739a1d8920ca897a9b442751372b3fb"
+                  },
+                  {
+                      "path":  "snapshot.json",
+                      "bytes":  3310516,
+                      "sha256":  "d3102e2cea8619cde115d824ea863f1d8bd74f79c19cf3dd2485f9892f5352c4"
+                  },
+                  {
+                      "path":  "spending-indicators.mjs",
+                      "bytes":  27987,
+                      "sha256":  "1f28d3709a1d0ffd38202ac7c889a4f34e72d7e6803f0dda736e700933a931ad"
+                  },
+                  {
+                      "path":  "spending.mjs",
+                      "bytes":  8702,
+                      "sha256":  "ed506e8eb7b93318aed0b043f172648e129e44cc71a031212192fdf82f6c9a7c"
+                  },
+                  {
+                      "path":  "style.css",
+                      "bytes":  16020,
+                      "sha256":  "785e9424f30eb7db8ac4895198948c93440c50053552eaedcf779fbb1d940656"
+                  }
+              ]
 }

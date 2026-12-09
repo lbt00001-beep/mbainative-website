@@ -211,7 +211,7 @@ export default function DarkQuantumGravityLab() {
     'absolute left-0 top-full mt-1 min-w-[300px] rounded-md border border-slate-700 bg-slate-900 shadow-2xl py-1 z-50';
 
   return (
-    <div className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 pt-24 pb-8">
+    <div className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 pt-5 pb-8">
       <div className="rounded-xl border border-slate-700/80 bg-[#0b1322] shadow-2xl overflow-hidden flex flex-col min-h-[76vh]">
         {/* BARRA SUPERIOR DE MENÚS DE ESCRITORIO */}
         <div
@@ -253,6 +253,9 @@ export default function DarkQuantumGravityLab() {
                   </button>
                   <Link href="/intuiciones" className={itemClass} onClick={() => setOpenMenu(null)}>
                     <span>← Volver a Intuiciones</span>
+                  </Link>
+                  <Link href="/aplicaciones" className={itemClass} onClick={() => setOpenMenu(null)}>
+                    <span>← Volver a Aplicaciones</span>
                   </Link>
                 </div>
               )}

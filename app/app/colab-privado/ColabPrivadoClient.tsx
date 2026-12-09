@@ -71,13 +71,105 @@ function buildPythonPayload(
   const drivePath = `/content/drive/MyDrive/MBAI_Colab_Proyectos/${safeSub}`;
 
   const bodyByTemplate: Record<TemplateKey, string> = {
-    blender_gpu: `    import subprocess, shutil, pathlib
+    blender_gpu: `    import subprocess, shutil, pathlib, os, json, textwrap
     WORK = pathlib.Path('/content/work_blender')
     OUT = pathlib.Path('${drivePath}/outputs')
     WORK.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
-    if shutil.which('blender') is None:
-        subprocess.run('wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -O /tmp/b.tar.xz && tar -xf /tmp/b.tar.xz -C /opt && ln -sf /opt/blender-4.2.3-linux-x64/blender /usr/local/bin/blender', shell=True, check=True)
-    print('Listo para renderizar .blend desde ${drivePath} ->', OUT)`,
+    subprocess.run('apt-get -qq update && apt-get -qq install -y libxkbcommon0 libsm6 libxrender1 libxi6 libgl1 libxxf86vm1', shell=True, check=False)
+    BLENDER_VER = '5.2.5'
+    BLENDER_BIN = f'/opt/blender-{BLENDER_VER}-linux-x64/blender'
+    if not os.path.exists(BLENDER_BIN):
+        print(f'Instalando Blender {BLENDER_VER} LTS...')
+        subprocess.run(f'wget -q https://download.blender.org/release/Blender5.2/blender-{BLENDER_VER}-linux-x64.tar.xz -O /tmp/b.tar.xz && tar -xf /tmp/b.tar.xz -C /opt && ln -sf {BLENDER_BIN} /usr/local/bin/blender', shell=True, check=True)
+    ver = subprocess.check_output(['blender', '--version'], text=True).splitlines()[0]
+    print('Versión instalada:', ver)
+    blend_in_drive = pathlib.Path('${drivePath}/productividad.blend')
+    bench_script = WORK / 'run_gpu_benchmark.py'
+    bench_script.write_text(textwrap.dedent("""
+    import bpy, math
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    gpu_enabled = False
+    for backend in ('OPTIX', 'CUDA'):
+        try:
+            prefs.compute_device_type = backend
+            prefs.refresh_devices()
+            gpu_devs = [d for d in prefs.devices if d.type == backend]
+            if gpu_devs:
+                for d in prefs.devices:
+                    d.use = (d.type == backend)
+                scene.cycles.device = 'GPU'
+                gpu_enabled = True
+                print(f'[BLENDER] Usando GPU Cycles ({backend}):', [d.name for d in gpu_devs])
+                break
+        except Exception as e:
+            print(f'[BLENDER] Backend {backend} no disponible:', e)
+    if not gpu_enabled:
+        scene.cycles.device = 'CPU'
+        print('[BLENDER] AVISO: Sin GPU NVIDIA; usando CPU.')
+    for m in bpy.data.materials:
+        if not m.use_nodes:
+            m.use_nodes = True
+            bsdf = m.node_tree.nodes.get('Principled BSDF')
+            if bsdf:
+                bsdf.inputs['Base Color'].default_value = tuple(m.diffuse_color)
+                if 'Roughness' in bsdf.inputs:
+                    bsdf.inputs['Roughness'].default_value = 0.8
+    if scene.world and not scene.world.use_nodes:
+        scene.world.use_nodes = True
+        bg = scene.world.node_tree.nodes.get('Background')
+        if bg:
+            bg.inputs[0].default_value = (0.91, 0.95, 0.98, 1.0)
+            bg.inputs[1].default_value = 1.2
+    if not bpy.data.filepath and 'Cube' in bpy.data.objects:
+        cube = bpy.data.objects['Cube']
+        for f in (1, 24):
+            cube.rotation_euler = (0.0, 0.0, 0.0 if f == 1 else math.tau)
+            cube.keyframe_insert(data_path='rotation_euler', frame=f)
+    scene.cycles.samples = 16
+    scene.cycles.max_bounces = 2
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x = 1920
+    scene.render.resolution_y = 1080
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.use_file_extension = True
+    scene.render.filepath = '/content/work_blender/frame_'
+    scene.frame_start = 1
+    scene.frame_end = 480 if bpy.data.filepath else 24
+    scene.frame_step = 4 if bpy.data.filepath else 1
+    bpy.ops.render.render(animation=True)
+    print('[BLENDER] Renderizado finalizado correctamente.')
+    """), encoding='utf-8')
+    t_render = time.perf_counter()
+    cmd = ['blender', '-b']
+    if blend_in_drive.exists():
+        print('Usando tu escena de Drive:', blend_in_drive)
+        cmd.append(str(blend_in_drive))
+    else:
+        print('No se encontró productividad.blend en Drive; renderizando escena Cycles 1080p de prueba...')
+    cmd += ['--python-exit-code', '1', '-P', str(bench_script)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.stdout:
+        print('\\n'.join(proc.stdout.splitlines()[-25:]))
+    if proc.returncode != 0:
+        print('=== STDERR BLENDER ===\\n', proc.stderr)
+        raise RuntimeError(f'Blender falló con código {proc.returncode}')
+    frames = sorted(WORK.glob('frame_*.png'))
+    if not frames:
+        raise FileNotFoundError(f'Sin frames PNG en {WORK}')
+    elapsed = time.perf_counter() - t_render
+    print(f'Render completado: {len(frames)} frames 1080p en {elapsed:.2f} segundos ({elapsed/len(frames):.3f} s/frame).')
+    fps_out = '6' if blend_in_drive.exists() else '24'
+    mp4_local = WORK / 'render_colab_gpu.mp4'
+    ff = subprocess.run(['ffmpeg', '-y', '-framerate', fps_out, '-pattern_type', 'glob', '-i', str(WORK / 'frame_*.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', str(mp4_local)], capture_output=True, text=True)
+    if ff.returncode != 0:
+        print('=== STDERR FFMPEG ===\\n', ff.stderr)
+        raise RuntimeError(f'FFmpeg falló con código {ff.returncode}')
+    shutil.copy2(mp4_local, OUT / mp4_local.name)
+    (OUT / 'benchmark_result.json').write_text(json.dumps({'frames': len(frames), 'resolution': '1920x1080', 'seconds': round(elapsed, 2), 'sec_per_frame': round(elapsed/len(frames), 3), 'blender': ver}, indent=2), encoding='utf-8')
+    print('MP4 y resumen guardados en Drive:', OUT / mp4_local.name)`,
     ffmpeg_nvenc: `    import subprocess, pathlib, shutil
     IN_DIR = pathlib.Path('${drivePath}/input')
     OUT = pathlib.Path('${drivePath}/outputs')
@@ -192,7 +284,7 @@ export default function ColabPrivadoClient() {
   const [projectTitle, setProjectTitle] = useState('Render Vídeo MBAI en Colab');
   const [template, setTemplate] = useState<TemplateKey>('blender_gpu');
   const [gpu, setGpu] = useState<GpuKey>('T4');
-  const [driveSubfolder, setDriveSubfolder] = useState('BlenderVideos_Render');
+  const [driveSubfolder, setDriveSubfolder] = useState('BlenderVideos_Benchmark');
   const [driveFolderUrl, setDriveFolderUrl] = useState('https://drive.google.com/drive/my-drive');
   const [colabNotebookUrl, setColabNotebookUrl] = useState('');
   const [notes, setNotes] = useState('Subir activos a Google Drive, ejecutar en GPU y apagar automáticamente al finalizar.');

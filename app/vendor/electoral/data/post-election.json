@@ -1,0 +1,3355 @@
+{
+  "schemaVersion": 1,
+  "electionDate": "2026-11-29",
+  "preparedAt": "2026-12-09",
+  "result": {
+    "sourceUrl": "https://resultados.29neleccionesgenerales.com/escrutinio/congreso",
+    "capturedAt": "2026-12-09T16:14:45.300Z",
+    "dataAt": "2026-11-30T02:12:00Z",
+    "countedPct": 99.99,
+    "validVotes": 28290539,
+    "candidateVotes": 27931307,
+    "blankVotes": 359232,
+    "nullVotes": 303309,
+    "voters": 28593848,
+    "census": 35957796,
+    "rows": [
+      {
+        "name": "PP",
+        "seats": 132,
+        "votes": 9203551,
+        "displayedPct": 32.53,
+        "id": "pp",
+        "pct": 32.53225751548954,
+        "color": "#65a5ff"
+      },
+      {
+        "name": "PSOE",
+        "seats": 116,
+        "votes": 8168941,
+        "displayedPct": 28.87,
+        "id": "psoe",
+        "pct": 28.87516918641953,
+        "color": "#ff667a"
+      },
+      {
+        "name": "VOX",
+        "seats": 52,
+        "votes": 4555225,
+        "displayedPct": 16.1,
+        "id": "vox",
+        "pct": 16.101584349453365,
+        "color": "#8ccc55"
+      },
+      {
+        "name": "ERC",
+        "seats": 11,
+        "votes": 849520,
+        "displayedPct": 3,
+        "id": "erc",
+        "pct": 3.0028413385831922,
+        "color": "#f5bb52"
+      },
+      {
+        "name": "FA",
+        "seats": 9,
+        "votes": 1358628,
+        "displayedPct": 4.8,
+        "id": "sumar",
+        "pct": 4.8024111523644,
+        "color": "#f394bb"
+      },
+      {
+        "name": "EH BILDU",
+        "seats": 7,
+        "votes": 514281,
+        "displayedPct": 1.81,
+        "id": "bildu",
+        "pct": 1.8178550786890275,
+        "color": "#bccb64"
+      },
+      {
+        "name": "JXCAT",
+        "seats": 5,
+        "votes": 428895,
+        "displayedPct": 1.51,
+        "id": "junts",
+        "pct": 1.5160368630657761,
+        "color": "#54c8bc"
+      },
+      {
+        "name": "ADELANTE ANDALUCÍA",
+        "seats": 4,
+        "votes": 541427,
+        "displayedPct": 1.91,
+        "id": "aa",
+        "pct": 1.913809418760102,
+        "color": "#dc8766"
+      },
+      {
+        "name": "COMPROMIS-EUPV-PODEM-ERPV",
+        "seats": 3,
+        "votes": 395727,
+        "displayedPct": 1.39,
+        "id": "compromis",
+        "pct": 1.3987962548186161,
+        "color": "#e69743"
+      },
+      {
+        "name": "BNG",
+        "seats": 3,
+        "votes": 287072,
+        "displayedPct": 1.01,
+        "id": "bng",
+        "pct": 1.0147279272409762,
+        "color": "#81c5e7"
+      },
+      {
+        "name": "EAJ-PNV",
+        "seats": 3,
+        "votes": 257067,
+        "displayedPct": 0.9,
+        "id": "pnv",
+        "pct": 0.9086677351746462,
+        "color": "#73bc97"
+      },
+      {
+        "name": "CCA-1ºCAN",
+        "seats": 2,
+        "votes": 129066,
+        "displayedPct": 0.45,
+        "id": "cc",
+        "pct": 0.4562161222873838,
+        "color": "#ded17e"
+      },
+      {
+        "name": "UPN-PP",
+        "seats": 2,
+        "votes": 118540,
+        "displayedPct": 0.41,
+        "id": "upn",
+        "pct": 0.419009337361865,
+        "color": "#969fe0"
+      },
+      {
+        "name": "ARAMÉS-EU-MS",
+        "seats": 1,
+        "votes": 76139,
+        "displayedPct": 0.26,
+        "id": "arames",
+        "pct": 0.2691323767284886,
+        "color": "#ae5d85"
+      },
+      {
+        "name": "SALF",
+        "seats": 0,
+        "votes": 462618,
+        "displayedPct": 1.63,
+        "id": "salf",
+        "pct": 1.6352392579017316,
+        "color": "#b4bac8"
+      },
+      {
+        "name": "PODEMOS",
+        "seats": 0,
+        "votes": 91891,
+        "displayedPct": 0.32,
+        "id": "podemos",
+        "pct": 0.32481176834418035,
+        "color": "#ba95f7"
+      },
+      {
+        "name": "FO",
+        "seats": 0,
+        "votes": 89676,
+        "displayedPct": 0.31,
+        "id": "other-16",
+        "pct": 0.31698229574205,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PACMA",
+        "seats": 0,
+        "votes": 83764,
+        "displayedPct": 0.29,
+        "id": "other-17",
+        "pct": 0.2960848501331134,
+        "color": "#8091aa"
+      },
+      {
+        "name": "NC-BC, PODEMOS, IU, SUMAR",
+        "seats": 0,
+        "votes": 77357,
+        "displayedPct": 0.27,
+        "id": "nc",
+        "pct": 0.2734377029720077,
+        "color": "#b6c761"
+      },
+      {
+        "name": "ALHORA",
+        "seats": 0,
+        "votes": 54128,
+        "displayedPct": 0.19,
+        "id": "other-19",
+        "pct": 0.19132898104203672,
+        "color": "#8091aa"
+      },
+      {
+        "name": "D21",
+        "seats": 0,
+        "votes": 53262,
+        "displayedPct": 0.18,
+        "id": "other-20",
+        "pct": 0.18826788701339342,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PCTE",
+        "seats": 0,
+        "votes": 31586,
+        "displayedPct": 0.11,
+        "id": "other-21",
+        "pct": 0.11164863278143976,
+        "color": "#8091aa"
+      },
+      {
+        "name": "MUNDO+JUSTO",
+        "seats": 0,
+        "votes": 21420,
+        "displayedPct": 0.07,
+        "id": "other-22",
+        "pct": 0.07571435807568036,
+        "color": "#8091aa"
+      },
+      {
+        "name": "ESCAÑOS EN BLANCO",
+        "seats": 0,
+        "votes": 14097,
+        "displayedPct": 0.04,
+        "id": "other-23",
+        "pct": 0.049829379355409244,
+        "color": "#8091aa"
+      },
+      {
+        "name": "FE DE LAS JONS",
+        "seats": 0,
+        "votes": 7853,
+        "displayedPct": 0.02,
+        "id": "other-24",
+        "pct": 0.027758396543805686,
+        "color": "#8091aa"
+      },
+      {
+        "name": "D.R.G",
+        "seats": 0,
+        "votes": 7298,
+        "displayedPct": 0.02,
+        "id": "other-25",
+        "pct": 0.02579660995501005,
+        "color": "#8091aa"
+      },
+      {
+        "name": "TERUEL EXISTE",
+        "seats": 0,
+        "votes": 6865,
+        "displayedPct": 0.02,
+        "id": "other-26",
+        "pct": 0.024266062940688404,
+        "color": "#8091aa"
+      },
+      {
+        "name": "IE",
+        "seats": 0,
+        "votes": 6686,
+        "displayedPct": 0.02,
+        "id": "other-27",
+        "pct": 0.023633342581419182,
+        "color": "#8091aa"
+      },
+      {
+        "name": "GBAI",
+        "seats": 0,
+        "votes": 6090,
+        "displayedPct": 0.02,
+        "id": "other-28",
+        "pct": 0.021526631217595394,
+        "color": "#8091aa"
+      },
+      {
+        "name": "NEX",
+        "seats": 0,
+        "votes": 4646,
+        "displayedPct": 0.01,
+        "id": "other-29",
+        "pct": 0.01642245133611629,
+        "color": "#8091aa"
+      },
+      {
+        "name": "SY",
+        "seats": 0,
+        "votes": 4248,
+        "displayedPct": 0.01,
+        "id": "other-30",
+        "pct": 0.015015620593160138,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PREPAL",
+        "seats": 0,
+        "votes": 3102,
+        "displayedPct": 0.01,
+        "id": "other-31",
+        "pct": 0.010964796393592924,
+        "color": "#8091aa"
+      },
+      {
+        "name": "VLC",
+        "seats": 0,
+        "votes": 2953,
+        "displayedPct": 0.01,
+        "id": "other-32",
+        "pct": 0.01043811855263698,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PARTIDO AUTÓNOMOS",
+        "seats": 0,
+        "votes": 2655,
+        "displayedPct": 0.01,
+        "id": "other-33",
+        "pct": 0.009384762870725085,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PH",
+        "seats": 0,
+        "votes": 2307,
+        "displayedPct": 0.01,
+        "id": "other-34",
+        "pct": 0.008154669658291064,
+        "color": "#8091aa"
+      },
+      {
+        "name": "AGENDA VALENCIANA",
+        "seats": 0,
+        "votes": 2214,
+        "displayedPct": 0.01,
+        "id": "other-35",
+        "pct": 0.007825937851519901,
+        "color": "#8091aa"
+      },
+      {
+        "name": "LIB",
+        "seats": 0,
+        "votes": 2045,
+        "displayedPct": 0.01,
+        "id": "other-36",
+        "pct": 0.007228564998355104,
+        "color": "#8091aa"
+      },
+      {
+        "name": "3E",
+        "seats": 0,
+        "votes": 1648,
+        "displayedPct": 0.01,
+        "id": "other-37",
+        "pct": 0.0058252690060093945,
+        "color": "#8091aa"
+      },
+      {
+        "name": "29",
+        "seats": 0,
+        "votes": 1501,
+        "displayedPct": 0.01,
+        "id": "other-38",
+        "pct": 0.005305660666274333,
+        "color": "#8091aa"
+      },
+      {
+        "name": "FIA",
+        "seats": 0,
+        "votes": 1199,
+        "displayedPct": 0.01,
+        "id": "other-39",
+        "pct": 0.004238165981920669,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PCPC",
+        "seats": 0,
+        "votes": 963,
+        "displayedPct": 0.01,
+        "id": "other-40",
+        "pct": 0.0034039648378562178,
+        "color": "#8091aa"
+      },
+      {
+        "name": "P. ALANTRE",
+        "seats": 0,
+        "votes": 728,
+        "displayedPct": 0.01,
+        "id": "other-41",
+        "pct": 0.002573298444402208,
+        "color": "#8091aa"
+      },
+      {
+        "name": "RRB",
+        "seats": 0,
+        "votes": 634,
+        "displayedPct": 0.01,
+        "id": "other-42",
+        "pct": 0.002241031887020604,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PANCAL-URCI",
+        "seats": 0,
+        "votes": 497,
+        "displayedPct": 0.01,
+        "id": "other-43",
+        "pct": 0.001756771053389969,
+        "color": "#8091aa"
+      },
+      {
+        "name": "EGUZKILORE",
+        "seats": 0,
+        "votes": 412,
+        "displayedPct": 0.01,
+        "id": "other-44",
+        "pct": 0.0014563172515023486,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PUEDE",
+        "seats": 0,
+        "votes": 338,
+        "displayedPct": 0.01,
+        "id": "other-45",
+        "pct": 0.0011947457063295967,
+        "color": "#8091aa"
+      },
+      {
+        "name": "CNV",
+        "seats": 0,
+        "votes": 256,
+        "displayedPct": 0.01,
+        "id": "other-46",
+        "pct": 0.000904896156273304,
+        "color": "#8091aa"
+      },
+      {
+        "name": "PFAC",
+        "seats": 0,
+        "votes": 150,
+        "displayedPct": 0.01,
+        "id": "other-47",
+        "pct": 0.000530212591566389,
+        "color": "#8091aa"
+      },
+      {
+        "name": "P.D.S.J.E.",
+        "seats": 0,
+        "votes": 141,
+        "displayedPct": 0.01,
+        "id": "other-48",
+        "pct": 0.0004983998360724057,
+        "color": "#8091aa"
+      }
+    ],
+    "status": "provisional",
+    "label": "Interior · escrutinio provisional de la noche electoral",
+    "note": "Corte 30/11/2026 a las 03:12 peninsulares, 99,99 %. No es un resultado definitivo ni incorpora automáticamente el CERA. Se mantiene una instantánea completa y coherente: no se mezclan revisiones de otras webs con los votos de esta tabla."
+  },
+  "records": [
+    {
+      "id": "own-mean-20261129",
+      "name": "Nuestra media del 29N · reconstruida",
+      "kind": "mean",
+      "group": "means",
+      "referenceDate": "2026-11-29",
+      "dateRole": "Día de cálculo anterior al resultado",
+      "values": {
+        "pp": 31.658921401806435,
+        "psoe": 28.42101011485715,
+        "vox": 18.1329427950538,
+        "sumar": 6.518171513937299,
+        "podemos": 1.1974179703017427,
+        "salf": 1.8611168417070454,
+        "erc": 2.6569958301264784,
+        "junts": 1.136071578349949,
+        "bildu": 1.4253805184437065,
+        "pnv": 0.9597610604971106,
+        "bng": 0.9761740482013064,
+        "cc": 0.3941416025505148,
+        "upn": 0.211389404128396,
+        "ac": 0,
+        "aa": 1.1879536176993089,
+        "others": 2.449718371024929,
+        "blank": 0.8128333313148159
+      },
+      "seats": {
+        "pp": 132,
+        "psoe": 116,
+        "vox": 64,
+        "sumar": 8,
+        "erc": 12,
+        "junts": 3,
+        "bildu": 7,
+        "pnv": 3,
+        "bng": 2,
+        "cc": 1,
+        "upn": 1,
+        "minor_11": 0,
+        "minor_12": 0,
+        "minor_13": 0,
+        "minor_14": 0,
+        "minor_15": 0,
+        "minor_16": 0,
+        "minor_17": 0,
+        "minor_18": 0,
+        "minor_19": 0,
+        "minor_20": 0,
+        "minor_21": 0,
+        "minor_22": 0,
+        "minor_23": 0,
+        "minor_24": 0,
+        "minor_25": 0,
+        "minor_26": 0,
+        "minor_27": 0,
+        "minor_28": 0,
+        "minor_29": 0,
+        "minor_30": 0,
+        "minor_31": 0,
+        "minor_32": 0,
+        "minor_33": 0,
+        "minor_34": 0,
+        "minor_35": 0,
+        "minor_36": 0,
+        "minor_37": 0,
+        "minor_38": 0,
+        "minor_39": 0,
+        "minor_40": 0,
+        "minor_41": 0,
+        "minor_42": 0,
+        "minor_43": 0,
+        "minor_44": 0,
+        "minor_45": 0,
+        "minor_46": 0,
+        "minor_47": 0,
+        "minor_48": 0,
+        "minor_49": 0,
+        "minor_50": 0,
+        "minor_51": 0,
+        "minor_52": 0,
+        "minor_53": 0,
+        "minor_54": 0,
+        "minor_55": 0,
+        "minor_56": 0,
+        "minor_57": 0,
+        "minor_58": 0,
+        "podemos": 0,
+        "salf": 0,
+        "ac": 0,
+        "aa": 1
+      },
+      "scopes": {
+        "pp": {
+          "ids": [
+            "pp"
+          ],
+          "note": "PP y UPN estaban separados en nuestro modelo."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "La media archivada armonizaba bajo sumar estimaciones con agrupaciones distintas. Se conserva la cifra publicada, pero no se calcula un error con una equivalencia artificial."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "erc": {
+          "ids": [
+            "erc"
+          ]
+        },
+        "junts": {
+          "ids": [
+            "junts"
+          ]
+        },
+        "bildu": {
+          "ids": [
+            "bildu"
+          ]
+        },
+        "pnv": {
+          "ids": [
+            "pnv"
+          ]
+        },
+        "bng": {
+          "ids": [
+            "bng"
+          ]
+        },
+        "cc": {
+          "ids": [
+            "cc"
+          ]
+        },
+        "upn": {
+          "note": "El modelo conservaba UPN por separado; en 2026 la candidatura oficial es UPN-PP."
+        },
+        "ac": {
+          "note": "Hipótesis sin equivalencia oficial validada."
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        },
+        "others": {
+          "note": "Residuo histórico: no es una candidatura comparable."
+        },
+        "blank": {
+          "ids": [
+            "blank"
+          ]
+        }
+      },
+      "url": "https://mbainative.com/aplicaciones/observatorio-electoral/",
+      "note": "Reconstrucción con el catálogo de 57 sondeos conservado y el algoritmo 3.14.1, sin usar resultados de 2026 ni ajustar parámetros después. Las referencias sin sondeo no son predicciones nuevas.",
+      "frozen": {
+        "catalogSha256": "d83928c1b2cf53fde1252f2c82345043cbfb22ed45ea78571bdf7345902bcf94",
+        "algorithmVersion": "3.14.1",
+        "selectedIds": [
+          "sigmados-20261106",
+          "ateneo-202610",
+          "sociomtrica-20261123",
+          "data10-202610",
+          "electopanel-20261123",
+          "winston-202610",
+          "40db-20261119",
+          "gad3-20261122",
+          "imop-20261016",
+          "targetpoint-20261117",
+          "ipsos-20261123",
+          "invymark-20261123",
+          "ncreport-20261123",
+          "gesop-20261127"
+        ],
+        "coverage": {
+          "pp": 13,
+          "psoe": 14,
+          "vox": 13,
+          "sumar": 13,
+          "podemos": 10,
+          "salf": 4,
+          "erc": 5,
+          "junts": 4,
+          "bildu": 3,
+          "pnv": 3,
+          "bng": 3,
+          "cc": 3,
+          "upn": 0,
+          "ac": 0,
+          "aa": 4
+        }
+      }
+    },
+    {
+      "id": "archive-sigmados-20261106",
+      "name": "Sigma Dos",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-09",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": "2026-11-06",
+      "sample": null,
+      "values": {
+        "pp": 31,
+        "psoe": 25.2,
+        "vox": 19.4,
+        "sumar": 6.5,
+        "podemos": 1.6,
+        "erc": 2.9,
+        "bildu": 1.3,
+        "pnv": 0.9,
+        "junts": 1.2,
+        "bng": 1,
+        "cc": 0.4,
+        "aa": 1.6
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "erc": {
+          "ids": [
+            "erc"
+          ]
+        },
+        "bildu": {
+          "ids": [
+            "bildu"
+          ]
+        },
+        "pnv": {
+          "ids": [
+            "pnv"
+          ]
+        },
+        "junts": {
+          "ids": [
+            "junts"
+          ]
+        },
+        "bng": {
+          "ids": [
+            "bng"
+          ]
+        },
+        "cc": {
+          "ids": [
+            "cc"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://www.sigmados.com/noticia?id=Zr7XEKTN9GLN00s",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. Muestra no publicada de forma interpretable; se reduce el peso.  Front Valencià se publica por separado (1,2 %): se conserva en unmodeledValues, sin sumarlo a Sumar ni proyectarlo como candidatura independiente. No hay desglose SALF verificado en este artículo.",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-ateneo-202610",
+      "name": "Ateneo del Dato",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-10-03",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": "2026-10-01",
+      "sample": 1500,
+      "values": {
+        "pp": 33.2,
+        "psoe": 27.5,
+        "vox": 19.2,
+        "sumar": 7,
+        "podemos": 3.3
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        }
+      },
+      "url": "https://www.eldiario.es/politica/suma-pp-vox-supera-holgura-mayoria-absoluta-aventaja-izquierda-15-puntos_1_13559749.html",
+      "note": "CAWI con cuotas. Porcentajes y ficha del medio que encargó el estudio. SALF no desglosado en el texto consultado.",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-sociomtrica-20261123",
+      "name": "SocioMétrica",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": null,
+      "sample": null,
+      "values": {
+        "pp": 32,
+        "psoe": 29,
+        "vox": 18.1,
+        "sumar": 4.6,
+        "podemos": 1,
+        "erc": 2.4,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "erc": {
+          "ids": [
+            "erc"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://www.elespanol.com/espana/politica/20261123/ultimo-sondeo-feijoo-sanchez-alza-puntos-escanos-favor-pp-mayoria-absoluta-derecha/1003744469260_0.html",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. Campo no publicado de forma interpretable; se usa publicación y se reduce el peso. Muestra no publicada de forma interpretable; se reduce el peso. ",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-data10-202610",
+      "name": "Data10",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-10-05",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": null,
+      "sample": null,
+      "values": {
+        "pp": 34,
+        "psoe": 26.1,
+        "vox": 18.6,
+        "sumar": 5.2,
+        "podemos": 4.3,
+        "salf": 1.4
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://okdiario.com/espana/efecto-maricarmen-resucita-sanchez-hasta-110-escanos-pero-ni-todos-sus-socios-alcanzan-pp-vox-que-suman-203-20469916",
+      "note": "Cifras contrastadas en el texto original; fecha exacta de campo y muestra pendientes de ficha. Se usa publicación como fecha de referencia y se reduce el peso adicionalmente.",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-electopanel-20261123",
+      "name": "ElectoPanel",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": "2026-11-23",
+      "sample": 9456,
+      "values": {
+        "pp": 31.5,
+        "psoe": 28.9,
+        "vox": 17.9,
+        "sumar": 5.9,
+        "podemos": 0.9,
+        "salf": 2.2
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://electomania.es/tracking-electopanel-23-nov-la-prohibicion-de-publicar-sondeos-entra-en-vigor-con-pp-y-psoe-en-empate-tecnico-y-un-vox-en-descenso",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. ",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-winston-202610",
+      "name": "Winston",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-10-05",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": "2026-10-01",
+      "sample": 1200,
+      "values": {
+        "psoe": 24.9
+      },
+      "scopes": {
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        }
+      },
+      "url": "https://www.articulo14.es/politica/encuesta-articulo14-sanchez-divide-a-los-electores-del-psoe-solo-el-53-aprueba-su-candidatura-20261005.html",
+      "note": "En el texto original se contrastan PSOE 24,9, campo y muestra 1.200 (no 1.201). Otros porcentajes siguen pendientes del gráfico original: no se copian del agregador.",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-40db-20261119",
+      "name": "40dB",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-20",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": "2026-11-19",
+      "sample": 2000,
+      "values": {
+        "pp": 32.2,
+        "psoe": 30.2,
+        "vox": 17.6,
+        "sumar": 3.6,
+        "salf": 1.7,
+        "podemos": 1.1
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        }
+      },
+      "url": "https://elpais.com/infografias/encuestas40db/2026/11-tracking-electoral/informe_tracking_dia08.pdf",
+      "note": "Tracking diario; las entregas pueden compartir entrevistas y solo se utiliza la última ola de 40dB. Frente Amplio corresponde a la clave sumar. Las otras coaliciones territoriales de izquierda (1.7 %) se conservan como categoría no modelada, sin sumarlas a Frente Amplio ni distribuirlas de forma inventada. El resto incluye otros y blanco. Campo y muestra proceden de la ficha técnica del PDF.",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-gad3-20261122",
+      "name": "GAD3",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-22",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": null,
+      "sample": null,
+      "values": {
+        "pp": 31.1,
+        "psoe": 28.4,
+        "vox": 18.1,
+        "sumar": 12.3,
+        "erc": 2.6,
+        "bildu": 1.6,
+        "pnv": 1,
+        "junts": 1.1,
+        "bng": 0.9,
+        "cc": 0.3,
+        "aa": 0.2
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "erc": {
+          "ids": [
+            "erc"
+          ]
+        },
+        "bildu": {
+          "ids": [
+            "bildu"
+          ]
+        },
+        "pnv": {
+          "ids": [
+            "pnv"
+          ]
+        },
+        "junts": {
+          "ids": [
+            "junts"
+          ]
+        },
+        "bng": {
+          "ids": [
+            "bng"
+          ]
+        },
+        "cc": {
+          "ids": [
+            "cc"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://www.gad3.com/barometro-abc-i-estimacion-de-voto-nacional-noviembre-2026-ii",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. Campo no publicado de forma interpretable; se usa publicación y se reduce el peso. Muestra no publicada de forma interpretable; se reduce el peso. ",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-imop-20261016",
+      "name": "IMOP",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-10-23",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": "2026-10-16",
+      "sample": 1000,
+      "values": {
+        "pp": 28.5,
+        "psoe": 27.1,
+        "vox": 20,
+        "sumar": 8.9,
+        "podemos": 1.9,
+        "erc": 2.2,
+        "bildu": 1.3,
+        "bng": 1.1,
+        "aa": 1,
+        "cc": 0.6,
+        "junts": 1.2,
+        "pnv": 1
+      },
+      "scopes": {
+        "pp": {
+          "ids": [
+            "pp",
+            "upn"
+          ],
+          "note": "La ficha archivada indica expresamente PP con UPN."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "erc": {
+          "ids": [
+            "erc"
+          ]
+        },
+        "bildu": {
+          "ids": [
+            "bildu"
+          ]
+        },
+        "bng": {
+          "ids": [
+            "bng"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        },
+        "cc": {
+          "ids": [
+            "cc"
+          ]
+        },
+        "junts": {
+          "ids": [
+            "junts"
+          ]
+        },
+        "pnv": {
+          "ids": [
+            "pnv"
+          ]
+        }
+      },
+      "url": "https://www.elconfidencial.com/espana/2026-10-23/encuesta-imop-elecciones-29n-bloque-psoe-frente-amplio_4450302/",
+      "note": "Transcripción revisada del gráfico original, con comprobación automática de su huella y ficha técnica. Datos de la serie IMOP (23 oct.) del gráfico público original, no resultado 2023 ni IMOP (9 oct.). Frente Amplio (Sumar) se armoniza con Sumar; PP incluye la agrupación con UPN del gráfico, sin desglose independiente. SALF no aparece: no se añade ni se deduce. No se importan los escaños de la casa. Denominador no explícito, con reducción de peso; margen general orientativo no utilizado como intervalo por partido.",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-targetpoint-20261117",
+      "name": "Target Point",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-17",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": null,
+      "sample": null,
+      "values": {
+        "pp": 31.2,
+        "psoe": 27.5,
+        "vox": 18.8,
+        "sumar": 6.8,
+        "podemos": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        }
+      },
+      "url": "https://www.eldebate.com/espana/20261117/sanchez-baja-encuestas-ultima-semana-mientras-pp-vox-suman-mayoria-absoluta-195-escanos_481564.html",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. Campo no publicado de forma interpretable; se usa publicación y se reduce el peso. Muestra no publicada de forma interpretable; se reduce el peso. ",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-ipsos-20261123",
+      "name": "Ipsos",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": null,
+      "sample": null,
+      "values": {
+        "pp": 31.8,
+        "psoe": 30.9,
+        "vox": 17.9,
+        "sumar": 7.2
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        }
+      },
+      "url": "https://www.lavanguardia.com/politica/20261123/11691293/todas-encuestas-cis-dan-victoria-feijoo-amplia-mayoria-absoluta-pp-vox.html",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. Campo no publicado de forma interpretable; se usa publicación y se reduce el peso. Muestra no publicada de forma interpretable; se reduce el peso. ",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-invymark-20261123",
+      "name": "InvyMark",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": null,
+      "sample": null,
+      "values": {
+        "pp": 31.5,
+        "psoe": 28.7,
+        "vox": 18.6,
+        "sumar": 6.5
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        }
+      },
+      "url": "https://www.lasexta.com/elecciones/generales/barometro-lasexta-vox-mantienen-solida-mayoria-absoluta-29n_202611236b0410dd50b7057c6d1423f2.html",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. Campo no publicado de forma interpretable; se usa publicación y se reduce el peso. Muestra no publicada de forma interpretable; se reduce el peso. ",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-ncreport-20261123",
+      "name": "NC Report",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": null,
+      "sample": null,
+      "values": {
+        "pp": 31.9,
+        "psoe": 27.2,
+        "vox": 19,
+        "sumar": 5.6,
+        "podemos": 0.8
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        }
+      },
+      "url": "https://www.larazon.es/espana/sanchez-remonta-alterar-mayoria-ppvox_202611236b032823c0d5c85b96c4a76e.html",
+      "note": "Extracción automática de porcentajes explícitos del original. Denominador no declarado: se asume voto válido con reducción de peso. Campo no publicado de forma interpretable; se usa publicación y se reduce el peso. Muestra no publicada de forma interpretable; se reduce el peso. ",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "archive-gesop-20261127",
+      "name": "GESOP",
+      "kind": "poll",
+      "group": "archive",
+      "referenceDate": "2026-11-28",
+      "dateRole": "Publicación incorporada al catálogo",
+      "fieldworkEnd": "2026-11-27",
+      "sample": 900,
+      "values": {
+        "pp": 32.1,
+        "psoe": 27.8,
+        "vox": 16.6,
+        "sumar": 8.7,
+        "podemos": 0.7,
+        "salf": 1.6,
+        "erc": 2.9,
+        "junts": 1.1
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "sumar": {
+          "note": "Etiqueta histórica sumar: alcance territorial no homologado de nuevo. Se conserva el dato del catálogo sin atribuirle una agrupación distinta."
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "erc": {
+          "ids": [
+            "erc"
+          ]
+        },
+        "junts": {
+          "ids": [
+            "junts"
+          ]
+        }
+      },
+      "url": "https://encuestas.adelaidereview.com.au/quinto-sondeo-elecciones-generales-espana-2026-29n-przj-7mQ4d9W.html",
+      "note": "Tracking GESOP / The Adelaide Review. Transcripción secundaria contrastada el 29/11/2026: fechas, muestra y ocho cifras en Wikipedia enlazada al original; seis cifras y muestra en Vote-Scope; prensa para los principales. Original no leído íntegramente: HTTP406 o redirección a El Periódico. La fecha publicada es la del sondeo, no la de la noticia secundaria. Muestra de 900 de la ventana móvil; no se sustituye por las 3.000 acumuladas del seguimiento. Frente Amplio se armoniza con Sumar, sin añadir otra vez Compromís; desglose territorial no verificado. No se inventan valores ausentes. Denominador no contrastado en original: reducción de peso. Una sola ola por GESOP en la media.",
+      "sourceLabel": "Catálogo conservado el 29N. Puede haber entregas posteriores no incorporadas."
+    },
+    {
+      "id": "ep-atlasintel",
+      "name": "AtlasIntel",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1045,
+      "values": {
+        "pp": 29.1,
+        "psoe": 29.8,
+        "vox": 17.8,
+        "frentes": 7.4,
+        "podemos": 1.2,
+        "salf": 2.1
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-data10",
+      "name": "Data10",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1500,
+      "values": {
+        "pp": 31.8,
+        "psoe": 28.3,
+        "vox": 18.4,
+        "frentes": 6.3,
+        "podemos": 1.2,
+        "salf": 1.8,
+        "aa": 1.6
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-em-analytics",
+      "name": "EM-Analytics",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 9456,
+      "values": {
+        "pp": 31.5,
+        "psoe": 28.9,
+        "vox": 17.9,
+        "frentes": 7.7,
+        "podemos": 0.9,
+        "salf": 2.2,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (5.9) + Compromís-Front Valencià (1.8), publicados por separado"
+    },
+    {
+      "id": "ep-sigma-dos",
+      "name": "Sigma Dos",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 5252,
+      "values": {
+        "pp": 31.9,
+        "psoe": 28.6,
+        "vox": 17.8,
+        "frentes": 7.1,
+        "podemos": 0.6,
+        "aa": 1.8
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (5.5) + Compromís-Front Valencià (1.6), publicados por separado"
+    },
+    {
+      "id": "ep-sociom-trica",
+      "name": "Sociométrica",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 7781,
+      "values": {
+        "pp": 32.4,
+        "psoe": 29,
+        "vox": 18.1,
+        "frentes": 6.1,
+        "podemos": 1,
+        "salf": 2.1,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (5) + Compromís-Front Valencià (1.1), publicados por separado"
+    },
+    {
+      "id": "ep-sw-demoscopia",
+      "name": "SW Demoscopia",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 13000,
+      "values": {
+        "pp": 30.3,
+        "psoe": 32.9,
+        "vox": 15.3,
+        "frentes": 6.8,
+        "podemos": 1.5,
+        "salf": 2.1,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-sondaxe",
+      "name": "Sondaxe",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-22",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1000,
+      "values": {
+        "pp": 31.8,
+        "psoe": 27.8,
+        "vox": 16.4,
+        "frentes": 8.9
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (6.9) + Compromís-Front Valencià (2), publicados por separado"
+    },
+    {
+      "id": "ep-40db-",
+      "name": "40dB.",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-21",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 7500,
+      "values": {
+        "pp": 31.8,
+        "psoe": 30.9,
+        "vox": 17.3,
+        "frentes": 5.7,
+        "podemos": 1.1,
+        "salf": 1.3
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (4.4) + Compromís-Front Valencià (1.3), publicados por separado"
+    },
+    {
+      "id": "ep-cluster17",
+      "name": "Cluster17",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-21",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1358,
+      "values": {
+        "pp": 30.2,
+        "psoe": 32.6,
+        "vox": 16.9,
+        "frentes": 5.2,
+        "podemos": 1,
+        "salf": 1.4
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-convergent-opinion",
+      "name": "Convergent Opinion",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-21",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 6848,
+      "values": {
+        "pp": 31.5,
+        "psoe": 29.3,
+        "vox": 17.4,
+        "frentes": 6.5
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-gesop",
+      "name": "GESOP",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-21",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 905,
+      "values": {
+        "pp": 32.9,
+        "psoe": 29,
+        "vox": 17.5,
+        "frentes": 6.7,
+        "podemos": 0.7,
+        "salf": 1.3
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-target-point",
+      "name": "Target Point",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-21",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1206,
+      "values": {
+        "pp": 31.5,
+        "psoe": 28.8,
+        "vox": 17.4,
+        "frentes": 7.3,
+        "podemos": 1
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-ateneo-del-dato",
+      "name": "Ateneo del Dato",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-20",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 2000,
+      "values": {
+        "pp": 32.1,
+        "psoe": 30.8,
+        "vox": 17.6,
+        "frentes": 6,
+        "podemos": 0.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-celeste-tel",
+      "name": "Celeste-Tel",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-20",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1100,
+      "values": {
+        "pp": 32.2,
+        "psoe": 28.1,
+        "vox": 18.9,
+        "frentes": 7,
+        "podemos": 0.8,
+        "salf": 1.8,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (5.7) + Compromís-Front Valencià (1.3), publicados por separado"
+    },
+    {
+      "id": "ep-hamalgama",
+      "name": "Hamalgama",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-20",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1000,
+      "values": {
+        "pp": 32.2,
+        "psoe": 25.4,
+        "vox": 20.6,
+        "frentes": 6.5,
+        "podemos": 1.2,
+        "aa": 1.5
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-invymark",
+      "name": "Invymark",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-20",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": null,
+      "values": {
+        "pp": 31.5,
+        "psoe": 28.7,
+        "vox": 18.6,
+        "frentes": 6.5
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-ipsos",
+      "name": "Ipsos",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-20",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1999,
+      "values": {
+        "pp": 30.3,
+        "psoe": 29.8,
+        "vox": 17.9,
+        "frentes": 5.8,
+        "podemos": 1.1,
+        "salf": 1.9,
+        "aa": 2.1
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (4.8) + Compromís-Front Valencià (1), publicados por separado"
+    },
+    {
+      "id": "ep-nc-report",
+      "name": "NC Report",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-20",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1000,
+      "values": {
+        "pp": 32.3,
+        "psoe": 27.2,
+        "vox": 19,
+        "frentes": 7.3,
+        "podemos": 0.8,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (6) + Compromís-Front Valencià (1.3), publicados por separado"
+    },
+    {
+      "id": "ep-dym",
+      "name": "DYM",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-19",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1010,
+      "values": {
+        "pp": 33,
+        "psoe": 28,
+        "vox": 18,
+        "frentes": 6.9,
+        "podemos": 1.3,
+        "salf": 1
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-gad3",
+      "name": "GAD3",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-19",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1501,
+      "values": {
+        "pp": 31.1,
+        "psoe": 28.4,
+        "vox": 18.1,
+        "frentes": 8,
+        "podemos": 1.1,
+        "salf": 1.3,
+        "aa": 1.9
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (6.5) + Compromís-Front Valencià (1.5), publicados por separado"
+    },
+    {
+      "id": "ep-imop",
+      "name": "IMOP",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-19",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1200,
+      "values": {
+        "pp": 31.7,
+        "psoe": 27.4,
+        "vox": 18.3,
+        "frentes": 7.4,
+        "podemos": 0.7,
+        "salf": 1.9,
+        "aa": 2
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-more-in-common",
+      "name": "More in Common",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-19",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 2315,
+      "values": {
+        "pp": 28.9,
+        "psoe": 28,
+        "vox": 19.8,
+        "frentes": 7.1,
+        "podemos": 1.7,
+        "salf": 2.3
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-winston",
+      "name": "Winston",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-19",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 1482,
+      "values": {
+        "pp": 31.1,
+        "psoe": 28.2,
+        "vox": 17.7,
+        "frentes": 6.4,
+        "podemos": 1.6,
+        "salf": 2.6,
+        "aa": 2.4
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "ep-cis",
+      "name": "CIS",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-17",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 8034,
+      "values": {
+        "pp": 24.7,
+        "psoe": 34.4,
+        "vox": 15.6,
+        "frentes": 8.2,
+        "podemos": 0.8,
+        "salf": 1.8,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": "Frente Amplio (6.4) + Compromís-Front Valencià (1.8), publicados por separado"
+    },
+    {
+      "id": "ep-cis-ateneo-del-dato-",
+      "name": "CIS (Ateneo del Dato)",
+      "kind": "reestimate",
+      "group": "latest",
+      "referenceDate": "2026-11-17",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 8034,
+      "values": {
+        "pp": 30,
+        "psoe": 29.4,
+        "vox": 18.5,
+        "frentes": 7.6,
+        "podemos": 0.7,
+        "salf": 2,
+        "aa": 1.7
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": " Reestimación de entrevistas del CIS; no es un trabajo de campo independiente."
+    },
+    {
+      "id": "ep-public-first",
+      "name": "Public First",
+      "kind": "poll",
+      "group": "latest",
+      "referenceDate": "2026-11-17",
+      "dateRole": "Fecha de referencia en la tabla de El País; no se presenta como fecha de publicación",
+      "sample": 2454,
+      "values": {
+        "pp": 29.5,
+        "psoe": 27.2,
+        "vox": 19.6,
+        "frentes": 5.9,
+        "podemos": 2.2,
+        "salf": 2,
+        "aa": 1.8
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
+      "note": ""
+    },
+    {
+      "id": "elpais-mean",
+      "name": "El País · promedio medio",
+      "kind": "mean",
+      "group": "means",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Última actualización declarada; artículo publicado el 24/11",
+      "values": {
+        "pp": 31.4,
+        "psoe": 29.1,
+        "vox": 17.9,
+        "frentes": 6.8,
+        "podemos": 1.1,
+        "salf": 1.8,
+        "aa": 1.8
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "frentes": {
+          "ids": [
+            "sumar",
+            "compromis",
+            "arames",
+            "nc"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        },
+        "aa": {
+          "ids": [
+            "aa"
+          ]
+        }
+      },
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
+      "note": "Valores exactos leídos en las etiquetas del gráfico con Medio seleccionado. Frentes suma FA, Compromís, Aramés y la coalición canaria; Podemos es solo donde concurre en solitario. No se mezcla con la estimación de 40dB."
+    },
+    {
+      "id": "rtve-mean",
+      "name": "DatosRTVE · promedio y simulación",
+      "kind": "mean",
+      "group": "means",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Actualización del artículo",
+      "values": {
+        "pp": 31,
+        "psoe": 28.7,
+        "vox": 18.2
+      },
+      "seats": {
+        "pp": 128,
+        "psoe": 116,
+        "vox": 61
+      },
+      "scopes": {
+        "pp": {
+          "ids": [
+            "pp",
+            "upn"
+          ],
+          "note": "RTVE indica expresamente que incluye su estimación en Navarra, donde PP concurre con UPN."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        }
+      },
+      "url": "https://www.rtve.es/noticias/20261005/encuestas-elecciones-generales-29n-pp-vox-diputados/17253873.shtml",
+      "note": "Solo se transcriben las tres cifras de voto y las medias de escaños explícitas del texto. No se completan otras categorías. Los escaños son medias de simulaciones y no tienen por qué sumar 350 al redondearse."
+    },
+    {
+      "id": "ondacero-mean",
+      "name": "Onda Cero · última semana",
+      "kind": "mean",
+      "group": "means",
+      "referenceDate": "2026-11-23",
+      "dateRole": "Corte del promedio de siete días",
+      "values": {
+        "pp": 31.5,
+        "psoe": 29,
+        "vox": 17.8,
+        "podemos": 1.1,
+        "salf": 1.6
+      },
+      "scopes": {
+        "pp": {
+          "alternatives": [
+            [
+              "pp"
+            ],
+            [
+              "pp",
+              "upn"
+            ]
+          ],
+          "note": "La tabla de la fuente no documenta si PP incluye UPN-PP. Se muestran los dos límites posibles; no es un intervalo de confianza."
+        },
+        "psoe": {
+          "ids": [
+            "psoe"
+          ]
+        },
+        "vox": {
+          "ids": [
+            "vox"
+          ]
+        },
+        "podemos": {
+          "ids": [
+            "podemos"
+          ]
+        },
+        "salf": {
+          "ids": [
+            "salf"
+          ]
+        }
+      },
+      "url": "https://www.ondacero.es/elecciones/generales/encuestas/",
+      "note": "Media de 18 encuestadoras del 17 al 23 de noviembre, una entrega por casa. No se compara su Frente Amplio: el alcance de esa agrupación no está documentado de modo equivalente al de El País."
+    }
+  ],
+  "pending": [
+    {
+      "name": "Infortécnica",
+      "reason": "La tabla de El País no publica porcentajes en esta fila."
+    }
+  ],
+  "methodology": {
+    "errorSign": "Estimación menos resultado: positivo sobreestima; negativo infraestima.",
+    "commonMetric": "Media de los errores absolutos de PSOE y Vox, las dos categorías inequívocas comunes. No mide el acierto completo de una encuesta ni su calidad general.",
+    "noPostFit": true,
+    "scopeRule": "No se rellenan ausentes con cero. PP con ámbito UPN no documentado se muestra como un rango entre las dos agrupaciones posibles; Frentes usa la definición de El País. Los escaños ausentes no se calculan para atribuirlos a una casa."
+  },
+  "sources": [
+    {
+      "label": "Interior · escrutinio y candidaturas",
+      "url": "https://resultados.29neleccionesgenerales.com/escrutinio/congreso"
+    },
+    {
+      "label": "Interior · carácter provisional de la descarga",
+      "url": "https://resultados.29neleccionesgenerales.com/descargas"
+    },
+    {
+      "label": "El País · promedio y últimas filas por casa",
+      "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html"
+    },
+    {
+      "label": "RTVE · promedio del 23/11",
+      "url": "https://www.rtve.es/noticias/20261005/encuestas-elecciones-generales-29n-pp-vox-diputados/17253873.shtml"
+    },
+    {
+      "label": "Onda Cero · promedio y encuestas",
+      "url": "https://www.ondacero.es/elecciones/generales/encuestas/"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ async function initialize(){if(!$('post-results'))return;try{
  const response=await fetch('./data/post-election.json',{cache:'no-cache'});if(!response.ok)throw Error('Datos no disponibles.');data=validatePostElection(await response.json());
  $('post-status').textContent=`${data.result.label}. Corte: 30/11/2026, 03:12 (hora peninsular). Escrutinio: ${fmt(data.result.countedPct)} %. Revisado el ${date(data.preparedAt)}.`;
  $('post-result-notice').textContent=data.result.note;
- $('post-hemicycle').replaceChildren(parliament(data.result.rows));
+ $('post-hemicycle').replaceChildren(parliament([...data.result.rows].sort((a,b)=>b.votes-a.votes)));
  $('post-voters').textContent=fmt(data.result.voters,0);$('post-participation').textContent=fmt(100*data.result.voters/data.result.census)+' %';$('post-valid').textContent=fmt(data.result.validVotes,0);
  $('post-winners').replaceChildren(...data.result.rows.filter(r=>r.seats>0).sort((a,b)=>b.seats-a.seats||b.votes-a.votes).map(r=>{const card=node('div',null,'post-party');const stripe=node('span',null,'post-party-color');stripe.style.backgroundColor=r.color;card.append(stripe,node('strong',r.name),node('b',fmt(r.seats,0)),node('span',fmt(r.pct)+' % · '+fmt(r.votes,0)+' votos','small muted'));return card;}));
  $('post-all-results').replaceChildren(table(['Candidatura oficial','Votos','% del voto válido','Escaños'],[...data.result.rows].sort((a,b)=>b.votes-a.votes).map(r=>[r.name,fmt(r.votes,0),fmt(r.pct)+' %',fmt(r.seats,0)]),'49 candidaturas · porcentajes recalculados a partir de votos y total válido, redondeados para lectura'));

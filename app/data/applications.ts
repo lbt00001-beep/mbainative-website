@@ -183,20 +183,6 @@ export const categorias = [
         url: "/restaurador-super8/index.html",
         tipo: "externo",
         estado: "disponible"
-      },
-      {
-        nombre: "Generador de Guiones",
-        descripcion: "Crea guiones profesionales para vídeos usando IA.",
-        url: "#",
-        tipo: "interno",
-        estado: "proximamente"
-      },
-      {
-        nombre: "Generador de Vídeos IA",
-        descripcion: "Genera vídeos completos automáticamente con inteligencia artificial.",
-        url: "#",
-        tipo: "interno",
-        estado: "proximamente"
       }
     ]
   },

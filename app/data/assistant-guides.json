@@ -1135,27 +1135,6 @@
         ]
       },
       {
-        "title": "Generador de Guiones",
-        "match": "Generador de Guiones",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "39d8bf08e0b917573256d797",
-          "ab19b9e6ff7d332a7c11aeb9"
-        ]
-      },
-      {
-        "title": "Generador de Vídeos IA",
-        "match": "Generador de Vídeos IA",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "d9eb013a924595186871d7a7"
-        ]
-      },
-      {
         "title": "🌍 Simulaciones",
         "match": "🌍 Simulaciones",
         "selector": "",

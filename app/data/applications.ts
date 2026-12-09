@@ -181,7 +181,42 @@ export const categorias = [
         nombre: "Restaurador Super 8 — Películas de 8 mm",
         descripcion: "App gratuita para Windows que limpia polvo y rayas, estabiliza, corrige parpadeo y color, y mejora resolución y fluidez con IA las películas Super 8 y 8 mm digitalizadas. Funciona en tu ordenador, con o sin GPU.",
         url: "/restaurador-super8/index.html",
-        tipo: "externo",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "Subtly Doblaje 3 — Transcripción, subtítulos y doblaje local",
+        descripcion: "Aplicación gratuita para Windows que transcribe, traduce, subtitula y dobla vídeos conservando la música y el sonido ambiente originales, incluso con tu propia voz. Todo en local, sin APIs ni costes por minuto.",
+        url: "/subtly-doblaje/index.html",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "Scriptorium Studio — Vídeo editorial y tipografía cinética",
+        descripcion: "Convierte textos, PDFs, DOCX o URLs en vídeos MP4 1080p a 60 fps con 6 estilos cinematográficos y diseño sonoro procedural. Versión portable gratuita para Windows con modo autónomo local sin API.",
+        url: "/scriptorium-studio/index.html",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "Avatar de Voz Excelente — Clonación y masterización vocal",
+        descripcion: "Captura tu voz con 12 frases guiadas, modúlala con estilo profesional sin perder tu identidad y entrega locuciones masterizadas en WAV 24 bits o MP3 (Chatterbox, Praat y Pedalboard) 100 % en tu PC.",
+        url: "/avatar-voz/index.html",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "YouTube · Audio y Transcripción (Extensión Chrome)",
+        descripcion: "Convierte cualquier vídeo de YouTube en un podcast MP3 y exporta sus subtítulos o transcripción local (faster-whisper) a PDF o TXT con un solo clic desde Google Chrome.",
+        url: "/youtube-audio/index.html",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
+        nombre: "YouTube Playlist to NotebookLM (Extensión Chrome)",
+        descripcion: "Extrae al instante todos los vídeos de una playlist de YouTube (100+ vídeos con auto-scroll) y crea automáticamente un cuaderno en Google NotebookLM con todas sus transcripciones como fuentes.",
+        url: "/playlist-notebooklm/index.html",
+        tipo: "interno",
         estado: "disponible"
       }
     ]

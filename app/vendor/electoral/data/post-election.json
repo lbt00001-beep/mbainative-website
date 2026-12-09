@@ -1721,7 +1721,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (5.9) + Compromís-Front Valencià (1.8), publicados por separado"
+      "note": "Frente Amplio (5.9) + Compromís-Front Valencià (1.8), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 5.9
+      }
     },
     {
       "id": "ep-sigma-dos",
@@ -1783,7 +1786,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (5.5) + Compromís-Front Valencià (1.6), publicados por separado"
+      "note": "Frente Amplio (5.5) + Compromís-Front Valencià (1.6), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 5.5
+      }
     },
     {
       "id": "ep-sociom-trica",
@@ -1851,7 +1857,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (5) + Compromís-Front Valencià (1.1), publicados por separado"
+      "note": "Frente Amplio (5) + Compromís-Front Valencià (1.1), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 5
+      }
     },
     {
       "id": "ep-sw-demoscopia",
@@ -1969,7 +1978,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (6.9) + Compromís-Front Valencià (2), publicados por separado"
+      "note": "Frente Amplio (6.9) + Compromís-Front Valencià (2), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 6.9
+      }
     },
     {
       "id": "ep-40db-",
@@ -2031,7 +2043,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (4.4) + Compromís-Front Valencià (1.3), publicados por separado"
+      "note": "Frente Amplio (4.4) + Compromís-Front Valencià (1.3), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 4.4
+      }
     },
     {
       "id": "ep-cluster17",
@@ -2385,7 +2400,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (5.7) + Compromís-Front Valencià (1.3), publicados por separado"
+      "note": "Frente Amplio (5.7) + Compromís-Front Valencià (1.3), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 5.7
+      }
     },
     {
       "id": "ep-hamalgama",
@@ -2565,7 +2583,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (4.8) + Compromís-Front Valencià (1), publicados por separado"
+      "note": "Frente Amplio (4.8) + Compromís-Front Valencià (1), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 4.8
+      }
     },
     {
       "id": "ep-nc-report",
@@ -2627,7 +2648,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (6) + Compromís-Front Valencià (1.3), publicados por separado"
+      "note": "Frente Amplio (6) + Compromís-Front Valencià (1.3), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 6
+      }
     },
     {
       "id": "ep-dym",
@@ -2757,7 +2781,10 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (6.5) + Compromís-Front Valencià (1.5), publicados por separado"
+      "note": "Frente Amplio (6.5) + Compromís-Front Valencià (1.5), publicados por separado",
+      "namedPartyValues": {
+        "sumar": 6.5
+      }
     },
     {
       "id": "ep-imop",
@@ -3023,7 +3050,21 @@
       },
       "url": "https://elpais.com/espana/elecciones-generales/2026-11-24/llega-el-apagon-de-encuestas-que-dice-el-promedio-con-todas-las-ultimas.html",
       "sourceLabel": "Última fila recogida por El País en las entregas del 16–23 de noviembre. Transcripción secundaria revisada el 09/12.",
-      "note": "Frente Amplio (6.4) + Compromís-Front Valencià (1.8), publicados por separado"
+      "note": "Frente Amplio (6.4) + Compromís-Front Valencià (1.8), publicados por separado",
+      "namedPartyValues": {
+        "pp": 24.7,
+        "psoe": 34.4,
+        "vox": 15.6,
+        "podemos": 0.8,
+        "salf": 1.8,
+        "junts": 1,
+        "bildu": 1.8,
+        "pnv": 0.7,
+        "bng": 1.1,
+        "aa": 1.7,
+        "sumar": 5.7
+      },
+      "namedPartySourceUrl": "https://www.cis.es/documents/d/guest/3587_estimacion-pdf"
     },
     {
       "id": "ep-cis-ateneo-del-dato-",
@@ -3326,9 +3367,11 @@
   ],
   "methodology": {
     "errorSign": "Estimación menos resultado: positivo sobreestima; negativo infraestima.",
-    "commonMetric": "Media de los errores absolutos de PSOE y Vox, las dos categorías inequívocas comunes. No mide el acierto completo de una encuesta ni su calidad general.",
+    "commonMetric": "Error absoluto medio de todos los partidos evaluables de la lista fija de nuestra predicción del29N. Se informa cobertura; al menos tres datos para asignar puesto. Con distinta cobertura no es una comparación idéntica de calidad.",
     "noPostFit": true,
-    "scopeRule": "No se rellenan ausentes con cero. PP con ámbito UPN no documentado se muestra como un rango entre las dos agrupaciones posibles; Frentes usa la definición de El País. Los escaños ausentes no se calculan para atribuirlos a una casa."
+    "scopeRule": "Referencia por las etiquetas de nuestra predicción, sin añadir agrupaciones: PP no suma UPN, Frente Amplio no se sustituye por Frentes. Los campos scopes conservan la documentación anterior de las fuentes, pero no se usan para sustituir los partidos de esta evaluación. Si una fuente combina expresamente candidaturas y no publica la cifra separada se muestra Sin dato. UPN separado y la hipótesis AC no tienen aquí resultado separado equivalente; no se inventan ceros.",
+    "ranking": "Error absoluto medio de los partidos de nuestra predicción del29N. Se excluyen blanco y residuo Otros porque no son candidaturas. No se añaden agrupaciones. Si otra fuente no publica el mismo desglose se muestra Sin dato; cobertura y exclusiones visibles. Se requiere un mínimo de tres partidos evaluables para asignar puesto. Con distinta cobertura el puesto es orientativo, no una comparación idéntica de calidad.",
+    "previousCommonMetric": "Media de los errores absolutos de PSOE y Vox, las dos categorías inequívocas comunes. No mide el acierto completo de una encuesta ni su calidad general."
   },
   "sources": [
     {

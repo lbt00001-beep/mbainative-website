@@ -23,7 +23,19 @@ export function comparePostElection(d,f,key){
  const expectedSeats=f.seats?.[key],actualSeats=observed(d,ids,'seats');return {estimate,actual,error:estimate-actual,expectedSeats:expectedSeats??null,actualSeats,seatError:Number.isFinite(expectedSeats)&&actualSeats!==null?expectedSeats-actualSeats:null,note:scope.note||''};
 }
 export function commonError(d,f){const errors=['psoe','vox'].map(k=>comparePostElection(d,f,k).error);return errors.every(Number.isFinite)?sum(errors.map(Math.abs))/errors.length:null;}
+export function predictedPartyIds(d){const own=d.records.find(r=>r.id==='own-mean-20261129');return Object.keys(own.values).filter(k=>!['others','blank'].includes(k));}
+export function comparePredictedParty(d,f,key){
+ let estimate=f.namedPartyValues?.[key]??f.values[key];
+ const row=d.result.rows.find(r=>r.id===key),actual=row?row.votes/d.result.validVotes*100:null;
+ const base={key,estimate:Number.isFinite(estimate)?estimate:null,actual,error:null,expectedSeats:f.seats?.[key]??null,actualSeats:row?.seats??null,seatError:null,note:''};
+ if(key==='upn')return {...base,actual:null,actualSeats:null,note:'Nuestra predicción separaba UPN; el resultado publica UPN-PP. No se inventa un resultado de UPN por separado.'};
+ if(key==='ac'||actual===null)return {...base,note:'No figura una candidatura con esa denominación en la tabla de resultados. No se sustituye por cero.'};
+ if(key==='pp'&&f.scopes?.pp?.ids?.includes('upn'))return {...base,estimate:null,note:'Esta fuente publica PP junto con UPN; falta una cifra de PP por separado.'};
+ if(!Number.isFinite(estimate))return {...base,note:key==='sumar'&&Number.isFinite(f.values.frentes)?'La fuente publica Frentes agrupados y no ofrece aquí Frente Amplio por separado.':'Sin dato publicado para este partido en la entrada consultada.'};
+ return {...base,error:estimate-actual,seatError:Number.isFinite(base.expectedSeats)?base.expectedSeats-row.seats:null,note:key==='pp'&&f.scopes?.pp?.alternatives?'Se compara la cifra etiquetada PP con PP, sin sumar UPN. La fuente no documenta el desglose de UPN.':f.namedPartyValues?.[key]!==undefined?'Cifra separada publicada para el partido; no se usa el total de Frentes.':key==='sumar'?'Se conserva exactamente la cifra que figuraba como Frente Amplio, sin reagruparla después del resultado.':''};
+}
+export function predictedPartyError(d,f){const rows=predictedPartyIds(d).map(k=>comparePredictedParty(d,f,k)),included=rows.filter(r=>Number.isFinite(r.error)),total=included.reduce((s,r)=>s+Math.abs(r.error),0);return {rows,count:included.length,universe:rows.length,totalAbsolute:total,mae:included.length?total/included.length:null};}
 export function rankPostElection(d,records){
- const ranked=records.map(record=>({record,score:commonError(d,record)})).sort((a,b)=>(a.score===null?Infinity:a.score)-(b.score===null?Infinity:b.score)||a.record.name.localeCompare(b.record.name,'es'));
+ const ranked=records.map(record=>{const evaluation=predictedPartyError(d,record);return {record,evaluation,score:evaluation.count>=3?evaluation.mae:null};}).sort((a,b)=>(a.score===null?Infinity:a.score)-(b.score===null?Infinity:b.score)||a.record.name.localeCompare(b.record.name,'es'));
  let previous=null,position=null;return ranked.map((entry,i)=>{if(entry.score===null)return {...entry,position:null};if(previous===null||Math.abs(entry.score-previous)>1e-10)position=i+1;previous=entry.score;return {...entry,position};});
 }

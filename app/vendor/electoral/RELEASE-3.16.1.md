@@ -1,0 +1,3 @@
+# Observatorio electoral 3.16.1 · Promedio de El País dentro de la clasificación · 09/12/2026
+
+El promedio medio de El País se incluye siempre junto a los institutos y nuestra media, también en las vistas de últimas entregas y archivo. Se ordena por el mismo error de los partidos de nuestra predicción, con puesto y cobertura propios; no se añade al final ni se fija arriba. No se duplica en Promedios o Todas. ElCSV y el detalle incluyen la misma fila. Ayuda y texto de cobertura actualizados. Datos, método,15partidos originales y referencia provisional conservados. Crédito GPT 6.1 Sol Medio · versión3.16.1 ·2026.

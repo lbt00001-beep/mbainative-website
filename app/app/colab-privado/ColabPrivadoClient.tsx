@@ -2,8 +2,50 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-type TemplateKey = 'blender_gpu' | 'ffmpeg_nvenc' | 'ai_video' | 'whisper_audio';
+type TemplateKey = 'blender_gpu' | 'ffmpeg_nvenc' | 'ai_video' | 'whisper_audio' | 'custom_python';
 type GpuKey = 'T4' | 'L4' | 'A100' | 'H100';
+
+interface TemplateOptions {
+  // Blender
+  blendFilename: string;
+  blendResolution: string;
+  blendFrameStart: number;
+  blendFrameEnd: number;
+  blendFrameStep: number;
+  blendSamples: number;
+  blendColorMode: 'emission' | 'realistic';
+  // FFmpeg
+  ffmpegOp: 'compress' | 'resize' | 'concat' | 'extract_audio';
+  ffmpegResolution: string;
+  ffmpegCq: string;
+  ffmpegExtraArgs: string;
+  // Whisper
+  whisperModel: string;
+  whisperLanguage: string;
+  whisperFormat: 'srt_and_txt' | 'srt' | 'txt';
+  // AI / Custom
+  pipPackages: string;
+  customCode: string;
+}
+
+const DEFAULT_OPTIONS: TemplateOptions = {
+  blendFilename: 'productividad.blend',
+  blendResolution: '1920x1080',
+  blendFrameStart: 1,
+  blendFrameEnd: 480,
+  blendFrameStep: 4,
+  blendSamples: 16,
+  blendColorMode: 'emission',
+  ffmpegOp: 'compress',
+  ffmpegResolution: 'original',
+  ffmpegCq: '20',
+  ffmpegExtraArgs: '',
+  whisperModel: 'large-v3',
+  whisperLanguage: 'es',
+  whisperFormat: 'srt_and_txt',
+  pipPackages: '',
+  customCode: '',
+};
 
 const GPU_INFO: Record<GpuKey, { label: string; rate: string; use: string }> = {
   T4: { label: 'NVIDIA T4 (16 GB)', rate: '~1.35 CU/h', use: 'FFmpeg NVENC, Whisper, Blender rápido' },
@@ -31,7 +73,12 @@ const TEMPLATES: Record<TemplateKey, { title: string; defaultGpu: GpuKey; summar
   whisper_audio: {
     title: 'Transcripción Whisper GPU (Subtítulos)',
     defaultGpu: 'T4',
-    summary: 'Transcribe vídeos o podcasts largos con faster-whisper large-v3 en segundos.',
+    summary: 'Transcribe vídeos o podcasts largos con faster-whisper en segundos.',
+  },
+  custom_python: {
+    title: 'Script Python personalizado (libre)',
+    defaultGpu: 'T4',
+    summary: 'Ejecuta exactamente el código Python que escribas, protegido con Drive y apagado automático.',
   },
 };
 
@@ -66,9 +113,82 @@ function buildPythonPayload(
   driveSubfolder: string,
   notes: string,
   autoShutdown: boolean,
+  opts: TemplateOptions,
 ): string {
   const safeSub = sanitizeFolder(driveSubfolder);
   const drivePath = `/content/drive/MyDrive/MBAI_Colab_Proyectos/${safeSub}`;
+
+  const safeBlend = opts.blendFilename.trim().replace(/[^a-zA-Z0-9_.-]/g, '_') || 'productividad.blend';
+  const [rxStr, ryStr] = opts.blendResolution.split('x');
+  const rx = Number(rxStr) || 1920;
+  const ry = Number(ryStr) || 1080;
+  const fStart = Math.max(1, Number(opts.blendFrameStart) || 1);
+  const fEnd = Math.max(fStart, Number(opts.blendFrameEnd) || 480);
+  const fStep = Math.max(1, Number(opts.blendFrameStep) || 4);
+  const samples = Math.max(4, Number(opts.blendSamples) || 16);
+  const totalExpectedBlend = Math.max(1, Math.floor((fEnd - fStart) / fStep) + 1);
+  const fpsOutBlend = String(Math.max(1, Math.round(24 / fStep)));
+
+  const colorBlock = opts.blendColorMode === 'emission'
+    ? `    for m in bpy.data.materials:
+        col = tuple(m.diffuse_color)
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        out_node = nt.nodes.new('ShaderNodeOutputMaterial')
+        em = nt.nodes.new('ShaderNodeEmission')
+        em.inputs['Color'].default_value = col
+        em.inputs['Strength'].default_value = 1.0
+        nt.links.new(em.outputs['Emission'], out_node.inputs['Surface'])
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new('World')
+    scene.world.use_nodes = True
+    wnt = scene.world.node_tree
+    wnt.nodes.clear()
+    w_out = wnt.nodes.new('ShaderNodeOutputWorld')
+    w_bg = wnt.nodes.new('ShaderNodeBackground')
+    w_bg.inputs['Color'].default_value = (0.91, 0.95, 0.98, 1.0)
+    w_bg.inputs['Strength'].default_value = 1.0
+    wnt.links.new(w_bg.outputs['Background'], w_out.inputs['Surface'])
+    scene.view_settings.view_transform = 'Standard'`
+    : `    # Mantener materiales e iluminación Cycles originales de la escena`;
+
+  const scaleArg = opts.ffmpegResolution !== 'original' ? `'-vf', 'scale=${opts.ffmpegResolution}', ` : '';
+  const extraTokens = opts.ffmpegExtraArgs.trim().split(/\s+/).filter(Boolean);
+  const extraPy = extraTokens.length ? `${extraTokens.map((t) => JSON.stringify(t)).join(', ')}, ` : '';
+
+  let ffmpegOpCode = `    for clip in clips:
+        t_c = time.perf_counter()
+        out_local = WORK / f'{clip.stem}_nvenc.mp4'
+        subprocess.run([FFMPEG_BIN, '-y', '-hwaccel', 'cuda', '-i', str(clip), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '${opts.ffmpegCq}', '-c:a', 'aac', str(out_local)], check=True)
+        shutil.copy2(out_local, OUT / out_local.name)
+        print(f'{clip.name} -> {out_local.name} en {time.perf_counter()-t_c:.2f} s (Drive)')`;
+
+  if (opts.ffmpegOp === 'concat') {
+    ffmpegOpCode = `    concat_list = WORK / 'lista_clips.txt'
+    concat_list.write_text('\\n'.join(f"file '{c}'" for c in clips), encoding='utf-8')
+    out_local = WORK / 'video_unido_nvenc.mp4'
+    t_c = time.perf_counter()
+    subprocess.run([FFMPEG_BIN, '-y', '-f', 'concat', '-safe', '0', '-i', str(concat_list), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '${opts.ffmpegCq}', '-c:a', 'aac', str(out_local)], check=True)
+    shutil.copy2(out_local, OUT / out_local.name)
+    print(f'Unidos {len(clips)} clips -> {out_local.name} en {time.perf_counter()-t_c:.2f} s (Drive)')`;
+  } else if (opts.ffmpegOp === 'extract_audio') {
+    ffmpegOpCode = `    for clip in clips:
+        t_c = time.perf_counter()
+        out_local = WORK / f'{clip.stem}.mp3'
+        subprocess.run([FFMPEG_BIN, '-y', '-i', str(clip), '-vn', '-c:a', 'libmp3lame', '-b:a', '192k', ${extraPy}str(out_local)], check=True)
+        shutil.copy2(out_local, OUT / out_local.name)
+        print(f'{clip.name} -> {out_local.name} en {time.perf_counter()-t_c:.2f} s (Drive)')`;
+  }
+
+  const langArg = opts.whisperLanguage === 'auto' ? 'language=None' : `language='${opts.whisperLanguage}'`;
+  const pipLine = opts.pipPackages.trim()
+    ? `    subprocess.run('pip -q install ${opts.pipPackages.trim()}', shell=True, check=True)\n`
+    : '';
+  const indentedUserCode = (opts.customCode.trim() || `print('Escribe aquí tu código Python personalizado. Salida Drive:', OUT)`)
+    .split('\n')
+    .map((line) => `    ${line}`)
+    .join('\n');
 
   const bodyByTemplate: Record<TemplateKey, string> = {
     blender_gpu: `    import subprocess, shutil, pathlib, os, json, textwrap
@@ -83,7 +203,7 @@ function buildPythonPayload(
         subprocess.run(f'wget -q https://download.blender.org/release/Blender5.2/blender-{BLENDER_VER}-linux-x64.tar.xz -O /tmp/b.tar.xz && tar -xf /tmp/b.tar.xz -C /opt && ln -sf {BLENDER_BIN} /usr/local/bin/blender', shell=True, check=True)
     ver = subprocess.check_output(['blender', '--version'], text=True).splitlines()[0]
     print('Versión instalada:', ver)
-    blend_in_drive = pathlib.Path('${drivePath}/productividad.blend')
+    blend_in_drive = pathlib.Path('${drivePath}/${safeBlend}')
     bench_script = WORK / 'run_gpu_benchmark.py'
     bench_script.write_text(textwrap.dedent("""
     import bpy, math
@@ -114,43 +234,23 @@ function buildPythonPayload(
         scene.cycles.denoiser = 'OPTIX'
     else:
         scene.cycles.use_denoising = False
-    for m in bpy.data.materials:
-        col = tuple(m.diffuse_color)
-        m.use_nodes = True
-        nt = m.node_tree
-        nt.nodes.clear()
-        out_node = nt.nodes.new('ShaderNodeOutputMaterial')
-        em = nt.nodes.new('ShaderNodeEmission')
-        em.inputs['Color'].default_value = col
-        em.inputs['Strength'].default_value = 1.0
-        nt.links.new(em.outputs['Emission'], out_node.inputs['Surface'])
-    if scene.world is None:
-        scene.world = bpy.data.worlds.new('World')
-    scene.world.use_nodes = True
-    wnt = scene.world.node_tree
-    wnt.nodes.clear()
-    w_out = wnt.nodes.new('ShaderNodeOutputWorld')
-    w_bg = wnt.nodes.new('ShaderNodeBackground')
-    w_bg.inputs['Color'].default_value = (0.91, 0.95, 0.98, 1.0)
-    w_bg.inputs['Strength'].default_value = 1.0
-    wnt.links.new(w_bg.outputs['Background'], w_out.inputs['Surface'])
-    scene.view_settings.view_transform = 'Standard'
+${colorBlock}
     if not bpy.data.filepath and 'Cube' in bpy.data.objects:
         cube = bpy.data.objects['Cube']
         for f in (1, 24):
             cube.rotation_euler = (0.0, 0.0, 0.0 if f == 1 else math.tau)
             cube.keyframe_insert(data_path='rotation_euler', frame=f)
-    scene.cycles.samples = 16
+    scene.cycles.samples = ${samples}
     scene.cycles.max_bounces = 2
-    scene.render.resolution_x = 1920
-    scene.render.resolution_y = 1080
+    scene.render.resolution_x = ${rx}
+    scene.render.resolution_y = ${ry}
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
     scene.render.use_file_extension = True
     scene.render.filepath = '/content/work_blender/frame_'
-    scene.frame_start = 1
-    scene.frame_end = 480 if bpy.data.filepath else 24
-    scene.frame_step = 4 if bpy.data.filepath else 1
+    scene.frame_start = ${fStart}
+    scene.frame_end = ${fEnd} if bpy.data.filepath else 24
+    scene.frame_step = ${fStep} if bpy.data.filepath else 1
     bpy.ops.render.render(animation=True)
     print('[BLENDER] Renderizado finalizado correctamente.', flush=True)
     """), encoding='utf-8')
@@ -159,9 +259,9 @@ function buildPythonPayload(
     if blend_in_drive.exists():
         print('Usando tu escena de Drive:', blend_in_drive)
         cmd.append(str(blend_in_drive))
-        total_expected = 120
+        total_expected = ${totalExpectedBlend}
     else:
-        print('No se encontró productividad.blend en Drive; renderizando escena Cycles 1080p de prueba...')
+        print('No se encontró ${safeBlend} en Drive; renderizando escena Cycles ${rx}x${ry} de prueba...')
         total_expected = 24
     cmd += ['--python-exit-code', '1', '-P', str(bench_script)]
     done_frames = 0
@@ -184,33 +284,65 @@ function buildPythonPayload(
     if not frames:
         raise FileNotFoundError(f'Sin frames PNG en {WORK}')
     elapsed = time.perf_counter() - t_render
-    print(f'Render completado: {len(frames)} frames 1080p en {elapsed:.2f} segundos ({elapsed/len(frames):.3f} s/frame).')
-    fps_out = '6' if blend_in_drive.exists() else '24'
+    print(f'Render completado: {len(frames)} frames ${rx}x${ry} en {elapsed:.2f} segundos ({elapsed/len(frames):.3f} s/frame).')
+    fps_out = '${fpsOutBlend}' if blend_in_drive.exists() else '24'
     mp4_local = WORK / 'render_colab_gpu.mp4'
     ff = subprocess.run(['ffmpeg', '-y', '-framerate', fps_out, '-pattern_type', 'glob', '-i', str(WORK / 'frame_*.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', str(mp4_local)], capture_output=True, text=True)
     if ff.returncode != 0:
         print('=== STDERR FFMPEG ===\\n', ff.stderr)
         raise RuntimeError(f'FFmpeg falló con código {ff.returncode}')
     shutil.copy2(mp4_local, OUT / mp4_local.name)
-    (OUT / 'benchmark_result.json').write_text(json.dumps({'frames': len(frames), 'resolution': '1920x1080', 'seconds': round(elapsed, 2), 'sec_per_frame': round(elapsed/len(frames), 3), 'blender': ver}, indent=2), encoding='utf-8')
+    (OUT / 'benchmark_result.json').write_text(json.dumps({'frames': len(frames), 'resolution': '${rx}x${ry}', 'seconds': round(elapsed, 2), 'sec_per_frame': round(elapsed/len(frames), 3), 'blender': ver}, indent=2), encoding='utf-8')
     print('MP4 y resumen guardados en Drive:', OUT / mp4_local.name)`,
     ffmpeg_nvenc: `    import subprocess, pathlib, shutil
+    WORK = pathlib.Path('/content/work_ffmpeg')
     IN_DIR = pathlib.Path('${drivePath}/input')
     OUT = pathlib.Path('${drivePath}/outputs')
-    IN_DIR.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
-    print('Coloca tus MP4 en:', IN_DIR, '-> resultados NVENC en:', OUT)`,
-    ai_video: `    import torch, gc, pathlib
+    WORK.mkdir(parents=True, exist_ok=True); IN_DIR.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
+    encoders = subprocess.check_output(['ffmpeg', '-hide_banner', '-encoders'], text=True)
+    FFMPEG_BIN = 'ffmpeg'
+    if 'h264_nvenc' not in encoders:
+        print('Descargando FFmpeg con soporte NVENC...')
+        subprocess.run('wget -q https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz -O /tmp/ff.tar.xz && tar -xf /tmp/ff.tar.xz -C /opt && ln -sf /opt/ffmpeg-master-latest-linux64-gpl/bin/ffmpeg /usr/local/bin/ffmpeg_nvenc', shell=True, check=True)
+        FFMPEG_BIN = '/usr/local/bin/ffmpeg_nvenc'
+    clips = sorted(list(IN_DIR.glob('*.mp4')) + list(IN_DIR.glob('*.mov')) + list(IN_DIR.glob('*.mkv')))
+    if not clips:
+        print('No había vídeos en', IN_DIR, '— creando clip sintético de prueba 1080p60 (15 s)...')
+        test_in = WORK / 'test_input.mp4'
+        subprocess.run([FFMPEG_BIN, '-y', '-f', 'lavfi', '-i', 'testsrc2=size=1920x1080:rate=60:duration=15', '-c:v', 'h264_nvenc', '-preset', 'p4', str(test_in)], check=True)
+        clips = [test_in]
+${ffmpegOpCode}`,
+    ai_video: `    import subprocess, torch, gc, pathlib
     OUT = pathlib.Path('${drivePath}/outputs')
     OUT.mkdir(parents=True, exist_ok=True)
-    assert torch.cuda.is_available(), 'Activa GPU en Entorno de ejecución > Cambiar tipo'
+${pipLine}    assert torch.cuda.is_available(), 'Activa GPU en Entorno de ejecución > Cambiar tipo'
     print('GPU lista:', torch.cuda.get_device_name(0), '| Salida Drive:', OUT)
+${indentedUserCode}
     gc.collect(); torch.cuda.empty_cache()`,
     whisper_audio: `    import subprocess, pathlib
     subprocess.run('pip -q install faster-whisper', shell=True, check=True)
+    from faster_whisper import WhisperModel
     IN_DIR = pathlib.Path('${drivePath}/input')
     OUT = pathlib.Path('${drivePath}/outputs')
     IN_DIR.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
-    print('faster-whisper listo. Sube tus audios/vídeos a:', IN_DIR)`,
+    def fmt_srt(sec):
+        h = int(sec // 3600); m = int((sec % 3600) // 60); s = int(sec % 60); ms = int((sec - int(sec)) * 1000)
+        return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
+    model = WhisperModel('${opts.whisperModel}', device='cuda', compute_type='float16')
+    files = sorted(list(IN_DIR.glob('*.mp3')) + list(IN_DIR.glob('*.mp4')) + list(IN_DIR.glob('*.wav')) + list(IN_DIR.glob('*.m4a')))
+    print('Modelo ${opts.whisperModel} listo. Archivos encontrados:', len(files))
+    for media in files:
+        segs = list(model.transcribe(str(media), ${langArg})[0])
+        if '${opts.whisperFormat}' in ('srt_and_txt', 'txt'):
+            (OUT / f'{media.stem}.txt').write_text('\\n'.join(s.text.strip() for s in segs), encoding='utf-8')
+        if '${opts.whisperFormat}' in ('srt_and_txt', 'srt'):
+            (OUT / f'{media.stem}.srt').write_text('\\n'.join(f'{i}\\n{fmt_srt(s.start)} --> {fmt_srt(s.end)}\\n{s.text.strip()}\\n' for i, s in enumerate(segs, 1)), encoding='utf-8')
+        print('Transcrito y guardado en Drive:', media.name)`,
+    custom_python: `    import subprocess, pathlib
+    IN_DIR = pathlib.Path('${drivePath}/input')
+    OUT = pathlib.Path('${drivePath}/outputs')
+    IN_DIR.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
+${pipLine}${indentedUserCode}`,
   };
 
   const shutdownBlock = autoShutdown
@@ -248,8 +380,9 @@ function buildIpynbJson(
   driveSubfolder: string,
   notes: string,
   autoShutdown: boolean,
+  opts: TemplateOptions,
 ): string {
-  const code = buildPythonPayload(projectTitle, template, gpu, driveSubfolder, notes, autoShutdown);
+  const code = buildPythonPayload(projectTitle, template, gpu, driveSubfolder, notes, autoShutdown, opts);
   const nb = {
     nbformat: 4,
     nbformat_minor: 5,
@@ -313,8 +446,13 @@ export default function ColabPrivadoClient() {
   const [colabNotebookUrl, setColabNotebookUrl] = useState('');
   const [notes, setNotes] = useState('Subir activos a Google Drive, ejecutar en GPU y apagar automáticamente al finalizar.');
   const [autoShutdown, setAutoShutdown] = useState(true);
+  const [opts, setOpts] = useState<TemplateOptions>(DEFAULT_OPTIONS);
   const [feedback, setFeedback] = useState('');
   const [showHelp, setShowHelp] = useState(false);
+
+  function updateOpt<K extends keyof TemplateOptions>(key: K, value: TemplateOptions[K]) {
+    setOpts((prev) => ({ ...prev, [key]: value }));
+  }
 
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
@@ -339,8 +477,8 @@ export default function ColabPrivadoClient() {
   }, []);
 
   const previewCode = useMemo(
-    () => buildPythonPayload(projectTitle, template, gpu, driveSubfolder, notes, autoShutdown),
-    [projectTitle, template, gpu, driveSubfolder, notes, autoShutdown],
+    () => buildPythonPayload(projectTitle, template, gpu, driveSubfolder, notes, autoShutdown, opts),
+    [projectTitle, template, gpu, driveSubfolder, notes, autoShutdown, opts],
   );
 
   function handleUnlock(e: React.FormEvent) {
@@ -383,7 +521,7 @@ export default function ColabPrivadoClient() {
 
   function handleDownloadBundle() {
     const slug = sanitizeFolder(projectTitle).toLowerCase().slice(0, 36);
-    const ipynb = buildIpynbJson(projectTitle, template, gpu, driveSubfolder, notes, autoShutdown);
+    const ipynb = buildIpynbJson(projectTitle, template, gpu, driveSubfolder, notes, autoShutdown, opts);
     const manifest = JSON.stringify(
       {
         projectTitle,
@@ -391,6 +529,7 @@ export default function ColabPrivadoClient() {
         gpu,
         drivePath: `/MyDrive/MBAI_Colab_Proyectos/${sanitizeFolder(driveSubfolder)}`,
         autoShutdown,
+        options: opts,
         notes,
         createdAt: new Date().toISOString(),
       },
@@ -565,6 +704,136 @@ export default function ColabPrivadoClient() {
               placeholder="Pega enlace de Drive o Colab (se convierte automáticamente a colab.research.google.com/drive/…)"
               className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2.5 text-slate-100"
             />
+          </div>
+
+          <div className="md:col-span-2 rounded-xl border border-slate-700/80 bg-slate-950/60 p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-sky-400 mb-3">
+              Personaliza exactamente qué generará el cuaderno ({TEMPLATES[template].title})
+            </p>
+            {template === 'ffmpeg_nvenc' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="md:col-span-2 flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-op">¿Qué operación quieres hacer sobre los vídeos en input/?</label>
+                  <select id="opt-ff-op" value={opts.ffmpegOp} onChange={(e) => updateOpt('ffmpegOp', e.target.value as TemplateOptions['ffmpegOp'])} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="compress">Comprimir / recodificar cada MP4 con GPU (h264_nvenc)</option>
+                    <option value="resize">Cambiar resolución (escalar clips con GPU)</option>
+                    <option value="concat">Unir todos los vídeos de input/ en un solo MP4</option>
+                    <option value="extract_audio">Extraer solo el audio en MP3 (192 kbps)</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-res">Resolución de salida</label>
+                  <select id="opt-ff-res" value={opts.ffmpegResolution} onChange={(e) => updateOpt('ffmpegResolution', e.target.value)} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="original">Mantener original</option>
+                    <option value="1920:1080">Full HD (1920×1080)</option>
+                    <option value="1280:720">HD ligero (1280×720)</option>
+                    <option value="3840:2160">4K UHD (3840×2160)</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-cq">Calidad NVENC (CQ)</label>
+                  <select id="opt-ff-cq" value={opts.ffmpegCq} onChange={(e) => updateOpt('ffmpegCq', e.target.value)} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="18">18 · Alta calidad</option>
+                    <option value="20">20 · Equilibrada</option>
+                    <option value="24">24 · Compresión media</option>
+                    <option value="28">28 · Archivo ligero</option>
+                  </select>
+                </div>
+                <div className="md:col-span-2 flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-extra">Parámetros FFmpeg adicionales (opcional)</label>
+                  <input id="opt-ff-extra" value={opts.ffmpegExtraArgs} onChange={(e) => updateOpt('ffmpegExtraArgs', e.target.value)} placeholder="Ej: -r 30  o vacío" className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100" />
+                </div>
+              </div>
+            )}
+
+            {template === 'blender_gpu' && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-b-file">Archivo .blend en Drive</label>
+                  <input id="opt-b-file" value={opts.blendFilename} onChange={(e) => updateOpt('blendFilename', e.target.value)} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100" />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-b-res">Resolución</label>
+                  <select id="opt-b-res" value={opts.blendResolution} onChange={(e) => updateOpt('blendResolution', e.target.value)} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="1920x1080">Full HD (1920×1080)</option>
+                    <option value="1280x720">HD rápido (1280×720)</option>
+                    <option value="3840x2160">4K (3840×2160)</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-b-step">Fluidez (salto de frames)</label>
+                  <select id="opt-b-step" value={opts.blendFrameStep} onChange={(e) => updateOpt('blendFrameStep', Number(e.target.value))} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value={1}>1 · Completo (24 fps)</option>
+                    <option value={2}>2 · Medio (12 fps)</option>
+                    <option value={4}>4 · Rápido (6 fps)</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-b-start">Frame inicio / fin</label>
+                  <div className="flex gap-2">
+                    <input id="opt-b-start" type="number" min={1} value={opts.blendFrameStart} onChange={(e) => updateOpt('blendFrameStart', Number(e.target.value))} className="w-1/2 rounded-lg border border-slate-600 bg-slate-950 px-2.5 py-2 text-sm text-slate-100" />
+                    <input id="opt-b-end" type="number" min={1} value={opts.blendFrameEnd} onChange={(e) => updateOpt('blendFrameEnd', Number(e.target.value))} className="w-1/2 rounded-lg border border-slate-600 bg-slate-950 px-2.5 py-2 text-sm text-slate-100" />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-b-samples">Muestras Cycles</label>
+                  <select id="opt-b-samples" value={opts.blendSamples} onChange={(e) => updateOpt('blendSamples', Number(e.target.value))} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value={16}>16 · Rápido (OptiX)</option>
+                    <option value={32}>32 · Calidad media</option>
+                    <option value={64}>64 · Alta calidad</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-b-color">Estilo de color</label>
+                  <select id="opt-b-color" value={opts.blendColorMode} onChange={(e) => updateOpt('blendColorMode', e.target.value as 'emission' | 'realistic')} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="emission">Colores planos vivos (Workbench)</option>
+                    <option value="realistic">Iluminación Cycles realista</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {template === 'whisper_audio' && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-w-model">Modelo Whisper</label>
+                  <select id="opt-w-model" value={opts.whisperModel} onChange={(e) => updateOpt('whisperModel', e.target.value)} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="large-v3">large-v3 (máxima precisión)</option>
+                    <option value="turbo">turbo (rápido y preciso)</option>
+                    <option value="medium">medium (ligero)</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-w-lang">Idioma</label>
+                  <select id="opt-w-lang" value={opts.whisperLanguage} onChange={(e) => updateOpt('whisperLanguage', e.target.value)} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="es">Español</option>
+                    <option value="en">Inglés</option>
+                    <option value="auto">Automático</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-w-fmt">Formato de salida</label>
+                  <select id="opt-w-fmt" value={opts.whisperFormat} onChange={(e) => updateOpt('whisperFormat', e.target.value as TemplateOptions['whisperFormat'])} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                    <option value="srt_and_txt">Subtítulos (.srt) + texto (.txt)</option>
+                    <option value="srt">Solo subtítulos (.srt)</option>
+                    <option value="txt">Solo texto (.txt)</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {(template === 'ai_video' || template === 'custom_python') && (
+              <div className="grid grid-cols-1 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-pip">Paquetes pip adicionales (opcional)</label>
+                  <input id="opt-pip" value={opts.pipPackages} onChange={(e) => updateOpt('pipPackages', e.target.value)} placeholder="Ej: diffusers accelerate transformers" className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100" />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-code">Código Python personalizado que ejecutará Google Colab</label>
+                  <textarea id="opt-code" rows={4} value={opts.customCode} onChange={(e) => updateOpt('customCode', e.target.value)} placeholder="Escribe o pega aquí tu código Python… Usa OUT para guardar en Google Drive." className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100" />
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="md:col-span-2 flex flex-col gap-2">

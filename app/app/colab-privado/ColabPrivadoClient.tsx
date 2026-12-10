@@ -15,8 +15,11 @@ interface TemplateOptions {
   blendSamples: number;
   blendColorMode: 'emission' | 'realistic';
   // FFmpeg
-  ffmpegOp: 'compress' | 'resize' | 'concat' | 'extract_audio';
+  ffmpegOp: 'target_mb' | 'reduce_half' | 'resize' | 'trim' | 'concat' | 'extract_audio';
+  ffmpegTargetMb: number;
   ffmpegResolution: string;
+  ffmpegTrimStart: string;
+  ffmpegTrimEnd: string;
   ffmpegCq: string;
   ffmpegExtraArgs: string;
   // Whisper
@@ -36,9 +39,12 @@ const DEFAULT_OPTIONS: TemplateOptions = {
   blendFrameStep: 4,
   blendSamples: 16,
   blendColorMode: 'emission',
-  ffmpegOp: 'compress',
+  ffmpegOp: 'target_mb',
+  ffmpegTargetMb: 25,
   ffmpegResolution: 'original',
-  ffmpegCq: '20',
+  ffmpegTrimStart: '00:00:00',
+  ffmpegTrimEnd: '',
+  ffmpegCq: '24',
   ffmpegExtraArgs: '',
   whisperModel: 'large-v3',
   whisperLanguage: 'es',
@@ -157,28 +163,72 @@ function buildPythonPayload(
   const extraTokens = opts.ffmpegExtraArgs.trim().split(/\s+/).filter(Boolean);
   const extraPy = extraTokens.length ? `${extraTokens.map((t) => JSON.stringify(t)).join(', ')}, ` : '';
 
+  const targetMb = Math.max(2, Number(opts.ffmpegTargetMb) || 25);
+  const trimStart = opts.ffmpegTrimStart.trim() || '00:00:00';
+  const trimEnd = opts.ffmpegTrimEnd.trim();
+  const trimEndArg = trimEnd ? `'-to', '${trimEnd}', ` : '';
+
   let ffmpegOpCode = `    for clip in clips:
         t_c = time.perf_counter()
+        in_mb = clip.stat().st_size / (1024 * 1024)
+        dur_s = probe_duration(clip)
+        orig_kbps = max(300, int((clip.stat().st_size * 8) / max(1.0, dur_s) / 1000))
+        cap_kbps = max(350, int(orig_kbps * 0.90))
         out_local = WORK / f'{clip.stem}_nvenc.mp4'
-        subprocess.run([FFMPEG_BIN, '-y', '-hwaccel', 'cuda', '-i', str(clip), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '${opts.ffmpegCq}', '-c:a', 'aac', str(out_local)], check=True)
+        subprocess.run([FFMPEG_BIN, '-y', '-hwaccel', 'cuda', '-i', str(clip), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p4', '-rc', 'vbr', '-cq', '${opts.ffmpegCq}', '-maxrate', f'{cap_kbps}k', '-bufsize', f'{cap_kbps * 2}k', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', str(out_local)], check=True)
         shutil.copy2(out_local, OUT / out_local.name)
-        print(f'{clip.name} -> {out_local.name} en {time.perf_counter()-t_c:.2f} s (Drive)')`;
+        out_mb = out_local.stat().st_size / (1024 * 1024)
+        pct = ((out_mb - in_mb) / max(0.01, in_mb)) * 100.0
+        print(f'[RESUMEN] {clip.name} ({in_mb:.2f} MB) -> {out_local.name} ({out_mb:.2f} MB | {pct:+.1f} %) en {time.perf_counter()-t_c:.2f} s')`;
 
-  if (opts.ffmpegOp === 'concat') {
+  if (opts.ffmpegOp === 'target_mb' || opts.ffmpegOp === 'reduce_half') {
+    ffmpegOpCode = `    for clip in clips:
+        t_c = time.perf_counter()
+        in_mb = clip.stat().st_size / (1024 * 1024)
+        dur_s = probe_duration(clip)
+        orig_kbps = max(300, int((clip.stat().st_size * 8) / max(1.0, dur_s) / 1000))
+        audio_kbps = 128 if orig_kbps > 500 else 96
+        if '${opts.ffmpegOp}' == 'target_mb':
+            t_mb = min(${targetMb}, in_mb * 0.90) if in_mb > 1.0 else ${targetMb}
+            v_kbps = max(180, int((t_mb * 0.92 * 8192.0) / max(1.0, dur_s)) - audio_kbps)
+            suffix = '_${Math.round(targetMb)}mb'
+        else:
+            v_kbps = max(180, int(orig_kbps * 0.48) - audio_kbps)
+            suffix = '_mitad'
+        v_kbps = min(v_kbps, max(180, int(orig_kbps * 0.85) - audio_kbps))
+        out_local = WORK / f'{clip.stem}{suffix}.mp4'
+        subprocess.run([FFMPEG_BIN, '-y', '-hwaccel', 'cuda', '-i', str(clip), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-b:v', f'{v_kbps}k', '-maxrate', f'{int(v_kbps*1.15)}k', '-bufsize', f'{int(v_kbps*2)}k', '-c:a', 'aac', '-b:a', f'{audio_kbps}k', '-movflags', '+faststart', str(out_local)], check=True)
+        shutil.copy2(out_local, OUT / out_local.name)
+        out_mb = out_local.stat().st_size / (1024 * 1024)
+        pct = ((out_mb - in_mb) / max(0.01, in_mb)) * 100.0
+        print(f'[RESUMEN] {clip.name} ({in_mb:.2f} MB) -> {out_local.name} ({out_mb:.2f} MB | {pct:+.1f} %) en {time.perf_counter()-t_c:.2f} s')`;
+  } else if (opts.ffmpegOp === 'trim') {
+    ffmpegOpCode = `    for clip in clips:
+        t_c = time.perf_counter()
+        in_mb = clip.stat().st_size / (1024 * 1024)
+        out_local = WORK / f'{clip.stem}_recorte.mp4'
+        subprocess.run([FFMPEG_BIN, '-y', '-ss', '${trimStart}', ${trimEndArg}'-i', str(clip), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '${opts.ffmpegCq}', '-c:a', 'aac', '-b:a', '128k', str(out_local)], check=True)
+        shutil.copy2(out_local, OUT / out_local.name)
+        out_mb = out_local.stat().st_size / (1024 * 1024)
+        print(f'[RESUMEN] {clip.name} ({in_mb:.2f} MB) -> {out_local.name} ({out_mb:.2f} MB) en {time.perf_counter()-t_c:.2f} s')`;
+  } else if (opts.ffmpegOp === 'concat') {
     ffmpegOpCode = `    concat_list = WORK / 'lista_clips.txt'
     concat_list.write_text('\\n'.join(f"file '{c}'" for c in clips), encoding='utf-8')
     out_local = WORK / 'video_unido_nvenc.mp4'
     t_c = time.perf_counter()
-    subprocess.run([FFMPEG_BIN, '-y', '-f', 'concat', '-safe', '0', '-i', str(concat_list), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '${opts.ffmpegCq}', '-c:a', 'aac', str(out_local)], check=True)
+    subprocess.run([FFMPEG_BIN, '-y', '-f', 'concat', '-safe', '0', '-i', str(concat_list), ${scaleArg}${extraPy}'-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '${opts.ffmpegCq}', '-c:a', 'aac', '-b:a', '128k', str(out_local)], check=True)
     shutil.copy2(out_local, OUT / out_local.name)
-    print(f'Unidos {len(clips)} clips -> {out_local.name} en {time.perf_counter()-t_c:.2f} s (Drive)')`;
+    out_mb = out_local.stat().st_size / (1024 * 1024)
+    print(f'[RESUMEN] Unidos {len(clips)} clips -> {out_local.name} ({out_mb:.2f} MB) en {time.perf_counter()-t_c:.2f} s')`;
   } else if (opts.ffmpegOp === 'extract_audio') {
     ffmpegOpCode = `    for clip in clips:
         t_c = time.perf_counter()
+        in_mb = clip.stat().st_size / (1024 * 1024)
         out_local = WORK / f'{clip.stem}.mp3'
         subprocess.run([FFMPEG_BIN, '-y', '-i', str(clip), '-vn', '-c:a', 'libmp3lame', '-b:a', '192k', ${extraPy}str(out_local)], check=True)
         shutil.copy2(out_local, OUT / out_local.name)
-        print(f'{clip.name} -> {out_local.name} en {time.perf_counter()-t_c:.2f} s (Drive)')`;
+        out_mb = out_local.stat().st_size / (1024 * 1024)
+        print(f'[RESUMEN] {clip.name} ({in_mb:.2f} MB) -> {out_local.name} ({out_mb:.2f} MB) en {time.perf_counter()-t_c:.2f} s')`;
   }
 
   const langArg = opts.whisperLanguage === 'auto' ? 'language=None' : `language='${opts.whisperLanguage}'`;
@@ -299,6 +349,8 @@ ${colorBlock}
     IN_DIR = pathlib.Path('${drivePath}/input')
     OUT = pathlib.Path('${drivePath}/outputs')
     WORK.mkdir(parents=True, exist_ok=True); IN_DIR.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
+    def probe_duration(p):
+        return max(1.0, float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', str(p)], text=True).strip()))
     encoders = subprocess.check_output(['ffmpeg', '-hide_banner', '-encoders'], text=True)
     FFMPEG_BIN = 'ffmpeg'
     if 'h264_nvenc' not in encoders:
@@ -715,13 +767,19 @@ export default function ColabPrivadoClient() {
             {template === 'ffmpeg_nvenc' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2 flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-op">¿Qué operación quieres hacer sobre los vídeos en input/?</label>
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-op">¿Qué quieres hacer con el vídeo de input/?</label>
                   <select id="opt-ff-op" value={opts.ffmpegOp} onChange={(e) => updateOpt('ffmpegOp', e.target.value as TemplateOptions['ffmpegOp'])} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
-                    <option value="compress">Comprimir / recodificar cada MP4 con GPU (h264_nvenc)</option>
-                    <option value="resize">Cambiar resolución (escalar clips con GPU)</option>
+                    <option value="target_mb">Comprimir a un tamaño máximo exacto en MB (ej. 25 MB para enviar)</option>
+                    <option value="reduce_half">Reducir peso aproximadamente a la mitad (~50 % más ligero)</option>
+                    <option value="resize">Cambiar resolución (bajar a 1080p o 720p sin engordar el archivo)</option>
+                    <option value="trim">Recortar un tramo (desde inicio hasta fin)</option>
                     <option value="concat">Unir todos los vídeos de input/ en un solo MP4</option>
                     <option value="extract_audio">Extraer solo el audio en MP3 (192 kbps)</option>
                   </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-mb">Tamaño objetivo máximo (MB)</label>
+                  <input id="opt-ff-mb" type="number" min={2} value={opts.ffmpegTargetMb} onChange={(e) => updateOpt('ffmpegTargetMb', Number(e.target.value))} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100" />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-res">Resolución de salida</label>
@@ -729,16 +787,23 @@ export default function ColabPrivadoClient() {
                     <option value="original">Mantener original</option>
                     <option value="1920:1080">Full HD (1920×1080)</option>
                     <option value="1280:720">HD ligero (1280×720)</option>
+                    <option value="854:480">SD muy ligero (854×480)</option>
                     <option value="3840:2160">4K UHD (3840×2160)</option>
                   </select>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-cq">Calidad NVENC (CQ)</label>
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-start">Recorte inicio / fin (para «Recortar tramo»)</label>
+                  <div className="flex gap-2">
+                    <input id="opt-ff-start" value={opts.ffmpegTrimStart} onChange={(e) => updateOpt('ffmpegTrimStart', e.target.value)} placeholder="00:00:00" className="w-1/2 rounded-lg border border-slate-600 bg-slate-950 px-2.5 py-2 text-sm text-slate-100" />
+                    <input id="opt-ff-end" value={opts.ffmpegTrimEnd} onChange={(e) => updateOpt('ffmpegTrimEnd', e.target.value)} placeholder="00:01:30" className="w-1/2 rounded-lg border border-slate-600 bg-slate-950 px-2.5 py-2 text-sm text-slate-100" />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-200" htmlFor="opt-ff-cq">Nivel de compresión (escalado / unión)</label>
                   <select id="opt-ff-cq" value={opts.ffmpegCq} onChange={(e) => updateOpt('ffmpegCq', e.target.value)} className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
-                    <option value="18">18 · Alta calidad</option>
-                    <option value="20">20 · Equilibrada</option>
-                    <option value="24">24 · Compresión media</option>
-                    <option value="28">28 · Archivo ligero</option>
+                    <option value="22">22 · Alta calidad (con tope al bitrate original)</option>
+                    <option value="24">24 · Equilibrada (recomendada)</option>
+                    <option value="28">28 · Muy comprimido (archivo ligero)</option>
                   </select>
                 </div>
                 <div className="md:col-span-2 flex flex-col gap-1.5">

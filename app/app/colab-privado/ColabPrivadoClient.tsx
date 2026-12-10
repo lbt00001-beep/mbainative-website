@@ -359,13 +359,15 @@ ${pipLine}${indentedUserCode}`,
   return `# Proyecto: ${projectTitle}
 # Acelerador objetivo: ${gpu} | Carpeta Drive: ${drivePath}
 # Notas: ${notes || 'Sin notas adicionales'}
-import time
+import os, time
 from google.colab import drive
 
 t0 = time.perf_counter()
-drive.mount('/content/drive', force_remount=False)
 
 try:
+    if not os.path.ismount('/content/drive'):
+        print('Montando Google Drive (acepta la ventana de permiso si aparece)...')
+        drive.mount('/content/drive', force_remount=False, timeout_ms=300000)
 ${bodyByTemplate[template]}
 finally:
     print(f'Duración total: {(time.perf_counter() - t0)/60:.2f} min')

@@ -459,7 +459,7 @@ export default function ColabPrivadoClient() {
           onClick={() => setShowHelp(true)}
           className="button button-small button-outline"
         >
-          Ayuda · Cómo funciona (Nivel Bachillerato)
+          Ayuda · Cómo funciona
         </button>
       </div>
       <h1>
@@ -637,7 +637,7 @@ export default function ColabPrivadoClient() {
             <div className="flex items-start justify-between gap-4 border-b border-slate-700 pb-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-sky-400">
-                  Guía Pedagógica · Nivel Bachillerato
+                  Guía de uso · Estudio Google Colab
                 </p>
                 <h2 id="colab-help-title" className="mt-1 text-2xl font-bold text-white">
                   Cómo funciona Google Colab desde tu web (por dentro y paso a paso)
@@ -745,6 +745,29 @@ export default function ColabPrivadoClient() {
                     <strong>Mejoras específicas de Blender 5.2.5:</strong> usa el limpiador de ruido (<em>denoiser</em>) en la GPU (<strong>OPTIX</strong>) en lugar de la CPU lenta de 2 núcleos, convierte escenas planas sin focos a nodos <code>ShaderNodeEmission</code> para mantener colores vivos exactos, aborta al instante si no detecta GPU y muestra el <strong>porcentaje (%) y tiempo restante (ETA) en directo</strong> frame a frame.
                   </li>
                 </ul>
+              </section>
+
+              <section>
+                <h3 className="text-lg font-bold text-sky-300">
+                  7. Ejemplo práctico paso a paso: «Exportación rápida FFmpeg NVENC»
+                </h3>
+                <p className="mt-2">
+                  Supón que quieres convertir o comprimir varios vídeos MP4 pesados a toda velocidad usando el codificador por hardware de la GPU (<code>h264_nvenc</code>) en una tarjeta <strong>T4</strong> (~1.35 CU/h). Así funciona cada botón paso a paso:
+                </p>
+                <ol className="mt-2 list-decimal pl-5 space-y-2 text-slate-300">
+                  <li>
+                    <strong>En esta web · Botón «1. Descargar proyecto para Drive (.ipynb + JSON)»</strong> <em>(equivale en tu app local Colab Control Studio a pulsar primero «Generar .ipynb seguro» y luego «Descargar .ipynb»)</em>: crea y guarda en tu ordenador el cuaderno ejecutable <code>.ipynb</code> ya preparado con FFmpeg NVENC, montaje de Google Drive y apagado automático <code>runtime.unassign()</code>, junto con un archivo resumen <code>proyecto.json</code>.
+                  </li>
+                  <li>
+                    <strong>Botón «2. Abrir mi carpeta en Google Drive»:</strong> abre directamente tu carpeta en Drive (<code>Mi unidad / MBAI_Colab_Proyectos / Exportacion_FFmpeg_NVENC</code>). Allí subes el archivo <code>.ipynb</code> que acabas de descargar y colocas los vídeos que quieres procesar dentro de la subcarpeta <code>input/</code>. Después copias el enlace del archivo <code>.ipynb</code> y lo pegas en el campo <em>«URL directa de un notebook en Drive»</em>.
+                  </li>
+                  <li>
+                    <strong>Botón «3. Abrir y renderizar en mi Colab»</strong> <em>(equivale al botón «Abrir Colab» de tu app local)</em>: transforma el enlace de Drive en un enlace directo de Colab (evitando la pantalla <em>«No preview available»</em>), copia también el código de respaldo al portapapeles y abre tu cuaderno en una pestaña nueva de Google Colab.
+                  </li>
+                  <li>
+                    <strong>Ejecución y apagado automático:</strong> dentro de Colab compruebas en <em>Entorno de ejecución → Cambiar tipo</em> que tienes seleccionada la GPU <strong>T4</strong> y pulsas <strong>Ejecutar todo (Ctrl + F9)</strong>. Al terminar, tus vídeos convertidos (<code>*_nvenc.mp4</code>) aparecerán en la carpeta <code>outputs/</code> de Google Drive y la GPU se apagará sola a <strong>0 CU/h</strong>.
+                  </li>
+                </ol>
               </section>
             </div>
 

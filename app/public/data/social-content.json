@@ -1,22 +1,21 @@
 {
-  "generatedAt": "2026-12-10T20:39:11.886Z",
-  "scheduleSlot": "evening",
+  "generatedAt": "2026-12-11T04:01:11.657Z",
+  "scheduleSlot": "morning",
   "principle": {
-    "id": 5,
-    "title": "La información fluye horizontalmente",
-    "icon": "↔️"
+    "id": 6,
+    "title": "Decisiones con autonomía configurable",
+    "icon": "🎚️"
   },
   "post": {
-    "type": "recent_video",
-    "content": "↔️ Principio #5: La información fluye horizontalmente\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Hill climbing: how to make your AI better\"\n\n▶️ youtube.com/watch?v=GWrRNXdbK-I",
+    "type": "news",
+    "content": "🎚️ Principio #6: Decisiones con autonomía configurable\n\n📰 Nori launches an AI agent to help families manage their everyday lives\n\nSuperNori can plan meals, order groceries, make phone calls, organize family document...",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "UltimaHora",
-      "andrejkarpathy"
+      "NoticiasIA",
+      "TechCrunchAI"
     ],
-    "url": "https://youtube.com/watch?v=GWrRNXdbK-I",
-    "imageUrl": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg"
+    "url": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/"
   }
 }

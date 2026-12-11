@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T23:28:48.324Z",
+ "actualizado": "2026-12-11T01:48:33.635Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.017,
+  "costeUSD": 0.021,
   "ventana": {
-   "desde": "2026-12-04",
-   "hasta": "2026-12-07"
+   "desde": "2026-12-07",
+   "hasta": "2026-12-11"
   },
   "fuentes": {
    "boe": {
-    "dias": 4,
-    "piezas": 94,
+    "dias": 5,
+    "piezas": 111,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1716,
+    "piezas": 1908,
     "errores": []
    }
   }
@@ -106,6 +106,163 @@
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25723",
      "fecha": "2026-12-07",
      "sentido": "avance"
+    }
+   ]
+  },
+  "T05.003": {
+   "estado": "sin_iniciar",
+   "confianza": 0.96,
+   "justificacion": "Las únicas evidencias son noticias del 9-12-2026 que resumen el programa del PP. Tras las elecciones del 29-N no hay investidura ni Gobierno constituido, y no consta ninguna iniciativa formal (proyecto, proposición de ley o decreto). Se mantiene el estado.",
+   "motivo": null,
+   "actualizado": "2026-12-11T01:47:47.424Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "El Economista",
+     "titulo": "Feijóo blindará la revalorización de las pensiones con el IPC y aplicará deducciones en el IRPF en la jubilación activa",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOVk1jaTdsd0ozV2JPcEw4WS02bXptTUZka0cxdWRsUmpHcGQxRUZYVXFjN2pUaVBTZ19WRHBjVERJb2R4alo1Y3BoN2dzS2psWTRjdXBKYWtCRTBkblRmRXVYU2Y5QjNCS1pGRnNOUVo0Tkl4RXY5Rnk5NHdCUVhNeVV1ZTc4aUQ4WXVsa2dIZzJyRTctY3A0eWJOVEpvOU5rTjhPVWlGOFpYNHVlMU9qR1dFdzEyVUlZVmZuN19wUWNjSTI2WHRMcHZTaGtPVHVQQVVHSHBaVHhCTXlfcXZzNzJGemxROEdWUEN3OThoZ1lFSmJkX3luOW43MWFGSm4xUUd4Sjl5U0lsZG5IU0pXVExocw?oc=5",
+     "fecha": "2026-12-09",
+     "sentido": "avance"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "Traders Union",
+     "titulo": "PP prevé ligar las pensiones al IPC e impulsar incentivos fiscales en la jubilación activa en España",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWF85emV0cG44Tm5IX1FQZzJWVnlSN2RCbUtfTGgzRHlwMDd0U25meXNmRk42ckpoS3JvamlwQ3lrTDd3QXRxbkpJcms0N091VjgxSF9QNzNFTmJNQnhmY29lX2VjXzM2YXBhX0tlZG81TEdFcEsySHVZOUJNNG1JUnhQRWNTdDV4SEg1TWEtdlhOcTB0OFVWb3lEZ3I0aWlXNlM2b0pPbmNtWXdVb05GdEpB?oc=5",
+     "fecha": "2026-12-09",
+     "sentido": "avance"
+    }
+   ]
+  },
+  "T02.017": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "Las elecciones fueron el 29-N-2026 y a 11-12-2026 no hay investidura ni Gobierno del PP constituido. La única evidencia es un artículo de prensa sobre las mutuas, que no recoge ninguna iniciativa formal. No hay paso verificable.",
+   "motivo": null,
+   "actualizado": "2026-12-11T01:48:05.289Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Vozpopuli",
+     "titulo": "Las mutuas esquivan la integración en la Seguridad Social tras el cambio de Gobierno",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQU0NQQkdxWVZmbXZKanFuckc3bXpMb0hkM2NUc2xzRXVJWUUyYXJIVUVtamxRZEhLR2k0b0RNMzBXUm0wb0tEdkRVWWoxR2JqcGE5VVd2M0taUjV1TWNDQmRCUWg5S2dWYnhpQjZMRlRWNkNRT190YkJRVVRoTGIyd01FZ21mNFdRN0NmcXVWWXMyel9nX0RiVzdWeENScGxTS0c5TVgwaUJfbnVrX3NnRlc2QmQ0cnBGS0s1S1k0MXliOHkzQ2gtZ2FGUdIB0AFBVV95cUxOZWhKZkpSMHJONU1zbTV4Q0VEOFltcE9BWHhJc2RiUmJTQjBrX01sSE5QcndoWUhKV3phQ2NjdTY1RFB6cFAweElaTXE3bE9hUkphS0x1dmZYb1NJZHF4OURkTEpLaXhqamY1VHlyY29kazA4R04tSTF4anFrcFBWVGVyQkNsU3Rrb1pSNzdleWU0V0tZNk85bVF0WnhIYlRNME1ZZ0V5MWxUSFMxSk5XZHdGMHkwVjhXejhvRlRadjhSQWF6OW5qb3ZfR2JTN2Vz?oc=5",
+     "fecha": "2026-12-08",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T14.030": {
+   "estado": "sin_iniciar",
+   "confianza": 0.93,
+   "justificacion": "Las evidencias son solo declaraciones y reiteraciones de la promesa del PP. A 11-12-2026 no hay investidura ni Gobierno constituido, ni constan proposición de ley registrada ni otro paso formal verificable.",
+   "motivo": null,
+   "actualizado": "2026-12-11T01:48:13.351Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "LaSexta",
+     "titulo": "El PP derogará la ley de amnistía y la de memoria democrática cuando llegue al Gobierno",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQaFlsUTNySVg3RmRmNXNLQTVzQUVPN3Z4QUVnLXhoZ282RFBicG1ESkVqQzcwM09nbWxnSlpJSHNHVmt2ZThuT3dJTEJteUhHRGRJYS1wTkZ6UnhtVjlNSzNMSVRMOVdMN0NEaWMtakxQTlAtZUMyeGVwekJKOHJOdER6QWNGS1k1WEVwQUtNUEZ2UmhHQVV2Y2ZhbTNxcEt2V194WGhpVExtMTA0Qk1pNFYzZW9GQmlNX0xLQVBBRGRHaWlDUnJucE9qTWNFUjY4NnZJV1ZGSnlLdDBF0gHcAUFVX3lxTE9TelhwSThMWkRRcDR5VVFaOHJnVDhLVGNqMTJIVGNfWlFBSkJEcUV4OGozbldHMnZsOGVBeFlXTWpSZTk1N0dhNVZRRVd3UmN1UTZ0ZnlCLVdoRE9UNVBZQjUwQms1V3FUUnVERDNSaUYyNkI3czVUcXowY1FseDJZU1R3VlNvc0JSWmVKZlNBRjVCamFreGdzMjR4UTl4SzYxV1hnTmw1N2dpZ3d4RFhJT0ZnTS12YXNtaGhRYzRYUVZqRENhUV9NSDJsRHNXQTdIVm1NUkxMUjhkOXU?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "ABC",
+     "titulo": "El PP derogará la Ley de Amnistía y la Ley de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPT2M4S09JZzRVbDVVZTZJVGxBZUFSMXV6bkZoMUZ6UDYtLVNEWkZGTGFMUUNFUEVadFBXTTZaM09laGZ3UWFPVVZEQzA4RFBnOVNQQy01a3BXX1ZUaEhwUElnSTRscUk3MUxrTUVJUTlqQUNHR1lFWF9XaTJOdnZrWnljaGVyUTFraGNaUTdBQzBVY1Z4V0xMNm5UVEVMQdIBowFBVV95cUxPUEh5Rlc3M3c4MUhMMU85bHhFTTdrcG9BQXB2bkhfMUs5TzVEc2lIQkFQYk1nd1g2SE9LQUliLW5LbDF5d2kzZVhWZnFGTjFtbUJrcFdNNGFmMS14LTZJM3VfOUNMTjkyZlFGVXJtQzB0cTNFM1B1b3phbEt0V0Nkc3U5bEFLRkdwTjJqVUNZRk5XSW9wbE83NjVBbFM4RGt5Rmo4?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "La Vanguardia",
+     "titulo": "El PP mantiene su compromiso de derogar la ley de Amnistía y la ley de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOYU95RkZhU082d3U5U3BWWEV3aHZDQ1ROc0hjTzZjMHJtU1J1UWxkaGJ2akdfSDdNWkZyOVI2OWRnRlQwZEd1YmNEYlRRUF81YldXamQzNGVyTG9QUlBmb1g2SGVJVFlLYUlvczlGQ1ZyX01yVXQtRW85MUdJTVhsSi1CR2FZTERuOG44ajhyLTZSWC1PMVlYS3hiUi1NVWVLMThOaFFRTXp6dGdMRWdhUGcwWDdLZS1pUXF4UmFHaE5qS0ZiMFRB0gHMAUFVX3lxTE9UQmdiSEJ6YXptNDlUUjY4TUZzdkFtS1NmanpkdE9pNHE3Y0dLX096bWl4TUdxSDJfQVFwTG56RmpCSjJyT2xrM1VzeWw5a0w0c0ItRVRyOXZBMUJuMGdTcDJiV0FEQ2Z0MkxiMVRkYVNVN3NVS1d4Qkh0NXZiUHljWTRuQ3preUlfQ0F1N0FVNkUyVFlCRWVBWHZCSlFQTFpCdkVrZG5ETnJhb0FPMlhjSV9RbnRpWThSM3VkdFBqdE9ESUNfb3l6TUZlMQ?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "El Diario de Madrid",
+     "titulo": "l PP promete derogar la Ley de Amnistía y la Ley de Memoria Democrática si gobierna con Vox",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVk1Gb3RueEI1SXdwYnBhNU1NSmZ1U0N1UDl3R3NPYlhFTzdyTVhtY2lVa0tnLWJNR1F2Q3FpYWd0S2YzdmRtYmdTYmVmRjhDaWRLZ21ZeVJWNVZPaW1nYWoxNDZhYi01dDEwZ0VpMkEyZXlyMExaSU54cmc3U3ZOT3NFdGlGZEh5WjVfV3o0VVhnWk9DSmE4Wmx4RDJhM0ZUeGdWY0RqVzEwMHQ2RDQ1RFB6VWU0bWNzRHdPMDVla2PSAcYBQVVfeXFMUEJGc2RNY3lpbGlEeDR0eHAxajFwSlltSjhBWkJnSzBNUEZOazdqUk5fUnlNUWVtdUk3UGtHX18xeS00SU9jWnRQM0tXRVFfVmZqSk5kYkRFdnBtOUUxRkpDNGJDd3lEeXVsanVWTk10UnlQY0hiekc1SmViTUlKQTRoS0w5TjJKVG5GdnhxM0V1Qkl2ZU5DbENJTnFmTDIzZFNxQ0RGX1BhcE1WeXRNS1B4UkVBc2Vsd1R6TmExbHU5WWVCY2hB?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "Elplural.com",
+     "titulo": "El PP anuncia que derogará las leyes de amnistía y memoria democrática cuando llegue al Gobierno",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTHdUeXQwaW5SYTFIX1l6R01GSTNRU2FVdTNGM3V3UldwVUdxMC1tQ0lJemdnWGZFcnlBVTNFdy11d3FoTkNlVUwwSWZMUmRKRmdKZ3pWWGJ2V3NNRkg1bENfelVKM1FEckE5NFMtM2c5bUdDVmlOa2o3ZzRWcUlrNEhCazQyY2ZDeVM1UEt3ZUUtMGRxMnFFallpcm1ldDUwaWdRbWJabVEyNUY4dG5aV2Z6UEtWZ2tLRmgta1BaZGtXSkszUVVJ0gHMAUFVX3lxTE5jVDBUOTYtTWo4Ykk0WWxRMVlua3JGbmU0Q041YUxHbXlBUGttSUExUVFUWUo2Ti1vaUFsYld2dTBLSG5tMlM0OWtNMm40d0I1ZEw4MG9SSXlSa2JnZEhBZDV6MEczYmhMeU8wLXdyczZMOG5WX0g5cjBEQWVZYmJSdnFkdUdyYUhObjZ0TFp5NEtpUFVLWk5XMHk0TUgwdUlvaGxHaDBHeXZyV1FzamRkbjlxYUJQNUJPNkJHa0tEYW4zWC0xR3NtTmNxcw?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "El Liberal.cat",
+     "titulo": "El PP derogará la amnistía y la Ley de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPX3JjcWtDcFNKenhrQXR4ZVdXQVlzbV8xcUdmUFlMNXNqM1dmSzN5cHg1NXllNmpEVVA5MDVLYTRmaEdGUVQ3S0VIN19NY0s1Wkg5dmEzY1NURDFxZEl3NlpTbk1vb1BxemJIdGs5S2daalBQb1JoSHNTLV84SXQ3aW9VZDhzYUhWdkE?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T13.061": {
+   "estado": "sin_iniciar",
+   "confianza": 0.96,
+   "justificacion": "Las cuatro evidencias son declaraciones y titulares sobre la intención del PP de derogar la ley. El Gobierno no está constituido (investidura y toma de posesión pendientes) y no consta ninguna iniciativa formal registrada ni aprobada.",
+   "motivo": null,
+   "actualizado": "2026-12-11T01:48:16.502Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "LaSexta",
+     "titulo": "El PP derogará la ley de amnistía y la de memoria democrática cuando llegue al Gobierno",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQaFlsUTNySVg3RmRmNXNLQTVzQUVPN3Z4QUVnLXhoZ282RFBicG1ESkVqQzcwM09nbWxnSlpJSHNHVmt2ZThuT3dJTEJteUhHRGRJYS1wTkZ6UnhtVjlNSzNMSVRMOVdMN0NEaWMtakxQTlAtZUMyeGVwekJKOHJOdER6QWNGS1k1WEVwQUtNUEZ2UmhHQVV2Y2ZhbTNxcEt2V194WGhpVExtMTA0Qk1pNFYzZW9GQmlNX0xLQVBBRGRHaWlDUnJucE9qTWNFUjY4NnZJV1ZGSnlLdDBF0gHcAUFVX3lxTE9TelhwSThMWkRRcDR5VVFaOHJnVDhLVGNqMTJIVGNfWlFBSkJEcUV4OGozbldHMnZsOGVBeFlXTWpSZTk1N0dhNVZRRVd3UmN1UTZ0ZnlCLVdoRE9UNVBZQjUwQms1V3FUUnVERDNSaUYyNkI3czVUcXowY1FseDJZU1R3VlNvc0JSWmVKZlNBRjVCamFreGdzMjR4UTl4SzYxV1hnTmw1N2dpZ3d4RFhJT0ZnTS12YXNtaGhRYzRYUVZqRENhUV9NSDJsRHNXQTdIVm1NUkxMUjhkOXU?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "ABC",
+     "titulo": "El PP derogará la Ley de Amnistía y la Ley de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPT2M4S09JZzRVbDVVZTZJVGxBZUFSMXV6bkZoMUZ6UDYtLVNEWkZGTGFMUUNFUEVadFBXTTZaM09laGZ3UWFPVVZEQzA4RFBnOVNQQy01a3BXX1ZUaEhwUElnSTRscUk3MUxrTUVJUTlqQUNHR1lFWF9XaTJOdnZrWnljaGVyUTFraGNaUTdBQzBVY1Z4V0xMNm5UVEVMQdIBowFBVV95cUxPUEh5Rlc3M3c4MUhMMU85bHhFTTdrcG9BQXB2bkhfMUs5TzVEc2lIQkFQYk1nd1g2SE9LQUliLW5LbDF5d2kzZVhWZnFGTjFtbUJrcFdNNGFmMS14LTZJM3VfOUNMTjkyZlFGVXJtQzB0cTNFM1B1b3phbEt0V0Nkc3U5bEFLRkdwTjJqVUNZRk5XSW9wbE83NjVBbFM4RGt5Rmo4?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "La Vanguardia",
+     "titulo": "El PP mantiene su compromiso de derogar la ley de Amnistía y la ley de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOYU95RkZhU082d3U5U3BWWEV3aHZDQ1ROc0hjTzZjMHJtU1J1UWxkaGJ2akdfSDdNWkZyOVI2OWRnRlQwZEd1YmNEYlRRUF81YldXamQzNGVyTG9QUlBmb1g2SGVJVFlLYUlvczlGQ1ZyX01yVXQtRW85MUdJTVhsSi1CR2FZTERuOG44ajhyLTZSWC1PMVlYS3hiUi1NVWVLMThOaFFRTXp6dGdMRWdhUGcwWDdLZS1pUXF4UmFHaE5qS0ZiMFRB0gHMAUFVX3lxTE9UQmdiSEJ6YXptNDlUUjY4TUZzdkFtS1NmanpkdE9pNHE3Y0dLX096bWl4TUdxSDJfQVFwTG56RmpCSjJyT2xrM1VzeWw5a0w0c0ItRVRyOXZBMUJuMGdTcDJiV0FEQ2Z0MkxiMVRkYVNVN3NVS1d4Qkh0NXZiUHljWTRuQ3preUlfQ0F1N0FVNkUyVFlCRWVBWHZCSlFQTFpCdkVrZG5ETnJhb0FPMlhjSV9RbnRpWThSM3VkdFBqdE9ESUNfb3l6TUZlMQ?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "El Diario de Madrid",
+     "titulo": "l PP promete derogar la Ley de Amnistía y la Ley de Memoria Democrática si gobierna con Vox",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVk1Gb3RueEI1SXdwYnBhNU1NSmZ1U0N1UDl3R3NPYlhFTzdyTVhtY2lVa0tnLWJNR1F2Q3FpYWd0S2YzdmRtYmdTYmVmRjhDaWRLZ21ZeVJWNVZPaW1nYWoxNDZhYi01dDEwZ0VpMkEyZXlyMExaSU54cmc3U3ZOT3NFdGlGZEh5WjVfV3o0VVhnWk9DSmE4Wmx4RDJhM0ZUeGdWY0RqVzEwMHQ2RDQ1RFB6VWU0bWNzRHdPMDVla2PSAcYBQVVfeXFMUEJGc2RNY3lpbGlEeDR0eHAxajFwSlltSjhBWkJnSzBNUEZOazdqUk5fUnlNUWVtdUk3UGtHX18xeS00SU9jWnRQM0tXRVFfVmZqSk5kYkRFdnBtOUUxRkpDNGJDd3lEeXVsanVWTk10UnlQY0hiekc1SmViTUlKQTRoS0w5TjJKVG5GdnhxM0V1Qkl2ZU5DbENJTnFmTDIzZFNxQ0RGX1BhcE1WeXRNS1B4UkVBc2Vsd1R6TmExbHU5WWVCY2hB?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
     }
    ]
   }

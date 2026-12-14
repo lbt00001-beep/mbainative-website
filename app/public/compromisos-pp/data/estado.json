@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-11T01:48:33.635Z",
+ "actualizado": "2026-12-14T04:54:04.757Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -9,18 +9,18 @@
   "dictaminados": 40,
   "costeUSD": 0.021,
   "ventana": {
-   "desde": "2026-12-07",
-   "hasta": "2026-12-11"
+   "desde": "2026-12-11",
+   "hasta": "2026-12-14"
   },
   "fuentes": {
    "boe": {
-    "dias": 5,
-    "piezas": 111,
+    "dias": 4,
+    "piezas": 69,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1908,
+    "piezas": 1644,
     "errores": []
    }
   }
@@ -72,12 +72,21 @@
   },
   "T10.004": {
    "estado": "sin_iniciar",
-   "confianza": 0.96,
-   "justificacion": "Las elecciones fueron el 29-N de 2026 y la investidura y la toma de posesión están pendientes. No hay iniciativa formal del Gobierno ni del Grupo Popular. La única evidencia es un artículo de prensa de contexto sobre PP y Vox, que no acredita ningún paso verificable.",
+   "confianza": 0.95,
+   "justificacion": "El Gobierno aún no está constituido (investidura y toma de posesión pendientes). La única evidencia es una petición de un tercero (Page) para mantener el Pacto, que no es una acción formal del PP y no altera el estado.",
    "motivo": null,
-   "actualizado": "2026-12-07T23:28:28.832Z",
+   "actualizado": "2026-12-14T04:53:23.462Z",
    "modelo": "anthropic/claude-sonnet-5.5",
    "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Elplural.com",
+     "titulo": "La exigencia de Page a Feijóo antes de llegar a La Moncloa con Vox: mantener el Pacto contra la Violencia de Género",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPenFjOTFqTHF6ZV8xS2gwYTJDM2o1SFVGUk5CMVVqYm5lUktwU0lkc0kyQVprSnNtbDdFUERiY2dwbGZGWFhLQzBxMG9HSHVJMjdBcWktUlg5bmhHVHF6SG9xOE9Dd0QtVGlxb3FTQXlJUE9UbF9XRTFncTRoOUYxVHpmSXVhNVdINVRjYnRCUVBXV0tlNjVHdVVCUVpUZllVdG16VzNjZHkyZW5SYmVqSmR6M0JkOGs1b25EeDRBU1paQlJ4Z25MaGp4QnZoNEhYa2p0RHlRa2tKMzVKeDR2VnllX1jSAeoBQVVfeXFMTzhYUTVOVF9STXZ4YlNzZzQxb2dhQTY1ZjAyd1JuZUR4R0YxdkIxRGg4QTRJWVRJd042WHpNd3llUHM4V01wWkdQQy16cklFTmt2SlVvLU9heGZub0hqZDE4SWtySUlmTloyNDVlNlNwekZVTUN2OHk1TXBKZVc1VExJWF8xeFZXSGR4bzhLRWU4Zi0xbkdVQllIZ3FvODVvczVrYlpsZHZrTzRJTVYzV3hiYzJRZExrMzlhNUVwLWNJMENkbWMxSENlX3NWTmc4QzVpMkdlYU1yRXVkbWh1cGJvdUJkZHIwWV9B?oc=5",
+     "fecha": "2026-12-10",
+     "sentido": "mencion"
+    },
     {
      "tipo": "medio",
      "fuente": "Infobae",
@@ -159,11 +168,56 @@
   "T14.030": {
    "estado": "sin_iniciar",
    "confianza": 0.93,
-   "justificacion": "Las evidencias son solo declaraciones y reiteraciones de la promesa del PP. A 11-12-2026 no hay investidura ni Gobierno constituido, ni constan proposición de ley registrada ni otro paso formal verificable.",
+   "justificacion": "Las evidencias son solo declaraciones y promesas de derogar la ley (PP, Vox) y análisis de prensa. El Gobierno no está constituido (investidura pendiente) y no consta proposición de ley registrada ni otra iniciativa formal del PP.",
    "motivo": null,
-   "actualizado": "2026-12-11T01:48:13.351Z",
+   "actualizado": "2026-12-14T04:53:31.234Z",
    "modelo": "anthropic/claude-sonnet-5.5",
    "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Confidencial Digital",
+     "titulo": "Guinda al PP anuncia que derogará la Ley de Amnistía y la de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNRHFVb0o0MVFEd0hRY3FEMWxVNVhGUm9YeWg3bjFaVUpNNGlaNllnNjhacFJ1N1BKRnRnTXp1d3N3TWNlcFI1YVROXzByMjBvVU15MEZJRmZ0N2JRSGJ4OUg1b1pCa0RqQm1JSUdHVlN3b000ZzFYVXdaSVJXYjdyaVpVeDNsUDNhTG16LVJYZThyYkx2NTVCNWoxRGpReWF6RG5Ud3lKYlJPNDZ6YS01bFU0dC1YeUNnQnAzenVyNnZ2RnVXM2I5Q3FHZmRCbEphdFBVdmtBbDNxUGpsSWp4cWhDb2NfQl9KTTZCRW1ScnBBZ2t6NWfSAfsBQVVfeXFMUHE0V1lKLVotNUNPYmJuWmplR3Q2aDRTalFyLVQxcjdiNzZrb2ZJMGhTUGFCN0U1Q0NSRXVseDZUTDA2RDZ0UU5MX0V0MklQeVYzeENwaDJ1QnA5Ump2djVVdmxzakV1RVU0NTBNQUZmYWNXTnVRVnZ4Tmd0em5MNmFxU2dORGZRc2RwaE44eG1neWg4aDQxZmJWUXg5RHVOYlFPR3ZDLVNlZlpKekkxelFnZVFvYi0tYVl3VFRsUHZQLXRYNTVTMkNuOHNWX2dlWGRFSXIxM0U3b25udGdiSHBPWGlYQTZPQjk2S2cxWl9OdW4zWVVscTB4cVU?oc=5",
+     "fecha": "2026-12-14",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "Cadena SER",
+     "titulo": "PP y Vox califican de \"despropósito\" la vuelta de Puigdemont y prometen derogar la amnistía, mientras el PSE pide \"mirar hacia adelante\"",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNcjRKWUMxY1B6eURSSm4wWDJBVG9ELUpnTENmRjE0RHJyUTlOSElLdXJZN0lEMFU2Tlk4SllkOUpuVE0ySjZIRlFSS0pHS0syc1VacHh6VHVDZzFoQ0NiRDAwUEhRYzRwT2tSR1R6NEJ5RWNEbktqZ0hoRXdOamVCRk9MdzBVcWdwM2NJaHk0cjVrZTRLemhNdkZ1bDM2NThGMU5OQ3JzQ3F4a1gxT09VQWZvZkRKbWx1TnlBWWJHNGswbEo2UnI4bUU5QzJOWG03d3lCcDE5eTlicnZ6UHFFalczVmxtcnB4QnVLZHRnV3JkUm9TNXlPbjg4ZkU1c3hLLVRxZ1dQSFNlYVNudkVsenQ2TdIBpwJBVV95cUxQNExTb2RFeE5NYTdkT1BFeGlGQldZaUpQcWdFcDU5MWp0SnB5UVZKTGRqZVBSUFFhUEVqMV9TcDM1dE5OY0xsUUo4Vjh5SjJSSTF0OEwzNTFpOHlLTDZmS3A1VHBqY1NuQzJnbG5KMXdvRnJEM2M2YzloampMc2pOSVEzRFRuMzBRSkhJY3oxQURwY1R5LXRwbThCN0pUei1PSjVVbWJjMTRPQlVjUnpIaDhQTnd0a2JTMjJWRTh0dW9faUpBWGNrN2xBUWtKNlBLSXhlYlBFdG9kclJIZzVpYVpWU3AyYXdVNEdRbU1NOHZKa1hNT1VLNUVOZnBjdmZseWFFZVZ6Wjc3azI1bW41SzRKM2NyWVBoTmRiLUl3aEM0R0Z1OHFv?oc=5",
+     "fecha": "2026-12-12",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "La Razón",
+     "titulo": "Si Feijóo logra derogar la ley de amnistía, ¿qué pasará con Puigdemont?",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQd1c2S1ZFdUdxVXVPUzNhQzJBTDZSV0xpeGZuZUZIWEpscmdPUXl1LWtsRVpGUmNYZzNHQm9LUVJqV0h5MjYwRUpnWTJKWE8wc3pfR2Nta29BdjVvNV9hcklJeGN0dFQyT2E2SGVoUE5sc1pJeEY4bURtcmNiV1Q0VFZoeWxsU3NuaTUyTjNfLWQ3eWFHQ3JObUpXZDBSU01MYk1qSkV3SXdiZHlKU0xDNmd1Z29KQTEyYmJJYk8zbFPSAdQBQVVfeXFMTWpobWxLSnZkSnBxV2h1MWYtSGlLTGM5V2hsZE12cVNUOGE3c3pqb0JXNHBob3kweUZrdlJpN1VxTHBxQjlndDB3aTZJX1I3RUxRS3M3Qi1QMDB0Ym83cE9XYzlRMkJmMFFFR2FDR3VoQ2o2MkRXeHo3Tzhkc05DLUtQemNsWWN3cXFwYzNMcFVsUkdHVzRNTVJZS3FjalhjZ3pyem1pYVQ3YThlSHZvb3pZcDFTNnJhWHpETzZ6QlM3RFFjYVU2ZVZnNFBZV3NDZ1hlRW8?oc=5",
+     "fecha": "2026-12-12",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "La Voz de Galicia",
+     "titulo": "Las leyes de amnistía y memoria, las primeras que derogarán PP y Vox",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzF4WFRza1RzN0ZvZGlINkxDV1Fwdm5ianloTjJSclVfakpYVGNNeXVLLUhYMXQwUzhGdFVrSUNmem1NajBPRVc5TldRMFdNUGRPNHNPMHNzY2U4SWJFd2EtUVpHU2lMd1ZJdU8tcHIwR3lUZXBNZGgtQkZCTjhoYUZseTFqeHdzdTZCV2FpTTZZNExaakc0V2RVOFFlRlBUNmVQUmJEVHRwTGF6UjEtM28tQkE0TGQ0eWJtamt3M2gwQ2w5ZllLbDAwdFk?oc=5",
+     "fecha": "2026-12-12",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "El Debate",
+     "titulo": "¿Cómo afectaría a los líderes del 'procés' la derogación de la ley de amnistía que promete el PP?",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZS1tRmxCOGF3SWhvOXBnM00zbHBrR1Y1OUFHWnNCbHU2clhsc1VxQWVhN0NCVkFoNTZfNXMyMzFCZk11NVJ0MnpFUllhMTZPSktSSFZFaXdlR2RSM1FiTE1RNGwwTkdobS1wQUJ0d2trWGdld0VuZ2tWTTFEWGY4VHJIQVc5LTFoMkZxTG01NC1ZSHFOd0ZTV2hTQTU4d2tycEEtYl9xNXZyNDFtYW5IOVduTWRPOVZvSUJDbklFTzJ0U2pF0gHKAUFVX3lxTE1IV2k1YjdPZTcxZW82M0xZMUFnaGxKWUVBVjdsT1pNd25zZ20yU0xGWFFMdHF5TlJOczJaYzhRYk91YnZtcGpicUpHZFJWblU4TTBJa0dIR2d1dklEQlZpakV6ZDRnUlpVR1FwZmNpaHdWMWd5LW9FWnNKQ0dwRHhNRFZ0VHhxcC1FbFVuNElhSzl2ZXBRQ1BSWEMzNUd2UWp1eWFjTFRQdWpVN0VpQ2xPcF9IelJZRnlNdnBwTnhJcFNzMTlhNWJYSXc?oc=5",
+     "fecha": "2026-12-12",
+     "sentido": "mencion"
+    },
     {
      "tipo": "medio",
      "fuente": "LaSexta",
@@ -222,12 +276,48 @@
   },
   "T13.061": {
    "estado": "sin_iniciar",
-   "confianza": 0.96,
-   "justificacion": "Las cuatro evidencias son declaraciones y titulares sobre la intención del PP de derogar la ley. El Gobierno no está constituido (investidura y toma de posesión pendientes) y no consta ninguna iniciativa formal registrada ni aprobada.",
+   "confianza": 0.95,
+   "justificacion": "Las evidencias son solo declaraciones y titulares de prensa (10-14 dic 2026) en los que el PP reitera que derogará la ley. El Gobierno aún no está constituido (investidura pendiente) y no consta ninguna iniciativa formal registrada ni aprobada.",
    "motivo": null,
-   "actualizado": "2026-12-11T01:48:16.502Z",
+   "actualizado": "2026-12-14T04:53:33.926Z",
    "modelo": "anthropic/claude-sonnet-5.5",
    "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Confidencial Digital",
+     "titulo": "Guinda al PP anuncia que derogará la Ley de Amnistía y la de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNRHFVb0o0MVFEd0hRY3FEMWxVNVhGUm9YeWg3bjFaVUpNNGlaNllnNjhacFJ1N1BKRnRnTXp1d3N3TWNlcFI1YVROXzByMjBvVU15MEZJRmZ0N2JRSGJ4OUg1b1pCa0RqQm1JSUdHVlN3b000ZzFYVXdaSVJXYjdyaVpVeDNsUDNhTG16LVJYZThyYkx2NTVCNWoxRGpReWF6RG5Ud3lKYlJPNDZ6YS01bFU0dC1YeUNnQnAzenVyNnZ2RnVXM2I5Q3FHZmRCbEphdFBVdmtBbDNxUGpsSWp4cWhDb2NfQl9KTTZCRW1ScnBBZ2t6NWfSAfsBQVVfeXFMUHE0V1lKLVotNUNPYmJuWmplR3Q2aDRTalFyLVQxcjdiNzZrb2ZJMGhTUGFCN0U1Q0NSRXVseDZUTDA2RDZ0UU5MX0V0MklQeVYzeENwaDJ1QnA5Ump2djVVdmxzakV1RVU0NTBNQUZmYWNXTnVRVnZ4Tmd0em5MNmFxU2dORGZRc2RwaE44eG1neWg4aDQxZmJWUXg5RHVOYlFPR3ZDLVNlZlpKekkxelFnZVFvYi0tYVl3VFRsUHZQLXRYNTVTMkNuOHNWX2dlWGRFSXIxM0U3b25udGdiSHBPWGlYQTZPQjk2S2cxWl9OdW4zWVVscTB4cVU?oc=5",
+     "fecha": "2026-12-14",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "La Voz de Galicia",
+     "titulo": "Las leyes de amnistía y memoria, las primeras que derogarán PP y Vox",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzF4WFRza1RzN0ZvZGlINkxDV1Fwdm5ianloTjJSclVfakpYVGNNeXVLLUhYMXQwUzhGdFVrSUNmem1NajBPRVc5TldRMFdNUGRPNHNPMHNzY2U4SWJFd2EtUVpHU2lMd1ZJdU8tcHIwR3lUZXBNZGgtQkZCTjhoYUZseTFqeHdzdTZCV2FpTTZZNExaakc0V2RVOFFlRlBUNmVQUmJEVHRwTGF6UjEtM28tQkE0TGQ0eWJtamt3M2gwQ2w5ZllLbDAwdFk?oc=5",
+     "fecha": "2026-12-12",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "Perfil",
+     "titulo": "Alberto Núñez Feijóo derogará la Ley de Amnistía y la Ley de Memoria Democrática, que contiene la Ley de Nietos",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQUDJIX0JRLWhNejhiU1FPSVdPMkJfclBSRFV4c2dPTVQybFJJeUpoVE9BN2NMa2JwUFpHREFlWkU4VDU3aWJwa1p4THNjaF9nWjc1eTNvVGFRemtJVzBOZXlZWEVKVFpZR2s3VmJYTEFZSUtYWkJZU21VVzRWVDhwTlpEN2RWUkFHanRLblFremtVd1IzeDAyQ2pyaEdzZlJIUVIxV0JZbWk0V3VManUzbGR1dkpXQ0FUd3JoRzJueTFwRFJxMFNmWjBfQ09DaEpfQjJ3U1NRZDVMdWhXUW5SVnQtcE1vOUVsTGtZWnFMRHpZZw?oc=5",
+     "fecha": "2026-12-11",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "La Jornada",
+     "titulo": "PP de España derogará leyes de Amnistía y de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5GVWN3ZEhpMmlvV0p2QjE4SXlXbWJsaFl4bmVZR0E3eF80bzlFYmxaM1h2UjJsT2FsNzBrYnQ4U0w1ZGxFME5ucGNmMVNBNHZmb3F0R213Z3VZR3V0SWduYm9n?oc=5",
+     "fecha": "2026-12-11",
+     "sentido": "mencion"
+    },
     {
      "tipo": "medio",
      "fuente": "LaSexta",
@@ -263,6 +353,26 @@
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVk1Gb3RueEI1SXdwYnBhNU1NSmZ1U0N1UDl3R3NPYlhFTzdyTVhtY2lVa0tnLWJNR1F2Q3FpYWd0S2YzdmRtYmdTYmVmRjhDaWRLZ21ZeVJWNVZPaW1nYWoxNDZhYi01dDEwZ0VpMkEyZXlyMExaSU54cmc3U3ZOT3NFdGlGZEh5WjVfV3o0VVhnWk9DSmE4Wmx4RDJhM0ZUeGdWY0RqVzEwMHQ2RDQ1RFB6VWU0bWNzRHdPMDVla2PSAcYBQVVfeXFMUEJGc2RNY3lpbGlEeDR0eHAxajFwSlltSjhBWkJnSzBNUEZOazdqUk5fUnlNUWVtdUk3UGtHX18xeS00SU9jWnRQM0tXRVFfVmZqSk5kYkRFdnBtOUUxRkpDNGJDd3lEeXVsanVWTk10UnlQY0hiekc1SmViTUlKQTRoS0w5TjJKVG5GdnhxM0V1Qkl2ZU5DbENJTnFmTDIzZFNxQ0RGX1BhcE1WeXRNS1B4UkVBc2Vsd1R6TmExbHU5WWVCY2hB?oc=5",
      "fecha": "2026-12-10",
      "sentido": "mencion"
+    }
+   ]
+  },
+  "T06.024": {
+   "estado": "sin_iniciar",
+   "confianza": 0.96,
+   "justificacion": "El Gobierno del PP aún no está constituido (investidura y toma de posesión pendientes). El convenio del IMSERSO con Extremadura (BOE 12-12-2026) lo firmó un Gobierno anterior o en funciones: es contexto, no cumplimiento del compromiso.",
+   "motivo": null,
+   "actualizado": "2026-12-14T04:53:45.622Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "oficial",
+     "fuente": "BOE",
+     "organismo": "MINISTERIO DE DERECHOS SOCIALES, CONSUMO Y AGENDA 2030",
+     "titulo": "Resolución de 30 de noviembre de 2026, del Instituto de Mayores y Servicios Sociales, por la que se publica el Convenio con la Junta de Extremadura, para el acceso por parte del personal sanitario del Centro de Atención a Personas con Discapacidad Física de Alcuéscar a la historia clínica de las personas usuarias, a través de la aplicación JARA Asistencial del Servicio Extremeño de Salud.",
+     "extracto": "Comunidad Autónoma de Extremadura. Convenio",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26167",
+     "fecha": "2026-12-12",
+     "sentido": "avance"
     }
    ]
   }

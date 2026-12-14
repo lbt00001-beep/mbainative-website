@@ -31,5 +31,16 @@
    "incumplido": 0
   },
   "cambios": []
+ },
+ {
+  "fecha": "2026-12-14",
+  "conteo": {
+   "sin_iniciar": 705,
+   "en_marcha": 0,
+   "parcial": 0,
+   "cumplido": 0,
+   "incumplido": 0
+  },
+  "cambios": []
  }
 ]

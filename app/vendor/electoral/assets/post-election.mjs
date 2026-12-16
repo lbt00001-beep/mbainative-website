@@ -1,4 +1,4 @@
-import {validatePostElection,comparePostElection,predictedPartyIds,comparePredictedParty,predictedPartyError,rankPostElection,GESOP_PARTY_IDS,POST_CATEGORIES} from './post-election-calcs.mjs';
+import {validatePostElection,compareActualBlocs,comparePostElection,predictedPartyIds,comparePredictedParty,predictedPartyError,rankPostElection,GESOP_PARTY_IDS,POST_CATEGORIES} from './post-election-calcs.mjs';
 import {parliament} from './live-results.mjs';
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>Number.isFinite(v)?new Intl.NumberFormat('es-ES',{useGrouping:'always',maximumFractionDigits:d,minimumFractionDigits:d}).format(v):'—',signed=(v,d=2)=>Number.isFinite(v)?(v>0?'+':'')+fmt(v,d):'—',date=s=>s?.split('-').reverse().join('/')||'—';
 function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -28,10 +28,21 @@ function renderComparison(){
 }
 function showView(which){five=which==='five';for(const id of ['actual','compare'])$('post-'+id).hidden=(id==='actual')?which!=='actual':which==='actual';$('post-metric-standard').hidden=five;$('post-metric-five').hidden=!five;renderComparison();document.querySelectorAll('[data-post-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.postView===which)));}
 function exportCsv(){const lines=[['Puesto por error disponible','Error absoluto medio','Partidos evaluados','Grupo','Instituto o promedio','Fecha referencia','Partido de nuestra predicción','Estimación %','Resultado %','Diferencia puntos','Escaños estimados','Diferencia escaños','Nota','Fuente']];for(const f of records){const evaluation=evaluate(f);for(const c of evaluation.rows)lines.push([ranking.find(e=>e.record.id===f.id).position,evaluation.mae,evaluation.count+'/'+evaluation.universe,f.group,f.name,f.referenceDate,POST_CATEGORIES[c.key]||c.key,c.estimate,c.actual,c.error,c.expectedSeats,c.seatError,c.note,f.namedPartySourceUrl||f.url]);}const csv='\ufeff'+lines.map(r=>r.map(v=>'"'+(typeof v==='number'?String(v).replace('.',','):String(v??'')).replaceAll('"','""')+'"').join(';')).join('\r\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=node('a');a.href=url;a.download=five?'Comparacion_5_partidos_GESOP_29N.csv':'Comparacion_partidos_predichos_29N.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function renderActualBlocs(){
+ const result=compareActualBlocs(data);
+ $('post-bloc-cards').replaceChildren(...result.rows.map(b=>{const card=node('article',null,'post-bloc-card post-bloc-'+b.id);card.dataset.blocId=b.id;
+ const seats=node('strong',fmt(b.seats,0),'post-bloc-seats');seats.append(node('span',' escaños'));
+ const track=node('div',null,'post-bloc-track'),fill=node('span',null,'post-bloc-fill');fill.style.width=(100*b.seats/350)+'%';track.append(fill,node('span',null,'post-bloc-majority'));track.setAttribute('role','img');track.setAttribute('aria-label',b.seats+' de 350 escaños; mayoría absoluta en 176');
+ const members=node('details'),summary=node('summary','Ver candidaturas incluidas ('+b.members.length+')');members.append(summary,table(['Candidatura','Votos','Escaños'],b.members.map(r=>[r.name,fmt(r.votes,0),fmt(r.seats,0)]),'Composición de '+b.label));
+ card.append(node('h4',b.label),seats,node('p',fmt(b.share)+' % · '+fmt(b.votes,0)+' votos','post-bloc-votes'),track,node('p',b.id==='other'?'Suma de candidaturas fuera de los dos grupos comparados.':b.hasMajority?'Mayoría absoluta: '+fmt(b.seats-176,0)+' por encima de 176.':'A '+fmt(b.toMajority,0)+' escaños de los 176.','small muted'),members);return card;}));
+ const leader=result.seatGap>=0?result.rows[0]:result.rows[1];
+ $('post-bloc-gap').textContent=(result.seatGap===0?'Empate en escaños entre los dos bloques.':leader.label+' tiene '+fmt(Math.abs(result.seatGap),0)+' escaños más que el otro bloque.')+' Diferencia de voto de PP + Vox respecto al segundo grupo: '+signed(result.shareGap)+' puntos ('+signed(result.voteGap,0)+' votos). Blancos fuera de los bloques: '+fmt(result.blank,0)+' ('+fmt(result.blankShare)+' % del voto válido). Los tres grupos suman '+fmt(result.totalSeats,0)+' escaños.';
+}
 async function initialize(){if(!$('post-results'))return;try{
  const response=await fetch('./data/post-election.json',{cache:'no-cache'});if(!response.ok)throw Error('Datos no disponibles.');data=validatePostElection(await response.json());
  $('post-status').textContent=`${data.result.label}. Corte: 30/11/2026, 03:12 (hora peninsular). Escrutinio: ${fmt(data.result.countedPct)} %. Revisado el ${date(data.preparedAt)}.`;
  $('post-result-notice').textContent=data.result.note;
+ renderActualBlocs();
  $('post-hemicycle').replaceChildren(parliament([...data.result.rows].sort((a,b)=>b.votes-a.votes)));
  $('post-voters').textContent=fmt(data.result.voters,0);$('post-participation').textContent=fmt(100*data.result.voters/data.result.census)+' %';$('post-valid').textContent=fmt(data.result.validVotes,0);
  $('post-winners').replaceChildren(...data.result.rows.filter(r=>r.seats>0).sort((a,b)=>b.seats-a.seats||b.votes-a.votes).map(r=>{const card=node('div',null,'post-party');const stripe=node('span',null,'post-party-color');stripe.style.backgroundColor=r.color;card.append(stripe,node('strong',r.name),node('b',fmt(r.seats,0)),node('span',fmt(r.pct)+' % · '+fmt(r.votes,0)+' votos','small muted'));return card;}));

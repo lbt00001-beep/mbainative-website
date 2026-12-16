@@ -1,4 +1,14 @@
+import {BLOC_DEFINITIONS} from './blocs.mjs';
 const sum=a=>a.reduce((s,v)=>s+v,0);
+export function compareActualBlocs(d){
+ const definitions=BLOC_DEFINITIONS.map(b=>({...b,ids:[...b.ids],label:b.id==='investiture'?'Espacios de la investidura de 2023':b.label}));
+ // The official count publishes these territorial coalitions separately from FA.
+ definitions.find(b=>b.id==='investiture').ids.push('compromis','arames','nc');
+ const used=new Set(definitions.flatMap(b=>b.ids));
+ definitions.push({id:'other',label:'Resto de candidaturas',ids:d.result.rows.filter(r=>!used.has(r.id)).map(r=>r.id)});
+ const rows=definitions.map(b=>{const members=d.result.rows.filter(r=>b.ids.includes(r.id)),votes=sum(members.map(r=>r.votes)),seats=sum(members.map(r=>r.seats));return {...b,members,votes,seats,share:100*votes/d.result.validVotes,toMajority:Math.max(0,176-seats),hasMajority:seats>=176};});
+ return {rows,blank:d.result.blankVotes,blankShare:100*d.result.blankVotes/d.result.validVotes,totalSeats:sum(rows.map(r=>r.seats)),voteGap:rows[0].votes-rows[1].votes,shareGap:rows[0].share-rows[1].share,seatGap:rows[0].seats-rows[1].seats};
+}
 export const POST_CATEGORIES={pp:'PP',psoe:'PSOE / PSC',vox:'Vox',frentes:'Frentes · agrupación de El País',sumar:'Frente Amplio',podemos:'Podemos en solitario',salf:'SALF',aa:'Adelante Andalucía',erc:'ERC',junts:'Junts',bildu:'EH Bildu',pnv:'PNV',bng:'BNG',cc:'Coalición Canaria',upn:'UPN · estimación separada',compromis:'Compromís: Front Valencià',arames:'Aramés',nc:'NC-BC, Podemos, IU, Sumar',blank:'Blanco',ac:'Aliança Catalana · hipótesis',others:'Otras candidaturas · residuo'};
 export function validatePostElection(d){
  if(d?.schemaVersion!==1||d.electionDate!=='2026-11-29'||!d.result||!Array.isArray(d.records)||!Array.isArray(d.result.rows))throw Error('Informe no reconocido.');

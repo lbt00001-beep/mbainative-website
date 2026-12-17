@@ -8,5 +8,5 @@ export function GET(request:Request){
   if(!Object.hasOwn(guides.pages,path))return Response.json({error:'Esta página no tiene un recorrido disponible.'},{status:404,headers:{'Cache-Control':'no-store'}});
   const chapters=(guides.pages as Record<string,Chapter[]>)[path];
   const segments=guides.segments as Record<string,string>;
-  return Response.json({chapters:chapters.map(c=>({...c,chunks:c.segments.map(id=>({id,text:segments[id]}))})),voices:speechVoices().map(({id,label})=>({id,label})),updatedAt:guides.updatedAt},{headers:{'Cache-Control':'no-store'}});
+  return Response.json({chapters:chapters.map(c=>({...c,chunks:c.segments.map(id=>({id,text:segments[id]}))})),voices:speechVoices().filter(v=>(v.locale?.startsWith('en')??false)===(path==='/en'||path.startsWith('/en/'))).map(({id,label})=>({id,label})),updatedAt:guides.updatedAt},{headers:{'Cache-Control':'no-store'}});
 }

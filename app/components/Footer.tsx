@@ -1,5 +1,7 @@
 import Link from "next/link";
 import AppAttribution from "./AppAttribution";
+import {MBAI_CREDIT} from '@/data/mbai-release';
+import type {Locale} from '@/lib/mbai-locale';
 
 const SocialIcon = ({ href, label, children }: { href: string, label: string, children: React.ReactNode }) => (
   <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[--accent] transition-colors">
@@ -7,7 +9,8 @@ const SocialIcon = ({ href, label, children }: { href: string, label: string, ch
   </a>
 );
 
-export default function Footer() {
+export default function Footer({locale='es'}:{locale?:Locale}) {
+  if(locale==='en')return <footer className="bg-gray-900 text-white py-12 px-4"><div className="site-shell"><h2 className="text-2xl font-bold mb-4">MBAI Native</h2><p className="text-slate-300 mb-6">Research, doctrine and learning for leaders building human–AI organisations.</p><nav aria-label="Footer navigation" className="flex flex-wrap gap-6 mb-8">{[['/en','Home'],['/en/principles','Principles'],['/en/curriculum','Curriculum'],['/en/research','Research'],['/en/business-schools','Business schools'],['/en/labs','Labs']].map(([href,label])=><Link key={href} href={href}>{label}</Link>)}</nav><p className="mb-6"><a href="mailto:info@mbainative.com">info@mbainative.com</a> · Madrid, Spain</p><p data-app-credit className="text-sm text-slate-300 mb-6">{MBAI_CREDIT}</p><nav aria-label="Legal information in Spanish" className="flex flex-wrap gap-6 text-sm text-slate-300">{[['/privacidad','Privacy (Spanish)'],['/condiciones','Terms (Spanish)'],['/cookies','Cookies (Spanish)'],['/precisiones','Editorial scope (Spanish)']].map(([href,label])=><Link key={href} href={href} hrefLang="es">{label}</Link>)}</nav></div></footer>;
   return (
     <footer className="bg-gray-900 text-white py-12 px-4">
       <div className="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -58,9 +61,10 @@ export default function Footer() {
         </div>
       </div>
       <div className="container mx-auto border-t border-gray-700 pt-8 mt-8">
+        <p data-site-credit className="text-sm text-slate-300 mb-6">{MBAI_CREDIT}</p>
         <AppAttribution location="site-footer" />
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500">&copy; {new Date().getFullYear()} MBAI Native. Todos los derechos reservados.</p>
+          <p className="text-gray-400">&copy; {new Date().getFullYear()} MBAI Native. Todos los derechos reservados.</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-gray-400">
             <Link href="/privacidad" className="hover:text-[--accent] transition-colors">
               Política de Privacidad

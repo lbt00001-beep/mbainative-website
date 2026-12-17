@@ -43,7 +43,7 @@
 
 .updated {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: #a8bad4;
 }
 
 /* Youtuber Tabs */
@@ -188,14 +188,14 @@
 
 .videoDate {
     font-size: 0.85rem;
-    color: #6b7280;
+    color: #a8bad4;
 }
 
 /* No Videos */
 .noVideos {
     text-align: center;
     padding: 3rem;
-    color: #6b7280;
+    color: #a8bad4;
 }
 
 /* CTA */

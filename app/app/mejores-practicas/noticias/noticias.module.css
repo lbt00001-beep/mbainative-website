@@ -55,6 +55,7 @@
 }
 
 .filterBtn.active {
+    color: #0d1524;
     background: var(--accent);
     border-color: var(--accent);
     color: white;

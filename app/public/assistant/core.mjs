@@ -46,7 +46,8 @@ export function browserFamily(userAgent='') {
   if(/(?:Chrome|CriOS)\//i.test(userAgent))return 'chrome';
   return '';
 }
-export function pickVoice(voices,userAgent='') {
+export function pickVoice(voices,userAgent='',locale='es') {
+  if(locale==='en')return [...voices].filter(v=>/^en(?:-|_)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0]||null;
   const browser=browserFamily(userAgent);
   const preference=v=>/^es-ES$/i.test(v.lang)&&(
     browser==='chrome'&&normalize(v.name)==='google espanol'||

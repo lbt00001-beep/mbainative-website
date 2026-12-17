@@ -1,0 +1,287 @@
+[
+  {
+    "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+    "status": 403,
+    "finalUrl": "https://academic.oup.com/qje/article/140/2/889/7990658",
+    "checkedAt": "2026-12-17",
+    "title": "Just a moment...",
+    "sha256": "67aaa5a33ee11a393b829931873bc30919566c6aa959108e2df6d4ecf408d1ac"
+  },
+  {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37440646/",
+    "status": 203,
+    "finalUrl": "https://pubmed.ncbi.nlm.nih.gov/37440646/",
+    "checkedAt": "2026-12-17",
+    "title": "pubmed.ncbi.nlm.nih.gov",
+    "sha256": "cebabaf4670c48f5b2102ad42a4c2b64674ff1bdb2a5e46ecddd43bcb70c64f3"
+  },
+  {
+    "url": "https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535",
+    "status": 403,
+    "finalUrl": "https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535",
+    "checkedAt": "2026-12-17",
+    "title": "Just a moment...",
+    "sha256": "72c076e3e135c024edac617e8cad5c8ff0d12da19a7b47d09c9eedcd4bfdfc4f"
+  },
+  {
+    "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development",
+    "status": 200,
+    "finalUrl": "https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development",
+    "checkedAt": "2026-12-17",
+    "title": "Research and Development | The 2025 AI Index Report | Stanford HAI",
+    "sha256": "cd8d4eef4b1ee5f2a9cb57ec4e8850b93f169899ca59e827ec292477c93f7cc8"
+  },
+  {
+    "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+    "status": 200,
+    "finalUrl": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+    "checkedAt": "2026-12-17",
+    "title": "The 2026 AI Index Report | Stanford HAI",
+    "sha256": "9c9177e2945a8b58fccae034b9e7faf4adffef50fbc6d8e414c6f16894242e8a"
+  },
+  {
+    "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "status": 200,
+    "finalUrl": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "checkedAt": "2026-12-17",
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity - METR",
+    "sha256": "28c6a74a2b7b675e7d45a329d300f0c3887f2d366c0b2402cea4c96c883e4ebd"
+  },
+  {
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "status": 200,
+    "finalUrl": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "checkedAt": "2026-12-17",
+    "title": "We are Changing our Developer Productivity Experiment Design - METR",
+    "sha256": "aeb63b42bc31a417ed065838951a0e5f27d0e63151ee7032b84c69c14167119d"
+  },
+  {
+    "url": "https://www.nber.org/papers/w33795",
+    "status": 200,
+    "finalUrl": "https://www.nber.org/papers/w33795",
+    "checkedAt": "2026-12-17",
+    "title": "Shifting Work Patterns with Generative AI | NBER",
+    "sha256": "274d69a73ef13e5c00813f35efe1bacd75926df1c315be733a683048500474c2"
+  },
+  {
+    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+    "status": 200,
+    "finalUrl": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+    "checkedAt": "2026-12-17",
+    "title": "OWASP Top 10 for Agentic Applications for 2026 - OWASP Gen AI Security Project",
+    "sha256": "28afbfc00ef2d4e1a4d14497d25701bacb6def1f74dd78d5ad3b40f82ff12200"
+  },
+  {
+    "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+    "status": 403,
+    "finalUrl": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+    "checkedAt": "2026-12-17",
+    "title": "Access Denied",
+    "sha256": "bceebe3d053f66d6e5e7740bb7bc0760b7d9a481677adf02f429005a61dee718"
+  },
+  {
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689",
+    "status": 202,
+    "finalUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689",
+    "checkedAt": "2026-12-17",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "url": "https://www.ilo.org/es/publications/inteligencia-artificial-generativa-y-empleo-edicion-actualizada-de-2025",
+    "status": 200,
+    "finalUrl": "https://www.ilo.org/es/publications/inteligencia-artificial-generativa-y-empleo-edicion-actualizada-de-2025",
+    "checkedAt": "2026-12-17",
+    "title": "Inteligencia artificial generativa y empleo: edición actualizada de 2025 | International Labour Organization",
+    "sha256": "a8476c99233c2dec6d0403a3cf1301a484befd163c5b2cef0ef02050d612dd5b"
+  },
+  {
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "status": 200,
+    "finalUrl": "https://www.anthropic.com/research/building-effective-agents",
+    "checkedAt": "2026-12-17",
+    "title": "Building effective AI agents \\ Anthropic",
+    "sha256": "d4f6a15a88a513fce74952bbc2eccfcbef0a4e81a2601b0f6299e67ecbeecadf"
+  },
+  {
+    "url": "https://www.oecd.org/en/topics/ai-principles.html",
+    "status": 403,
+    "finalUrl": "https://www.oecd.org/en/topics/ai-principles.html",
+    "checkedAt": "2026-12-17",
+    "title": "Just a moment...",
+    "sha256": "a446d089938c4bb810f40775d21efc90b31835e2fb1d9788f1f1c69830310deb"
+  },
+  {
+    "url": "https://www.telefonica.com/es/sala-comunicacion/prensa/la-industria-telco-espanola-lanza-servicios-antifraude-y-de-identidad-online-a-traves-de-la-iniciativa-gsma-open-gateway/",
+    "status": 200,
+    "finalUrl": "https://www.telefonica.com/es/sala-comunicacion/prensa/la-industria-telco-espanola-lanza-servicios-antifraude-y-de-identidad-online-a-traves-de-la-iniciativa-gsma-open-gateway/",
+    "checkedAt": "2026-12-17",
+    "title": "La industria telco española lanza servicios antifraude y de identidad online a través de la iniciativa GSMA Open Gateway - Telefónica",
+    "sha256": "1ec028d7c253a03547c6e8883f890614dff29f9dcf54d7ba5e905f8d40cca58f"
+  },
+  {
+    "url": "https://doi.org/10.1287/orsc.2025.20702",
+    "status": 403,
+    "finalUrl": "https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702",
+    "checkedAt": "2026-12-17",
+    "title": "Just a moment...",
+    "sha256": "7b025169dd83ac773078725c205b047de3548fa46c8d5853c6d6d6869fd2a886"
+  },
+  {
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "status": 200,
+    "finalUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "checkedAt": "2026-12-17",
+    "title": "SI Risk Management Framework | NIST",
+    "sha256": "57e3aa449ed66c7e41eb065a7e138c4eaa42c061dd06789a03472b9c9b793c47"
+  },
+  {
+    "url": "https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/",
+    "status": 200,
+    "finalUrl": "https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/",
+    "checkedAt": "2026-12-17",
+    "title": "Navigating the Jagged Technological Frontier | Harvard Business School AI Institute",
+    "sha256": "c6c1108c8690d3c388bec4376ecb2f6dc874cac374d7710dfc9fe71fd70acf22"
+  },
+  {
+    "url": "https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure",
+    "status": 200,
+    "finalUrl": "https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure",
+    "checkedAt": "2026-12-17",
+    "title": "Announcing the &quot;AI Agent Standards Initiative&quot; for Interoperable and Secure Innovation | NIST",
+    "sha256": "1a77f9d9596b8d864d2036612164a01c8e4a79a033f84ba0fd42a83fdfefff63"
+  },
+  {
+    "url": "https://economics.mit.edu/sites/default/files/2024-05/The%20Simple%20Macroeconomics%20of%20AI.pdf",
+    "status": 200,
+    "finalUrl": "https://economics.mit.edu/sites/default/files/2024-05/The%20Simple%20Macroeconomics%20of%20AI.pdf",
+    "checkedAt": "2026-12-17",
+    "sha256": "9ed1ffde1765811f4b1aa5c88a2cf05b1dae1d257f6e0fbc2402c5cc6f8d75d7"
+  },
+  {
+    "url": "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/",
+    "status": 200,
+    "finalUrl": "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/",
+    "checkedAt": "2026-12-17",
+    "title": "Klarna AI assistant handles two-thirds of customer service chats in its first month | Klarna International",
+    "sha256": "dd10e5e669ad6f97538ed64a0ddb1738b94ba4aa9bc2a96587faafe6cf59b690"
+  },
+  {
+    "url": "https://www.telefonica.com/es/sala-comunicacion/prensa/telefonica-se-asocia-con-microsoft-para-incorporar-ia-generativa-en-kernel/",
+    "status": 200,
+    "finalUrl": "https://www.telefonica.com/es/sala-comunicacion/prensa/telefonica-se-asocia-con-microsoft-para-incorporar-ia-generativa-en-kernel/",
+    "checkedAt": "2026-12-17",
+    "title": "Telefónica se asocia con Microsoft para incorporar IA generativa en Kernel - Telefónica",
+    "sha256": "3e6fdc7287ee125fc127e329fead1c550ceb183c1846ce5d39a18de51295e0e7"
+  },
+  {
+    "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai",
+    "status": 200,
+    "finalUrl": "https://www.iea.org/reports/key-questions-on-energy-and-ai",
+    "checkedAt": "2026-12-17",
+    "title": "Key Questions on Energy and AI - IEA",
+    "sha256": "8f2a2f5811672e6f55147f7b695d23a497e098c97fde7439e5a66975b8b7deb1"
+  },
+  {
+    "url": "https://www.exed.hbs.edu/generative-ai-strategy-execution",
+    "status": 200,
+    "finalUrl": "https://www.exed.hbs.edu/generative-ai-strategy-execution",
+    "checkedAt": "2026-12-17",
+    "title": "Generative AI Strategy and Execution | Executive Education",
+    "sha256": "947118d94568b7d33eabf39688616026a37ad4da32faf595253e96d21fb21da5"
+  },
+  {
+    "url": "https://www.gsb.stanford.edu/exec-ed/programs/ai-powered-organization",
+    "status": 200,
+    "finalUrl": "https://www.gsb.stanford.edu/exec-ed/programs/ai-powered-organization",
+    "checkedAt": "2026-12-17",
+    "title": "The AI-Powered Organization | Stanford Graduate School of Business",
+    "sha256": "e4984fd34fc53e542988cf6339839619737a8bab8cbe62f7872b06650ed4cdec"
+  },
+  {
+    "url": "https://www.ie.edu/business-school/programs/full-time/international-mba/study-plan/",
+    "status": 200,
+    "finalUrl": "https://www.ie.edu/business-school/programs/full-time/international-mba/study-plan/",
+    "checkedAt": "2026-12-17",
+    "title": "International MBA Curriculum, Labs &amp; Concentrations | IE",
+    "sha256": "c005329b2b550304a64c812d71a45174b665cc7d3f0b776cf5fb8bbd47594bdb"
+  },
+  {
+    "url": "https://www.insead.edu/executive-education/digital-transformation-ai/ai-business",
+    "status": 403,
+    "finalUrl": "https://www.insead.edu/executive-education/digital-transformation-ai/ai-business",
+    "checkedAt": "2026-12-17",
+    "title": "Just a moment...",
+    "sha256": "bc021ae3745cc9f9241313ffdf46c9d0f4565b081a167492696c9f31ceae42cc"
+  },
+  {
+    "url": "https://executive.mit.edu/course/artificial-intelligence/a056g00000URaa3AAD.html",
+    "status": 200,
+    "finalUrl": "https://executive.mit.edu/course/artificial-intelligence/a056g00000URaa3AAD.html",
+    "checkedAt": "2026-12-17",
+    "title": " Artificial Intelligence: Implications for Business Strategy | MIT Sloan Executive Education ",
+    "sha256": "0015bd33613da6b663545810d0f9c967aca6ae77de813b7cb1a83d0e3b6d460b"
+  },
+  {
+    "url": "https://www.london.edu/executive-education/ai",
+    "status": 200,
+    "finalUrl": "https://www.london.edu/executive-education/ai",
+    "checkedAt": "2026-12-17",
+    "title": "AI - Artificial Intelligence | London Business School",
+    "sha256": "1eeb37c3ee15556819375920a7cf8d0ae3615a72b9fa5e5864b576779dbaeee3"
+  },
+  {
+    "url": "https://executive.mit.edu/blog/developing-an-effective-ai-strategy.html",
+    "status": 200,
+    "finalUrl": "https://executive.mit.edu/blog/developing-an-effective-ai-strategy.html",
+    "checkedAt": "2026-12-17",
+    "title": " Developing an Effective AI Strategy | MIT Sloan Executive Education ",
+    "sha256": "26e73112e167f0cc3ad6ab4eb7c7a9a616044c76ed0316ab5fc7c414fd0876ce"
+  },
+  {
+    "url": "https://www.ie.edu/business-school/programs/full-time/international-mba/study-plan/",
+    "status": 200,
+    "finalUrl": "https://www.ie.edu/business-school/programs/full-time/international-mba/study-plan/",
+    "checkedAt": "2026-12-17",
+    "title": "International MBA Curriculum, Labs &amp; Concentrations | IE",
+    "sha256": "c005329b2b550304a64c812d71a45174b665cc7d3f0b776cf5fb8bbd47594bdb"
+  },
+  {
+    "url": "https://www.iese.edu/stories/iese-redesigns-mba-ai/",
+    "status": 200,
+    "finalUrl": "https://www.iese.edu/stories/iese-redesigns-mba-ai/",
+    "checkedAt": "2026-12-17",
+    "title": "IESE redesigns MBA for the age of AI | IESE",
+    "sha256": "dd2df3d6fb24d9f9eac4d6c7d877825da0ababccd9c1aa46bc9877dbe33ba982"
+  },
+  {
+    "url": "https://oid.wharton.upenn.edu/artificial-intelligence-mba/",
+    "status": 200,
+    "finalUrl": "https://oid.wharton.upenn.edu/artificial-intelligence-mba/",
+    "checkedAt": "2026-12-17",
+    "title": "Artificial Intelligence for Business - Operations, Information and Decisions Department",
+    "sha256": "58b2f408f949945d12f520738e183e56fff1738fb76f46f9e290342af667785c"
+  },
+  {
+    "url": "https://executive-education.nus.edu.sg/programmes/ai-for-senior-executives/",
+    "status": 200,
+    "finalUrl": "https://executive-education.nus.edu.sg/programmes/ai-for-senior-executives/",
+    "checkedAt": "2026-12-17",
+    "sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d"
+  },
+  {
+    "url": "https://www.iese.edu/stories/iese-redesigns-mba-ai/",
+    "status": 200,
+    "finalUrl": "https://www.iese.edu/stories/iese-redesigns-mba-ai/",
+    "checkedAt": "2026-12-17",
+    "title": "IESE redesigns MBA for the age of AI | IESE",
+    "sha256": "dd2df3d6fb24d9f9eac4d6c7d877825da0ababccd9c1aa46bc9877dbe33ba982"
+  },
+  {
+    "url": "https://www.imd.org/digital-transformation-programs",
+    "status": 200,
+    "finalUrl": "https://www.imd.org/digital-transformation-programs",
+    "checkedAt": "2026-12-17",
+    "title": "AI and Digital transformation programs at IMD Business School",
+    "sha256": "46d5b93582f5a94f76909abd1b4db7589953758da6a5afbfde34781541a38b79"
+  }
+]

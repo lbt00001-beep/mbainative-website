@@ -67,8 +67,8 @@ export default function GurusPage() {
                     ¿Qué dicen los <span className={styles.accent}>Gurús de la IA</span>?
                 </h1>
                 <p className={styles.subtitle}>
-                    14 líderes que definen el futuro de la Inteligencia Artificial.
-                    Sus visiones, sus debates y sus últimos vídeos.
+                    14 perspectivas de investigación, industria, educación y periodismo.
+                    Perfiles de trayectoria revisados el 17/12/2026; no es un directorio de cargos actuales. Sus asociaciones con principios son editoriales y no implican autoría ni adhesión.
                 </p>
                 {videos && (
                     <p className={styles.updated}>
@@ -98,7 +98,7 @@ export default function GurusPage() {
                                 </div>
                             </div>
 
-                            <p className={styles.bio}>{guru.bio}</p>
+                            <p className={styles.bio}>{guru.bio}</p><p><a href={guru.sourceUrl} className="text-blue-300 underline text-sm">Fuente del perfil →</a></p>
 
                             {/* Doctrines */}
                             {doctrines.length > 0 && (

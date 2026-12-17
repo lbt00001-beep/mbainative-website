@@ -4,11 +4,12 @@ import {createSpeechService, type SpeechVoice} from '../lib/assistant-speech';
 import {POST} from '../app/api/assistant/speech/route';
 import {GET} from '../app/api/assistant/config/route';
 import guides from '../data/assistant-guides.json';
+import {pages} from '../lib/seo';
 
 const voice:SpeechVoice={id:'azure-test',label:'Test',provider:'azure',name:'es-ES-ElviraNeural'};
 const request=(data:unknown,origin='https://mbainative.com')=>new Request('https://mbainative.com/api/assistant/speech',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(data)});
 test('every published guide resolves all its narration fragments', async()=>{
-  assert.equal(Object.keys(guides.pages).length,33);
+  for(const path of Object.keys(pages))assert.ok(Object.hasOwn(guides.pages,path),'Missing guide: '+path);
   for(const path of Object.keys(guides.pages)){
     const response=GET(new Request('https://mbainative.com/api/assistant/config?path='+encodeURIComponent(path)));
     assert.equal(response.status,200);

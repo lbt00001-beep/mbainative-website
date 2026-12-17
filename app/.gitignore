@@ -45,3 +45,7 @@ next-env.d.ts
 
 /.electoral-storage/
 /.install-backup/
+
+/.next-qa*/
+
+/docs/audit-2026-12-17/dev-server.log

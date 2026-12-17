@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { escapeHtml, RequestError } from './security';
 
-export type SpeechVoice={id:string;label:string;provider:'azure'|'google';name:string};
+export type SpeechVoice={id:string;label:string;provider:'azure'|'google';name:string;locale?:'es-ES'|'en-GB'};
 export function speechVoices():SpeechVoice[]{
   const result:SpeechVoice[]=[];
   if(process.env.AZURE_SPEECH_KEY&&/^[a-z0-9-]{2,50}$/.test(process.env.AZURE_SPEECH_REGION||''))result.push(
@@ -10,6 +10,8 @@ export function speechVoices():SpeechVoice[]{
   if(process.env.GOOGLE_TTS_API_KEY)result.push(
     {id:'google-kore',label:'Google Cloud · Kore HD',provider:'google',name:'es-ES-Chirp3-HD-Kore'},
     {id:'google-charon',label:'Google Cloud · Charon HD',provider:'google',name:'es-ES-Chirp3-HD-Charon'});
+  if(process.env.AZURE_SPEECH_KEY&&/^[a-z0-9-]{2,50}$/.test(process.env.AZURE_SPEECH_REGION||''))result.push({id:'azure-sonia',label:'Microsoft Azure · Sonia Neural',provider:'azure',name:'en-GB-SoniaNeural',locale:'en-GB'});
+  if(process.env.GOOGLE_TTS_API_KEY)result.push({id:'google-en-kore',label:'Google Cloud · Kore HD (English)',provider:'google',name:'en-GB-Chirp3-HD-Kore',locale:'en-GB'});
   return result;
 }
 
@@ -32,12 +34,12 @@ export function createSpeechService(transport:typeof fetch=fetch,now=Date.now){
         if(voice.provider==='azure'){
           response=await transport(`https://${process.env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`,{
             method:'POST',headers:{'Ocp-Apim-Subscription-Key':process.env.AZURE_SPEECH_KEY||'','Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},
-            body:`<speak version="1.0" xml:lang="es-ES"><voice name="${voice.name}">${escapeHtml(text)}</voice></speak>`,signal:AbortSignal.timeout(20000),
+            body:`<speak version="1.0" xml:lang="${voice.locale||'es-ES'}"><voice name="${voice.name}">${escapeHtml(text)}</voice></speak>`,signal:AbortSignal.timeout(20000),
           });
         }else{
           response=await transport('https://texttospeech.googleapis.com/v1/text:synthesize',{
             method:'POST',headers:{'X-Goog-Api-Key':process.env.GOOGLE_TTS_API_KEY||'','Content-Type':'application/json'},
-            body:JSON.stringify({input:{text},voice:{languageCode:'es-ES',name:voice.name},audioConfig:{audioEncoding:'MP3'}}),signal:AbortSignal.timeout(20000),
+            body:JSON.stringify({input:{text},voice:{languageCode:voice.locale||'es-ES',name:voice.name},audioConfig:{audioEncoding:'MP3'}}),signal:AbortSignal.timeout(20000),
           });
         }
         if(!response.ok)throw new Error('provider');

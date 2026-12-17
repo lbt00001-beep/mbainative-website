@@ -179,7 +179,7 @@ export default function BuscadorSegundamano() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="¿Qué producto buscas exactamente? Ej: RTX 3090, iPhone 15 Pro..."
-              className="w-full px-5 py-3.5 bg-neutral-950 border border-neutral-700 rounded-xl text-white text-base md:text-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition shadow-inner placeholder:text-neutral-500"
+              className="w-full px-5 py-3.5 bg-neutral-950 border border-neutral-700 rounded-xl text-white text-base md:text-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition shadow-inner placeholder:text-neutral-400"
             />
             <button
               type="submit"
@@ -192,7 +192,7 @@ export default function BuscadorSegundamano() {
 
           {/* Chips de ejemplos */}
           <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-400">
-            <span className="font-medium text-neutral-500">Ejemplos:</span>
+            <span className="font-medium text-neutral-400">Ejemplos:</span>
             {['RTX 3090', 'RTX-3090', 'PlayStation 5', 'iPhone 15 Pro', 'Steam Deck'].map((item) => (
               <button
                 key={item}
@@ -308,7 +308,7 @@ export default function BuscadorSegundamano() {
               </div>
               <div className="flex items-center gap-1.5">
                 <span>Radio Madrid:</span>
-                <select
+                <select aria-label="Ordenar resultados"
                   value={maxDistance}
                   onChange={(e) => setMaxDistance(e.target.value)}
                   className="px-2 py-1 bg-neutral-950 border border-neutral-700 rounded text-neutral-200"
@@ -367,7 +367,7 @@ export default function BuscadorSegundamano() {
         <div className="py-16 text-center space-y-3">
           <div className="inline-block w-8 h-8 border-4 border-sky-500 border-t-transparent rounded-full animate-spin"></div>
           <p className="text-sm font-semibold text-neutral-300">Consultando Wallapop, Milanuncios y Vinted...</p>
-          <p className="text-xs text-neutral-500">Filtrando coincidencias exactas y calculando cercanía a Madrid</p>
+          <p className="text-xs text-neutral-400">Filtrando coincidencias exactas y calculando cercanía a Madrid</p>
         </div>
       )}
 

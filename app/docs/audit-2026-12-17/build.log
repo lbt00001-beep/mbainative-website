@@ -1,0 +1,18 @@
+
+> app@2.0.1 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+Failed to compile.
+
+Error: EPERM: operation not permitted, mkdir 'C:\Users\Gaming\Documents\Proyectos_IA\06_Web_Corporativa\mbainative-website\app\.next-qa-2.0.1\server\app\api'
+
+
+> Build failed because of webpack errors
+npm notice
+npm notice New major version of npm available! 11.19.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

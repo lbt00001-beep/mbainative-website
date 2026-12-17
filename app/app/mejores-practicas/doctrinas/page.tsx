@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata("/mejores-practicas/doctrinas");
 import Link from 'next/link';
 import { DOCTRINES, DOCTRINE_CATEGORIES, getDoctrinesByCategory } from '@/data/doctrines';
-import { getGuruById } from '@/data/gurus';
+import { reviewFor, SOURCES, REVIEW_DATE } from '@/data/doctrine-v2';
 import styles from './doctrinas.module.css';
 
 export default function DoctrinasPage() {
@@ -18,10 +17,9 @@ export default function DoctrinasPage() {
                     20 <span className={styles.accent}>Principios</span> de la Empresa AI-Nativa
                 </h1>
                 <p className={styles.subtitle}>
-                    Los principios que definen cómo organizar, dirigir y escalar empresas
-                    en la era de los agentes de IA. De la organización por tareas al compliance automatizado.
+                    Propuesta editorial MBAI: tesis, límites, experimentos y métricas para dirigir sistemas humano-IA. Revisión {REVIEW_DATE}.
                 </p>
-            </div>
+            <p className="mt-4"><Link className="text-link" href="/mejores-practicas/doctrina-viva">Marco de evidencia, programa formativo y laboratorio económico →</Link></p></div>
 
             {/* Category Navigation */}
             <div className={styles.categoryNav}>
@@ -48,9 +46,7 @@ export default function DoctrinasPage() {
 
                         <div className={styles.list}>
                             {doctrines.map((doctrine) => {
-                                const proponents = doctrine.proponents
-                                    .map(id => getGuruById(id))
-                                    .filter(Boolean);
+                                const review = reviewFor(doctrine.id);
 
                                 return (
                                     <article
@@ -69,55 +65,22 @@ export default function DoctrinasPage() {
 
                                         <div className={styles.section}>
                                             <h3 className={styles.sectionTitle}>📌 Tesis</h3>
-                                            <p className={styles.thesis}>{doctrine.thesis}</p>
+                                            <p className={styles.thesis}>{review?.thesis ?? doctrine.thesis}</p>
                                         </div>
 
                                         <div className={styles.section}>
                                             <h3 className={styles.sectionTitle}>💡 Implicaciones</h3>
-                                            <p className={styles.implications}>{doctrine.implications}</p>
+                                            <p className={styles.implications}>{review?.implications ?? doctrine.implications}</p>
                                         </div>
 
                                         <div className={styles.section}>
                                             <h3 className={styles.sectionTitle}>⚠️ Retos</h3>
-                                            <p className={styles.challenges}>{doctrine.challenges}</p>
+                                            <p className={styles.challenges}>{review?.challenges ?? doctrine.challenges}</p>
                                         </div>
 
-                                        {proponents.length > 0 && (
-                                            <div className={styles.section}>
-                                                <h3 className={styles.sectionTitle}>👤 Impulsores</h3>
-                                                <div className={styles.proponents}>
-                                                    {proponents.map(guru => guru && (
-                                                        <Link
-                                                            key={guru.id}
-                                                            href={`/mejores-practicas/gurus#${guru.id}`}
-                                                            className={styles.proponentTag}
-                                                        >
-                                                            <Image width={40} height={40} src={guru.photo}
-                                                                alt={guru.name}
-                                                                className={styles.proponentPhoto}
-                                                            />
-                                                            <span>{guru.name}</span>
-                                                        </Link>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
+                                        {review && <div className={styles.section}><h3 className={styles.sectionTitle}>{review.status} · Prueba práctica</h3><p className={styles.implications}>{review.test}</p><p className={styles.challenges}>Métrica: {review.metric}</p></div>}
 
-                                        {doctrine.sources.length > 0 && (
-                                            <div className={styles.sources}>
-                                                {doctrine.sources.map((source, idx) => (
-                                                    <a
-                                                        key={idx}
-                                                        href={source.url}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className={styles.sourceLink}
-                                                    >
-                                                        🔗 {source.title}
-                                                    </a>
-                                                ))}
-                                            </div>
-                                        )}
+                                        {review && <div className={styles.sources}>{review.refs.map(id => <a key={id} href={SOURCES[id].url} className={styles.sourceLink}>{SOURCES[id].title} · {SOURCES[id].kind}</a>)}</div>}
                                     </article>
                                 );
                             })}

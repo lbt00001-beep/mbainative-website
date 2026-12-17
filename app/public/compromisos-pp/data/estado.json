@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T04:54:04.757Z",
+ "actualizado": "2026-12-17T00:42:27.973Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.021,
+  "costeUSD": 0.0148,
   "ventana": {
-   "desde": "2026-12-11",
-   "hasta": "2026-12-14"
+   "desde": "2026-12-14",
+   "hasta": "2026-12-17"
   },
   "fuentes": {
    "boe": {
     "dias": 4,
-    "piezas": 69,
+    "piezas": 91,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1644,
+    "piezas": 1873,
     "errores": []
    }
   }
@@ -372,6 +372,55 @@
      "extracto": "Comunidad Autónoma de Extremadura. Convenio",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26167",
      "fecha": "2026-12-12",
+     "sentido": "avance"
+    }
+   ]
+  },
+  "T03.037": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "Solo hay un anuncio en entrevista (LaSexta, 14-12-2026) sobre presentar los Presupuestos de 2027 y 2028. La investidura y la toma de posesión del Gobierno siguen pendientes, por lo que no existe ninguna iniciativa formal, como un proyecto aprobado en Consejo de Ministros.",
+   "motivo": null,
+   "actualizado": "2026-12-17T00:41:26.481Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "LaSexta",
+     "titulo": "Feijóo anuncia que presentará dos Presupuestos Generales del Estado, los de \"2027 y 2028\"",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNNE1lOFZDdjMwdTVXZ01NNHk2ek5zMk5nTzh0c1UzYUlYYnNLQjhuVFNCQzFhc1dXWHc5OVduSTFkY1VWalJNcjRBYTlyUVVMSWg1RHJDUTQ5U09QQUdmYU1Fcl9ObkF3S1dQcndZNHotUmNibzBjNFJhdFRtZS1uYktzbkhoNzZrNlVWX3VuQ0o0bVRGUEFQSzNzeGhJeVN3YlpCZTNoOExZTzZzTVVpMDJyZk9xbUtEbzRqNmk5eF9jWUR0bWlfd3FLU2wzTDJxNVRSUWRNOUR3c05HMG01WGI5SWNOSkp40gHoAUFVX3lxTE85V0dSSkdnOThzRlRBQkNmSE5VOW1VRVQwcy1mZVFwNWIzczJZS2d4NW9lUTZQenA5bTZNNEJXZVpjNVpZaDZ0MVlEdlNsc3ljRU9XM0VRRF80VndFb3ZkVXkzNm1pRy1sdU94ZzVvNXJpQWl2NkhuVHllZmFjT09XTWUxTFlmZ3lFcXFpT01Bd1VaY203VkdoMUVPU2tQdTNRQVRsTW1QVXkyZUhRSDhYOWs0dmJSY2N6RXRfN29ZdFhvblVNb2pqeWlGSVIyOUdHSEFhZWNfVTB6OUtpdHNSQl8tZWtMNko?oc=5",
+     "fecha": "2026-12-14",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T21.035": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "Las elecciones fueron el 29-N-2026 y ni la investidura ni la toma de posesión se han producido. Los dos convenios del BOE (turismo con Madrid y gastronomía) los firma el Gobierno anterior o en funciones, y no cuentan como acción del Gobierno del PP.",
+   "motivo": null,
+   "actualizado": "2026-12-17T00:41:31.418Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "oficial",
+     "fuente": "BOE",
+     "organismo": "MINISTERIO DE INDUSTRIA Y TURISMO",
+     "titulo": "Resolución de 3 de diciembre de 2026, del Instituto de Turismo de España, por la que se publica el Convenio con la Comunidad de Madrid, relativo al programa de formación en promoción exterior del turismo y generación del conocimiento en el Instituto de Turismo de España y en las Consejerías de Turismo en las Misiones Diplomáticas de España.",
+     "extracto": "Comunidad de Madrid. Convenio",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26219",
+     "fecha": "2026-12-14",
+     "sentido": "avance"
+    },
+    {
+     "tipo": "oficial",
+     "fuente": "BOE",
+     "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+     "titulo": "Resolución de 2 de diciembre de 2026, de la Subsecretaría, por la que se publica la Adenda de modificación del Convenio entre el Ministerio de Agricultura, Pesca y Alimentación y el Instituto de Turismo de España, O.A., para la realización de actividades de comunicación y promoción internacional de la gastronomía española en el periodo 2026-2027.",
+     "extracto": "Convenios",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26310",
+     "fecha": "2026-12-15",
      "sentido": "avance"
     }
    ]

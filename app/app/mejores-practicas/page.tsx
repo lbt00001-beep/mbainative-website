@@ -3,6 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 import JourneyInvitation from '@/components/home/JourneyInvitation';
 export const metadata=pageMetadata('/mejores-practicas');
 const resources=[
+  ['/mejores-practicas/doctrina-viva','Doctrina viva MBAI','Marco de evidencia, currículo ejecutivo, casos multisectoriales y laboratorio de coste por resultado.'],
   ['/mejores-practicas/ia-en-la-practica','La IA llevada al trabajo','Guía a partir de la charla de Carlos Santana: contexto, evaluación y coste por resultado.'],
   ['/mejores-practicas/doctrinas','20 principios para debatir','La propuesta de MBAI sobre organización y gestión. Un punto de partida para contrastar con tu realidad.'],
   ['/mejores-practicas/gurus','Voces del sector','Ideas y recursos de investigadores, divulgadores y líderes de tecnología.'],

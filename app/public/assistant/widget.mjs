@@ -1,4 +1,5 @@
 import { normalize, pickVoice, browserFamily, PlaybackGate } from './core.mjs';
+import {translate,localizeUI} from './i18n.mjs';
 
 export const widgetStyles=`
 :host{position:fixed;z-index:90;bottom:max(12px,env(safe-area-inset-bottom));right:18px;display:block;width:min(430px,calc(100vw - 36px));font:15px/1.5 Inter,Segoe UI,Arial,sans-serif;color:#edf6ff;color-scheme:dark}
@@ -24,7 +25,7 @@ body.mbai-guide-docked{position:fixed!important;inset:0 0 min(260px,40dvh)!impor
 if(typeof window!=='undefined'&&!customElements.get('mbai-assistant')){
   class PageGuide extends HTMLElement{
     constructor(){
-      super();this.attachShadow({mode:'open'});this.gate=new PlaybackGate();this.state='idle';this.chapter=0;this.chunk=0;this.offset=0;this.rate=1.15;this.follow=true;this.voiceId='browser';this.chapters=[];this.voices=[];this.expanded=false;this.urls=new Map();this.path=location.pathname;this.userAgent=window.navigator?.userAgent||'';
+      super();this.attachShadow({mode:'open'});this.gate=new PlaybackGate();this.state='idle';this.chapter=0;this.chunk=0;this.offset=0;this.rate=1.15;this.follow=true;this.voiceId='browser';this.chapters=[];this.voices=[];this.expanded=false;this.urls=new Map();this.path=location.pathname;this.locale=this.path==='/en'||this.path.startsWith('/en/')?'en':'es';this.userAgent=window.navigator?.userAgent||'';
     }
     connectedCallback(){
       this.shadowRoot.innerHTML=`<style>${widgetStyles}</style><button class="launcher" aria-label="Reproducir el asistente de esta página">▶ Asistente de esta página</button><section class="panel" aria-label="Asistente de lectura guiada" hidden><div class="top"><strong>Asistente de esta página</strong><button class="close" title="Cerrar y detener" aria-label="Cerrar y detener el asistente">×</button></div><p class="subtitle">Una explicación, apartado a apartado.</p><div class="counter"></div><div class="chapter"></div><div class="controls"><button class="primary play">▶ Reproducir</button><button class="pause">Ⅱ Pausa</button><button class="stop">■ Stop</button></div><div class="navigation"><button class="previous">← Anterior</button><button class="next">Siguiente →</button></div><p class="status" role="status" aria-live="polite"></p><p class="caption" aria-label="Texto de la explicación"></p><label class="follow"><input type="checkbox" checked>Seguir el recorrido en la página</label><details><summary>Voz, velocidad y apartados</summary><div class="field"><label for="guide-voice">Voz</label><select id="guide-voice"></select></div><div class="field"><label for="guide-rate">Velocidad</label><select id="guide-rate"><option value="0.8">Pausada · 0,8×</option><option value="0.95">Tranquila · 0,95×</option><option value="1">Normal · 1×</option><option value="1.15" selected>Ágil · 1,15×</option></select></div><div class="field"><label for="guide-chapter">Ir a un apartado</label><select id="guide-chapter"></select></div><p class="help">Las voces del navegador dependen de tu dispositivo y pueden utilizar un servicio remoto. Las voces profesionales de Google Cloud o Microsoft Azure aparecen cuando están activadas. Se narra un guion público, sin leer formularios ni documentos del visitante.</p></details></section>`;
@@ -73,17 +74,17 @@ if(typeof window!=='undefined'&&!customElements.get('mbai-assistant')){
     }
     renderVoices(){
       const select=this.shadowRoot.querySelector('#guide-voice');if(!select)return;const selected=this.voiceId;select.replaceChildren();
-      const options=[...this.voices];const local=window.speechSynthesis?.getVoices()||[];this.browserVoices=local.filter(v=>/^es[-_]/i.test(v.lang));
-      const best=pickVoice(local,this.userAgent);options.push({id:'browser',label:best?'Navegador · '+best.name:'Navegador · voz española automática'});
+      const options=[...this.voices];const local=window.speechSynthesis?.getVoices()||[];this.browserVoices=local.filter(v=>(this.locale==='en'?/^en[-_]/i:/^es[-_]/i).test(v.lang));
+      const best=pickVoice(local,this.userAgent,this.locale);options.push({id:'browser',label:best?'Navegador · '+best.name:'Navegador · voz española automática'});
       for(const v of this.browserVoices)options.push({id:'browser:'+v.voiceURI,label:'Navegador · '+v.name});
-      for(const v of options){const option=document.createElement('option');option.value=v.id;option.textContent=v.label;select.append(option);}select.value=options.some(v=>v.id===selected)?selected:'browser';this.voiceId=select.value;
+      for(const v of options){const option=document.createElement('option');option.value=v.id;option.textContent=v.label;select.append(option);}localizeUI(this.shadowRoot,this.locale);select.value=options.some(v=>v.id===selected)?selected:'browser';this.voiceId=select.value;
     }
-    message(text){if(this.ui)this.ui.status.textContent=text;}
+    message(text){if(this.ui)this.ui.status.textContent=translate(text,this.locale);}
     render(){
       if(!this.ui)return;const chapter=this.chapters[this.chapter];this.ui.chapter.textContent=chapter?.title||'Preparando el recorrido…';this.ui.counter.textContent=chapter?'Apartado '+(this.chapter+1)+' de '+this.chapters.length:'';
       this.ui.launcher.textContent=this.state==='playing'?'▣ Mostrar asistente · Reproduciendo':'▶ Asistente de esta página';this.ui.launcher.setAttribute('aria-label',this.state==='playing'?'Mostrar el asistente sin interrumpir la narración':'Abrir el asistente de esta página');
       this.ui.play.disabled=!this.ready||this.state==='playing'||this.state==='loading';this.ui.play.textContent=this.state==='paused'?'▶ Reanudar':this.state==='ended'?'▶ Repetir':'▶ Reproducir';this.ui.pause.disabled=!['playing','loading'].includes(this.state);this.ui.stop.disabled=this.state==='idle';this.ui.previous.disabled=!this.ready||this.chapter===0;this.ui.next.disabled=!this.ready||this.chapter>=this.chapters.length-1;
-      const select=this.shadowRoot.querySelector('#guide-chapter');if(chapter)select.value=String(this.chapter);
+      const select=this.shadowRoot.querySelector('#guide-chapter');if(chapter)select.value=String(this.chapter);localizeUI(this.shadowRoot,this.locale);
     }
     clearAudio(){if(this.audio){this.audio.onended=null;this.audio.onerror=null;this.audio.pause();this.audio.removeAttribute('src');this.audio.load();this.audio=null;}this.audioKey=null;}
     halt(){this.gate.next();clearTimeout(this.timer);this.fetchController?.abort();this.fetchController=null;if(this.utterance){this.utterance.onend=null;this.utterance.onerror=null;this.utterance.onboundary=null;window.speechSynthesis?.cancel();this.utterance=null;}if(this.audio)this.audio.pause();}
@@ -119,9 +120,9 @@ if(typeof window!=='undefined'&&!customElements.get('mbai-assistant')){
     }
     speakBrowser(text,token){
       if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){this.state='paused';this.message('Este navegador no ofrece síntesis de voz. Puedes leer la explicación o utilizar otro navegador.');this.render();return;}
-      const voices=window.speechSynthesis.getVoices();const voice=this.voiceId.startsWith('browser:')?voices.find(v=>v.voiceURI===this.voiceId.slice(8)):pickVoice(voices,this.userAgent);
+      const voices=window.speechSynthesis.getVoices();const voice=this.voiceId.startsWith('browser:')?voices.find(v=>v.voiceURI===this.voiceId.slice(8)):pickVoice(voices,this.userAgent,this.locale);
       if(voices.length&&!voice){this.state='paused';this.message('No hay una voz española disponible. Activa una en tu dispositivo o elige una voz profesional si aparece en la lista.');this.render();return;}
-      const base=this.offset;const utterance=new SpeechSynthesisUtterance(text.slice(base));this.utterance=utterance;utterance.lang='es-ES';utterance.rate=this.rate;if(voice)utterance.voice=voice;
+      const base=this.offset;const utterance=new SpeechSynthesisUtterance(text.slice(base));this.utterance=utterance;utterance.lang=this.locale==='en'?'en-GB':'es-ES';utterance.rate=this.rate;if(voice)utterance.voice=voice;
       utterance.onboundary=e=>{if(this.gate.valid(token)&&e.name==='word')this.offset=base+e.charIndex;};utterance.onend=()=>{if(this.gate.valid(token)){this.utterance=null;this.advance();}};utterance.onerror=e=>{if(this.gate.valid(token)&&!['canceled','interrupted'].includes(e.error)){this.state='paused';this.message('La voz del navegador se ha interrumpido. Pulsa Reanudar o elige otra voz.');this.render();}};
       this.state='playing';this.message('Voz del navegador'+(voice?' · '+voice.name:''));this.render();window.speechSynthesis.resume();window.speechSynthesis.speak(utterance);
     }
@@ -133,5 +134,5 @@ if(typeof window!=='undefined'&&!customElements.get('mbai-assistant')){
     }
   }
   customElements.define('mbai-assistant',PageGuide);
-  if(document.querySelector('script[data-mbai-auto]')){const mount=()=>{if(!document.querySelector('mbai-assistant'))document.body.append(document.createElement('mbai-assistant'));};if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true});}
+  if(document.querySelector('script[data-mbai-auto]')){const mount=()=>{if(!document.querySelector('mbai-assistant'))document.body.append(document.createElement('mbai-assistant'));};const afterHydration=()=>requestAnimationFrame(()=>requestAnimationFrame(mount));if(document.readyState==='complete')afterHydration();else window.addEventListener('load',afterHydration,{once:true});}
 }

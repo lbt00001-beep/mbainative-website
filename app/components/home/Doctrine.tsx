@@ -35,7 +35,7 @@ const principiosFundamentales = [
     number: 3,
     icon: "📋",
     title: "Organización por Tareas",
-    description: "No hay puestos de trabajo: hay tareas que ejecutan agentes y supervisan personas."
+    description: "La tarea es una unidad de rediseño; los puestos y equipos conservan responsabilidad y aprendizaje."
   },
   {
     number: 4,
@@ -47,7 +47,7 @@ const principiosFundamentales = [
     number: 5,
     icon: "↔️",
     title: "Información Horizontal",
-    description: "La información fluye horizontalmente, disponible para todos: humanos y agentes."
+    description: "La información llega a personas y agentes con permisos por finalidad y necesidad."
   },
   {
     number: 6,

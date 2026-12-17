@@ -1,0 +1,37 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "passed": [
+      "zero-volume",
+      "empty-input",
+      "reset",
+      "reserved-action",
+      "approval-does-not-bypass-reservation",
+      "stop-priority",
+      "English-narration",
+      "assistant-close",
+      "language-pair"
+    ]
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "passed": [
+      "zero-volume",
+      "empty-input",
+      "reset",
+      "reserved-action",
+      "approval-does-not-bypass-reservation",
+      "stop-priority",
+      "English-narration",
+      "assistant-close",
+      "language-pair",
+      "menu-keyboard-escape"
+    ]
+  }
+]

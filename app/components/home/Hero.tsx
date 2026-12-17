@@ -4,9 +4,9 @@ export default function Hero() {
     <div>
       <p className="eyebrow"><span className="status-dot" /> Dirección de empresas · Inteligencia artificial</p>
       <h1>Lidera una empresa<br /><span className="hero-accent">nativa en IA.</span></h1>
-      <p className="hero-intro">Aprende a organizar el trabajo entre personas y agentes. Convierte el conocimiento de tu empresa en procesos que puedas probar, supervisar y mejorar.</p>
+      <p className="hero-intro">Formamos líderes capaces de diseñar empresas donde personas, datos, reglas y agentes generan valor demostrable. Estrategia, arquitectura y juicio humano, desde los primeros principios.</p>
       <div className="button-row">
-        <Link href="/empresa-nativa-ia" className="button">Descubrir cómo funciona <span aria-hidden="true">↗</span></Link>
+        <Link href="/mejores-practicas/doctrina-viva" className="button">Conocer la doctrina MBAI <span aria-hidden="true">↗</span></Link>
         <Link href="/arquitectura-solucion" className="button button-outline">Explorar la arquitectura</Link>
       </div>
       <p className="hero-note">Para profesionales, equipos y directivos que quieren pasar de la conversación a la práctica.</p>

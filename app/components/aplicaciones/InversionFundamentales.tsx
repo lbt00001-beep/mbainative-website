@@ -539,7 +539,7 @@ export default function InversionFundamentales() {
               </datalist>
 
               <div className={styles.tickerRow} style={{ marginTop: 10 }}>
-                <select
+                <select aria-label="Filtrar empresas por sector"
                   className={styles.input}
                   value={selectedSector}
                   onChange={handleSectorChange}

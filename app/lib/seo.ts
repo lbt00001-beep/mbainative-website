@@ -1,6 +1,19 @@
 import type { Metadata } from 'next';
+import {alternateRoute} from './mbai-locale';
 export const SITE_URL = 'https://mbainative.com';
 export const pages: Record<string, [string, string]> = {
+ '/en':['Leadership for human–AI businesses','Evidence-led doctrine, executive learning, business design labs and international perspectives for leaders in the age of AI.'],
+ '/en/doctrine':['Living doctrine for AI-native organisations','Testable management proposals connecting people, agents, accountability and the full cost of useful outcomes.'],
+ '/en/principles':['MBAI principles: authorship, evidence and tests','Twenty historic management principles and four new hypotheses, preserving original authorship and version history.'],
+ '/formacion':['Currículo MBAI: competencias, práctica y evaluación','Seis módulos y 240 horas propuestas con contenidos, ejercicios, bibliografía, rúbricas y un caso final de transformación humano-IA.'],
+ '/en/curriculum':['MBAI curriculum: competencies, practice and assessment','Six modules and 240 proposed hours with content, exercises, required reading, rubrics and a human–AI transformation capstone.'],
+ '/investigacion':['Investigación y evidencia sobre empresa e IA','Biblioteca de estudios originales, límites, correcciones y política editorial. Revisión hasta el 17 de diciembre de 2026.'],
+ '/en/research':['Research and evidence on business and AI','Primary studies, limitations, corrections and editorial policy. Reviewed through 17 December 2026.'],
+ '/escuelas-de-negocios':['Diez escuelas internacionales: comparación documentada','Comparación de programas de Harvard, Stanford, Wharton, MIT, LBS, INSEAD, IESE, IE, IMD y NUS, con fuentes oficiales.'],
+ '/en/business-schools':['Ten international business schools: a documented comparison','Compare official programmes from Harvard, Stanford, Wharton, MIT, LBS, INSEAD, IESE, IE, IMD and NUS.'],
+ '/laboratorios':['Laboratorios MBAI: organización, autonomía e inferencia','Simuladores didácticos de capacidad humana, permisos agénticos y costes completos, con supuestos y límites explícitos.'],
+ '/en/labs':['MBAI labs: organisation, autonomy and inference','Teaching simulators for human capacity, agent permissions and full costs, with transparent assumptions and limits.'],
+  '/mejores-practicas/doctrina-viva': ['Doctrina viva MBAI: dirección y formación para empresas nativas en IA', 'Evidencia científica, principios de organización humano-IA, currículo ejecutivo, gobernanza, casos sectoriales y economía de la inteligencia.'],
   '/empresa-nativa-ia': ['Qué es una empresa nativa en IA', 'Un recorrido visual para comprender cómo cambian el trabajo, los procesos y las responsabilidades en una empresa nativa en inteligencia artificial.'],
   '/empresa-nativa-ia/procesos': ['Procesos, agentes y responsables', 'Explora ejemplos de Compras, Ventas, Finanzas y Operaciones. Descubre qué hace cada agente, quién supervisa y cómo se aprueba cada acción.'],
   '/arquitectura-solucion': ['Arquitectura de la solución de una empresa nativa en IA', 'Del ERP y las redes locales a los agentes: arquitectura centralizada, distribuida e híbrida, NVIDIA PAIR, servidores y supervisión humana.'],
@@ -55,8 +68,11 @@ export const pages: Record<string, [string, string]> = {
 export function pageMetadata(path: string): Metadata {
   const [title, description] = pages[path];
   const fullTitle = `${title} | MBAI Native`;
-  return { title, description, alternates: { canonical: path },
-    openGraph: { title: fullTitle, description, url: SITE_URL + path, siteName: 'MBAI Native', locale: 'es_ES', type: 'website' },
+  const english=path==='/en'||path.startsWith('/en/');
+  const alternate=alternateRoute(path);
+  const bilingual=alternate!=='/en'||path==='/'||english;
+  return { title, description, alternates: { canonical: path, ...(bilingual?{languages:{es:english?alternate:path,en:english?path:alternate,'x-default':english?alternate:path}}:{}) },
+    openGraph: { title: fullTitle, description, url: SITE_URL + path, siteName: 'MBAI Native', locale: english?'en_GB':'es_ES', type: 'website' },
     twitter: { card: 'summary', title: fullTitle, description },
   };
 }

@@ -1,0 +1,354 @@
+[
+  {
+    "path": "/about",
+    "status": 200
+  },
+  {
+    "path": "/empresa-nativa-ia",
+    "status": 200
+  },
+  {
+    "path": "/arquitectura-solucion",
+    "status": 200
+  },
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/services",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/doctrinas",
+    "status": 200
+  },
+  {
+    "path": "/en",
+    "status": 200
+  },
+  {
+    "path": "/contact",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/ia-en-la-practica",
+    "status": 200
+  },
+  {
+    "path": "/privacidad",
+    "status": 200
+  },
+  {
+    "path": "/condiciones",
+    "status": 200
+  },
+  {
+    "path": "/cookies",
+    "status": 200
+  },
+  {
+    "path": "/precisiones",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/doctrina-viva",
+    "status": 200
+  },
+  {
+    "path": "/empresa-nativa-ia/procesos",
+    "status": 200
+  },
+  {
+    "path": "/investigacion",
+    "status": 200
+  },
+  {
+    "path": "/formacion",
+    "status": 200
+  },
+  {
+    "path": "/plan-de-marketing/index.html",
+    "status": 200
+  },
+  {
+    "path": "/laboratorios",
+    "status": 200
+  },
+  {
+    "path": "/escuelas-de-negocios",
+    "status": 200
+  },
+  {
+    "path": "/pensiones-sostenibilidad/index.html",
+    "status": 200
+  },
+  {
+    "path": "/observatorio-ccaa/index.html",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/buscador-segundamano",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/tradingalpha",
+    "status": 200
+  },
+  {
+    "path": "/empresa-nativa-ia/empezar",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/noticias",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/comparativa-ue",
+    "status": 200
+  },
+  {
+    "path": "/huelga-general-11n/index.html",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/inversion-fundamentales",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/corrector-rae",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/futuros",
+    "status": 200
+  },
+  {
+    "path": "/cis-transparente/index.html",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/compromisos-pp",
+    "status": 200
+  },
+  {
+    "path": "/restaurador-super8/index.html",
+    "status": 200
+  },
+  {
+    "path": "/subtly-doblaje/index.html",
+    "status": 200
+  },
+  {
+    "path": "/scriptorium-studio/index.html",
+    "status": 200
+  },
+  {
+    "path": "/avatar-voz/index.html",
+    "status": 200
+  },
+  {
+    "path": "/youtube-audio/index.html",
+    "status": 200
+  },
+  {
+    "path": "/playlist-notebooklm/index.html",
+    "status": 200
+  },
+  {
+    "path": "/evolucion/index.html",
+    "status": 200
+  },
+  {
+    "path": "/benchmarks-ia/index.html",
+    "status": 200
+  },
+  {
+    "path": "/curso-ia/index.html",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/observatorio-electoral",
+    "status": 200
+  },
+  {
+    "path": "/intuiciones/numeros-3d",
+    "status": 200
+  },
+  {
+    "path": "/intuiciones/fisica-relacional",
+    "status": 200
+  },
+  {
+    "path": "/intuiciones",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/elecciones-generales-2026",
+    "status": 200
+  },
+  {
+    "path": "/aplicaciones/voto-23j",
+    "status": 200
+  },
+  {
+    "path": "/compromisos-pp/index.html",
+    "status": 200
+  },
+  {
+    "path": "/elecciones-2026/index.html",
+    "status": 200
+  },
+  {
+    "path": "/avatar-voz/Avatar-de-Voz-Excelente-1.2.0.zip",
+    "status": 200
+  },
+  {
+    "path": "/contact?interes=desarrollo",
+    "status": 200
+  },
+  {
+    "path": "/curso-ia/privacidad.html",
+    "status": 200
+  },
+  {
+    "path": "/colab-privado",
+    "status": 200
+  },
+  {
+    "path": "/intuiciones/radiacion-oscura",
+    "status": 200
+  },
+  {
+    "path": "/intuiciones/gravedad-cuantica-oscura",
+    "status": 200
+  },
+  {
+    "path": "/intuiciones/cuantica-sin-tiempo",
+    "status": 200
+  },
+  {
+    "path": "/empresa-nativa-ia/empezar?proceso=compras",
+    "status": 200
+  },
+  {
+    "path": "/contact?interes=consultoria",
+    "status": 200
+  },
+  {
+    "path": "/en/research",
+    "status": 200
+  },
+  {
+    "path": "/en/curriculum",
+    "status": 200
+  },
+  {
+    "path": "/en/doctrine",
+    "status": 200
+  },
+  {
+    "path": "/en/labs",
+    "status": 200
+  },
+  {
+    "path": "/en/business-schools",
+    "status": 200
+  },
+  {
+    "path": "/en/principles",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/consultoras",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/gurus",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/youtubers",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/tecnologia",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/finanzas",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/salud",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/retail",
+    "status": 200
+  },
+  {
+    "path": "/mejores-practicas/manufactura",
+    "status": 200
+  },
+  {
+    "path": "/pensiones-sostenibilidad/ESTUDIO_SOSTENIBILIDAD_PENSIONES.md",
+    "status": 200
+  },
+  {
+    "path": "/playlist-notebooklm/YouTube-Playlist-to-NotebookLM-1.0.7.zip",
+    "status": 200
+  },
+  {
+    "path": "/restaurador-super8/Restaurador_Super8.zip",
+    "status": 200
+  },
+  {
+    "path": "/restaurador-super8/Informe_Restaurador_Super8.pdf",
+    "status": 200
+  },
+  {
+    "path": "/scriptorium-studio/Scriptorium-Studio-Portable.zip",
+    "status": 200
+  },
+  {
+    "path": "/subtly-doblaje/Subtly-Doblaje-V3-Setup-3.0.4.exe",
+    "status": 200
+  },
+  {
+    "path": "/subtly-doblaje/Subtly-Doblaje-V3-Setup-3.0.4.exe.sha256",
+    "status": 200
+  },
+  {
+    "path": "/contact?interes=formacion",
+    "status": 200
+  },
+  {
+    "path": "/contact?interes=taller",
+    "status": 200
+  },
+  {
+    "path": "/contact?interes=auditoria",
+    "status": 200
+  },
+  {
+    "path": "/contact?interes=investigacion",
+    "status": 200
+  },
+  {
+    "path": "/voto-23j/index.html",
+    "status": 200
+  },
+  {
+    "path": "/youtube-audio/youtube-podcast-1.0.2.zip",
+    "status": 200
+  }
+]

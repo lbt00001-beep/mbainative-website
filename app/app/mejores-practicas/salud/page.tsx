@@ -1,56 +1,68 @@
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata("/mejores-practicas/salud");
 import Link from "next/link";
+import {SourceLinks} from '@/components/learning/References';
 import QuoteCard from "../../../components/QuoteCard";
 
 const principios = [
-    {
-        titulo: "Diagnóstico Asistido por IA",
-        descripcion: "Algoritmos analizan imágenes médicas (radiografías, resonancias) para detectar enfermedades como cáncer con alta precisión.",
-        aplicacion: "Detección temprana y mejores resultados clínicos",
-    },
-    {
-        titulo: "Medicina Personalizada",
-        descripcion: "IA analiza datos genéticos, historial médico y estilo de vida para crear planes de tratamiento individualizados.",
-        aplicacion: "Tratamientos más efectivos en oncología y enfermedades crónicas",
-    },
-    {
-        titulo: "Cirugía Robótica",
-        descripcion: "Sistemas robóticos asistidos por IA ofrecen mayor precisión, procedimientos mínimamente invasivos y recuperación más rápida.",
-        aplicacion: "Menor riesgo de complicaciones y hospitalizaciones",
-    },
-    {
-        titulo: "Asistentes Virtuales de Salud",
-        descripcion: "Chatbots 24/7 para citas, recordatorios de medicación, soporte mental y respuestas a consultas.",
-        aplicacion: "Mejora de engagement del paciente y eficiencia operativa",
-    },
-    {
-        titulo: "Analítica Predictiva",
-        descripcion: "Monitorización de signos vitales para predecir deterioro de pacientes y anticipar brotes de enfermedades.",
-        aplicacion: "Intervenciones proactivas que salvan vidas",
-    },
-    {
-        titulo: "Automatización Administrativa",
-        descripcion: "IA automatiza programación de citas, facturación, codificación médica y gestión de historiales electrónicos.",
-        aplicacion: "Reducción de carga burocrática para profesionales sanitarios",
-    },
+  {
+    "titulo": "Apoyo al diagnóstico",
+    "descripcion": "Si se estudia un caso clínico, definir indicación, población y validación profesional antes de cualquier uso.",
+    "aplicacion": "No presentar precisión genérica ni usar el simulador para decidir tratamientos.",
+    "cita": "No presentar precisión genérica ni usar el simulador para decidir tratamientos.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Medicina personalizada",
+    "descripcion": "Analizar un caso docente de apoyo profesional con datos sintéticos y límites explícitos.",
+    "aplicacion": "Evaluación clínica y protección de datos específicas.",
+    "cita": "Evaluación clínica y protección de datos específicas.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Robótica y procedimientos",
+    "descripcion": "Estudiar cómo se verifica un sistema completo en su entorno de uso.",
+    "aplicacion": "No inferir seguridad clínica a partir de una simulación empresarial.",
+    "cita": "No inferir seguridad clínica a partir de una simulación empresarial.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Asistencia administrativa",
+    "descripcion": "Probar citas y preguntas administrativas con escalado a personal cualificado.",
+    "aplicacion": "No usar como canal autónomo de diagnóstico ni de urgencias.",
+    "cita": "No usar como canal autónomo de diagnóstico ni de urgencias.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Predicción y seguimiento",
+    "descripcion": "Diseñar una evaluación retrospectiva con población, comparador y umbral de error.",
+    "aplicacion": "Validación externa y supervisión profesional antes de aplicar.",
+    "cita": "Validación externa y supervisión profesional antes de aplicar.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Documentación y facturación",
+    "descripcion": "Preparar borradores con fuentes y comprobar exactitud antes de incorporarlos al registro.",
+    "aplicacion": "Medir errores y tiempo de corrección, no solo velocidad.",
+    "cita": "Medir errores y tiempo de corrección, no solo velocidad.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  }
 ];
 
 const citasDestacadas = [
-    {
-        quote: "La IA debe usarse como herramienta asistencial o exploratoria, no para tomar decisiones autónomas.",
-        author: "AMA",
-        title: "Directrices",
-        company: "American Medical Association",
-        sourceUrl: "https://www.ama-assn.org/",
-    },
-    {
-        quote: "La OMS enfatiza que los sistemas de IA en salud deben ser justos, transparentes y centrados en el paciente.",
-        author: "WHO",
-        title: "Guía Ética",
-        company: "World Health Organization",
-        sourceUrl: "https://www.who.int/",
-    },
+  {
+    "quote": "La utilidad se demuestra con una línea base, calidad verificada y controles eficaces.",
+    "author": "MBAI Native",
+    "title": "Propuesta editorial",
+    "company": "Doctrina viva",
+    "sourceUrl": "/investigacion"
+  }
 ];
 
 export default function SaludPage() {
@@ -67,7 +79,7 @@ export default function SaludPage() {
                     <div className="text-6xl mb-4">🏥</div>
                     <h1 className="text-5xl font-extrabold mb-6">
                         Sector <span className="text-[--accent]">Salud</span>
-                    </h1>
+                    </h1><div className="max-w-3xl mx-auto"><SourceLinks ids={['health','nist','eu']}/></div><p className="max-w-3xl mx-auto mt-6 text-slate-300">Propuestas docentes MBAI revisadas el 17/12/2026. Requieren validación propia; los resultados de otros sectores no se transfieren automáticamente. <Link href="/investigacion" className="text-link">Fuentes y método editorial</Link>.</p>
                     <p className="text-xl max-w-3xl mx-auto text-gray-300">
                         IA en diagnóstico, tratamiento personalizado, cirugía robótica y gestión hospitalaria.
                     </p>
@@ -111,12 +123,7 @@ export default function SaludPage() {
                     <h2 className="text-2xl font-bold text-[--accent] mb-4">
                         ⚕️ Consideraciones Éticas
                     </h2>
-                    <ul className="space-y-3 text-gray-200">
-                        <li>✓ <strong>Consentimiento informado:</strong> Pacientes deben saber cuándo se usa IA</li>
-                        <li>✓ <strong>Privacidad de datos:</strong> Cumplimiento de HIPAA y GDPR</li>
-                        <li>✓ <strong>Sesgo algorítmico:</strong> Validar modelos para evitar discriminación</li>
-                        <li>✓ <strong>Supervisión humana:</strong> Médicos deben validar decisiones de IA</li>
-                    </ul>
+                    <ul className="space-y-3 text-gray-200"><li>Casos didácticos e hipótesis; no son resultados empresariales observados.</li><li>Definir línea base, calidad, responsable y criterio de parada.</li><li>Contar errores, revisión y efectos sobre personas.</li><li><Link href="/investigacion" className="text-link">Consultar fuentes y límites de la evidencia →</Link></li></ul>
                 </div>
 
                 <div className="text-center">

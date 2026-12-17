@@ -1,6 +1,6 @@
 {
   "author": "Luis Benedicto Tuzón",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-17",
   "apps": [
     {
       "id": "comparativa-ue",
@@ -16,7 +16,7 @@
       "name": "Inversión con Fundamentales",
       "route": "/aplicaciones/inversion-fundamentales",
       "model": "Claude Opus 4.5 Thinking",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "year": 2026,
       "placement": "inline"
     },
@@ -25,7 +25,7 @@
       "name": "TradingAlpha",
       "route": "/aplicaciones/tradingalpha",
       "model": "Gemini 3.8 Flash (High) y Claude Opus 5.5",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "year": 2026,
       "placement": "site-footer"
     },
@@ -52,7 +52,7 @@
       "name": "Buscador Segunda Mano",
       "route": "/aplicaciones/buscador-segundamano",
       "model": "modelo de IA desconocido",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "year": 2026,
       "placement": "site-footer"
     },

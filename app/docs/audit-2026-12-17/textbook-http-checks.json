@@ -1,0 +1,51 @@
+[
+  {
+    "id": "stats",
+    "url": "https://openstax.org/details/books/introductory-statistics-2e",
+    "status": 200,
+    "title": "OpenStax",
+    "finalUrl": "https://openstax.org/details/books/introductory-statistics-2e"
+  },
+  {
+    "id": "economics",
+    "url": "https://openstax.org/details/books/principles-economics-3e",
+    "status": 200,
+    "title": "OpenStax",
+    "finalUrl": "https://openstax.org/details/books/principles-economics-3e"
+  },
+  {
+    "id": "accounting",
+    "url": "https://openstax.org/details/books/principles-financial-accounting",
+    "status": 200,
+    "title": "OpenStax",
+    "finalUrl": "https://openstax.org/details/books/principles-financial-accounting"
+  },
+  {
+    "id": "finance",
+    "url": "https://openstax.org/details/books/principles-finance",
+    "status": 200,
+    "title": "OpenStax",
+    "finalUrl": "https://openstax.org/details/books/principles-finance"
+  },
+  {
+    "id": "marketing",
+    "url": "https://openstax.org/details/books/principles-marketing",
+    "status": 200,
+    "title": "OpenStax",
+    "finalUrl": "https://openstax.org/details/books/principles-marketing"
+  },
+  {
+    "id": "management",
+    "url": "https://openstax.org/details/books/principles-management",
+    "status": 200,
+    "title": "OpenStax",
+    "finalUrl": "https://openstax.org/details/books/principles-management"
+  },
+  {
+    "id": "operations",
+    "url": "https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/",
+    "status": 200,
+    "title": "Introduction to Operations Management | Sloan School of Management | MIT OpenCourseWare",
+    "finalUrl": "https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/"
+  }
+]

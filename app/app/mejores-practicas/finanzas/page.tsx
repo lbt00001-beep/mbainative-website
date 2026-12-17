@@ -4,53 +4,64 @@ import Link from "next/link";
 import QuoteCard from "../../../components/QuoteCard";
 
 const principios = [
-    {
-        titulo: "Detección de Fraude en Tiempo Real",
-        descripcion: "IA analiza patrones de transacciones en tiempo real para detectar actividades sospechosas más rápido que los métodos tradicionales.",
-        aplicacion: "Reducción de pérdidas por fraude hasta un 50%",
-    },
-    {
-        titulo: "Evaluación de Riesgo Crediticio",
-        descripcion: "Algoritmos de ML analizan datos alternativos además de historial crediticio para evaluar riesgo de forma más precisa.",
-        aplicacion: "Mejor inclusión financiera y reducción de impagos",
-    },
-    {
-        titulo: "Asistentes Virtuales 24/7",
-        descripcion: "Chatbots IA proveen soporte continuo para consultas sobre productos, pagos y transacciones.",
-        aplicacion: "Reducción de tiempos de espera y costes de atención",
-    },
-    {
-        titulo: "Automatización de Procesos Back-Office",
-        descripcion: "RPA e IA automatizan aprobación de préstamos, gestión de documentos y cumplimiento normativo.",
-        aplicacion: "Ahorro del 10% anual en costes operativos",
-    },
-    {
-        titulo: "Workforce Híbrida: Upskilling",
-        descripcion: "73% del tiempo de empleados bancarios puede ser impactado por IA generativa. Requiere reskilling continuo.",
-        aplicacion: "Empleados pasan de tareas repetitivas a roles estratégicos",
-    },
-    {
-        titulo: "Gobernanza y Cumplimiento IA",
-        descripcion: "Establecer programas robustos de IA que definan uso aceptable, supervisen sistemas y aseguren cumplimiento regulatorio.",
-        aplicacion: "Adaptación a EU AI Act y regulaciones emergentes",
-    },
+  {
+    "titulo": "Detección de fraude",
+    "descripcion": "Probar alertas sobre transacciones sintéticas y medir falsos positivos y negativos; no prometer una reducción de pérdidas sin evaluación propia.",
+    "aplicacion": "Validación independiente y segregación de funciones.",
+    "cita": "Validación independiente y segregación de funciones.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Riesgo crediticio",
+    "descripcion": "Comparar propuestas con un criterio de referencia y analizar sesgos, derechos y vías de reclamación.",
+    "aplicacion": "Sin concesión autónoma de crédito no validada.",
+    "cita": "Sin concesión autónoma de crédito no validada.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Atención al cliente",
+    "descripcion": "Ensayar consultas rutinarias y casos ambiguos con una salida humana accesible.",
+    "aplicacion": "Medir resolución correcta y reclamaciones, además del tiempo.",
+    "cita": "Medir resolución correcta y reclamaciones, además del tiempo.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Operaciones administrativas",
+    "descripcion": "Clasificar documentos y reconciliar datos con registros de procedencia.",
+    "aplicacion": "Bloquear pagos y cambios de cuenta fuera de alcance.",
+    "cita": "Bloquear pagos y cambios de cuenta fuera de alcance.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Aprendizaje y empleo",
+    "descripcion": "Estudiar tareas y carga de supervisión antes de cambiar responsabilidades.",
+    "aplicacion": "Evaluar aprendizaje y calidad del trabajo; exposición no equivale a despido.",
+    "cita": "Evaluar aprendizaje y calidad del trabajo; exposición no equivale a despido.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Gobernanza y cumplimiento",
+    "descripcion": "Identificar jurisdicción, finalidad, responsables y obligaciones aplicables al uso concreto.",
+    "aplicacion": "Conservar revisión jurídica y auditoría independiente cuando corresponda.",
+    "cita": "Conservar revisión jurídica y auditoría independiente cuando corresponda.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  }
 ];
 
 const citasDestacadas = [
-    {
-        quote: "La IA impactará casi todos los trabajos en un banco, requiriendo nuevas estrategias de desarrollo de talento.",
-        author: "McKinsey",
-        title: "Informe",
-        company: "McKinsey & Company",
-        sourceUrl: "https://www.mckinsey.com/",
-    },
-    {
-        quote: "El éxito con IA depende más de la adopción humana que de la tecnología en sí.",
-        author: "IBM",
-        title: "Estudio",
-        company: "IBM Institute for Business Value",
-        sourceUrl: "https://www.ibm.com/",
-    },
+  {
+    "quote": "La utilidad se demuestra con una línea base, calidad verificada y controles eficaces.",
+    "author": "MBAI Native",
+    "title": "Propuesta editorial",
+    "company": "Doctrina viva",
+    "sourceUrl": "/investigacion"
+  }
 ];
 
 export default function FinanzasPage() {
@@ -67,7 +78,7 @@ export default function FinanzasPage() {
                     <div className="text-6xl mb-4">💰</div>
                     <h1 className="text-5xl font-extrabold mb-6">
                         Sector <span className="text-[--accent]">Financiero</span>
-                    </h1>
+                    </h1><p className="max-w-3xl mx-auto mt-6 text-slate-300">Propuestas docentes MBAI revisadas el 17/12/2026. Requieren validación propia; los resultados de otros sectores no se transfieren automáticamente. <Link href="/investigacion" className="text-link">Fuentes y método editorial</Link>.</p>
                     <p className="text-xl max-w-3xl mx-auto text-gray-300">
                         Transformación digital en banca y servicios financieros: desde detección de fraude hasta gestión de riesgo con IA.
                     </p>
@@ -75,7 +86,7 @@ export default function FinanzasPage() {
 
                 <div className="mb-16">
                     <h2 className="text-3xl font-bold text-center mb-8">
-                        Mejores Prácticas IA en Finanzas
+                        Hipótesis de aplicación y controles
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {principios.map((principio, index) => (
@@ -99,7 +110,7 @@ export default function FinanzasPage() {
                 </div>
 
                 <div className="mb-16">
-                    <h2 className="text-3xl font-bold text-center mb-8">Insights de la Industria</h2>
+                    <h2 className="text-3xl font-bold text-center mb-8">Criterio editorial MBAI</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {citasDestacadas.map((cita, index) => (
                             <QuoteCard key={index} {...cita} />
@@ -109,14 +120,9 @@ export default function FinanzasPage() {
 
                 <div className="bg-gradient-to-r from-[--accent]/20 to-[--dark-gray] rounded-xl p-8 mb-16">
                     <h2 className="text-2xl font-bold text-[--accent] mb-4">
-                        📊 Datos Clave del Sector (2024)
+                        Criterios del piloto sectorial
                     </h2>
-                    <ul className="space-y-3 text-gray-200">
-                        <li>✓ <strong>$4.9B</strong> inversión proyectada en IA bancaria</li>
-                        <li>✓ <strong>90%+</strong> de bancos invirtiendo activamente en IA</li>
-                        <li>✓ <strong>39%</strong> de tareas bancarias pueden automatizarse con IA generativa</li>
-                        <li>✓ <strong>20-30%</strong> aumento de productividad con automatización IA</li>
-                    </ul>
+                    <ul className="space-y-3 text-gray-200"><li>Casos didácticos e hipótesis; no son resultados empresariales observados.</li><li>Definir línea base, calidad, responsable y criterio de parada.</li><li>Contar errores, revisión y efectos sobre personas.</li><li><Link href="/investigacion" className="text-link">Consultar fuentes y límites de la evidencia →</Link></li></ul>
                 </div>
 
                 <div className="text-center">

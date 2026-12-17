@@ -119,11 +119,12 @@ export default function YoutubersPage() {
                             className={`${styles.tab} ${selectedYoutuber === key ? styles.tabActive : ''}`}
                             onClick={() => setSelectedYoutuber(key)}
                         >
-                            <Image unoptimized width={48} height={48} src={youtuber.photo}
+                            <Image unoptimized width={48} height={48} src={youtuber.photo === "/images/gurus/lex-fridman.jpg" ? "/images/placeholder-guru.svg" : youtuber.photo}
                                 alt={youtuber.name}
                                 className={styles.tabPhoto}
                                 onError={(e) => {
-                                    e.currentTarget.src = '/images/placeholder-guru.jpg';
+                                    e.currentTarget.onerror = null;
+                                    e.currentTarget.src = '/images/placeholder-guru.svg';
                                 }}
                             />
                             <span>{youtuber.name}</span>

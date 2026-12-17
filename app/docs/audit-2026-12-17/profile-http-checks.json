@@ -1,0 +1,95 @@
+[
+  {
+    "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/",
+    "status": 200,
+    "title": "The Nobel Prize in Chemistry 2024 - NobelPrize.org",
+    "snippet": "r &quot;for computational protein design&quot;, the other half jointly to Demis Hassabis and John Jumper &quot;for protein structure prediction&quot;\">\n\t\t\n\t\t<meta property=\"og:desc",
+    "sha256": "7bb87abb8217c10bff46f02015560997505b590d3992d6ca7a7ebaedb593a542"
+  },
+  {
+    "url": "https://awards.acm.org/binaries/content/assets/press-releases/2019/march/turing-award-2018.pdf",
+    "status": 200,
+    "snippet": null,
+    "sha256": "8cc2c370e8ae0f6bcfbf5a29e66bdd0711dd3d7bc65e6d73cd41a3b0a81ffac3"
+  },
+  {
+    "url": "https://awards.acm.org/binaries/content/assets/press-releases/2019/march/turing-award-2018.pdf",
+    "status": 200,
+    "snippet": null,
+    "sha256": "8cc2c370e8ae0f6bcfbf5a29e66bdd0711dd3d7bc65e6d73cd41a3b0a81ffac3"
+  },
+  {
+    "url": "https://www.nobelprize.org/prizes/physics/2024/summary/",
+    "status": 200,
+    "title": "The Nobel Prize in Physics 2024 - NobelPrize.org",
+    "snippet": null,
+    "sha256": "0d1959e1a08b4cbbac88096b6981c2a22aef20e0a076d97561de8935a3c95d72"
+  },
+  {
+    "url": "https://www.garymarcus.com/",
+    "error": "fetch failed"
+  },
+  {
+    "url": "https://openai.com/our-structure/",
+    "status": 200,
+    "title": "Our Structure | OpenAI",
+    "snippet": "span>David Vélez, and Robin Vince —as well as CEO Sam Altman.Through special voting and governance rights held solely by the OpenAI Foundation, the OpenAI Foundation appoints all members of the board of directors of OpenAI Group and can replace directors at any time.The <a class=\"",
+    "sha256": "8dc7bed37fa14ed517bfb68f01cc0c808b12898037e27fe5eee9d05ed69288cb"
+  },
+  {
+    "url": "https://ssi.inc/",
+    "status": 200,
+    "title": "Safe Superintelligence Inc.",
+    "snippet": null,
+    "sha256": "ab73ac62e538050ffd1acb427a03f4c0dce59780b3cc44f0ecb2dab611361750"
+  },
+  {
+    "url": "https://www.anthropic.com/company",
+    "status": 200,
+    "title": "Company \\ Anthropic",
+    "snippet": "sDario Amodei Daniela Amodei Yasmin RazaviReed HastingsChris LiddellVas NarasimhanLTBT TrusteesDr. Ben BernankeRichard FontaineNeil Buddy ShahDr. Christopher Stubbs<",
+    "sha256": "0e2f270c8117764cdedeb3fd0c583b2cbabb3144d6146e06c774afa3965afccf"
+  },
+  {
+    "url": "https://karendhao.com/about",
+    "status": 200,
+    "title": "About &mdash; Karen Hao",
+    "snippet": "nt=\"width=device-width, initial-scale=1\">\n    \n\n\nAbout &mdash; Karen Hao\n\n\n\n<met",
+    "sha256": "dbf5c266a3e98c9900f71122d119484f7ba11a46c907a71fbeef0a442e43bcab"
+  },
+  {
+    "url": "https://blogs.microsoft.com/blog/2024/03/19/mustafa-suleyman-deepmind-and-inflection-co-founder-joins-microsoft-to-lead-copilot/",
+    "status": 200,
+    "title": "Mustafa Suleyman, DeepMind and Inflection Co-founder, joins Microsoft to lead Copilot - The Official Microsoft Blog",
+    "snippet": "ugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->\n\tMustafa Suleyman, DeepMind and Inflection Co-founder, joins Microsoft to lead Copilot - The Official Microsoft Blog\n\t\n\t\n\t\n\t<meta property=\"og:title\" c",
+    "sha256": "e2c79dd2647a689d95cf6a4f0826ec7da62350a95c4be9be3d3d3c85e072f484"
+  },
+  {
+    "url": "https://profiles.stanford.edu/fei-fei-li",
+    "status": 200,
+    "title": "Fei-Fei Li's Profile | Stanford Profiles",
+    "snippet": "tp-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" />\n    Fei-Fei Li's Profile | Stanford Profiles\n    \n    \n    ",
+    "sha256": "7cfe3af7e6adf81206ff2e0a3b71a6887c5733592b393a44698a4c7b6594a32a"
+  },
+  {
+    "url": "https://nvidianews.nvidia.com/bios/jensen-huang",
+    "status": 200,
+    "title": "Jensen Huang | NVIDIA Newsroom",
+    "snippet": "\n\n  \n  \n    \n      \nJensen Huang | NVIDIA Newsroom\n\n\n\n\n\n\n\n\n<meta property=\"",
+    "sha256": "768cd22979cc1f1911a225d8ed427f999b8e9494a917be4a0032e81c93053bab"
+  },
+  {
+    "url": "https://www.deeplearning.ai/about/",
+    "status": 200,
+    "title": "About - DeepLearning.AI",
+    "snippet": "The BatchAndrew&#x27;s LetterData PointsML ResearchBlog<div tabindex=\"0\" role=\"button\" aria-haspopup=\"menu\" aria-label=\"Community menu\" class=\"body2 rounded-lg px-3 py-2 pr-2.5 flex items-center gap-1",
+    "sha256": "24bcd98cf3b27b1d1a1edf2721625280506a85a1a0407afe30c13e357112d37c"
+  },
+  {
+    "url": "https://karpathy.ai/",
+    "status": 200,
+    "title": "Andrej Karpathy",
+    "snippet": "tent=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\n    Andrej Karpathy\n    \n  \n  \n\n    \n    \n      \n        \n          \n        \n        \n          Andrej Karpathy</",
+    "sha256": "0c583717e0208480e7cf0a2560ed75479acb1b18a251070e5541657205be141d"
+  }
+]

@@ -1,56 +1,68 @@
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata("/mejores-practicas/manufactura");
 import Link from "next/link";
+import {SourceLinks} from '@/components/learning/References';
 import QuoteCard from "../../../components/QuoteCard";
 
 const principios = [
-    {
-        titulo: "Mantenimiento Predictivo",
-        descripcion: "IA analiza datos de sensores para predecir fallos de equipos antes de que ocurran, reduciendo paradas no planificadas.",
-        aplicacion: "Reducción de downtime hasta 50% (Johnson & Johnson India)",
-    },
-    {
-        titulo: "Control de Calidad con Visión IA",
-        descripcion: "Algoritmos de computer vision identifican defectos y anomalías con mayor precisión y velocidad que inspección humana.",
-        aplicacion: "Foxconn mejoró calidad integrando visión IA en producción",
-    },
-    {
-        titulo: "Optimización de Procesos",
-        descripcion: "IA analiza flujos de trabajo para identificar ineficiencias y optimizar producción.",
-        aplicacion: "GE logró 45-60% mejora en efectividad de equipos",
-    },
-    {
-        titulo: "Robots Colaborativos (Cobots)",
-        descripcion: "Cobots trabajan junto a empleados humanos, mejorando productividad y seguridad gracias a sensores avanzados.",
-        aplicacion: "Flexibilidad y fácil programación para tareas variadas",
-    },
-    {
-        titulo: "Gemelos Digitales",
-        descripcion: "Réplicas virtuales de activos y procesos para simular, analizar y optimizar operaciones antes de implementar cambios.",
-        aplicacion: "Reducción de riesgos y tiempo de implementación",
-    },
-    {
-        titulo: "Gestión de Cadena de Suministro",
-        descripcion: "IA optimiza inventarios, predice fluctuaciones de demanda e identifica proveedores alternativos.",
-        aplicacion: "Cadenas de suministro más resilientes y responsivas",
-    },
+  {
+    "titulo": "Mantenimiento predictivo",
+    "descripcion": "Diseñar un piloto con datos de fallos, referencia y coste de falsas alarmas.",
+    "aplicacion": "No prometer porcentajes de reducción sin evidencia del equipo y entorno.",
+    "cita": "No prometer porcentajes de reducción sin evidencia del equipo y entorno.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Inspección visual",
+    "descripcion": "Comparar detección de defectos con etiquetas independientes por tipo de producto.",
+    "aplicacion": "Medir defectos omitidos y falsas retiradas.",
+    "cita": "Medir defectos omitidos y falsas retiradas.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Optimización de procesos",
+    "descripcion": "Modelar capacidad y restricciones antes de cambiar la programación de producción.",
+    "aplicacion": "Evaluar rendimiento de extremo a extremo y seguridad física.",
+    "cita": "Evaluar rendimiento de extremo a extremo y seguridad física.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Robótica colaborativa",
+    "descripcion": "Estudiar riesgos de interacción y límites del sistema completo.",
+    "aplicacion": "Validación especializada de seguridad antes de operar.",
+    "cita": "Validación especializada de seguridad antes de operar.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Gemelos digitales",
+    "descripcion": "Simular una modificación y contrastar el modelo con mediciones reales.",
+    "aplicacion": "Documentar qué variables y fallos no representa.",
+    "cita": "Documentar qué variables y fallos no representa.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  },
+  {
+    "titulo": "Cadena de suministro",
+    "descripcion": "Proponer abastecimiento con límites de gasto, proveedores y trazabilidad.",
+    "aplicacion": "Escalar sustituciones y condiciones fuera de autorización.",
+    "cita": "Escalar sustituciones y condiciones fuera de autorización.",
+    "autor": "MBAI Native",
+    "empresa": "Propuesta editorial"
+  }
 ];
 
 const citasDestacadas = [
-    {
-        quote: "ASML logró 10x aumento en rendimiento del equipo de desarrollo y 40% mejora en time-to-market usando IA.",
-        author: "ASML",
-        title: "Caso de Estudio",
-        company: "ASML + Google Cloud",
-        sourceUrl: "https://cloud.google.com/",
-    },
-    {
-        quote: "Siemens emplea IA para mantenimiento predictivo usando sensores IoT, reduciendo costes de mantenimiento.",
-        author: "Siemens",
-        title: "Implementación",
-        company: "Siemens",
-        sourceUrl: "https://www.siemens.com/",
-    },
+  {
+    "quote": "La utilidad se demuestra con una línea base, calidad verificada y controles eficaces.",
+    "author": "MBAI Native",
+    "title": "Propuesta editorial",
+    "company": "Doctrina viva",
+    "sourceUrl": "/investigacion"
+  }
 ];
 
 export default function ManufacturaPage() {
@@ -67,7 +79,7 @@ export default function ManufacturaPage() {
                     <div className="text-6xl mb-4">🏭</div>
                     <h1 className="text-5xl font-extrabold mb-6">
                         Sector <span className="text-[--accent]">Manufactura</span>
-                    </h1>
+                    </h1><div className="max-w-3xl mx-auto"><SourceLinks ids={['manufacturing','nist','eu']}/></div><p className="max-w-3xl mx-auto mt-6 text-slate-300">Propuestas docentes MBAI revisadas el 17/12/2026. Requieren validación propia; los resultados de otros sectores no se transfieren automáticamente. <Link href="/investigacion" className="text-link">Fuentes y método editorial</Link>.</p>
                     <p className="text-xl max-w-3xl mx-auto text-gray-300">
                         Industry 4.0: Robótica, mantenimiento predictivo, gemelos digitales y optimización de cadena de suministro.
                     </p>
@@ -111,12 +123,7 @@ export default function ManufacturaPage() {
                     <h2 className="text-2xl font-bold text-[--accent] mb-4">
                         ⚙️ Roadmap de Implementación
                     </h2>
-                    <ul className="space-y-3 text-gray-200">
-                        <li>✓ <strong>Identificar oportunidades:</strong> Dónde IA puede optimizar diseño, eficiencia o producción</li>
-                        <li>✓ <strong>Gestión de datos:</strong> Invertir en infraestructura de datos robusta</li>
-                        <li>✓ <strong>Mejora continua:</strong> Usar feedback loops para refinar modelos</li>
-                        <li>✓ <strong>Empoderar workforce:</strong> Herramientas y formación para operarios</li>
-                    </ul>
+                    <ul className="space-y-3 text-gray-200"><li>Casos didácticos e hipótesis; no son resultados empresariales observados.</li><li>Definir línea base, calidad, responsable y criterio de parada.</li><li>Contar errores, revisión y efectos sobre personas.</li><li><Link href="/investigacion" className="text-link">Consultar fuentes y límites de la evidencia →</Link></li></ul>
                 </div>
 
                 <div className="text-center">

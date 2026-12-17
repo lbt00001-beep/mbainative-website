@@ -1,7 +1,8 @@
+'use client';
 import Link from "next/link";
 import AppAttribution from "./AppAttribution";
 import {MBAI_CREDIT} from '@/data/mbai-release';
-import type {Locale} from '@/lib/mbai-locale';
+import {usePathname} from 'next/navigation';
 
 const SocialIcon = ({ href, label, children }: { href: string, label: string, children: React.ReactNode }) => (
   <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[--accent] transition-colors">
@@ -9,7 +10,9 @@ const SocialIcon = ({ href, label, children }: { href: string, label: string, ch
   </a>
 );
 
-export default function Footer({locale='es'}:{locale?:Locale}) {
+export default function Footer() {
+  const pathname=usePathname();
+  const locale=pathname==='/en'||pathname.startsWith('/en/')?'en':'es';
   if(locale==='en')return <footer className="bg-gray-900 text-white py-12 px-4"><div className="site-shell"><h2 className="text-2xl font-bold mb-4">MBAI Native</h2><p className="text-slate-300 mb-6">Research, doctrine and learning for leaders building human–AI organisations.</p><nav aria-label="Footer navigation" className="flex flex-wrap gap-6 mb-8">{[['/en','Home'],['/en/principles','Principles'],['/en/curriculum','Curriculum'],['/en/research','Research'],['/en/business-schools','Business schools'],['/en/labs','Labs']].map(([href,label])=><Link key={href} href={href}>{label}</Link>)}</nav><p className="mb-6"><a href="mailto:info@mbainative.com">info@mbainative.com</a> · Madrid, Spain</p><p data-app-credit className="text-sm text-slate-300 mb-6">{MBAI_CREDIT}</p><nav aria-label="Legal information in Spanish" className="flex flex-wrap gap-6 text-sm text-slate-300">{[['/privacidad','Privacy (Spanish)'],['/condiciones','Terms (Spanish)'],['/cookies','Cookies (Spanish)'],['/precisiones','Editorial scope (Spanish)']].map(([href,label])=><Link key={href} href={href} hrefLang="es">{label}</Link>)}</nav></div></footer>;
   return (
     <footer className="bg-gray-900 text-white py-12 px-4">

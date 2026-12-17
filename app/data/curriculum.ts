@@ -1,4 +1,4 @@
-// MBAI educational proposal, 2026-12-17. Hours and pass criteria are design choices, not accreditation.
+// MBAI educational proposal, 2026-12-17. Workload and pass criteria are design choices, not accreditation.
 export const CURRICULUM = [
   {
     "id": "fundamentos",
@@ -41,6 +41,7 @@ export const CURRICULUM = [
       "en": "Question and baseline 25 · sampling 25 · measurement 30 · limitations and replication 20."
     },
     "refs": [
+      "stats",
       "writing",
       "support",
       "frontier",
@@ -58,7 +59,11 @@ export const CURRICULUM = [
     "hours": 40,
     "guidedHours": 12,
     "practiceHours": 20,
-    "readingHours": 8
+    "readingHours": 8,
+    "readingGuide": {
+      "es": "Seleccionar muestreo, probabilidad e inferencia; después leer los diseños de dos estudios de productividad. Preparar una ficha de método y límites.",
+      "en": "Select sampling, probability and inference; then read the designs of two productivity studies. Prepare a method and limitations sheet."
+    }
   },
   {
     "id": "estrategia",
@@ -101,6 +106,9 @@ export const CURRICULUM = [
       "en": "Financial consistency 30 · alternatives 20 · sensitivity 25 · reasoned decision 25."
     },
     "refs": [
+      "economics",
+      "accounting",
+      "finance",
       "cost",
       "roi",
       "macro",
@@ -117,7 +125,11 @@ export const CURRICULUM = [
     "hours": 40,
     "guidedHours": 12,
     "practiceHours": 20,
-    "readingHours": 8
+    "readingHours": 8,
+    "readingGuide": {
+      "es": "Seleccionar costes y alternativas, estados financieros y valor temporal del dinero. Aplicar cada concepto a la memoria de inversión; no se exige leer íntegros los tres manuales en ocho horas.",
+      "en": "Select costs and alternatives, financial statements and time value of money. Apply each concept to the investment memo; reading all three textbooks in eight hours is not required."
+    }
   },
   {
     "id": "operaciones",
@@ -160,6 +172,7 @@ export const CURRICULUM = [
       "en": "Flow and capacity 25 · architecture 25 · exceptions 25 · observability and recovery 25."
     },
     "refs": [
+      "operations",
       "agents",
       "nist",
       "standards",
@@ -178,7 +191,11 @@ export const CURRICULUM = [
     "hours": 40,
     "guidedHours": 12,
     "practiceHours": 20,
-    "readingHours": 8
+    "readingHours": 8,
+    "readingGuide": {
+      "es": "Seleccionar análisis de procesos, capacidad y restricciones. Reproducir un ejemplo de flujo antes de leer la guía de agentes y diseñar el propio contrato de tarea.",
+      "en": "Select process analysis, capacity and constraints. Reproduce a flow example before reading the agent guide and designing a task contract."
+    }
   },
   {
     "id": "mercado",
@@ -221,6 +238,7 @@ export const CURRICULUM = [
       "en": "Research 30 · test design 25 · commercial economics 20 · privacy and limitations 25."
     },
     "refs": [
+      "marketing",
       "support",
       "frontier",
       "klarna",
@@ -237,7 +255,11 @@ export const CURRICULUM = [
     "hours": 40,
     "guidedHours": 12,
     "practiceHours": 20,
-    "readingHours": 8
+    "readingHours": 8,
+    "readingGuide": {
+      "es": "Seleccionar investigación de mercados, segmentación y propuesta de valor. Contrastar el ejercicio de entrevistas con los límites de los casos de atención al cliente.",
+      "en": "Select market research, segmentation and value propositions. Compare the interview exercise with the limitations of customer-service cases."
+    }
   },
   {
     "id": "gobernanza",
@@ -280,6 +302,7 @@ export const CURRICULUM = [
       "en": "Accountability 20 · risks and rights 30 · control effectiveness 30 · workforce transition 20."
     },
     "refs": [
+      "management",
       "nist",
       "eu",
       "ilo",
@@ -298,7 +321,11 @@ export const CURRICULUM = [
     "hours": 40,
     "guidedHours": 12,
     "practiceHours": 20,
-    "readingHours": 8
+    "readingHours": 8,
+    "readingGuide": {
+      "es": "Seleccionar organización, motivación, liderazgo y cambio. Después relacionar un riesgo del caso con NIST, OCDE y el texto normativo correspondiente.",
+      "en": "Select organisation, motivation, leadership and change. Then connect a case risk with NIST, OECD and the relevant legal text."
+    }
   },
   {
     "id": "laboratorio",
@@ -358,6 +385,10 @@ export const CURRICULUM = [
     "hours": 40,
     "guidedHours": 12,
     "practiceHours": 20,
-    "readingHours": 8
+    "readingHours": 8,
+    "readingGuide": {
+      "es": "Releer la bibliografía necesaria para el caso elegido. Preparar una matriz que relacione cada decisión con evidencia, supuesto, prueba y limitación.",
+      "en": "Revisit the readings needed for the chosen case. Map each decision to evidence, assumptions, tests and limitations."
+    }
   }
 ] as const;

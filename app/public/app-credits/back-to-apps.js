@@ -43,9 +43,8 @@
     document.body.prepend(bar);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountBackBar, { once: true });
-  } else {
-    mountBackBar();
-  }
+  // Wait for exported React apps to hydrate before adding a sibling navigation bar.
+  var afterHydration = function () { requestAnimationFrame(function () { requestAnimationFrame(mountBackBar); }); };
+  if (document.readyState === 'complete') afterHydration();
+  else window.addEventListener('load', afterHydration, { once: true });
 })();

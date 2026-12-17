@@ -1,4 +1,11 @@
 export const SOURCE_NOTES_EN:Record<string,string> = {
+ stats:'Foundations of sampling, probability, estimation and hypothesis tests. Teaching reference, not evidence of AI business outcomes.',
+ economics:'Foundations of economic decisions, costs, markets and productivity. Select topics relevant to the case.',
+ accounting:'Financial statements, transactions and accounting analysis. Distinguish profit, cash and investment.',
+ finance:'Time value of money, risk and investment decisions. Apply explicit assumptions without promising returns.',
+ marketing:'Market research, segmentation, value propositions and the marketing mix. Synthetic interviews do not replace observed customers.',
+ management:'Organisation, leadership, motivation and change: management foundations for human–AI design.',
+ operations:'Foundational process and operations teaching material. Its historical date is distinct from recent AI research.',
  dataSecurity:'Published 11 December 2026: data protection for agentic systems, tools, memory and integrations. Control guidance, not evidence of universal effectiveness.',
  manufacturing:'July 2026 roadmap covering industrial data, sensing, digital twins, robotics and reliability. It does not promise a quantified downtime reduction for any factory.',
  health:'WHO governance guidance for large multimodal models in health. Clinical uses need professional evaluation and use-specific validation; this is not evidence of generic clinical benefits.',

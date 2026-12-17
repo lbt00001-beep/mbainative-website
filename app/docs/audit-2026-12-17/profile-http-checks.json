@@ -4,7 +4,7 @@
     "status": 200,
     "title": "The Nobel Prize in Chemistry 2024 - NobelPrize.org",
     "snippet": "r &quot;for computational protein design&quot;, the other half jointly to Demis Hassabis and John Jumper &quot;for protein structure prediction&quot;\">\n\t\t\n\t\t<meta property=\"og:desc",
-    "sha256": "2f03748eb834f201b5f2d56e9fc6e76e2de84c3adaed90be48b8ae03913b235d"
+    "sha256": "7bb87abb8217c10bff46f02015560997505b590d3992d6ca7a7ebaedb593a542"
   },
   {
     "url": "https://awards.acm.org/binaries/content/assets/press-releases/2019/march/turing-award-2018.pdf",
@@ -23,10 +23,10 @@
     "status": 200,
     "title": "The Nobel Prize in Physics 2024 - NobelPrize.org",
     "snippet": null,
-    "sha256": "bd40ec2a5006e285152801b68d6ca0f0553c52205a2d94574ab2c26f6c0a6bf7"
+    "sha256": "0d1959e1a08b4cbbac88096b6981c2a22aef20e0a076d97561de8935a3c95d72"
   },
   {
-    "url": "https://garymarcus.com/",
+    "url": "https://www.garymarcus.com/",
     "error": "fetch failed"
   },
   {
@@ -34,7 +34,7 @@
     "status": 200,
     "title": "Our Structure | OpenAI",
     "snippet": "span>David Vélez, and Robin Vince —as well as CEO Sam Altman.Through special voting and governance rights held solely by the OpenAI Foundation, the OpenAI Foundation appoints all members of the board of directors of OpenAI Group and can replace directors at any time.The <a class=\"",
-    "sha256": "5c3d6167ccc64b09908993590f541df0128b2db1878a8e7eebf0ed567018cf74"
+    "sha256": "8dc7bed37fa14ed517bfb68f01cc0c808b12898037e27fe5eee9d05ed69288cb"
   },
   {
     "url": "https://ssi.inc/",
@@ -48,7 +48,7 @@
     "status": 200,
     "title": "Company \\ Anthropic",
     "snippet": "sDario Amodei Daniela Amodei Yasmin RazaviReed HastingsChris LiddellVas NarasimhanLTBT TrusteesDr. Ben BernankeRichard FontaineNeil Buddy ShahDr. Christopher Stubbs<",
-    "sha256": "bfd19ca3375e8ba0525cfc1706082ab8f38042199502bee01c332ea7e03fc682"
+    "sha256": "0e2f270c8117764cdedeb3fd0c583b2cbabb3144d6146e06c774afa3965afccf"
   },
   {
     "url": "https://karendhao.com/about",
@@ -72,18 +72,18 @@
     "sha256": "7cfe3af7e6adf81206ff2e0a3b71a6887c5733592b393a44698a4c7b6594a32a"
   },
   {
-    "url": "https://www.nvidia.com/en-us/about-nvidia/corporate-management/jensen-huang/",
-    "status": 404,
-    "title": "Page Not Found | NVIDIA",
-    "snippet": null,
-    "sha256": "6767665e3a4a0ef5c99cbd0b03f21ba191fdee77751977ade85ef749c0c175bd"
+    "url": "https://nvidianews.nvidia.com/bios/jensen-huang",
+    "status": 200,
+    "title": "Jensen Huang | NVIDIA Newsroom",
+    "snippet": "\n\n  \n  \n    \n      \nJensen Huang | NVIDIA Newsroom\n\n\n\n\n\n\n\n\n<meta property=\"",
+    "sha256": "768cd22979cc1f1911a225d8ed427f999b8e9494a917be4a0032e81c93053bab"
   },
   {
-    "url": "https://www.deeplearning.ai/andrew-ng/",
-    "status": 404,
-    "title": "DeepLearning.AI",
-    "snippet": null,
-    "sha256": "d57d2042dec97a7a7f559e347b6fcdb1cf7d2aa399a4bc3dc3a43bf081b9a3de"
+    "url": "https://www.deeplearning.ai/about/",
+    "status": 200,
+    "title": "About - DeepLearning.AI",
+    "snippet": "The BatchAndrew&#x27;s LetterData PointsML ResearchBlog<div tabindex=\"0\" role=\"button\" aria-haspopup=\"menu\" aria-label=\"Community menu\" class=\"body2 rounded-lg px-3 py-2 pr-2.5 flex items-center gap-1",
+    "sha256": "24bcd98cf3b27b1d1a1edf2721625280506a85a1a0407afe30c13e357112d37c"
   },
   {
     "url": "https://karpathy.ai/",

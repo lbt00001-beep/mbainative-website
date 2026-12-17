@@ -184,7 +184,7 @@ export default function BuscadorSegundamano() {
             <button
               type="submit"
               disabled={loading}
-              className="absolute right-2 px-6 py-2.5 bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-semibold rounded-lg shadow transition active:scale-95 text-sm"
+              className="absolute right-2 px-6 py-2.5 bg-sky-700 hover:bg-sky-800 disabled:opacity-50 text-white font-semibold rounded-lg shadow transition active:scale-95 text-sm"
             >
               {loading ? 'Buscando...' : 'Buscar'}
             </button>

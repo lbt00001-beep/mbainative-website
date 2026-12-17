@@ -626,7 +626,7 @@ export default function TradingAlpha() {
                       >
                         <span>{sec.icon}</span>
                         <span>{sec.name}</span>
-                        <span className="text-[10px] text-slate-500">({sec.stocks.length})</span>
+                        <span className="text-[10px] text-slate-400">({sec.stocks.length})</span>
                       </button>
                     ))}
                   </div>
@@ -691,7 +691,7 @@ export default function TradingAlpha() {
                                   {stock.name}
                                 </div>
                                 {stock.subIndustry && (
-                                  <div className="text-[9px] text-slate-500 truncate w-full" title={stock.subIndustry}>
+                                  <div className="text-[9px] text-slate-400 truncate w-full" title={stock.subIndustry}>
                                     {stock.subIndustry}
                                   </div>
                                 )}
@@ -709,7 +709,7 @@ export default function TradingAlpha() {
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                       Selección orientativa de símbolos; las cotizaciones se consultan a Yahoo Finance
                     </span>
-                    <span className="text-slate-500 hidden sm:inline">
+                    <span className="text-slate-400 hidden sm:inline">
                       Tip: Haz clic en un ticker o presiona Enter para consultar
                     </span>
                   </div>
@@ -752,7 +752,7 @@ export default function TradingAlpha() {
                   : 'bg-[#141d30] text-slate-400 border-[#223048] hover:text-white hover:bg-[#1a253c]'
               }`}
             >
-              {item.symbol} <span className={`text-[10px] font-sans ${ticker === item.symbol ? 'text-blue-100' : 'text-slate-500'}`}>({item.label})</span>
+              {item.symbol} <span className={`text-[10px] font-sans ${ticker === item.symbol ? 'text-blue-100' : 'text-slate-400'}`}>({item.label})</span>
             </button>
           ))}
         </div>
@@ -832,7 +832,7 @@ export default function TradingAlpha() {
                 style={{ width: `${pos52}%` }}
               ></div>
             </div>
-            <div className="text-right text-[10px] text-slate-500 font-mono">
+            <div className="text-right text-[10px] text-slate-400 font-mono">
               Posición: {pos52.toFixed(0)}% del rango anual
             </div>
           </div>
@@ -916,7 +916,7 @@ export default function TradingAlpha() {
                 <span className="text-5xl font-black text-blue-400 font-mono">
                   {snowflakeScores.alphaScore}
                 </span>
-                <span className="text-slate-500 text-2xl font-mono">/100</span>
+                <span className="text-slate-400 text-2xl font-mono">/100</span>
               </div>
               <div className="mt-2">
                 <span
@@ -1011,7 +1011,7 @@ export default function TradingAlpha() {
                       (Valor justo de {instrument.quoteTicker}: {valuationCurrency}{dcfResult?.fairValue ?? '—'})
                     </span>
                   </div>
-                  {dcfResult && <p className="text-[10px] text-slate-500 mt-1">Escenario DCF: crecimiento del flujo de caja del {(dcfGrowthRate * 100).toFixed(0)}% anual durante 5 años{observedRevenueGrowth != null && (observedRevenueGrowth < 0 || observedRevenueGrowth > 0.30) ? '; crecimiento de ingresos atípico, hipótesis normalizada' : ''}.</p>}
+                  {dcfResult && <p className="text-[10px] text-slate-400 mt-1">Escenario DCF: crecimiento del flujo de caja del {(dcfGrowthRate * 100).toFixed(0)}% anual durante 5 años{observedRevenueGrowth != null && (observedRevenueGrowth < 0 || observedRevenueGrowth > 0.30) ? '; crecimiento de ingresos atípico, hipótesis normalizada' : ''}.</p>}
                 </div>
 
                 {/* Baremo Visual Calibrado de Margen de Seguridad */}
@@ -1413,11 +1413,11 @@ export default function TradingAlpha() {
             <div className="hidden print:block border-b-2 border-slate-800 pb-4 mb-4">
               <div className="flex justify-between items-start">
                 <div>
-                  <div className="text-[10px] uppercase font-mono tracking-widest text-slate-500 font-bold">
+                  <div className="text-[10px] uppercase font-mono tracking-widest text-slate-400 font-bold">
                     TRADINGALPHA RESEARCH • INSTITUTIONAL EQUITY MEMORANDUM
                   </div>
                   <h1 className="text-2xl font-black text-slate-900 mt-0.5">
-                    {companyName} <span className="font-mono text-slate-500 text-lg font-normal">({ticker})</span>
+                    {companyName} <span className="font-mono text-slate-400 text-lg font-normal">({ticker})</span>
                   </h1>
                   <div className="text-xs text-slate-600 mt-1">
                     Sector: <strong>{sector || 'Renta Variable'}</strong> • Cotización de {priceTicker}: <strong>{currency}{currentPrice.toFixed(2)}</strong> • Cap. de {instrument.quoteTicker}: <strong>{pick(sum.marketCap) ? (pick(sum.marketCap)! / 1e9).toFixed(2) + 'B ' + (priceObj.currency || '') : 'N/D'}</strong>
@@ -1433,22 +1433,22 @@ export default function TradingAlpha() {
               {/* 4-Box Executive KPI Summary Strip for PDF */}
               <div className="grid grid-cols-4 gap-2 mt-4 text-xs font-mono">
                 <div className="border border-slate-300 bg-slate-50 p-2 rounded">
-                  <div className="text-[9px] uppercase text-slate-500">Puntuación Alpha Global</div>
+                  <div className="text-[9px] uppercase text-slate-400">Puntuación Alpha Global</div>
                   <div className="font-bold text-slate-900 text-sm mt-0.5">{snowflakeScores.alphaScore}/100</div>
                   <div className="text-[9px] text-slate-600">Fund: {snowflakeScores.health} | Téc: {technicalSummary.signals.technicalScore}</div>
                 </div>
                 <div className="border border-slate-300 bg-slate-50 p-2 rounded">
-                  <div className="text-[9px] uppercase text-slate-500">Valor Justo DCF</div>
+                  <div className="text-[9px] uppercase text-slate-400">Valor Justo DCF</div>
                   <div className="font-bold text-slate-900 text-sm mt-0.5">{dcfResult ? `${valuationCurrency}${dcfResult.fairValue} (${instrument.quoteTicker})` : 'N/D'}</div>
                   <div className="text-[9px] text-slate-600">Margen Seguridad: {dcfResult ? `${dcfResult.marginOfSafety}%` : 'N/D'}</div>
                 </div>
                 <div className="border border-slate-300 bg-slate-50 p-2 rounded">
-                  <div className="text-[9px] uppercase text-slate-500">Auditoría Piotroski / Z</div>
+                  <div className="text-[9px] uppercase text-slate-400">Auditoría Piotroski / Z</div>
                   <div className="font-bold text-slate-900 text-sm mt-0.5">{piotroski.details.length ? `${piotroski.score}/9 • ${piotroski.quality}` : 'N/D'}</div>
                   <div className="text-[9px] text-slate-600">Altman Z: {altmanZ?.notApplicable ? 'N/A Banca' : (altmanZ?.score ?? 'N/D')}</div>
                 </div>
                 <div className="border border-slate-300 bg-slate-50 p-2 rounded">
-                  <div className="text-[9px] uppercase text-slate-500">Sentimiento / Momento</div>
+                  <div className="text-[9px] uppercase text-slate-400">Sentimiento / Momento</div>
                   <div className="font-bold text-slate-900 text-sm mt-0.5">NSI: {sentimentData?.nsi ?? 0} ({sentimentData?.nsiLabel ?? 'Neutral'})</div>
                   <div className="text-[9px] text-slate-600">RSI(14): {technicalSummary.rsi14 ?? '—'} • {technicalSummary.signals.rsiStatus}</div>
                 </div>
@@ -1463,7 +1463,7 @@ export default function TradingAlpha() {
               <div className="text-slate-300 text-sm font-semibold">
                 Sintetizando modelos financieros y estructura técnica con {currentModelInfo.name}...
               </div>
-              <p className="text-xs text-slate-500 max-w-sm">
+              <p className="text-xs text-slate-400 max-w-sm">
                 Procesando cuenta de resultados, DCF, Piotroski, Altman Z y medias móviles para construir la tesis ejecutiva.
               </p>
             </div>
@@ -1496,7 +1496,7 @@ export default function TradingAlpha() {
 
               {/* Institutional Disclaimer */}
               <div
-                className="border-t border-[#1e293b] print:border-slate-300 pt-4 text-[11px] text-slate-500 print:text-slate-600 print:mt-4"
+                className="border-t border-[#1e293b] print:border-slate-300 pt-4 text-[11px] text-slate-400 print:text-slate-600 print:mt-4"
                 style={{ breakInside: 'avoid', pageBreakInside: 'avoid' }}
               >
                 <p>
@@ -1644,13 +1644,13 @@ export default function TradingAlpha() {
             Consultar marco regulatorio completo (MiFID II / SEC / DYODD) ↗
           </button>
         </div>
-        <p className="text-[11px] text-slate-500 leading-relaxed">
+        <p className="text-[11px] text-slate-400 leading-relaxed">
           <strong>Aviso de Riesgo y Carácter No Asesor:</strong> TradingAlpha es una herramienta de simulación matemática, análisis cuantitativo algorítmico y divulgación formativa. <strong>No proporciona asesoramiento financiero ni recomendaciones personalizadas de inversión.</strong> Ninguna métrica cuantitativa (DCF, Piotroski, Altman Z) ni informe generado por Inteligencia Artificial constituye una recomendación de inversión bajo la Directiva MiFID II (UE 2014/65), el Reglamento MAR (UE 596/2014) ni bajo la regulación de la SEC o FINRA de los Estados Unidos. Operar en bolsa conlleva alto riesgo de pérdida de capital. Realiza siempre tu propio análisis independiente (DYODD) o consulta a un asesor financiero registrado antes de tomar decisiones de inversión.
         </p>
       </div>
 
       {/* En la web el pie del sitio ya muestra este crédito y una regla CSS oculta esta copia. */}
-      <p data-standalone-credit className="text-center text-[11px] text-slate-500 pb-2">{APP_CREDIT}</p>
+      <p data-standalone-credit className="text-center text-[11px] text-slate-400 pb-2">{APP_CREDIT}</p>
     </div>
   );
 }

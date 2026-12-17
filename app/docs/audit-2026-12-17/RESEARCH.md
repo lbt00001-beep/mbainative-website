@@ -1,6 +1,6 @@
 # Investigación editorial al 17/12/2026
 
-La biblioteca pública usa 29 fuentes primarias o institucionales, diferenciadas por diseño y alcance. Diez instituciones adicionales se comparan mediante sus páginas oficiales de programas. El listado y los resúmenes vigentes están en data/doctrine-v2.ts, data/empirical-studies.ts, data/business-schools.ts y sus traducciones.
+La biblioteca pública usa 36 fuentes primarias o institucionales, diferenciadas por diseño y alcance. Diez instituciones adicionales se comparan mediante sus páginas oficiales de programas. El listado y los resúmenes vigentes están en data/doctrine-v2.ts, data/empirical-studies.ts, data/business-schools.ts y sus traducciones.
 
 ## Correcciones de evidencia
 
@@ -23,3 +23,5 @@ La biblioteca pública usa 29 fuentes primarias o institucionales, diferenciadas
 source-http-checks.json registra estado, redirección, título y SHA-256 de la respuesta observada. Un HTTP 200 puede ser una página de comprobación de navegador; un 403 puede ser protección automatizada, no enlace roto. La revisión editorial se contrastó también con la lectura y búsqueda de publicaciones primarias, DOI, páginas institucionales y sus ediciones. No se considera que la comprobación HTTP valide el contenido por sí sola.
 
 La búsqueda cubrió productividad, diseño de tareas y equipos, economía, ingeniería agéntica, gobernanza, energía y educación ejecutiva. Es una revisión editorial razonada, no una revisión sistemática o metaanálisis. No se afirma exhaustividad de toda la literatura publicada hasta diciembre ni de los documentos externos enlazados por las aplicaciones históricas.
+
+Se incorporan manuales abiertos de OpenStax para estadística, economía, contabilidad, finanzas, marketing y dirección, y material fundacional de operaciones de MIT OCW. El currículo delimita lecturas seleccionadas dentro de sus ocho horas de lectura por módulo. No se reproducen capítulos ni se atribuye acreditación de estas instituciones.

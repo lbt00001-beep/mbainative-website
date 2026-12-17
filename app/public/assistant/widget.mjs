@@ -134,5 +134,5 @@ if(typeof window!=='undefined'&&!customElements.get('mbai-assistant')){
     }
   }
   customElements.define('mbai-assistant',PageGuide);
-  if(document.querySelector('script[data-mbai-auto]')){const mount=()=>{if(!document.querySelector('mbai-assistant'))document.body.append(document.createElement('mbai-assistant'));};if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true});}
+  if(document.querySelector('script[data-mbai-auto]')){const mount=()=>{if(!document.querySelector('mbai-assistant'))document.body.append(document.createElement('mbai-assistant'));};const afterHydration=()=>requestAnimationFrame(()=>requestAnimationFrame(mount));if(document.readyState==='complete')afterHydration();else window.addEventListener('load',afterHydration,{once:true});}
 }

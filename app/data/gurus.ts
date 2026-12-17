@@ -69,7 +69,7 @@ export const GURUS: Guru[] = [
         company: "Trayectoria académica y divulgación",
         photo: "/images/gurus/gary-marcus.jpg",
         bio: "Investiga y escribe sobre cognición, límites de la IA y enfoques de aprendizaje. Su perspectiva se presenta como una posición en debate, no como consenso.",
-        sourceUrl: "https://www.garymarcus.com/",
+        sourceUrl: "https://www.bostonreview.net/authors/gary-marcus/",
         twitter: "garymarcus",
         searchQuery: "Gary Marcus AI criticism",
         doctrines: [1]

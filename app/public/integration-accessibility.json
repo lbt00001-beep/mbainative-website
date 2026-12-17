@@ -1,0 +1,354 @@
+{
+  "version": "2.0.1",
+  "pages": {
+    "/avatar-voz/index.html": {
+      "contrast": [
+        "small"
+      ],
+      "scroll": []
+    },
+    "/benchmarks-ia/index.html": {
+      "contrast": [
+        ".settings-info > p:nth-child(1)",
+        ".settings-info > p:nth-child(1) > strong",
+        ".settings-info > p:nth-child(3)",
+        ".settings-info > p:nth-child(3) > strong"
+      ],
+      "scroll": [
+        ".table-responsive"
+      ],
+      "labels": {
+        "#btnCloseSettings": "Cerrar ajustes",
+        "#btnOpenSettings": "Abrir ajustes"
+      },
+      "underline": [
+        "a[href$=\"openrouter.ai/\"]"
+      ],
+      "responsive": "benchmarks"
+    },
+    "/cis-transparente/index.html": {
+      "contrast": [
+        ".brand-sub",
+        ".sidebar-section:nth-child(2) > h3",
+        "#model-aldabon > div > div",
+        ".sidebar-section:nth-child(3) > h3",
+        "#study-item-3582 > div > .study-meta",
+        "#study-item-3545 > div > .study-meta",
+        "#study-item-3543 > div > .study-meta",
+        "#study-item-3540 > div > .study-meta",
+        "#study-item-3538 > div > .study-meta",
+        "#study-item-3536 > div > .study-meta",
+        "#study-item-3530 > div > .study-meta",
+        "#study-item-3528 > div > .study-meta",
+        "#study-item-3524 > div > .study-meta",
+        "#ficha-section > h3",
+        ".ficha-row:nth-child(1) > .ficha-label",
+        ".ficha-row:nth-child(2) > .ficha-label",
+        ".ficha-row:nth-child(3) > .ficha-label",
+        ".ficha-row:nth-child(4) > .ficha-label",
+        ".ficha-row:nth-child(5) > .ficha-label",
+        ".ficha-row:nth-child(6) > .ficha-label",
+        ".card-success > .metric-title",
+        ".card-success > .metric-val",
+        ".card-danger > .metric-title",
+        "#metrics-row > .metric-card:nth-child(3) > .metric-title",
+        "#metrics-row > .metric-card:nth-child(4) > .metric-title",
+        "tr:nth-child(1) > td:nth-child(2) > strong > span",
+        "tr:nth-child(2) > td:nth-child(2) > strong > span",
+        "tr:nth-child(3) > td:nth-child(2) > strong > span",
+        "tr:nth-child(4) > td:nth-child(2) > strong > span",
+        "tr:nth-child(5) > td:nth-child(2) > strong > span",
+        "tr:nth-child(6) > td:nth-child(2) > strong > span",
+        "tr:nth-child(7) > td:nth-child(2) > strong > span",
+        "tr:nth-child(8) > td:nth-child(2) > strong > span",
+        "tr:nth-child(9) > td:nth-child(2) > strong > span",
+        "tr:nth-child(10) > td:nth-child(2) > strong > span",
+        "tr:nth-child(11) > td:nth-child(2) > strong > span",
+        "tr:nth-child(12) > td:nth-child(2) > strong > span",
+        "tr:nth-child(13) > td:nth-child(2) > strong > span",
+        "tr:nth-child(14) > td:nth-child(2) > strong > span",
+        "tr:nth-child(15) > td:nth-child(2) > strong > span",
+        ".ficha-row:nth-child(7) > .ficha-label",
+        "footer",
+        "footer > code",
+        ".ficha-label",
+        ".study-meta",
+        "footer code"
+      ],
+      "scroll": [
+        "#sidebar",
+        ".table-section:nth-child(1) > .table-wrap"
+      ]
+    },
+    "/compromisos-pp/index.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/curso-ia/admin.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/curso-ia/index.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/curso-ia/privacidad.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/elecciones-2026/404.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/elecciones-2026/404/index.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/elecciones-2026/index.html": {
+      "contrast": [
+        "div:nth-child(1) > .mb-1\\.5.px-1.tracking-wider > span:nth-child(1)",
+        "div:nth-child(1) > .mb-1\\.5.px-1.tracking-wider > .opacity-80.text-\\[9px\\].font-semibold",
+        ".text-blue-100",
+        ".text-amber-600 > span:nth-child(1)",
+        ".text-amber-600 > .opacity-80.text-\\[9px\\].font-semibold",
+        ".text-\\[9px\\].tracking-wider.uppercase",
+        ".bg-emerald-600",
+        ".dark\\:text-emerald-400.text-emerald-600.font-semibold",
+        ".hover\\:bg-slate-50:nth-child(1) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(2) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(3) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(4) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(5) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(6) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(7) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(8) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(9) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(10) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(11) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        ".hover\\:bg-slate-50:nth-child(12) > td:nth-child(1) > .mr-1\\.5.text-slate-400.font-mono",
+        "td .text-slate-400"
+      ],
+      "scroll": [
+        "#tabla-cuantificacion-temas"
+      ],
+      "labels": {
+        "select": "Filtrar compromisos por estado"
+      },
+      "mobileStack": "aside"
+    },
+    "/evolucion/404.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/evolucion/_not-found.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/evolucion/index.html": {
+      "contrast": [
+        ".mt-0\\.5",
+        ".px-5",
+        ".text-gray-500.mb-1.text-xs:nth-child(2)",
+        ".font-semibold.text-gray-500.mb-1",
+        ".text-\\[10px\\].text-gray-600"
+      ],
+      "scroll": [],
+      "labels": {
+        ".appearance-none": "Año de la simulación",
+        "canvas": "Evolución demográfica: representación gráfica"
+      },
+      "responsive": "evolution"
+    },
+    "/huelga-general-11n/index.html": {
+      "contrast": [],
+      "scroll": [
+        ".tableWrap",
+        "#feed"
+      ]
+    },
+    "/observatorio-ccaa/index.html": {
+      "contrast": [
+        ".brand > span:nth-child(2)",
+        ".nav-label",
+        ".aside-bottom > p",
+        "header > span",
+        "#breadcrumb",
+        "#lastUpdate",
+        ".intro > div > p",
+        ".spending-intro > .panel-title > div:nth-child(1) > p",
+        "label[for=\"spending-year\"]",
+        "#spending-cards > .stat:nth-child(1) > .stat-label",
+        "#spending-cards > .stat:nth-child(1) > small",
+        "#spending-cards > .stat:nth-child(2) > .stat-label",
+        "#spending-cards > .stat:nth-child(2) > small",
+        "#spending-cards > .stat:nth-child(3) > .stat-label",
+        "#spending-cards > .stat:nth-child(3) > small",
+        "#spending-cards > .stat:nth-child(4) > .stat-label",
+        "#spending-cards > .stat:nth-child(4) > small",
+        ".spending-intro > .footnote",
+        "#spending > article:nth-child(2) > .panel-title > div:nth-child(1) > p",
+        "label[for=\"spending-order\"]",
+        ".spending-legend > span:nth-child(1)",
+        ".spending-legend > span:nth-child(2)",
+        ".spending-legend > span:nth-child(3)",
+        ".spending-legend > span:nth-child(4)",
+        ".weighted-mean-row > b",
+        "article:nth-child(2) > .table-wrap > table > thead > tr > th:nth-child(1)",
+        "label[for=\"category\"]",
+        "label[for=\"metric\"]",
+        "label[for=\"year\"]",
+        "label[for=\"scope\"]",
+        "#ranking-legend",
+        "#ranking-note",
+        "article:nth-child(2) > .panel-title > div > p",
+        "article:nth-child(2) > .footnote",
+        ".table-panel > .panel-title > div > p",
+        "th:nth-child(1)",
+        "th:nth-child(2)",
+        "th:nth-child(3)",
+        "th:nth-child(4)",
+        "th:nth-child(5)",
+        "footer",
+        "footer > span",
+        "footer > small",
+        "article:nth-child(2) > .table-wrap > table > thead > tr > th:nth-child(2)",
+        "article:nth-child(2) > .table-wrap > table > thead > tr > th:nth-child(3)",
+        "article:nth-child(2) > .table-wrap > table > thead > tr > th:nth-child(4)",
+        "article:nth-child(2) > .table-wrap > table > thead > tr > th:nth-child(5)",
+        "#spending-note",
+        "label",
+        "th",
+        "footer span",
+        "footer small",
+        ".footnote",
+        ".stat-label",
+        ".stat small"
+      ],
+      "scroll": [
+        "article:nth-child(2) > .table-wrap"
+      ]
+    },
+    "/pensiones-sostenibilidad/estudio.html": {
+      "contrast": [
+        ".callout:nth-child(11)",
+        ".callout:nth-child(11) > strong:nth-child(1)",
+        ".callout:nth-child(11) > strong:nth-child(2)",
+        ".callout:nth-child(11) > strong:nth-child(3)",
+        ".callout:nth-child(11) > strong:nth-child(4)",
+        ".callout:nth-child(11) > strong:nth-child(5)",
+        ".callout:nth-child(11) > strong:nth-child(6)",
+        "table:nth-child(18) > tbody > tr:nth-child(1) > .warn.num",
+        "tr:nth-child(2) > .warn.num",
+        "tr:nth-child(5) > .warn.num",
+        "tr:nth-child(5) > .good.num",
+        "table:nth-child(23) > tbody > tr:nth-child(1) > .warn.num",
+        "tr:nth-child(2) > .good.num",
+        ".good.num:nth-child(3)",
+        ".good.num:nth-child(4)",
+        "tr:nth-child(4) > .good.num:nth-child(5)",
+        ".callout:nth-child(24)",
+        ".callout:nth-child(24) > strong:nth-child(1)",
+        ".callout:nth-child(24) > strong:nth-child(2)",
+        ".callout:nth-child(24) > strong:nth-child(3)",
+        ".crit.num:nth-child(4)",
+        ".crit.num:nth-child(5)",
+        ".crit",
+        ".warn",
+        ".good"
+      ],
+      "scroll": [],
+      "wrapTables": true
+    },
+    "/pensiones-sostenibilidad/index.html": {
+      "contrast": [
+        "button[onclick=\"openModal('modal-ayuda')\"]",
+        "#k-pico-tag",
+        "#k-deuda-tag",
+        "div[data-tip-cat=\"Situación Actual (2025–2026)\"] > strong",
+        "#ac-val-48",
+        "#b-gen",
+        "#n-pen"
+      ],
+      "scroll": [
+        "footer"
+      ],
+      "labels": {
+        "#in-pib": "Crecimiento del PIB (%)",
+        "#in-edad": "Edad de jubilación",
+        "#in-tasa": "Tasa de sustitución (%)",
+        "#in-demo": "Escenario demográfico",
+        "#in-ing": "Ingresos del sistema",
+        "#in-sal": "Salario bruto",
+        "#in-nsal": "Salario para cuenta nocional",
+        "#in-nanos": "Años cotizados",
+        "#in-nedad": "Edad de jubilación nocional"
+      },
+      "responsive": "pensions"
+    },
+    "/plan-de-marketing/index.html": {
+      "contrast": [],
+      "scroll": [],
+      "mobileStack": "aside"
+    },
+    "/playlist-notebooklm/index.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/restaurador-super8/index.html": {
+      "contrast": [
+        "a[target=\"_top\"]",
+        ".hero-grid > div:nth-child(1) > .eyebrow",
+        ".hero-grid > div:nth-child(1) > .actions > .btn-primary[href$=\"Restaurador_Super8.zip\"][download=\"\"] > small",
+        "a[href$=\"#como-funciona\"]",
+        "#como-funciona > .wrap > .eyebrow",
+        ".out.card:nth-child(1) > h3 > .pill",
+        ".out.card:nth-child(2) > h3 > .pill",
+        ".dl > .actions > .btn-primary[href$=\"Restaurador_Super8.zip\"][download=\"\"] > small",
+        "a[target=\"_blank\"] > small",
+        "p:nth-child(2) > a[href$=\"aplicaciones\"]"
+      ],
+      "scroll": []
+    },
+    "/scriptorium-studio/index.html": {
+      "contrast": [],
+      "scroll": []
+    },
+    "/subtly-doblaje/index.html": {
+      "contrast": [
+        "small",
+        ".card:nth-child(1) > .pill",
+        ".card:nth-child(2) > .pill",
+        ".card:nth-child(3) > .pill",
+        ".card:nth-child(4) > .pill",
+        ".card:nth-child(5) > .pill",
+        ".card:nth-child(6) > .pill"
+      ],
+      "scroll": []
+    },
+    "/youtube-audio/index.html": {
+      "contrast": [
+        ".btn-ghost[href$=\"aplicaciones\"][target=\"_top\"]",
+        "header > .wrap > .eyebrow",
+        "small",
+        "a[href$=\"#instalacion\"]",
+        ".card:nth-child(1) > .pill",
+        ".card:nth-child(2) > .pill",
+        ".card:nth-child(3) > .pill",
+        "#instalacion > .wrap > .eyebrow",
+        "a[href$=\"nodejs.org\"]",
+        "span:nth-child(1) > a[href$=\"aplicaciones\"][target=\"_top\"]"
+      ],
+      "scroll": []
+    },
+    "/voto-23j/index.html": {
+      "contrast": [
+        ".text-lg > .text-sky-600",
+        ".mb-3.justify-between > .text-slate-400.text-xs",
+        ".space-x-4.items-start > .w-14.h-14.text-xl",
+        ".space-y-2 > .text-slate-400"
+      ],
+      "scroll": [],
+      "responsive": "vote"
+    }
+  }
+}

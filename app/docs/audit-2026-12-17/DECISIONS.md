@@ -20,3 +20,13 @@ Fecha de corte: 17 de diciembre de 2026. Repositorio original de Documentos, ram
 El inventario inicial registra 1.340 elementos y 95.970.204 bytes, 42 páginas Next.js y 1.870 URL únicas extraídas de código, datos y documentos. Incluye aplicaciones integradas y material histórico. Una URL encontrada no equivale a una referencia editorial ni su respuesta HTTP prueba una afirmación. Los informes distinguen inventario, enlace accesible, revisión editorial y evidencia de resultados. La biblioteca MBAI y los programas comparados tienen revisión específica; las aplicaciones heredadas e integraciones de terceros requieren sus propias auditorías temáticas. No se certifica el contenido de cada documento, vídeo o servicio externo.
 
 Los resultados de pruebas, accesibilidad y capturas se documentan aparte al finalizar la iteración. Las comprobaciones que requieran credenciales de servicios externos no se simulan como superadas.
+
+## Integraciones y correcciones finales
+
+La capa de accesibilidad del sitio (public/integration-accessibility.mjs y su configuración) modifica contraste, etiquetas y distribución de las entradas HTML que se midieron. No recompila los motores ni altera sus cálculos, datos o modelos de creación. Su versión es la del sitio 2.0.1; la versión del artefacto integrado conserva su significado. El Observatorio Electoral recibe únicamente una regla de distribución de botones desde la ruta anfitriona. Los tres componentes nativos modificados sí tienen parche propio: Buscador 1.0.1, Inversión Fundamentales 0.0.2 y TradingAlpha 1.1.2. Se preserva el crédito de creación de cada uno.
+
+El despliegue móvil de elecciones y PlanPro sitúa su navegación encima del contenido; las tablas extensas tienen regiones con desplazamiento y foco. Se retrasa la inserción de la barra y el narrador hasta después de la hidratación para evitar React 418. LocaleSync y Footer siguen el cambio de ruta del cliente, conservando el idioma correcto tras alternar ES/EN.
+
+Se incorporan 69 guías narrativas. Las instrucciones de las integraciones se limitan a orientación pública: no leen formularios ni narran datos privados del visitante. El modo inglés selecciona voces inglesas y SSML en-GB. Las rutas que solo reciben CSS, sin cambios semánticos, conservan sus ayudas existentes.
+
+El enlace histórico openai.com/pricing se conserva en los datos originales; la interfaz ofrece acceso vigente a developers.openai.com/api/docs/pricing, verificado el 17/12/2026. Esto no valida las antiguas afirmaciones de coste. Se sustituye un avatar inexistente por un pictograma neutro, sin inventar una fotografía.

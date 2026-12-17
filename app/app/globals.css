@@ -202,3 +202,5 @@ body:has(#tradingalpha-root) mbai-assistant { display:none!important; }
 
 /* El pie del sitio ya muestra el crédito de TradingAlpha (data/app-credits.json). */
 #tradingalpha-root [data-standalone-credit] { display: none; }
+
+.guide-article p a:not(.button), main p a:not(.button){ text-decoration:underline; text-underline-offset:3px; }

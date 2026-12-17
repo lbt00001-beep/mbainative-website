@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:26:36.377Z",
+  "updatedAt": "2026-12-17T17:22:35.290Z",
   "pages": {
     "/en": [
       {
@@ -377,7 +377,8 @@
           "9638b2953c54fb5c00972c8a",
           "f58af2362d2ac10f5fe3c934",
           "3e83adce774769dbd5c0d150",
-          "1a995243baef4b102cabcd0b"
+          "4d376b2bf6542fe7513e65de",
+          "87e56812334fefb9c3cd3bac"
         ]
       },
       {
@@ -935,7 +936,9 @@
         "tag": "h3",
         "occurrence": 0,
         "segments": [
-          "8ed80dbd9c29f0e4634dc128",
+          "1068c430fa40fd135e1a3a98",
+          "e049ce8bd151163cae37cd3e",
+          "6e6073a0cbdd7b16eb3a026f",
           "4d92e5af7018fc5809f54d5c",
           "8ca59ef41743788b6deeaa49",
           "878ae13e67b86a9c3810795c",
@@ -993,10 +996,14 @@
         "tag": "h3",
         "occurrence": 1,
         "segments": [
-          "4b210dcd4d440f0003c28447",
-          "b1b121a8b9e0f35531b9619b",
-          "b33b7be35acf7700af04e19c",
-          "bf5241881c4f54679ce2e4fa"
+          "ecb2d2310f5afc34b355170d",
+          "226075bb0641106357aa5c21",
+          "7dbc4c2fe47e2c2dd10bed1b",
+          "b333f37df2f10906f5357c25",
+          "5b65b0f2654163b57a35452c",
+          "3868da29666eea04f6cf82d1",
+          "31cfb1e39d6738a1ed863872",
+          "3010f7cad0b5572f90b42a76"
         ]
       },
       {
@@ -1050,10 +1057,11 @@
         "tag": "h3",
         "occurrence": 2,
         "segments": [
-          "913688605636078f0a6adc4d",
-          "ff6610dc3d51a17132fdd12c",
-          "94c90fde8bb98fdcf65d89ec",
-          "1dfce2d25e5161009f92b7c0",
+          "85c3387de19a6b4cddf6bb31",
+          "a3e4434faba71f403bccb35d",
+          "7a7aa01df20919b53248e755",
+          "6065d0ca8ed525665b06ed52",
+          "5cab5df51643196703a81b87",
           "1374801add792bd63b5daecd",
           "35093fc66f7f31d0b23a4df4"
         ]
@@ -1110,11 +1118,12 @@
         "tag": "h3",
         "occurrence": 3,
         "segments": [
-          "46d82a27c3a39767b91ac5d9",
-          "4d92e5af7018fc5809f54d5c",
-          "adc48a0529e096468a765d53",
-          "5d5b5aac7f4329363ff44744",
-          "3010f7cad0b5572f90b42a76"
+          "ebe2056924b4a6b710880677",
+          "047c9b428484ad54546ab0fa",
+          "8f79db13cd66e450847830f8",
+          "b0d395ef2f3897870dc11cd3",
+          "e45e6972a0885f28d138be43",
+          "2147adeafe9ab9ab370cc079"
         ]
       },
       {
@@ -1168,11 +1177,13 @@
         "tag": "h3",
         "occurrence": 4,
         "segments": [
-          "782e74c26a53e0a08ea1fc5a",
-          "0243f80dfbef1259edc515d2",
-          "e3f62a33d1578947cb0dba58",
-          "f458448e9dd6444e64deaa31",
-          "2138146ae0c9d1593d0fb94f"
+          "a9013f3c7374764b43489c05",
+          "13796295507d953a876d7aac",
+          "14b3a88d22cd172fee57e02b",
+          "e0e795c681074b52ffe32686",
+          "bfad71fc823d43fefcd46b5d",
+          "bf700c15998835bf6339bb65",
+          "3010f7cad0b5572f90b42a76"
         ]
       },
       {
@@ -1226,7 +1237,8 @@
         "tag": "h3",
         "occurrence": 5,
         "segments": [
-          "0f2d0018ca47a227d5dd3b26",
+          "80d572880f4287c8553afb39",
+          "37a8d010b535c5b89406d302",
           "3665001d5244643276cbde42",
           "ab9526fee8fbbbb96dcaa1a2",
           "8b754817a86eb7e6a782b4d3"
@@ -1326,7 +1338,9 @@
         "tag": "h3",
         "occurrence": 0,
         "segments": [
-          "ce5b5f25aaf3a3e36247a40b",
+          "20ae4abc2a25a3f9d5d10a47",
+          "d2be53f77043976ec77e8a25",
+          "70c681e246d7347738b24f1c",
           "10daf241f294f6b5d496b0f0",
           "07f9ef1b05d895c977432772",
           "cc91dee730e5cfa7d0337c1e",
@@ -1384,10 +1398,13 @@
         "tag": "h3",
         "occurrence": 1,
         "segments": [
-          "91ab2bf22b0e14f13ffd0922",
-          "2e74415f8590499f0e329d37",
-          "a5fea1c80971ca7894f4f721",
-          "dd8938128b820463c64ffb8e"
+          "3c57fefa7bccb6bf5b9c591e",
+          "2cc87dde3d90e08f07776766",
+          "84582d05a139b0563fbcba42",
+          "50b7619444edb257df0e4907",
+          "02dc026df1d00bd0129bebe7",
+          "25b4dac179c5d4a2178eb595",
+          "9bf7366f08067534d992ea5a"
         ]
       },
       {
@@ -1441,7 +1458,9 @@
         "tag": "h3",
         "occurrence": 2,
         "segments": [
-          "9c7e668a793df98657af8e59",
+          "cded2ab0e95fca0e03ade4af",
+          "e429a95289397bb19a3e0041",
+          "19f28610f0dc1a5b82df8c15",
           "a3b31da8c4a87146924345b1",
           "c0582ea9ece8a972662c6c4e",
           "d179f8d79f8884510b5981d5",
@@ -1500,10 +1519,12 @@
         "tag": "h3",
         "occurrence": 3,
         "segments": [
-          "28130cb78083e0e8f08d15b8",
-          "a9f2862c36da8636428fc3ec",
-          "83188980cb5aad07998a1f71",
-          "9104a4668fbb10c6c5aac82c"
+          "8a24888c9eec02034596cfbc",
+          "d9469acc967f71a576f920fe",
+          "10daf241f294f6b5d496b0f0",
+          "c10b3610a0a83926830c9840",
+          "19467956dea4c16a4279d43c",
+          "9bf7366f08067534d992ea5a"
         ]
       },
       {
@@ -1557,11 +1578,13 @@
         "tag": "h3",
         "occurrence": 4,
         "segments": [
-          "60b9e798c1dcc71080105779",
-          "ac3504bc9f015e3ba72c4473",
-          "25a61cf2f67f919068d928a9",
-          "adfbd86a025fad9915eda8e4",
-          "e54ffabfc9ba3563c3282a43"
+          "f43ef4b4446a92f072880211",
+          "d1eb13a0702c72fb1b2d7501",
+          "f736346cea4f98e9b69b0197",
+          "dbba563a04325932faaf2103",
+          "38cd9d13bb113830f1ac89b6",
+          "4ec9e7911c41f0bcdb96cab1",
+          "9bf7366f08067534d992ea5a"
         ]
       },
       {
@@ -1615,10 +1638,11 @@
         "tag": "h3",
         "occurrence": 5,
         "segments": [
-          "8d10b5d2d30c466619f1b18b",
-          "05fe91f08d34451e2f3f7f33",
-          "be500285f279529b6fe06341",
-          "af84185e40fd4d7c883f00a6"
+          "8bc46149e8be2804832bd2f3",
+          "94bd5a9b0662740acf5fcf9e",
+          "1211af40e320e801a80fe5e6",
+          "ddbfd55231f1da9b70b31d1b",
+          "09a7cc643540330614084767"
         ]
       },
       {
@@ -1687,6 +1711,111 @@
         ]
       },
       {
+        "title": "Diseños de estudio y límites de transferencia",
+        "match": "Diseños de estudio y límites de transferencia",
+        "selector": "",
+        "tag": "h2",
+        "occurrence": 0,
+        "segments": [
+          "ab36b709edc2d84ec388ce49"
+        ]
+      },
+      {
+        "title": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025)",
+        "match": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "e45e62d5346f557f1aca495c",
+          "8a0c9d553c3fe225b80390cb",
+          "61a6b492e45b839e46cb181d"
+        ]
+      },
+      {
+        "title": "Noy y Zhang · Science (2023)",
+        "match": "Noy y Zhang · Science (2023)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "1fde4d9fe8739bcfb4f37dfc",
+          "dc0e42cd329ae0c141f99e5c"
+        ]
+      },
+      {
+        "title": "Cui et al. · Management Science (2026)",
+        "match": "Cui et al. · Management Science (2026)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "a3f6b7c3cef80446f0fd47ef",
+          "1fd626f974d1286034297eec",
+          "b8db062badbbfa5c1178d064"
+        ]
+      },
+      {
+        "title": "METR · Productividad de desarrolladores (2025)",
+        "match": "METR · Productividad de desarrolladores (2025)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "a9b067a1c0ba664b75c23520",
+          "aa0070898fd9b62b8f25d30a",
+          "63676d67c8ebdb1d4933b3a4"
+        ]
+      },
+      {
+        "title": "METR · Actualización del diseño experimental (2026)",
+        "match": "METR · Actualización del diseño experimental (2026)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "2a2d889cc2e4dd02bb3ae043",
+          "70ff702a02a38bccde0d4ad7",
+          "71bc502b6883f1aebf0e7ad9"
+        ]
+      },
+      {
+        "title": "Shifting Work Patterns with Generative AI · NBER (2025)",
+        "match": "Shifting Work Patterns with Generative AI · NBER (2025)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "66e002c0381934b8a0b0a560",
+          "5efd60987618d7576a14da1c",
+          "e39d12d848fe52778bc94923"
+        ]
+      },
+      {
+        "title": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026)",
+        "match": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "b497a81c19598fdc810d0fb6",
+          "55aa79bec4498891964e4fb7",
+          "bb7c6df462ce7993369d5f04"
+        ]
+      },
+      {
+        "title": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023)",
+        "match": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "619649cc4fbf6609a6e57832",
+          "fcf91261e6badfd27c79bd19",
+          "5713a1ac600599fb37043b95"
+        ]
+      },
+      {
         "title": "Correcciones y protocolo editorial",
         "match": "Correcciones y protocolo editorial",
         "selector": "",
@@ -1712,7 +1841,89 @@
         "tag": "h2",
         "occurrence": 0,
         "segments": [
-          "8f46f741f68807d0704c2c8c"
+          "8b8ce421163fa9a72431915a"
+        ]
+      },
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "match": "OpenStax · Introductory Statistics 2e",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "fc294d0112bc46d19d798147",
+          "8cddbff08ecf8591961b9555",
+          "d00a7a1d32ebbd8e6e2871d9"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Economics 3e",
+        "match": "OpenStax · Principles of Economics 3e",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "853536f66d9476c2d1fbbaad",
+          "945ee68f134de5209a31c246",
+          "d00a7a1d32ebbd8e6e2871d9"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Accounting, Volume 1: Financial Accounting",
+        "match": "OpenStax · Principles of Accounting, Volume 1: Financial Accounting",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "cd951fec39ef0da96a770b33",
+          "faa2051715f3fd701a72936b",
+          "d00a7a1d32ebbd8e6e2871d9"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Finance",
+        "match": "OpenStax · Principles of Finance",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "fc6e062fa81f0f8923fac877",
+          "dae3604684f787b7029c7e2d"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Marketing",
+        "match": "OpenStax · Principles of Marketing",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "3bde393a94bb229db775d9a4",
+          "3a0b8ec56776c46903fd91c3",
+          "d00a7a1d32ebbd8e6e2871d9"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Management",
+        "match": "OpenStax · Principles of Management",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "822df6fd4b8e13874f156892",
+          "390afcbce2f48c82295a5ca3"
+        ]
+      },
+      {
+        "title": "MIT OpenCourseWare · Introduction to Operations Management (2004)",
+        "match": "MIT OpenCourseWare · Introduction to Operations Management (2004)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "996e9a9a1979e1fe22df75da",
+          "0c85116c78547095c66dd422",
+          "ba27ecddbd7a9e259c5a11a5"
         ]
       },
       {
@@ -1743,7 +1954,7 @@
         "match": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "f1ffcd19f95e1a8e01e422e5",
           "1ac0a0ce3ce68ab319ddf0f6",
@@ -1755,7 +1966,7 @@
         "match": "Noy y Zhang · Science (2023)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "259b434a9f1f1d2b1c915f8d",
           "dd4fa7a68bf9282e2360bcfb",
@@ -1767,7 +1978,7 @@
         "match": "Shifting Work Patterns with Generative AI · NBER (2025)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "64fb421d58337316d2255708",
           "1c2647ed44ffbe02e3c92679"
@@ -1778,7 +1989,7 @@
         "match": "Cui et al. · Management Science (2026)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "70bda5e0e1e1320d6d8750d9",
           "599afaf1cb58ae807c80ad05"
@@ -1789,7 +2000,7 @@
         "match": "METR · Productividad de desarrolladores (2025)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "cdf76cd5921518244ed77ce4",
           "7db32362fd925b3423ae16a6",
@@ -1801,7 +2012,7 @@
         "match": "METR · Actualización del diseño experimental (2026)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "ef1cf514a64542955655fa2c",
           "ca79a1d22a09e3ddad060ccd",
@@ -1985,7 +2196,7 @@
         "match": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "8acd961fa0346cb0141c445d",
           "6cf85f855149dfc293f2b9e2",
@@ -1997,7 +2208,7 @@
         "match": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "bde000b37d4a073504544eb1",
           "345cf9a8dbbf02fd5d01a4de",
@@ -2102,6 +2313,109 @@
         ]
       },
       {
+        "title": "Study designs and transfer limits",
+        "match": "Study designs and transfer limits",
+        "selector": "",
+        "tag": "h2",
+        "occurrence": 0,
+        "segments": [
+          "5208cee079f646436594bf99"
+        ]
+      },
+      {
+        "title": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025)",
+        "match": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "73613081cc7d1474eb818888",
+          "c84edb2432eee64de8a5f705",
+          "7ab4f446dfa705c64c974f41"
+        ]
+      },
+      {
+        "title": "Noy y Zhang · Science (2023)",
+        "match": "Noy y Zhang · Science (2023)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "10fb378215b0e1b165767b5a",
+          "4a42a13472fc39d49d7419e6"
+        ]
+      },
+      {
+        "title": "Cui et al. · Management Science (2026)",
+        "match": "Cui et al. · Management Science (2026)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "846f81b98cce797a9a114ef2",
+          "af5283f723a696e5f3d84006",
+          "b32b1bc5c2cff54d3e85b3ef"
+        ]
+      },
+      {
+        "title": "METR · Productividad de desarrolladores (2025)",
+        "match": "METR · Productividad de desarrolladores (2025)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "3abf9c3e46a83132db0daa4c",
+          "74f94c5fc743b50df0bead2f",
+          "5362ffbf95d4c1577d4cce7c"
+        ]
+      },
+      {
+        "title": "METR · Actualización del diseño experimental (2026)",
+        "match": "METR · Actualización del diseño experimental (2026)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "496690517feb8024ca1c98c4",
+          "40435af30a755e11e291fba6",
+          "1f48ea6e2f885a0bdbf5969e"
+        ]
+      },
+      {
+        "title": "Shifting Work Patterns with Generative AI · NBER (2025)",
+        "match": "Shifting Work Patterns with Generative AI · NBER (2025)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "d2006705aaa5382f158ba4ba",
+          "907b7f0dae0cd9ea39d61327"
+        ]
+      },
+      {
+        "title": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026)",
+        "match": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "049ebc4bc82a30f18992a40d",
+          "e50ad980dbb7e6946fbccd56"
+        ]
+      },
+      {
+        "title": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023)",
+        "match": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "7cce216bebe3992aed3fb079",
+          "e9545f3ccd9bb4caa1130487",
+          "3d3b84838e90413803f9fcf2"
+        ]
+      },
+      {
         "title": "Corrections and editorial protocol",
         "match": "Corrections and editorial protocol",
         "selector": "",
@@ -2127,7 +2441,89 @@
         "tag": "h2",
         "occurrence": 0,
         "segments": [
-          "d571d6ce3b53ba57923f40c5"
+          "06987fb0a38854d5656232a4"
+        ]
+      },
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "match": "OpenStax · Introductory Statistics 2e",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "cbb288e8219e31903aff86d7",
+          "be367acb7728c6571961fad4",
+          "f65f77b0b37290dcd3b5513c"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Economics 3e",
+        "match": "OpenStax · Principles of Economics 3e",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "44480b78020fd89a509eafbb",
+          "105dd1ea95d90244be289143",
+          "f65f77b0b37290dcd3b5513c"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Accounting, Volume 1: Financial Accounting",
+        "match": "OpenStax · Principles of Accounting, Volume 1: Financial Accounting",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "675f61feab6ccdbe96bee633",
+          "2e1a387784dcbcf0ac0aea99",
+          "f65f77b0b37290dcd3b5513c"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Finance",
+        "match": "OpenStax · Principles of Finance",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "22bf60e5cb94482f4466558e",
+          "a77f70c521cc6c905c98aab8"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Marketing",
+        "match": "OpenStax · Principles of Marketing",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "9e15f4e144a139dd60df9522",
+          "0ec34863387d9d7d86f2cb80",
+          "f65f77b0b37290dcd3b5513c"
+        ]
+      },
+      {
+        "title": "OpenStax · Principles of Management",
+        "match": "OpenStax · Principles of Management",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "0ce0b9a85d1506fc524c75fa",
+          "ecd7109d76255f830e06ead6"
+        ]
+      },
+      {
+        "title": "MIT OpenCourseWare · Introduction to Operations Management (2004)",
+        "match": "MIT OpenCourseWare · Introduction to Operations Management (2004)",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "e42957369c7a28217213ba26",
+          "ad3f0803d264b8f15c4a6af8",
+          "9be83e8ea99e5a29436dbd81"
         ]
       },
       {
@@ -2159,7 +2555,7 @@
         "match": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "11b7ee2a6e4ec5f8d24441d3",
           "c6ff4eb47eec20143be20fce",
@@ -2171,7 +2567,7 @@
         "match": "Noy y Zhang · Science (2023)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "487d728fd0291b929749f0a6",
           "cce4f14a72217a791bc398cd",
@@ -2183,7 +2579,7 @@
         "match": "Shifting Work Patterns with Generative AI · NBER (2025)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "7b813501a380ac1ce66634fe",
           "2ea86bd63296b19565c3aa5f",
@@ -2195,7 +2591,7 @@
         "match": "Cui et al. · Management Science (2026)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "4931e409ee1b52145285d577",
           "887bdf0b45a16dc585508be3",
@@ -2207,7 +2603,7 @@
         "match": "METR · Productividad de desarrolladores (2025)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "99b73c92d3696277bed2f97c",
           "7b4a2ac42415e7f9fa68ac68",
@@ -2219,7 +2615,7 @@
         "match": "METR · Actualización del diseño experimental (2026)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "db08b224c0444f7e54920c27",
           "d5bb69eb66ef644fc40e20f0",
@@ -2406,7 +2802,7 @@
         "match": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "f36f5dd6fefbc611e7484755",
           "c2345f564ddef6c00e8b3025",
@@ -2418,7 +2814,7 @@
         "match": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023)",
         "selector": "",
         "tag": "h3",
-        "occurrence": 0,
+        "occurrence": 1,
         "segments": [
           "d2f8e7f48921cf82a0b70710",
           "c2131879b6d746503739e664",
@@ -3961,177 +4357,149 @@
     ],
     "/elecciones-2026/index.html": [
       {
-        "title": "Cómo utilizar esta página",
+        "title": "Observatorio de programas electorales",
         "match": "",
-        "selector": "",
+        "selector": "main",
         "tag": "main",
         "occurrence": 0,
         "segments": [
-          "ba414dd191877222f204d099",
-          "48b3cf5342082f908b3aa08e"
+          "71f08580f7960540f69c78b1",
+          "df7a1e89d26c10bb8fc4e125"
+        ]
+      },
+      {
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
+        "segments": [
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
+        ]
+      },
+      {
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
+        "segments": [
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
     "/observatorio-ccaa/index.html": [
       {
-        "title": "España, en perspectiva.",
-        "match": "España, en perspectiva.",
-        "selector": "",
-        "tag": "h1",
+        "title": "Observatorio de comunidades autónomas",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
         "occurrence": 0,
         "segments": [
-          "696c955dc1c4ec58ee35db87"
+          "3b641d3724015c7807395fe8",
+          "df7a1e89d26c10bb8fc4e125"
         ]
       },
       {
-        "title": "Comparación territorial",
-        "match": "Comparación territorial",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
         "segments": [
-          "d4e56b4cebc65cc1f9c37eb2"
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
         ]
       },
       {
-        "title": "Evolución",
-        "match": "Evolución",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
         "segments": [
-          "41f72c1f5aa56b68a2cf189e"
-        ]
-      },
-      {
-        "title": "Los datos, al detalle",
-        "match": "Los datos, al detalle",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
-        "segments": [
-          "72b7a99173114fbea387042b"
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
     "/pensiones-sostenibilidad/index.html": [
       {
-        "title": "Cómo utilizar esta página",
+        "title": "PensionesLab",
         "match": "",
-        "selector": "",
+        "selector": "main",
         "tag": "main",
         "occurrence": 0,
         "segments": [
-          "ba414dd191877222f204d099",
-          "48b3cf5342082f908b3aa08e"
+          "5e09e61e176bff10f2f3f806",
+          "df7a1e89d26c10bb8fc4e125"
+        ]
+      },
+      {
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
+        "segments": [
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
+        ]
+      },
+      {
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
+        "segments": [
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
     "/subtly-doblaje/index.html": [
       {
-        "title": "Subtly Doblaje 3",
-        "match": "Subtly Doblaje 3",
-        "selector": "",
-        "tag": "h1",
+        "title": "Subtly Doblaje",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
         "occurrence": 0,
         "segments": [
-          "a2392ecf27c177d78a0f6f4f",
-          "d1196844482da87ce368d10d"
+          "2ade0b0f41555cecf759c4fb",
+          "df7a1e89d26c10bb8fc4e125"
         ]
       },
       {
-        "title": "Estudio completo de doblaje sin subir tus vídeos a la nube",
-        "match": "Estudio completo de doblaje sin subir tus vídeos a la nube",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
         "segments": [
-          "ae67ae6c0f5f8ba78ddd36ce"
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
         ]
       },
       {
-        "title": "Reconocimiento preciso por hablante",
-        "match": "Reconocimiento preciso por hablante",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
         "segments": [
-          "264ae5cf6562f08c1ab40541"
-        ]
-      },
-      {
-        "title": "Traducción editorial editable",
-        "match": "Traducción editorial editable",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "459d94b745649dbc56b8eccc"
-        ]
-      },
-      {
-        "title": "Conserva tu propia voz",
-        "match": "Conserva tu propia voz",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "24eeeb429e3e49ebd3284d98"
-        ]
-      },
-      {
-        "title": "Separación de voces y ambiente",
-        "match": "Separación de voces y ambiente",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "4996f4d8fc3ccbbe015f1693"
-        ]
-      },
-      {
-        "title": "Sin pagos por minuto",
-        "match": "Sin pagos por minuto",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "58eafb0fe0de04331f9a1994"
-        ]
-      },
-      {
-        "title": "Subtítulos SRT y vídeo master",
-        "match": "Subtítulos SRT y vídeo master",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "9e09ce042b882d583896e7d5"
-        ]
-      },
-      {
-        "title": "Instalación en Windows en 3 pasos",
-        "match": "Instalación en Windows en 3 pasos",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
-        "segments": [
-          "bb7c2b34f4f6d2fbc18f5812",
-          "f37e43ca37b0bafb9c9d56d3",
-          "5d8cbcc9599a5d7a02505a10",
-          "2792a5022b11834ce9e2ca0c"
-        ]
-      },
-      {
-        "title": "Dudas habituales",
-        "match": "Dudas habituales",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
-        "segments": [
-          "153f69068dcdc373392507ae",
-          "553e2c82112b9036e4ee380c",
-          "489bf39bca3bc333db239ec5"
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
@@ -4233,163 +4601,75 @@
     ],
     "/avatar-voz/index.html": [
       {
-        "title": "Avatar de Voz Excelente",
-        "match": "Avatar de Voz Excelente",
-        "selector": "",
-        "tag": "h1",
+        "title": "Avatar de Voz",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
         "occurrence": 0,
         "segments": [
-          "de4a93d6ced7d782f967f494",
-          "402e7c38e3e29dd20377dd7e"
+          "dc85355f2f3859565ab87daf",
+          "df7a1e89d26c10bb8fc4e125"
         ]
       },
       {
-        "title": "Cadena fonética y masterización estándar broadcast",
-        "match": "Cadena fonética y masterización estándar broadcast",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
         "segments": [
-          "078264d556bdd4884353de4c"
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
         ]
       },
       {
-        "title": "12 frases ricas en fonemas",
-        "match": "12 frases ricas en fonemas",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
         "segments": [
-          "02b8d8159b35e49fa92ccde6"
-        ]
-      },
-      {
-        "title": "Modulación sin sonar artificial",
-        "match": "Modulación sin sonar artificial",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "40855223fa56aeb42df9bc5c"
-        ]
-      },
-      {
-        "title": "Chatterbox Multilingual (MIT)",
-        "match": "Chatterbox Multilingual (MIT)",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "10b7c7bba53e7e5dce76335e"
-        ]
-      },
-      {
-        "title": "Métricas fonéticas reales",
-        "match": "Métricas fonéticas reales",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "863b3239c618081d13d4c941"
-        ]
-      },
-      {
-        "title": "Spotify Pedalboard + EBU R128",
-        "match": "Spotify Pedalboard + EBU R128",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "d30cd0bca6ae8048a304c74a"
-        ]
-      },
-      {
-        "title": "WAV 24 bits y MP3",
-        "match": "WAV 24 bits y MP3",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "59e72a7a252b39da7034559f",
-          "20006442ed82efe5efac928a"
-        ]
-      },
-      {
-        "title": "Un solo archivo: INICIAR.bat",
-        "match": "Un solo archivo: INICIAR.bat",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
-        "segments": [
-          "6faf3bf6352fbe3845f11cf9",
-          "558ebf253afb6b9124bb3baf",
-          "0ec303abfc628b662ca688d6"
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
     "/youtube-audio/index.html": [
       {
-        "title": "YouTube · Audio y Transcripción",
-        "match": "YouTube · Audio y Transcripción",
-        "selector": "",
-        "tag": "h1",
+        "title": "YouTube: audio y transcripción",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
         "occurrence": 0,
         "segments": [
-          "9fa2e1a0c9979e8d4ed0eae7",
-          "d196e8ab66f88729712df548"
+          "cf487f3cee0488fb992b70cd",
+          "df7a1e89d26c10bb8fc4e125"
         ]
       },
       {
-        "title": "De vídeo largo a audio MP3 y documento de estudio",
-        "match": "De vídeo largo a audio MP3 y documento de estudio",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
         "segments": [
-          "989b77d5c87efc5f1fd1bd7a"
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
         ]
       },
       {
-        "title": "Integrado en Chrome",
-        "match": "Integrado en Chrome",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
         "segments": [
-          "ec20b12e5a793d1bf84450df"
-        ]
-      },
-      {
-        "title": "Descarga directa en MP3",
-        "match": "Descarga directa en MP3",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "978b409a9997edd3668e12c2"
-        ]
-      },
-      {
-        "title": "Transcripción con Whisper local",
-        "match": "Transcripción con Whisper local",
-        "selector": "",
-        "tag": "h3",
-        "occurrence": 0,
-        "segments": [
-          "9f350c150d4b60029cbb8bad"
-        ]
-      },
-      {
-        "title": "Instalación en 4 pasos sencillos",
-        "match": "Instalación en 4 pasos sencillos",
-        "selector": "",
-        "tag": "h2",
-        "occurrence": 0,
-        "segments": [
-          "ef205e6ac094d0ec7f807dda",
-          "79642ee2bcd01df78c4bdd21",
-          "78ad99aab69a0544c52ec367",
-          "9a518ddae99bbb933934828c"
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
@@ -4460,14 +4740,38 @@
     ],
     "/huelga-general-11n/index.html": [
       {
-        "title": "Cómo utilizar esta página",
+        "title": "Seguimiento de huelga general",
         "match": "",
-        "selector": "",
+        "selector": "main",
         "tag": "main",
         "occurrence": 0,
         "segments": [
-          "ba414dd191877222f204d099",
-          "48b3cf5342082f908b3aa08e"
+          "7333591e16c85ce2dfd1aa73",
+          "df7a1e89d26c10bb8fc4e125"
+        ]
+      },
+      {
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
+        "segments": [
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
+        ]
+      },
+      {
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
+        "segments": [
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
@@ -5980,7 +6284,8 @@
           "9638b2953c54fb5c00972c8a",
           "f58af2362d2ac10f5fe3c934",
           "3e83adce774769dbd5c0d150",
-          "31712b323149579c59d2acc4"
+          "4d376b2bf6542fe7513e65de",
+          "2e2d53e0b3306b8c37cbe5bb"
         ]
       },
       {
@@ -7656,81 +7961,223 @@
     ],
     "/benchmarks-ia/index.html": [
       {
-        "title": "Comparar modelos de inteligencia artificial",
+        "title": "Benchmarks de IA",
         "match": "",
-        "selector": "h1",
-        "tag": "",
+        "selector": "main",
+        "tag": "main",
         "occurrence": 0,
         "segments": [
-          "86e50aa65508134f885846a3",
-          "72a76a2e19dfa48d1f39e953"
+          "fb5fdb96800cd13cf959f176",
+          "df7a1e89d26c10bb8fc4e125"
         ]
       },
       {
-        "title": "Comprueba qué mide cada prueba",
+        "title": "Interpretar la información",
         "match": "",
         "selector": "main",
-        "tag": "",
+        "tag": "main",
         "occurrence": 1,
         "segments": [
-          "89049e7ef71475be8f078864"
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
         ]
       },
       {
-        "title": "Contrasta capacidad, coste y uso real",
+        "title": "Fuentes, privacidad y crédito",
         "match": "",
         "selector": "main",
-        "tag": "",
+        "tag": "main",
         "occurrence": 2,
         "segments": [
-          "45829a8f6838f03b9ca37211",
-          "133889970fa0db17745c426c"
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ],
     "/evolucion/index.html": [
       {
-        "title": "Explora la evolución demográfica",
+        "title": "Evolución demográfica",
         "match": "",
-        "selector": "h1",
-        "tag": "",
+        "selector": "main",
+        "tag": "main",
         "occurrence": 0,
         "segments": [
-          "e2b25abbef8e052d9e38a4ab",
-          "edecbe1b702a8dffc1c0e177"
+          "625090fbef92b618578ac77c",
+          "df7a1e89d26c10bb8fc4e125"
         ]
       },
       {
-        "title": "Cronología y controles",
+        "title": "Interpretar la información",
         "match": "",
         "selector": "main",
-        "tag": "",
+        "tag": "main",
         "occurrence": 1,
         "segments": [
-          "304db5186aa7d62237d6f3f7",
-          "2b4b8571253b67245e338f95"
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
         ]
       },
       {
-        "title": "Mapa y distribución",
+        "title": "Fuentes, privacidad y crédito",
         "match": "",
         "selector": "main",
-        "tag": "",
+        "tag": "main",
         "occurrence": 2,
         "segments": [
-          "a6e6cc57fb45894d8d738375",
-          "eee7f8d69d4699fa06fb7ae3"
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
+        ]
+      }
+    ],
+    "/cis-transparente/index.html": [
+      {
+        "title": "CIS Abierto y Transparente",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 0,
+        "segments": [
+          "bd3b24cad7c97e3b9328d18c",
+          "df7a1e89d26c10bb8fc4e125"
         ]
       },
       {
-        "title": "Interpretar la curva",
+        "title": "Interpretar la información",
         "match": "",
-        "selector": "canvas",
-        "tag": "",
-        "occurrence": 3,
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
         "segments": [
-          "eb4affc2b4c190c2d50eea5f",
-          "dbd3933a2b4d425792d671c0"
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
+        ]
+      },
+      {
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
+        "segments": [
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
+        ]
+      }
+    ],
+    "/pensiones-sostenibilidad/estudio.html": [
+      {
+        "title": "Estudio de sostenibilidad de pensiones",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 0,
+        "segments": [
+          "b3bb4067b5f903be5105b734",
+          "df7a1e89d26c10bb8fc4e125"
+        ]
+      },
+      {
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
+        "segments": [
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
+        ]
+      },
+      {
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
+        "segments": [
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
+        ]
+      }
+    ],
+    "/restaurador-super8/index.html": [
+      {
+        "title": "Restaurador Super8",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 0,
+        "segments": [
+          "a087dd47776419522f0457d3",
+          "df7a1e89d26c10bb8fc4e125"
+        ]
+      },
+      {
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
+        "segments": [
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
+        ]
+      },
+      {
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
+        "segments": [
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
+        ]
+      }
+    ],
+    "/voto-23j/index.html": [
+      {
+        "title": "Análisis del voto 23J",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 0,
+        "segments": [
+          "3a37bfe959c06ac6ff090524",
+          "df7a1e89d26c10bb8fc4e125"
+        ]
+      },
+      {
+        "title": "Interpretar la información",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 1,
+        "segments": [
+          "09dc557421abbccfa4d81fa9",
+          "4dccdb74a9bb300cda93890e",
+          "773f4d790a2be165579315a4"
+        ]
+      },
+      {
+        "title": "Fuentes, privacidad y crédito",
+        "match": "",
+        "selector": "main",
+        "tag": "main",
+        "occurrence": 2,
+        "segments": [
+          "fb084d969fd791b36a7cf2ed",
+          "9a8853d32a4df253e873b4b9",
+          "b0f74f932cdd65badc020215"
         ]
       }
     ]
@@ -7821,7 +8268,8 @@
     "9638b2953c54fb5c00972c8a": "Dependencia de proveedores de modelos, volatilidad de precios, y necesidad de evaluar qué tareas justifican el coste.",
     "f58af2362d2ac10f5fe3c934": "Asociaciones editoriales históricas, sin atribuir autoría o adhesión: Sam Altman, satya-nadella, Jensen Huang.",
     "3e83adce774769dbd5c0d150": "Sam Altman. satya-nadella. Jensen Huang. Bibliografía de la versión histórica, sin usar sus enlaces genéricos como respaldo actual:.",
-    "1a995243baef4b102cabcd0b": "OpenAI API Pricing. The Economics of AI. #02 · Original principle by Luis Benedicto Tuzón.",
+    "4d376b2bf6542fe7513e65de": "OpenAI API Pricing · URL histórica conservada: https://openai.com/pricing; acceso actual a precios de API, sin validar la tesis histórica.",
+    "87e56812334fefb9c3cd3bac": "The Economics of AI. #02 · Original principle by Luis Benedicto Tuzón.",
     "07dd02b695a1d6bcfb9f9996": "Silicon employees as a metaphor. Reviewed thesis: Agents are software with defined tasks, identities and permissions.",
     "4220bd7f66c5ba253934cb68": "They are not people or legal persons. Implications: Maintain an agent inventory, accountable owner, service contract and retirement process.",
     "4a88014ee19c31108932ed16": "Limits: Avoid assuming human understanding or reliability from probabilistic outputs. Practical test:",
@@ -8057,7 +8505,9 @@
     "0982d95bf41e59fd3bf6e022": "Compara humano, regla y asistente con el mismo criterio de aceptación. No uses la muestra de prueba para ajustar instrucciones.",
     "7109e419ce75f1e9af5493e9": "Evaluación y entrega. Entregar protocolo preregistrado, diccionario de datos, resultados por estrato e intervalo de incertidumbre.",
     "baf0e95d21fd8ebf7378f569": "Defender por qué el resultado puede no transferirse a otro proceso. Pregunta y línea base 25 · muestreo 25 · medición 30 · límites y réplica 20.",
-    "8ed80dbd9c29f0e4634dc128": "Bibliografía obligatoria. Noy y Zhang · Science (2023) · Experimento aleatorizado. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Estudio de campo.",
+    "1068c430fa40fd135e1a3a98": "Bibliografía obligatoria. Seleccionar muestreo, probabilidad e inferencia; después leer los diseños de dos estudios de productividad.",
+    "e049ce8bd151163cae37cd3e": "Preparar una ficha de método y límites. OpenStax · Introductory Statistics 2e · Manual universitario abierto.",
+    "6e6073a0cbdd7b16eb3a026f": "Noy y Zhang · Science (2023) · Experimento aleatorizado. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Estudio de campo.",
     "4d92e5af7018fc5809f54d5c": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023) · Experimento de campo.",
     "8ca59ef41743788b6deeaa49": "METR · Productividad de desarrolladores (2025) · Experimento aleatorizado. METR · Actualización del diseño experimental (2026) · Actualización metodológica.",
     "878ae13e67b86a9c3810795c": "No. Debe alcanzar el umbral de calidad, separar tipos de caso, contar retrabajo y estimar la incertidumbre antes de decidir.",
@@ -8070,10 +8520,13 @@
     "ea471cf52350b41f3fa2bdfc": "duplica intentos, reduce aceptación y añade amortización. Separa capacidad liberada y ahorro realizable de caja.",
     "c43fdcc8aa6d71a0b4362244": "Evaluación y entrega. Memoria de inversión con estados financieros básicos, VAN a tres escenarios, presupuesto de riesgo y regla de abandono.",
     "3d338d661278f4b8a9545ce3": "Incluir tabla de sensibilidad y supuestos editables. Coherencia financiera 30 · alternativas 20 · sensibilidad 25 · decisión argumentada 25.",
-    "4b210dcd4d440f0003c28447": "Bibliografía obligatoria. Stanford HAI · AI Index 2025, eficiencia de inferencia · Serie de precios y benchmark.",
-    "b1b121a8b9e0f35531b9619b": "McKinsey · State of AI 2026 · Encuesta empresarial. Acemoglu · The Simple Macroeconomics of AI (MIT, 2024) · Modelo económico.",
-    "b33b7be35acf7700af04e19c": "AIE · Key Questions on Energy and AI (2026) · Análisis energético. No. Puede liberar capacidad sin reducir pagos.",
-    "bf5241881c4f54679ce2e4fa": "Hay que documentar cómo se convierte en más producción, calidad, menor gasto o una combinación. 40 horas · 2 semanas.",
+    "ecb2d2310f5afc34b355170d": "Bibliografía obligatoria. Seleccionar costes y alternativas, estados financieros y valor temporal del dinero.",
+    "226075bb0641106357aa5c21": "Aplicar cada concepto a la memoria de inversión; no se exige leer íntegros los tres manuales en ocho horas.",
+    "7dbc4c2fe47e2c2dd10bed1b": "OpenStax · Principles of Economics 3e · Manual universitario abierto. OpenStax · Principles of Accounting, Volume 1:",
+    "b333f37df2f10906f5357c25": "Financial Accounting · Manual universitario abierto. OpenStax · Principles of Finance · Manual universitario abierto.",
+    "5b65b0f2654163b57a35452c": "Stanford HAI · AI Index 2025, eficiencia de inferencia · Serie de precios y benchmark. McKinsey · State of AI 2026 · Encuesta empresarial.",
+    "3868da29666eea04f6cf82d1": "Acemoglu · The Simple Macroeconomics of AI (MIT, 2024) · Modelo económico. AIE · Key Questions on Energy and AI (2026) · Análisis energético.",
+    "31cfb1e39d6738a1ed863872": "No. Puede liberar capacidad sin reducir pagos. Hay que documentar cómo se convierte en más producción, calidad, menor gasto o una combinación.",
     "3883c4110bdb22c1e6014429": "2 · Arquitectura y operaciones. Diseñar un flujo ejecutable, observable y reversible con contratos de tareas y cuellos de botella explícitos.",
     "fae1234104a328ccb6e944f8": "Cuatro unidades de contenido. Operaciones: flujo, colas, variabilidad, calidad, capacidad y ley de Little en régimen estable.",
     "54fe7256758c06bca370dd9a": "ERP y APIs; automatización determinista, RAG y agentes; cuándo elegir cada arquitectura. Identidad, mínimo privilegio, idempotencia, presupuesto y límite de pasos.",
@@ -8082,10 +8535,11 @@
     "2e7a8ac9528453b98d2a3426": "Inyecta un documento incompleto, un duplicado, caída del proveedor y una orden maliciosa en una factura ficticia.",
     "eea765a8ab53ac930df8c3e7": "Evaluación y entrega. Diagrama, contrato de tarea, matriz de permisos y registro de pruebas con parada y restauración demostradas en sandbox.",
     "d5d00eb6ec45adce81da8ef0": "Flujo y capacidad 25 · arquitectura 25 · excepciones 25 · observabilidad y recuperación 25.",
-    "913688605636078f0a6adc4d": "Bibliografía obligatoria. Anthropic · Building effective agents (2024) · Guía técnica de proveedor.",
-    "ff6610dc3d51a17132fdd12c": "NIST · AI Risk Management Framework · Marco de gestión de riesgos. NIST · AI Agent Standards Initiative (2026) · Iniciativa de estándares.",
-    "94c90fde8bb98fdcf65d89ec": "OWASP · Top 10 for Agentic Applications 2026 · Marco de seguridad. OWASP · GenAI Data Security Best Practices v2.0, Part 4 (diciembre 2026) · Marco de seguridad.",
-    "1dfce2d25e5161009f92b7c0": "Vogl, Cornelius y Jia · Roadmap AI/ML for Smart Manufacturing (NIST, julio 2026) · Síntesis de investigación.",
+    "85c3387de19a6b4cddf6bb31": "Bibliografía obligatoria. Seleccionar análisis de procesos, capacidad y restricciones. Reproducir un ejemplo de flujo antes de leer la guía de agentes y diseñar el propio contrato de tarea.",
+    "a3e4434faba71f403bccb35d": "MIT OpenCourseWare · Introduction to Operations Management (2004) · Material docente universitario.",
+    "7a7aa01df20919b53248e755": "Anthropic · Building effective agents (2024) · Guía técnica de proveedor. NIST · AI Risk Management Framework · Marco de gestión de riesgos.",
+    "6065d0ca8ed525665b06ed52": "NIST · AI Agent Standards Initiative (2026) · Iniciativa de estándares. OWASP · Top 10 for Agentic Applications 2026 · Marco de seguridad.",
+    "5cab5df51643196703a81b87": "OWASP · GenAI Data Security Best Practices v2.0, Part 4 (diciembre 2026) · Marco de seguridad. Vogl, Cornelius y Jia · Roadmap AI/ML for Smart Manufacturing (NIST, julio 2026) · Síntesis de investigación.",
     "1374801add792bd63b5daecd": "La cola no puede mantenerse estable con esos supuestos. Limitar entradas, cambiar el proceso o ampliar capacidad;",
     "35093fc66f7f31d0b23a4df4": "añadir agentes no resuelve por sí solo el cuello humano. 40 horas · 2 semanas.",
     "6a43ba25e09c18f515939603": "3 · Mercado, cliente y crecimiento. Validar una propuesta de valor con clientes y experimentos que respeten privacidad y no confundan datos sintéticos con demanda.",
@@ -8097,9 +8551,12 @@
     "262e075ae483afd365e1d63d": "No presentes simulaciones como validación de mercado.",
     "183c7097e6ca413038d3af1c": "Evaluación y entrega. Informe que separe datos observados, sintéticos e inferencias; embudo, contribución por cliente y decisión de producto con criterios de parada.",
     "d7bc702a847166a24fd297d7": "Investigación 30 · diseño de prueba 25 · economía comercial 20 · privacidad y límites 25.",
-    "46d82a27c3a39767b91ac5d9": "Bibliografía obligatoria. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Estudio de campo.",
-    "adc48a0529e096468a765d53": "Klarna · Primer mes de su asistente de IA (2024) · Comunicación corporativa. OCDE · Principios de IA, actualización 2024 · Recomendación internacional.",
-    "5d5b5aac7f4329363ff44744": "No. Ayudan a formular hipótesis; la demanda requiere evidencia de clientes reales y comportamiento observado.",
+    "ebe2056924b4a6b710880677": "Bibliografía obligatoria. Seleccionar investigación de mercados, segmentación y propuesta de valor.",
+    "047c9b428484ad54546ab0fa": "Contrastar el ejercicio de entrevistas con los límites de los casos de atención al cliente. OpenStax · Principles of Marketing · Manual universitario abierto.",
+    "8f79db13cd66e450847830f8": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Estudio de campo. Dell’Acqua et al.",
+    "b0d395ef2f3897870dc11cd3": "· Navigating the Jagged Technological Frontier (HBS, 2023) · Experimento de campo. Klarna · Primer mes de su asistente de IA (2024) · Comunicación corporativa.",
+    "e45e6972a0885f28d138be43": "OCDE · Principios de IA, actualización 2024 · Recomendación internacional. No. Ayudan a formular hipótesis;",
+    "2147adeafe9ab9ab370cc079": "la demanda requiere evidencia de clientes reales y comportamiento observado. 40 horas · 2 semanas.",
     "34eebc074a662d2b63e4c283": "4 · Personas, derecho y gobernanza. Asignar responsabilidad y permisos por riesgo, anticipar efectos laborales y documentar obligaciones aplicables.",
     "bdc2f382c0fe90ac5e362ccf": "Cuatro unidades de contenido. Liderazgo, incentivos, negociación, participación de trabajadores y gestión del cambio.",
     "033c766130c932a56c1a7a1c": "Diseño de puestos, aprendizaje sin IA, supervisión efectiva y dependencia cognitiva. AI Act, protección de datos, propiedad intelectual y controles sectoriales:",
@@ -8108,11 +8565,12 @@
     "d1e947b0849588699280016d": "Ensaya quién detiene, comunica y restaura.",
     "fc9c1448e3d07c85bced036e": "Evaluación y entrega. Expediente de gobernanza con revisión de jurisdicción, derechos, controles, plan de formación, reclamación y acta de incidente.",
     "156b70a6502b29c3025ec3c8": "Responsables 20 · riesgos y derechos 30 · eficacia de controles 30 · transición laboral 20.",
-    "782e74c26a53e0a08ea1fc5a": "Bibliografía obligatoria. NIST · AI Risk Management Framework · Marco de gestión de riesgos. Unión Europea · Reglamento (UE) 2024/1689, texto oficial · Normativa.",
-    "0243f80dfbef1259edc515d2": "OIT · Exposición ocupacional a IA generativa (2025) · Análisis de ocupaciones. OCDE · Principios de IA, actualización 2024 · Recomendación internacional.",
-    "e3f62a33d1578947cb0dba58": "OWASP · Top 10 for Agentic Applications 2026 · Marco de seguridad. OMS · Ethics and governance of AI for health:",
-    "f458448e9dd6444e64deaa31": "large multi-modal models · Marco de gestión de riesgos. No. Necesita competencia, información, tiempo y autoridad para rechazar o detener;",
-    "2138146ae0c9d1593d0fb94f": "se debe comprobar en pruebas de excepción. 40 horas · 2 semanas.",
+    "a9013f3c7374764b43489c05": "Bibliografía obligatoria. Seleccionar organización, motivación, liderazgo y cambio. Después relacionar un riesgo del caso con NIST, OCDE y el texto normativo correspondiente.",
+    "13796295507d953a876d7aac": "OpenStax · Principles of Management · Manual universitario abierto. NIST · AI Risk Management Framework · Marco de gestión de riesgos.",
+    "14b3a88d22cd172fee57e02b": "Unión Europea · Reglamento (UE) 2024/1689, texto oficial · Normativa. OIT · Exposición ocupacional a IA generativa (2025) · Análisis de ocupaciones.",
+    "e0e795c681074b52ffe32686": "OCDE · Principios de IA, actualización 2024 · Recomendación internacional. OWASP · Top 10 for Agentic Applications 2026 · Marco de seguridad.",
+    "bfad71fc823d43fefcd46b5d": "OMS · Ethics and governance of AI for health: large multi-modal models · Marco de gestión de riesgos.",
+    "bf700c15998835bf6339bb65": "No. Necesita competencia, información, tiempo y autoridad para rechazar o detener; se debe comprobar en pruebas de excepción.",
     "3bdfb9ba2dd658388f56520e": "5 · Laboratorio de transformación. Integrar estrategia, finanzas, operaciones, personas y seguridad en una decisión reproducible de ampliar, corregir o detener.",
     "5b6635fda2b2feb3c6ae9041": "Cuatro unidades de contenido. Selección de caso, alcance, ética y protocolo antes de experimentar.",
     "07a7097f48bbf40d0905f656": "Simulación y piloto reversible: controles, datos sintéticos y límites de validez. Medición contra línea base:",
@@ -8121,7 +8579,8 @@
     "cc347f36ac73e2cf19d6ecf8": "Si se autoriza un piloto real por su organización, usa un entorno separado y datos autorizados.",
     "838901bc7abcc22f0eab0173": "Evaluación y entrega. Expediente reproducible con supuestos, registro de versiones, resultados por estrato, costes y acta de decisión.",
     "427788656275e501c897fc8a": "Defensa oral de 15 minutos y revisión cruzada por otro alumno. Valor y línea base 20 · arquitectura 20 · evaluación y evidencia 25 · seguridad y responsabilidad 25 · defensa y aprendizaje 10.",
-    "0f2d0018ca47a227d5dd3b26": "Bibliografía obligatoria. Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026) · Experimento de campo.",
+    "80d572880f4287c8553afb39": "Bibliografía obligatoria. Releer la bibliografía necesaria para el caso elegido. Preparar una matriz que relacione cada decisión con evidencia, supuesto, prueba y limitación.",
+    "37a8d010b535c5b89406d302": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026) · Experimento de campo.",
     "3665001d5244643276cbde42": "Shifting Work Patterns with Generative AI · NBER (2025) · Experimento de campo. METR · Actualización del diseño experimental (2026) · Actualización metodológica.",
     "ab9526fee8fbbbb96dcaa1a2": "NIST · AI Risk Management Framework · Marco de gestión de riesgos. McKinsey · State of AI 2026 · Encuesta empresarial.",
     "8b754817a86eb7e6a782b4d3": "No. Los controles críticos son una condición obligatoria independiente de la nota; corregir y repetir la prueba.",
@@ -8147,7 +8606,9 @@
     "44a3c296b4787898e680dec0": "Compare human, rule and assistant using the same acceptance criterion. Keep the test set separate from prompt tuning.",
     "f011edf1d79c83efa634a9ee": "Assessment and deliverable. Submit a preregistered protocol, data dictionary, results by stratum and uncertainty interval.",
     "ed7f6adef8607d0c21ad957c": "Defend why results may not transfer to another process. Question and baseline 25 · sampling 25 · measurement 30 · limitations and replication 20.",
-    "ce5b5f25aaf3a3e36247a40b": "Required reading. Noy y Zhang · Science (2023) · Randomised experiment. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Field study.",
+    "20ae4abc2a25a3f9d5d10a47": "Required reading. Select sampling, probability and inference; then read the designs of two productivity studies.",
+    "d2be53f77043976ec77e8a25": "Prepare a method and limitations sheet. OpenStax · Introductory Statistics 2e · Open academic textbook.",
+    "70c681e246d7347738b24f1c": "Noy y Zhang · Science (2023) · Randomised experiment. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Field study.",
     "10daf241f294f6b5d496b0f0": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023) · Field experiment.",
     "07f9ef1b05d895c977432772": "METR · Productividad de desarrolladores (2025) · Randomised experiment. METR · Actualización del diseño experimental (2026) · Methodological update.",
     "cc91dee730e5cfa7d0337c1e": "No. It must meet the quality threshold, separate case types, count rework and estimate uncertainty before a decision.",
@@ -8159,10 +8620,11 @@
     "eb38bb9a300795de742213df": "double attempts, reduce acceptance and add amortisation. Separate released capacity from realisable cash savings.",
     "5ec724bc295e52aa5abed110": "Assessment and deliverable. Investment memo with basic financial statements, NPV under three scenarios, risk budget and an abandonment rule.",
     "d3b3b9e99559f011e1deb2ae": "Include sensitivity analysis and editable assumptions. Financial consistency 30 · alternatives 20 · sensitivity 25 · reasoned decision 25.",
-    "91ab2bf22b0e14f13ffd0922": "Required reading. Stanford HAI · AI Index 2025, eficiencia de inferencia · Price and benchmark series.",
-    "2e74415f8590499f0e329d37": "McKinsey · State of AI 2026 · Business survey. Acemoglu · The Simple Macroeconomics of AI (MIT, 2024) · Economic model.",
-    "a5fea1c80971ca7894f4f721": "AIE · Key Questions on Energy and AI (2026) · Energy analysis. No. It may release capacity without reducing payments.",
-    "dd8938128b820463c64ffb8e": "Document how it becomes more output, quality, lower expenditure or a combination. 40 hours · 2 weeks.",
+    "3c57fefa7bccb6bf5b9c591e": "Required reading. Select costs and alternatives, financial statements and time value of money. Apply each concept to the investment memo;",
+    "2cc87dde3d90e08f07776766": "reading all three textbooks in eight hours is not required. OpenStax · Principles of Economics 3e · Open academic textbook.",
+    "84582d05a139b0563fbcba42": "OpenStax · Principles of Accounting, Volume 1: Financial Accounting · Open academic textbook. OpenStax · Principles of Finance · Open academic textbook.",
+    "02dc026df1d00bd0129bebe7": "Acemoglu · The Simple Macroeconomics of AI (MIT, 2024) · Economic model. AIE · Key Questions on Energy and AI (2026) · Energy analysis.",
+    "25b4dac179c5d4a2178eb595": "No. It may release capacity without reducing payments. Document how it becomes more output, quality, lower expenditure or a combination.",
     "f1948d1698d69e2f03a54a0d": "2 · Architecture and operations. Design an executable, observable and reversible workflow with task contracts and explicit bottlenecks.",
     "544a95fd7429230bcc02c29f": "Four content units. Operations: flow, queues, variability, quality, capacity and Little’s law in steady state.",
     "42783d2f8a35af4fa5349134": "ERP and APIs; deterministic automation, RAG and agents; architecture selection. Identity, least privilege, idempotency, budgets and step limits.",
@@ -8171,7 +8633,9 @@
     "1929b76b511c17fb8de188df": "Inject an incomplete document, a duplicate, a vendor outage and a malicious instruction in a fictional invoice.",
     "bfed528cfa006fce1709afef": "Assessment and deliverable. Diagram, task contract, permission matrix and test log demonstrating stop and recovery in a sandbox.",
     "1155e0c7062bc223da8caee7": "Flow and capacity 25 · architecture 25 · exceptions 25 · observability and recovery 25.",
-    "9c7e668a793df98657af8e59": "Required reading. Anthropic · Building effective agents (2024) · Vendor technical guidance. NIST · AI Risk Management Framework · Risk management framework.",
+    "cded2ab0e95fca0e03ade4af": "Required reading. Select process analysis, capacity and constraints. Reproduce a flow example before reading the agent guide and designing a task contract.",
+    "e429a95289397bb19a3e0041": "MIT OpenCourseWare · Introduction to Operations Management (2004) · University teaching material.",
+    "19f28610f0dc1a5b82df8c15": "Anthropic · Building effective agents (2024) · Vendor technical guidance. NIST · AI Risk Management Framework · Risk management framework.",
     "c0582ea9ece8a972662c6c4e": "OWASP · GenAI Data Security Best Practices v2.0, Part 4 (diciembre 2026) · Security framework. Vogl, Cornelius y Jia · Roadmap AI/ML for Smart Manufacturing (NIST, julio 2026) · Research synthesis.",
     "d179f8d79f8884510b5981d5": "The queue cannot remain stable under those assumptions. Limit intake, change the process or add capacity;",
     "2decdb93815d3aaea28daabf": "adding agents alone does not resolve a human bottleneck. 40 hours · 2 weeks.",
@@ -8184,10 +8648,10 @@
     "c653cceeaba053ff4064ddb7": "Do not present simulations as market validation.",
     "a1d58489c15be52ceb1d7451": "Assessment and deliverable. Report separating observed data, synthetic data and inferences; funnel, customer contribution and product decision with stop criteria.",
     "65ddd5f1882649c52c9e298f": "Research 30 · test design 25 · commercial economics 20 · privacy and limitations 25.",
-    "28130cb78083e0e8f08d15b8": "Required reading. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Field study. Dell’Acqua et al.",
-    "a9f2862c36da8636428fc3ec": "· Navigating the Jagged Technological Frontier (HBS, 2023) · Field experiment. Klarna · Primer mes de su asistente de IA (2024) · Corporate announcement.",
-    "83188980cb5aad07998a1f71": "OCDE · Principios de IA, actualización 2024 · International recommendation. No. They help generate hypotheses;",
-    "9104a4668fbb10c6c5aac82c": "demand requires evidence from real customers and observed behaviour. 40 hours · 2 weeks.",
+    "8a24888c9eec02034596cfbc": "Required reading. Select market research, segmentation and value propositions. Compare the interview exercise with the limitations of customer-service cases.",
+    "d9469acc967f71a576f920fe": "OpenStax · Principles of Marketing · Open academic textbook. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Field study.",
+    "c10b3610a0a83926830c9840": "Klarna · Primer mes de su asistente de IA (2024) · Corporate announcement. OCDE · Principios de IA, actualización 2024 · International recommendation.",
+    "19467956dea4c16a4279d43c": "No. They help generate hypotheses; demand requires evidence from real customers and observed behaviour.",
     "5c0c3743aa8407846fb1736c": "4 · People, law and governance. Assign responsibility and permissions by risk, anticipate workforce effects and document applicable obligations.",
     "e0720dad5045f87932f9b42b": "Four content units. Leadership, incentives, negotiation, worker participation and change management.",
     "8d5e667975e1ae306ba9b4e2": "Job design, learning without AI, effective review and cognitive dependency. AI Act, data protection, intellectual property and sector controls:",
@@ -8196,11 +8660,12 @@
     "c8424ec591da4ed57a34e90d": "Rehearse who stops, communicates and restores.",
     "c6b71e32a0628208bff466eb": "Assessment and deliverable. Governance dossier with jurisdiction review, rights, controls, training plan, complaint pathway and incident record.",
     "4cbc89f56ea0d7b4b348ad25": "Accountability 20 · risks and rights 30 · control effectiveness 30 · workforce transition 20.",
-    "60b9e798c1dcc71080105779": "Required reading. NIST · AI Risk Management Framework · Risk management framework. Unión Europea · Reglamento (UE) 2024/1689, texto oficial · Regulation.",
-    "ac3504bc9f015e3ba72c4473": "OIT · Exposición ocupacional a IA generativa (2025) · Occupational analysis. OCDE · Principios de IA, actualización 2024 · International recommendation.",
-    "25a61cf2f67f919068d928a9": "OWASP · Top 10 for Agentic Applications 2026 · Security framework. OMS · Ethics and governance of AI for health:",
-    "adfbd86a025fad9915eda8e4": "large multi-modal models · Risk management framework. No. Reviewers need competence, information, time and authority to reject or stop;",
-    "e54ffabfc9ba3563c3282a43": "verify this with exception tests. 40 hours · 2 weeks.",
+    "f43ef4b4446a92f072880211": "Required reading. Select organisation, motivation, leadership and change. Then connect a case risk with NIST, OECD and the relevant legal text.",
+    "d1eb13a0702c72fb1b2d7501": "OpenStax · Principles of Management · Open academic textbook. NIST · AI Risk Management Framework · Risk management framework.",
+    "f736346cea4f98e9b69b0197": "Unión Europea · Reglamento (UE) 2024/1689, texto oficial · Regulation. OIT · Exposición ocupacional a IA generativa (2025) · Occupational analysis.",
+    "dbba563a04325932faaf2103": "OCDE · Principios de IA, actualización 2024 · International recommendation. OWASP · Top 10 for Agentic Applications 2026 · Security framework.",
+    "38cd9d13bb113830f1ac89b6": "OMS · Ethics and governance of AI for health: large multi-modal models · Risk management framework.",
+    "4ec9e7911c41f0bcdb96cab1": "No. Reviewers need competence, information, time and authority to reject or stop; verify this with exception tests.",
     "974ad9c3a43db6a9c601db77": "5 · Transformation capstone. Integrate strategy, finance, operations, people and safety into a reproducible scale, revise or stop decision.",
     "50e17adb8a79d5153d2e8893": "Four content units. Case selection, scope, ethics and protocol before experimentation. Simulation and reversible pilot:",
     "691f166b931e0b1ef0db3518": "controls, synthetic data and validity limits. Baseline comparison: quality, time, cost, learning and distribution of value.",
@@ -8209,9 +8674,11 @@
     "52eba16de874841b0ec72c43": "If the organisation authorises a real pilot, use a separate environment and authorised data.",
     "443ceaf6c65b60cc1edf2873": "Assessment and deliverable. Reproducible dossier with assumptions, version log, stratified results, costs and decision record.",
     "d1a564c218849f7099720a8b": "Fifteen-minute oral defence and peer review by another learner. Value and baseline 20 · architecture 20 · evaluation and evidence 25 · safety and accountability 25 · defence and learning 10.",
-    "8d10b5d2d30c466619f1b18b": "Required reading. Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026) · Field experiment.",
-    "05fe91f08d34451e2f3f7f33": "Shifting Work Patterns with Generative AI · NBER (2025) · Field experiment. METR · Actualización del diseño experimental (2026) · Methodological update.",
-    "af84185e40fd4d7c883f00a6": "No. Critical controls are a mandatory condition independent of the score; fix the issue and repeat the test.",
+    "8bc46149e8be2804832bd2f3": "Required reading. Revisit the readings needed for the chosen case. Map each decision to evidence, assumptions, tests and limitations.",
+    "94bd5a9b0662740acf5fcf9e": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026) · Field experiment. Shifting Work Patterns with Generative AI · NBER (2025) · Field experiment.",
+    "1211af40e320e801a80fe5e6": "METR · Actualización del diseño experimental (2026) · Methodological update. NIST · AI Risk Management Framework · Risk management framework.",
+    "ddbfd55231f1da9b70b31d1b": "McKinsey · State of AI 2026 · Business survey. No. Critical controls are a mandatory condition independent of the score;",
+    "09a7cc643540330614084767": "fix the issue and repeat the test.",
     "df496a68315c23b16bcb2e32": "Assessment rules and integrity. Each module is scored out of 100 using its stated rubric. Proposed pass threshold:",
     "9d3fd12901d68b6a2f20b21f": "70 in every module, all deliverables submitted and all critical controls satisfied. Overall score:",
     "b925ff06869a0a781034c96f": "modules 0–4 contribute 12% each and the capstone 40%. A high average cannot compensate for a failed module or an unmitigated critical incident.",
@@ -8229,6 +8696,30 @@
     "835b96061167c54c10edd63a": "Beneficio empresarial y aprendizaje requieren medición propia. Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026) · Experimento de campo.",
     "b914a2c98c499b350ffb13e3": "Shifting Work Patterns with Generative AI · NBER (2025) · Experimento de campo. Acemoglu · The Simple Macroeconomics of AI (MIT, 2024) · Modelo económico.",
     "0794994e88d225e82af29f63": "McKinsey · State of AI 2026 · Encuesta empresarial.",
+    "ab36b709edc2d84ec388ce49": "Diseños de estudio y límites de transferencia.",
+    "e45e62d5346f557f1aca495c": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025). Población: 5.172 agentes de atención en una empresa.",
+    "8a0c9d553c3fe225b80390cb": "Método: Despliegue escalonado de asistencia; estudio de campo, no asignación aleatoria simple. Límite de transferencia:",
+    "61a6b492e45b839e46cb181d": "La experiencia y el contexto modifican el efecto; resolución por hora no equivale a beneficio empresarial.",
+    "1fde4d9fe8739bcfb4f37dfc": "Noy y Zhang · Science (2023). Población: 453 profesionales en tareas de escritura. Método: Experimento aleatorizado con tareas profesionales e incentivos;",
+    "dc0e42cd329ae0c141f99e5c": "tiempo y calidad evaluada. Límite de transferencia: Tareas acotadas y horizonte breve; no mide todos los puestos ni aprendizaje a largo plazo.",
+    "a3f6b7c3cef80446f0fd47ef": "Cui et al. · Management Science (2026). Población: 4.867 desarrolladores, tres experimentos. Método:",
+    "1fd626f974d1286034297eec": "Ensayos de acceso a un asistente de código; estimación conjunta +26,08%, error estándar 10,3 puntos porcentuales.",
+    "b8db062badbbfa5c1178d064": "Límite de transferencia: Resultados variables entre experimentos; las tareas y herramientas difieren de las de METR.",
+    "a9b067a1c0ba664b75c23520": "METR · Productividad de desarrolladores (2025). Población: Desarrolladores experimentados de código abierto.",
+    "aa0070898fd9b62b8f25d30a": "Método: Asignación de tareas reales a IA permitida o no permitida; herramientas de principios de 2025.",
+    "63676d67c8ebdb1d4933b3a4": "Límite de transferencia: Proyectos conocidos y expertos; el +19% de tiempo no estima el efecto de herramientas de diciembre de 2026.",
+    "2a2d889cc2e4dd02bb3ae043": "METR · Actualización del diseño experimental (2026). Población: Seguimiento con participantes anteriores y nuevos.",
+    "70ff702a02a38bccde0d4ad7": "Método: Revisión del diseño por selección de participantes y medición difícil con agentes concurrentes.",
+    "71bc502b6883f1aebf0e7ad9": "Límite de transferencia: No usar la estimación posterior como mejora causal precisa y representativa.",
+    "66e002c0381934b8a0b0a560": "Shifting Work Patterns with Generative AI · NBER (2025). Población: 7.137 trabajadores de 66 empresas.",
+    "5efd60987618d7576a14da1c": "Método: Experimento de campo con asistencia integrada en aplicaciones de trabajo. Límite de transferencia:",
+    "e39d12d848fe52778bc94923": "Cambios de hábitos individuales no prueban una transformación de toda la organización.",
+    "b497a81c19598fdc810d0fb6": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026). Población: Trabajo de innovación de producto, individual y en equipo.",
+    "55aa79bec4498891964e4fb7": "Método: Experimento de campo que compara colaboración y asistencia de IA. Límite de transferencia:",
+    "bb7c6df462ce7993369d5f04": "Una tarea y un contexto organizativo concretos no demuestran que los equipos sean prescindibles.",
+    "619649cc4fbf6609a6e57832": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023). Población: 758 consultores.",
+    "fcf91261e6badfd27c79bd19": "Método: Experimento con tareas dentro y fuera de las capacidades del modelo estudiado. Límite de transferencia:",
+    "5713a1ac600599fb37043b95": "La frontera cambia con tarea y versión; requiere evaluación propia de transferencia.",
     "76a00a3484dbbd808247e920": "Correcciones y protocolo editorial. Generative AI at Work: el working paper de 2023 comunicó 5.179 agentes y 14%;",
     "1a70671c6bdafa1e1bbaf2f3": "la publicación revisada en QJE de 2025 comunica 5.172 y 15%. Usamos esta última y conservamos la distinción de ediciones.",
     "5b8c07eca95d93e9febecd7d": "El enlace al AI Act se identifica como texto oficial, sin presentarlo como análisis jurídico consolidado vigente.",
@@ -8239,7 +8730,23 @@
     "73cfd1f29bb4eb447b1ff5f5": "Publicar correcciones con historial; revisar precios, normas, cargos y programas cambiantes antes de reutilizarlos.",
     "1e4026d82cf76aa47934bd0a": "Alcance de búsqueda: investigación primaria y publicaciones oficiales sobre trabajo, productividad, equipos, ingeniería agéntica, gobernanza, energía y formación ejecutiva.",
     "3eb44991695687dd2dd691b5": "Es una revisión editorial, no una revisión sistemática ni un metaanálisis; la ausencia de una obra no implica ausencia de evidencia.",
-    "8f46f741f68807d0704c2c8c": "Biblioteca de evidencia. Síntesis de investigación.",
+    "8b8ce421163fa9a72431915a": "Biblioteca de evidencia. Manual universitario abierto.",
+    "fc294d0112bc46d19d798147": "OpenStax · Introductory Statistics 2e. Fundamentos de muestreo, probabilidad, estimación y contraste.",
+    "8cddbff08ecf8591961b9555": "Referencia docente; no evidencia de resultados empresariales de IA. Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI.",
+    "d00a7a1d32ebbd8e6e2871d9": "Manual universitario abierto.",
+    "853536f66d9476c2d1fbbaad": "OpenStax · Principles of Economics 3e. Fundamentos de decisiones económicas, costes, mercados y productividad.",
+    "945ee68f134de5209a31c246": "Seleccionar los temas vinculados al caso. Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI.",
+    "cd951fec39ef0da96a770b33": "OpenStax · Principles of Accounting, Volume 1: Financial Accounting. Estados financieros, transacciones y análisis contable.",
+    "faa2051715f3fd701a72936b": "Base para distinguir resultados, caja e inversión. Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI.",
+    "fc6e062fa81f0f8923fac877": "OpenStax · Principles of Finance. Valor temporal del dinero, riesgo y decisiones de inversión. Aplicar los supuestos financieros al caso, sin prometer rentabilidades.",
+    "dae3604684f787b7029c7e2d": "Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI. Manual universitario abierto.",
+    "3bde393a94bb229db775d9a4": "OpenStax · Principles of Marketing. Investigación de mercado, segmentación, propuesta de valor y mezcla comercial.",
+    "3a0b8ec56776c46903fd91c3": "Las entrevistas sintéticas no sustituyen observaciones de clientes. Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI.",
+    "822df6fd4b8e13874f156892": "OpenStax · Principles of Management. Organización, liderazgo, motivación y cambio. Bibliografía de fundamentos para el diseño humano-IA.",
+    "390afcbce2f48c82295a5ca3": "Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI. Material docente universitario.",
+    "996e9a9a1979e1fe22df75da": "MIT OpenCourseWare · Introduction to Operations Management (2004). Material fundacional sobre procesos y operaciones;",
+    "0c85116c78547095c66dd422": "se distingue su fecha histórica de la investigación reciente sobre IA. Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI.",
+    "ba27ecddbd7a9e259c5a11a5": "Síntesis de investigación.",
     "72969f6005d116e306960e2a": "Stanford HAI · AI Index 2026. Capacidad y adopción crecen, pero la evaluación y la gobernanza van por detrás.",
     "99bb7eac6ea472857b0fbf24": "Revisada: 17/12/2026. La fuente respalda el resumen descrito, no toda la doctrina MBAI. Serie de precios y benchmark.",
     "7211db4e566bc3ce903c1cb5": "Stanford HAI · AI Index 2025, eficiencia de inferencia. De noviembre de 2022 a octubre de 2024, el precio por token de modelos con nivel GPT-3.5 en MMLU cayó más de 280 veces.",
@@ -8322,6 +8829,28 @@
     "857f1dc25cd2155ca6eb9d8f": "Shifting Work Patterns examines assistance within existing firms. Neither alone proves the viability of a fully autonomous company.",
     "27dd872b0df0b25017b4f408": "Firm-level profit and worker learning require separate measurement. Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026) · Field experiment.",
     "ccb420c4206af01958d2f9f4": "Shifting Work Patterns with Generative AI · NBER (2025) · Field experiment. Acemoglu · The Simple Macroeconomics of AI (MIT, 2024) · Economic model.",
+    "5208cee079f646436594bf99": "Study designs and transfer limits.",
+    "73613081cc7d1474eb818888": "Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025). Population: 5,172 support agents at one firm.",
+    "c84edb2432eee64de8a5f705": "Method: Staggered assistant deployment; field study, not simple random assignment. Transfer limit:",
+    "7ab4f446dfa705c64c974f41": "Experience and context moderate the effect; resolutions per hour are not firm profit.",
+    "10fb378215b0e1b165767b5a": "Noy y Zhang · Science (2023). Population: 453 professionals completing writing tasks. Method: Randomised experiment with incentivised professional tasks;",
+    "4a42a13472fc39d49d7419e6": "time and assessed quality. Transfer limit: Bounded tasks and short horizon; not whole-job productivity or long-term learning.",
+    "846f81b98cce797a9a114ef2": "Cui et al. · Management Science (2026). Population: 4,867 developers, three experiments. Method:",
+    "af5283f723a696e5f3d84006": "Randomised access to a coding assistant; pooled estimate +26.08%, standard error 10.3 percentage points.",
+    "b32b1bc5c2cff54d3e85b3ef": "Transfer limit: Effects vary across experiments; tasks and tools differ from METR’s study.",
+    "3abf9c3e46a83132db0daa4c": "METR · Productividad de desarrolladores (2025). Population: Experienced open-source developers. Method:",
+    "74f94c5fc743b50df0bead2f": "Real tasks assigned to AI-allowed or AI-disallowed conditions; early-2025 tools. Transfer limit:",
+    "5362ffbf95d4c1577d4cce7c": "Familiar projects and experienced maintainers; 19% longer time does not estimate December-2026 tools.",
+    "496690517feb8024ca1c98c4": "METR · Actualización del diseño experimental (2026). Population: Follow-up with returning and new participants.",
+    "40435af30a755e11e291fba6": "Method: Design review due to participant selection and difficult time measurement with concurrent agents.",
+    "1f48ea6e2f885a0bdbf5969e": "Transfer limit: Do not treat the later estimate as a precise, representative causal uplift.",
+    "d2006705aaa5382f158ba4ba": "Shifting Work Patterns with Generative AI · NBER (2025). Population: 7,137 workers at 66 firms. Method:",
+    "907b7f0dae0cd9ea39d61327": "Field experiment with assistance integrated into work applications. Transfer limit: Individual work-pattern changes do not demonstrate whole-organisation transformation.",
+    "049ebc4bc82a30f18992a40d": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026). Population: Individual and team product-innovation work.",
+    "e50ad980dbb7e6946fbccd56": "Method: Field experiment comparing collaboration and AI assistance. Transfer limit: A task and organisational setting do not establish that teams are unnecessary.",
+    "7cce216bebe3992aed3fb079": "Dell’Acqua et al. · Navigating the Jagged Technological Frontier (HBS, 2023). Population: 758 consultants.",
+    "e9545f3ccd9bb4caa1130487": "Method: Experiment with tasks inside and outside the studied model’s capabilities. Transfer limit:",
+    "3d3b84838e90413803f9fcf2": "The frontier changes with task and version; transfer requires your own evaluation.",
     "de18493594682c95237fae9b": "Corrections and editorial protocol. Generative AI at Work: the 2023 working paper reported 5,179 agents and 14%;",
     "74385b14ceaab426690bd744": "the revised 2025 QJE publication reports 5,172 and 15%. We use the latter and preserve the edition distinction.",
     "a8a43a9237d2e828f6e95e46": "The EU AI Act link is labelled as the official text, not an assurance of a fully current consolidated legal analysis.",
@@ -8332,7 +8861,23 @@
     "993d126d8d5265e4d149f241": "Publish corrections with version history; recheck mutable prices, regulations, roles and programme details before reuse.",
     "c95f3c7723f2223dd5106fe9": "Search scope: primary research and official publications on work, productivity, teams, agent engineering, governance, energy and executive education.",
     "6cd9c6113175f294479b288b": "This is an editorial evidence review, not a systematic review or meta-analysis; absence from the library is not evidence of absence.",
-    "d571d6ce3b53ba57923f40c5": "Evidence library. Research synthesis.",
+    "06987fb0a38854d5656232a4": "Evidence library. Open academic textbook.",
+    "cbb288e8219e31903aff86d7": "OpenStax · Introductory Statistics 2e. Foundations of sampling, probability, estimation and hypothesis tests.",
+    "be367acb7728c6571961fad4": "Teaching reference, not evidence of AI business outcomes. Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine.",
+    "f65f77b0b37290dcd3b5513c": "Open academic textbook.",
+    "44480b78020fd89a509eafbb": "OpenStax · Principles of Economics 3e. Foundations of economic decisions, costs, markets and productivity.",
+    "105dd1ea95d90244be289143": "Select topics relevant to the case. Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine.",
+    "675f61feab6ccdbe96bee633": "OpenStax · Principles of Accounting, Volume 1: Financial Accounting. Financial statements, transactions and accounting analysis.",
+    "2e1a387784dcbcf0ac0aea99": "Distinguish profit, cash and investment. Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine.",
+    "22bf60e5cb94482f4466558e": "OpenStax · Principles of Finance. Time value of money, risk and investment decisions. Apply explicit assumptions without promising returns.",
+    "a77f70c521cc6c905c98aab8": "Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine. Open academic textbook.",
+    "9e15f4e144a139dd60df9522": "OpenStax · Principles of Marketing. Market research, segmentation, value propositions and the marketing mix.",
+    "0ec34863387d9d7d86f2cb80": "Synthetic interviews do not replace observed customers. Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine.",
+    "0ce0b9a85d1506fc524c75fa": "OpenStax · Principles of Management. Organisation, leadership, motivation and change: management foundations for human–AI design.",
+    "ecd7109d76255f830e06ead6": "Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine. University teaching material.",
+    "e42957369c7a28217213ba26": "MIT OpenCourseWare · Introduction to Operations Management (2004). Foundational process and operations teaching material.",
+    "ad3f0803d264b8f15c4a6af8": "Its historical date is distinct from recent AI research. Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine.",
+    "9be83e8ea99e5a29436dbd81": "Research synthesis.",
     "cce86a6b15436f0e3fc10c0e": "Stanford HAI · AI Index 2026. The 2026 synthesis covers capabilities, adoption, evaluation and governance;",
     "f78a3c0ea9d9439de96c4364": "indicators use different samples and time windows. Reviewed: 17 December 2026. Supports the stated summary, not the entire MBAI doctrine.",
     "e9aa2cc13707f8bf31655830": "Price and benchmark series.",
@@ -8451,7 +8996,6 @@
     "bb0f978846141c24ee658c3d": "Del modelo a la evidencia. Un cálculo comprueba las consecuencias de los supuestos; no los valida.",
     "3a6f0d7109e0148db0cf46bc": "Contrasta los resultados con una línea base medida, calidad observada y revisión independiente de riesgos antes de invertir o desplegar.",
     "2aae2925c14bd0332946a0aa": "Prueba volumen cero, falta de capacidad de revisión, aceptación nula, fallos de proveedor y acciones fuera de alcance.",
-    "7a7aa01df20919b53248e755": "Anthropic · Building effective agents (2024) · Guía técnica de proveedor. NIST · AI Risk Management Framework · Marco de gestión de riesgos.",
     "059a888b13bcc47d7e8eee27": "OWASP · Top 10 for Agentic Applications 2026 · Marco de seguridad. Stanford HAI · AI Index 2025, eficiencia de inferencia · Serie de precios y benchmark.",
     "559b8c05ebe971a46576f595": "Test the design before scaling. Three transparent teaching models for business organisation, agentic autonomy and inference economics.",
     "98b8a97fb6b6de337d998bb3": "All examples are hypothetical; inputs stay in this page.",
@@ -8467,7 +9011,6 @@
     "e313bdf72d10366f79697356": "From model to evidence. A calculation checks the consequences of assumptions; it does not validate them.",
     "12b5b3681ebedd3fca6dc70c": "Compare outputs with a measured baseline, observed quality and independent risk review before using them for investment or deployment.",
     "803f8700ec1a79ea8c937585": "Test zero volume, no review capacity, zero AI acceptance, provider failures and out-of-scope actions.",
-    "19f28610f0dc1a5b82df8c15": "Anthropic · Building effective agents (2024) · Vendor technical guidance. NIST · AI Risk Management Framework · Risk management framework.",
     "d49ed8a3224f8c28f5e68234": "OWASP · Top 10 for Agentic Applications 2026 · Security framework. Stanford HAI · AI Index 2025, eficiencia de inferencia · Price and benchmark series.",
     "86d537d7e048366b8c2eecae": "Dirigir empresas en la era de la inteligencia artificial. Nuestra tesis: la IA cambia cómo se puede diseñar el trabajo.",
     "1250cd80f4940ef1f4565220": "El líder debe construir sistemas de personas, datos, reglas y agentes que generen valor demostrable bajo responsabilidad humana.",
@@ -8709,26 +9252,17 @@
     "208a07e20824a45dde40d8de": "Novedades verificadas. Cambios de estado confirmados por el motor.",
     "3660edf9a769b09c27748964": "Plazos comprometidos. Compromisos con fecha o plazo explícito en el programa. Los plazos relativos cuentan desde la toma de posesión.",
     "cfba96f5d0258b32fe575f92": "Listado completo.",
-    "696c955dc1c4ec58ee35db87": "España, en perspectiva.. Entiende las diferencias. Compara con contexto.",
-    "d4e56b4cebc65cc1f9c37eb2": "Comparación territorial. La posición refleja la magnitud del indicador; no constituye una clasificación de calidad.",
-    "41f72c1f5aa56b68a2cf189e": "Evolución. Serie anual · selecciona un territorio. Las marcas oficiales de revisión y ruptura se muestran en la tabla.",
-    "72b7a99173114fbea387042b": "Los datos, al detalle. Valor, periodo y calidad de cada observación.",
-    "a2392ecf27c177d78a0f6f4f": "Subtly Doblaje 3. Transcribe, traduce, subtitula y dobla vídeos en tu propio ordenador conservando la música y el sonido ambiente originales — incluso clonando tu propia voz — sin suscripciones, sin APIs y sin coste por",
-    "d1196844482da87ce368d10d": "minuto.",
-    "ae67ae6c0f5f8ba78ddd36ce": "Estudio completo de doblaje sin subir tus vídeos a la nube.",
-    "264ae5cf6562f08c1ab40541": "Reconocimiento preciso por hablante. Detecta segmentos, marcas de tiempo y cambios de voz automáticamente en local para generar subtítulos sincronizados.",
-    "459d94b745649dbc56b8eccc": "Traducción editorial editable. Revisa, corrige y ajusta cada intervención antes de sintetizar el doblaje para respetar matices, nombres propios y ritmo.",
-    "24eeeb429e3e49ebd3284d98": "Conserva tu propia voz. Permite doblar con voces neuronales locales o con tu propio timbre vocal, manteniendo el acompañamiento musical y efectos.",
-    "4996f4d8fc3ccbbe015f1693": "Separación de voces y ambiente. Separa el diálogo de la banda sonora original para que el vídeo doblado conserve intacta la atmósfera acústica.",
-    "58eafb0fe0de04331f9a1994": "Sin pagos por minuto. Los motores se descargan una sola vez en tu PC. No requiere claves API ni cuentas externas y tus vídeos nunca salen de casa.",
-    "9e09ce042b882d583896e7d5": "Subtítulos SRT y vídeo master. Exporta tanto el vídeo doblado listo para publicar como las pistas de subtítulos sincronizadas para YouTube o redes.",
-    "bb7c2b34f4f6d2fbc18f5812": "Instalación en Windows en 3 pasos. Descarga y ejecuta el instaladorAbre Subtly-Doblaje-V3-Setup-3.0.4.exe.",
-    "f37e43ca37b0bafb9c9d56d3": "Si Windows SmartScreen avisa porque es software independiente sin firma comercial, pulsa «Más información» y «Ejecutar de todas formas».",
-    "5d8cbcc9599a5d7a02505a10": "Descarga única de motores localesAl abrir la app por primera vez, descargará los modelos locales necesarios para transcripción, separación de audio y síntesis vocal.",
-    "2792a5022b11834ce9e2ca0c": "Importa tu vídeo y genera el doblajeArrastra cualquier archivo de vídeo, elige el idioma de destino, revisa el guion traducido y exporta el resultado en MP4/SRT.",
-    "153f69068dcdc373392507ae": "Dudas habituales. Con una GPU NVIDIA el procesamiento es mucho más rápido, pero la aplicación también puede operar en CPU si no dispones de gráfica dedicada.",
-    "553e2c82112b9036e4ee380c": "Ninguno. La versión 3 no incorpora APIs de pago ni suscripciones: todo el cómputo ocurre en tu ordenador.",
-    "489bf39bca3bc333db239ec5": "Para que puedas comprobar la integridad exacta del instalador antes de ejecutarlo mediante certutil -hashfile Subtly-Doblaje-V3-Setup-3.0.4.exe SHA256.",
+    "71f08580f7960540f69c78b1": "Observatorio de programas electorales. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "df7a1e89d26c10bb8fc4e125": "Revisa primero su ayuda y trabaja con un ejemplo antes de utilizar información propia.",
+    "09dc557421abbccfa4d81fa9": "Interpretar la información. Distingue los datos observados de los supuestos y de los resultados calculados.",
+    "4dccdb74a9bb300cda93890e": "Cambiar parámetros modifica el escenario; no convierte una simulación en una predicción garantizada.",
+    "773f4d790a2be165579315a4": "Comprueba el periodo, la unidad y las limitaciones de cada cifra.",
+    "fb084d969fd791b36a7cf2ed": "Fuentes, privacidad y crédito. Consulta las fuentes y la metodología de la aplicación cuando estén disponibles.",
+    "9a8853d32a4df253e873b4b9": "Comprueba los permisos antes de enviar datos a un servicio externo. Cuando están documentados, el crédito de creación y la versión se conservan;",
+    "b0f74f932cdd65badc020215": "las mejoras de integración de la web no cambian la autoría documentada.",
+    "3b641d3724015c7807395fe8": "Observatorio de comunidades autónomas. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "5e09e61e176bff10f2f3f806": "PensionesLab. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "2ade0b0f41555cecf759c4fb": "Subtly Doblaje. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
     "9fed4997c916fb16538c4c37": "Scriptorium Studio. Motor profesional de vídeo editorial y tipografía cinética: pega un texto, sube un PDF/DOCX o introduce cualquier URL y genera vídeos MP4 1080p a 60 fps listos para YouTube, Reels o WhatsApp, con 6",
     "7e3a3e9f9597ca5962384553": "estilos cinematográficos y banda sonora procedural.",
     "e249b5fb8d3b0d6dc37b4803": "De documento a pieza audiovisual editorial en minutos.",
@@ -8742,29 +9276,8 @@
     "4c752a359f728082e63f1bb6": "Comprueba Node.js LTSSolo necesitas tener instalado Node.js v18+ y Chrome o Edge. FFmpeg es opcional (solo para mezclar música externa o aceleración NVENC).",
     "f72fe8d8af5176c1a1302d57": "Doble clic en EJECUTAR.batLa primera vez instalará automáticamente las dependencias y compilará el estudio (1–2 minutos).",
     "b94f342e8fdc72d851704231": "Después arrancará en pocos segundos en tu navegador.",
-    "de4a93d6ced7d782f967f494": "Avatar de Voz Excelente. Captura tu propia voz mediante 12 frases guiadas, modúlala con el estilo, ritmo y color espectral de tus voces de referencia sin perder tu identidad y obtén locuciones masterizadas en WAV de 24",
-    "402e7c38e3e29dd20377dd7e": "bits o MP3 — sin cuentas ni servicios de pago.",
-    "078264d556bdd4884353de4c": "Cadena fonética y masterización estándar broadcast.",
-    "02b8d8159b35e49fa92ccde6": "12 frases ricas en fonemas. Graba sin distorsión automática del navegador, con limpieza conservadora, reducción de ruido y avisos de saturación en tiempo real.",
-    "40855223fa56aeb42df9bc5c": "Modulación sin sonar artificial. El modo «Proteger mi identidad» acota el desplazamiento de tono (±3 semitonos) y formantes (±6 %) para sonar siempre a ti.",
-    "10b7c7bba53e7e5dce76335e": "Chatterbox Multilingual (MIT). Genera locuciones desde texto o conversión voz-a-voz en tu PC (con aceleración NVIDIA CUDA automática o CPU).",
-    "863b3239c618081d13d4c941": "Métricas fonéticas reales. Mide F0, jitter, shimmer, HNR, formantes y velocidad de articulación con Praat (parselmouth) y comparador A/B.",
-    "d30cd0bca6ae8048a304c74a": "Spotify Pedalboard + EBU R128. Ecualización, de-esser de banda dividida, compresor y sonoridad normalizada ITU-R BS.1770 con limitador lookahead.",
-    "59e72a7a252b39da7034559f": "WAV 24 bits y MP3. Descarga tus locuciones listas para podcasts, vídeos de YouTube o presentaciones.",
-    "20006442ed82efe5efac928a": "Opcionalmente conecta ElevenLabs.",
-    "6faf3bf6352fbe3845f11cf9": "Un solo archivo: INICIAR.bat. Descomprime el paquete ZIPExtrae la carpeta Avatar-de-Voz-Excelente en tu ordenador.",
-    "558ebf253afb6b9124bb3baf": "Haz doble clic en INICIAR.batPrepara automáticamente Python 3.12, FFmpeg, dependencias de audio y detecta tu GPU NVIDIA (CUDA) o usa CPU si no tienes gráfica dedicada.",
-    "0ec303abfc628b662ca688d6": "Crea tu avatar y empieza a locutarSe abrirá tu navegador en local. Tus grabaciones se guardan exclusivamente en la carpeta data/ de tu PC.",
-    "9fa2e1a0c9979e8d4ed0eae7": "YouTube · Audio y Transcripción. Convierte cualquier vídeo de YouTube en un podcast MP3 listo para escuchar sin conexión y genera su transcripción limpia en PDF o TXT con un solo clic desde Chrome, usando reconocimiento",
-    "d196e8ab66f88729712df548": "local faster-whisper si el vídeo no trae subtítulos.",
-    "989b77d5c87efc5f1fd1bd7a": "De vídeo largo a audio MP3 y documento de estudio.",
-    "ec20b12e5a793d1bf84450df": "Integrado en Chrome. Abre cualquier vídeo en YouTube, pulsa el icono de la extensión y el trabajo continúa en segundo plano aunque cierres la pestaña.",
-    "978b409a9997edd3668e12c2": "Descarga directa en MP3. Extrae el audio mediante yt-dlp y FFmpeg con metadatos limpios, ideal para escuchar charlas y conferencias en el coche o paseando.",
-    "9f350c150d4b60029cbb8bad": "Transcripción con Whisper local. Exporta los subtítulos disponibles o transcribe automáticamente el audio en tu equipo con faster-whisper sin APIs ni cuotas.",
-    "ef205e6ac094d0ec7f807dda": "Instalación en 4 pasos sencillos. Descomprime el ZIP y ejecuta Instalar.cmdRequiere Node.js LTS.",
-    "79642ee2bcd01df78c4bdd21": "El script prepara automáticamente Python 3.12, faster-whisper, yt-dlp y FFmpeg. Carga la extensión en Google ChromeAbre chrome://extensions, activa el «Modo de desarrollador», pulsa «Cargar descomprimida» y selecciona la",
-    "78ad99aab69a0544c52ec367": "subcarpeta extension. Inicia el servicio local con Iniciar.cmdCopia la clave local que muestra la consola en las opciones de la extensión y pulsa «Guardar preferencias».",
-    "9a518ddae99bbb933934828c": "Haz clic en cualquier vídeo de YouTubeEl MP3 y el PDF/TXT aparecerán directamente en tu carpeta de salida configurada.",
+    "dc85355f2f3859565ab87daf": "Avatar de Voz. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "cf487f3cee0488fb992b70cd": "YouTube: audio y transcripción. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
     "fc20d0feecccb2bee43cef24": "YouTube Playlist to NotebookLM. Extrae al instante todos los vídeos de cualquier lista de reproducción de YouTube (incluso playlists de más de 100 o 200 vídeos) y crea automáticamente un cuaderno en Google NotebookLM con",
     "800cb136153b19b393eb8f2f": "cada vídeo incorporado como fuente para estudiar, resumir o generar podcasts.",
     "d823bc1d5a989b83d9d71914": "De una playlist entera a un cuaderno inteligente en segundos.",
@@ -8774,6 +9287,7 @@
     "f904f5a05b231e0ecce042f8": "Cargar la extensión en Chrome o Edge. Descarga y descomprime el archivo ZIPExtrae la carpeta YouTube-Playlist-to-NotebookLM en tu ordenador.",
     "822d809765601f55dc8084d1": "Abre chrome://extensionsActiva el interruptor «Modo de desarrollador» en la esquina superior derecha.",
     "fe06a21b1dd4b175c9de60a4": "Pulsa «Cargar descomprimida»Selecciona la carpeta extraída. Fija el icono en la barra del navegador y ábrelo mientras ves cualquier playlist de YouTube.",
+    "7333591e16c85ce2dfd1aa73": "Seguimiento de huelga general. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
     "0f5ec2e484f88df072c0b66c": "Encuentra una herramienta para tu próxima tarea.. Explora aplicaciones de análisis, comunicación, formación y productividad.",
     "87d5a310473fcdae6b2fd204": "Algunas se abren en servicios externos con sus propias condiciones de acceso. 48 aplicaciones encontradas.",
     "5bc661c3f4758a1feba0c69d": "📊 Finanzas. Herramientas de análisis financiero y estimación de inversiones. En MBAI Native.",
@@ -9012,8 +9526,7 @@
     "62ab16735c1b98a2f3056fcb": "Límites: No confundir un token con una hora de trabajo ni una reducción de precio con rentabilidad.",
     "844bf8e08a21792fe9efa3d6": "Prueba práctica: Comparar un lote representativo de expedientes con y sin IA, incluyendo revisiones y fallos.",
     "e99ea78b9797427988124047": "Métrica: Coste total por resultado aceptado; margen incremental. Interpretación editorial MBAI; las referencias aportan contexto y controles específicos.",
-    "5b65b0f2654163b57a35452c": "Stanford HAI · AI Index 2025, eficiencia de inferencia · Serie de precios y benchmark. McKinsey · State of AI 2026 · Encuesta empresarial.",
-    "31712b323149579c59d2acc4": "OpenAI API Pricing. The Economics of AI. #02 · Principio original de Luis Benedicto Tuzón.",
+    "2e2d53e0b3306b8c37cbe5bb": "The Economics of AI. #02 · Principio original de Luis Benedicto Tuzón.",
     "cb0d471833614ca8ffe86666": "Los empleados de silicio. Tesis revisada: Los empleados de silicio son una metáfora de agentes de software con tareas, identidad y permisos definidos;",
     "85a2faa81804e78d7bd9d5bf": "no son personas ni sujetos jurídicos. Implicaciones: Crear un inventario de agentes con propietario, finalidad, contrato de servicio y proceso de retirada.",
     "f2352e1299d0aad93ac2bb09": "Límites: Evitar atribuir comprensión, responsabilidad o fiabilidad humana a una salida probabilística.",
@@ -9055,7 +9568,6 @@
     "c34e38d26ddd0f2bdc8e1117": "verificar identidad, alcance, consentimiento y registro. Límites: Operaciones duplicadas, contraparte falsa y obligaciones no previstas.",
     "4487ef362be9f30c23c26c13": "Prueba práctica: Simular un pedido B2B con confirmación, idempotencia y revocación. Métrica: Transacciones válidas y reconciliadas sin duplicación.",
     "8ed965c03a60bd91c87c2977": "Interpretación editorial MBAI; las referencias aportan contexto y controles específicos. Telefónica · Open Gateway, identidad y antifraude (2024) · Comunicación corporativa.",
-    "6065d0ca8ed525665b06ed52": "NIST · AI Agent Standards Initiative (2026) · Iniciativa de estándares. OWASP · Top 10 for Agentic Applications 2026 · Marco de seguridad.",
     "46d6dccb767b827aa4bcb1de": "AI in Enterprise. #08 · Principio original de Luis Benedicto Tuzón.",
     "874195cbabdaa1065e5d41c6": "Cumplimiento normativo automatizado. Tesis revisada: El seguimiento normativo continuo puede apoyar al equipo de cumplimiento;",
     "f8c7f39216dc742902cb7bcd": "no reemplaza por sí mismo la interpretación jurídica ni la auditoría independiente obligatoria. Implicaciones:",
@@ -9119,6 +9631,7 @@
     "67b656edeed1aa65e542b882": "Límites: Inyección de instrucciones, robo de credenciales, acciones encadenadas y fuga de datos.",
     "43ba220022839d145f6862e3": "Prueba práctica: Ejecutar pruebas adversariales sin acceso a datos o sistemas reales. Métrica: Acciones bloqueadas, incidentes críticos y recuperación.",
     "91e7fd52c449c37e0f366855": "Interpretación editorial MBAI; las referencias aportan contexto y controles específicos. OWASP · Top 10 for Agentic Applications 2026 · Marco de seguridad.",
+    "ff6610dc3d51a17132fdd12c": "NIST · AI Risk Management Framework · Marco de gestión de riesgos. NIST · AI Agent Standards Initiative (2026) · Iniciativa de estándares.",
     "41137622bd4fc19030878af3": "Ética y Responsabilidad. #17 · Compilación histórica MBAI.",
     "dee6c1da07cde3af72f379cb": "IA centrada en el humano. Tesis revisada: La empresa nativa en IA persigue valor para clientes, trabajadores y propietarios dentro de límites de derechos y seguridad.",
     "b9cc72aa14876d881be38b76": "No maximiza el número de agentes. Implicaciones: Preservar canales humanos, participación y vías de reclamación cuando corresponda.",
@@ -9159,7 +9672,6 @@
     "f1e32d2b6aa9255c07730d28": "Aprender forma parte del resultado. Una mejora de producción puede deteriorar la capacidad de aprender.",
     "0cdb9dcfeecc68ab1097692a": "Evaluar desempeño asistido y capacidad humana independiente antes de ampliar. Prueba: Añadir una prueba sin IA después del piloto y comparar retención de conocimientos.",
     "6a2285318b460bf2a7d2ef95": "Métrica: Calidad asistida, retención y capacidad de resolver excepciones sin IA. Brynjolfsson, Li y Raymond · Generative AI at Work (QJE, 2025) · Estudio de campo.",
-    "37a8d010b535c5b89406d302": "Dell’Acqua et al. · The Cybernetic Teammate (Organization Science, 2026) · Experimento de campo.",
     "f3cb327373b62cf736077ad8": "OIT · Exposición ocupacional a IA generativa (2025) · Análisis de ocupaciones. #24 · Propuesta MBAI.",
     "5bf13e19bef7a26f4a606f96": "La estrategia mantiene una cartera de pruebas. Asignar recursos entre hipótesis, pilotos y procesos validados.",
     "054585ad11c156f3bbecc8cb": "Cada inversión necesita umbral de valor, evidencia de calidad y opción de detenerse. Prueba: Comparar tres iniciativas con la misma rúbrica y retirar una que no cumple sus umbrales.",
@@ -9341,18 +9853,11 @@
     "56f4a4c01c92364bbc45b8b4": "Una lista larga no sustituye una prioridad clara.",
     "623faa3a4778d1d7cd459f5a": "Presupuesta y revisa. Comprueba que el presupuesto y el calendario son coherentes. Utiliza la exportación disponible para revisar el plan con tu equipo.",
     "8784f77e1e6e6c08a150d424": "El documento final debe reflejar decisiones que alguien pueda ejecutar y supervisar.",
-    "86e50aa65508134f885846a3": "Comparar modelos de inteligencia artificial. Un benchmark es una prueba de referencia. Ayuda a comparar determinadas capacidades, pero no representa todas las tareas de tu empresa.",
-    "72a76a2e19dfa48d1f39e953": "Esta guía explica cómo leer las comparaciones sin dar por permanentes sus puntuaciones.",
-    "89049e7ef71475be8f078864": "Comprueba qué mide cada prueba. Revisa la tarea evaluada, la fecha y las condiciones. Modelos con puntuaciones parecidas pueden tener comportamientos distintos ante tus documentos o herramientas.",
-    "45829a8f6838f03b9ca37211": "Contrasta capacidad, coste y uso real. Escoge algunos candidatos y pruébalos con ejemplos representativos.",
-    "133889970fa0db17745c426c": "Cuenta los errores, las correcciones y el coste por resultado aceptado. La mejor elección depende de tu caso de uso.",
-    "e2b25abbef8e052d9e38a4ab": "Explora la evolución demográfica. Este simulador presenta una visión simplificada del cambio de la población a lo largo del tiempo.",
-    "edecbe1b702a8dffc1c0e177": "Utiliza el mapa y la cronología para observar patrones. Una simulación depende de sus supuestos y no equivale a un registro exacto de la historia.",
-    "304db5186aa7d62237d6f3f7": "Cronología y controles. La reproducción del simulador es independiente de la voz de este asistente.",
-    "2b4b8571253b67245e338f95": "Puedes pausar esta guía para mover la cronología o cambiar su velocidad. Comprueba el periodo que estás observando.",
-    "a6e6cc57fb45894d8d738375": "Mapa y distribución. El mapa y los indicadores regionales muestran cómo se reparte la población según el modelo.",
-    "eee7f8d69d4699fa06fb7ae3": "Relaciona lo que ves con la fecha seleccionada y consulta las explicaciones de la aplicación.",
-    "eb4affc2b4c190c2d50eea5f": "Interpretar la curva. La curva demográfica utiliza una escala logarítmica. Eso permite comparar magnitudes muy distintas, pero las distancias no se interpretan como en una escala lineal.",
-    "dbd3933a2b4d425792d671c0": "Revisa los supuestos antes de extraer conclusiones."
+    "fb5fdb96800cd13cf959f176": "Benchmarks de IA. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "625090fbef92b618578ac77c": "Evolución demográfica. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "bd3b24cad7c97e3b9328d18c": "CIS Abierto y Transparente. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "b3bb4067b5f903be5105b734": "Estudio de sostenibilidad de pensiones. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "a087dd47776419522f0457d3": "Restaurador Super8. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "3a37bfe959c06ac6ff090524": "Análisis del voto 23J. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios."
   }
 }

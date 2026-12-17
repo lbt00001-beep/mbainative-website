@@ -12,7 +12,7 @@ Fecha de corte: 17 de diciembre de 2026. Repositorio original de Documentos, ram
 - No se cambia el modelo de creación de aplicaciones existentes. El sitio carece de modelo de creación documentado: usar exactamente «modelo de IA desconocido» en el crédito, versión 2.0.1, año 2026. Conservar los 25 créditos propios del catálogo.
 - Mantener la instantánea electoral revisada en LF: el SHA-256 coincide con el blob original; .gitattributes evita cambios de bytes al clonar en Windows. No se cambian datos ni estimaciones electorales.
 - Actualizar solo dependencias compatibles con los rangos existentes mediante npm audit fix; registrar antes y después.
-- Conservar la última salida automática de social-content.json de origin/master para excluir datos generados ajenos a la doctrina y resolver el único conflicto de ese archivo, sin fusionar master.
+- Excluir social-content.json del diff del PR, restaurando su contenido de la base común 3608850. Así GitHub puede conservar las actualizaciones automáticas posteriores de master al evaluar el PR, sin conflictos recurrentes y sin fusionar master. El contenido generado no es una modificación doctrinal.
 - El sandbox de Windows bloquea escrituras de subprocesos de compilación y algunas copias concurrentes del empaquetado standalone. Se mantiene una opción de compilación en el proceso principal para QA; el resultado completo de build se valida también en Linux CI. Nunca marcar una compilación parcial como aprobada.
 
 ## Inventario y límites de la auditoría

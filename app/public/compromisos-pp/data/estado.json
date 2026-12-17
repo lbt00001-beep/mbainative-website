@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:42:27.973Z",
+ "actualizado": "2026-12-17T06:48:25.513Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.0148,
+  "costeUSD": 0.0144,
   "ventana": {
-   "desde": "2026-12-14",
+   "desde": "2026-12-15",
    "hasta": "2026-12-17"
   },
   "fuentes": {
    "boe": {
-    "dias": 4,
-    "piezas": 91,
+    "dias": 3,
+    "piezas": 87,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1873,
+    "piezas": 1857,
     "errores": []
    }
   }
@@ -422,6 +422,54 @@
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26310",
      "fecha": "2026-12-15",
      "sentido": "avance"
+    }
+   ]
+  },
+  "T16.003": {
+   "estado": "sin_iniciar",
+   "confianza": 0.93,
+   "justificacion": "Las elecciones fueron el 29-N-2026 y la investidura y la toma de posesión del Gobierno están pendientes. El convenio de la CH del Segura con Abarán (BOE) es una actuación ordinaria de un Gobierno anterior o en funciones, así que es contexto y no cumplimiento.",
+   "motivo": null,
+   "actualizado": "2026-12-17T06:47:52.993Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "oficial",
+     "fuente": "BOE",
+     "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
+     "titulo": "Resolución de 14 de octubre de 2026, de la Confederación Hidrográfica del Segura, O.A., por la que se publica el Convenio con el Ayuntamiento de Abarán, para el desarrollo de actuaciones de conservación y mantenimiento de cauces de dominio público hidráulico.",
+     "extracto": "Convenios",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26461",
+     "fecha": "2026-12-17",
+     "sentido": "avance"
+    }
+   ]
+  },
+  "T02.009": {
+   "estado": "sin_iniciar",
+   "confianza": 0.96,
+   "justificacion": "Las elecciones fueron el 29-11-2026 y la investidura y la toma de posesión del Gobierno están pendientes. Las dos evidencias son titulares de prensa que recogen la promesa electoral, sin iniciativa formal verificable (proyecto, proposición de ley o decreto).",
+   "motivo": null,
+   "actualizado": "2026-12-17T06:48:25.512Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Pymes y Autonomos",
+     "titulo": "Adiós al IVA para quienes facturen menos de 85.000 euros y de cuatro declaraciones tributarias a dos, esto es lo que han prometido PP y Vox a millones de autónomos",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPSm94MUZBdVFlM3NuVG1OdlRhR1Etbml1SGtidkJQb0JZYVFCTmM2bTdRVy12MFNPSHA0TlVVQWJyV2hNRWYxbzVPR2RpTjJHVTRaa3YwVk9obU4tQWlNMVRSWUQ3aVZhM2VVSEpkSnhMYklxV3YxTHl4NXZMZlU5N3FQOFBBRDhYVDhTTl83OVloNXhfSElsdWV4NVVUMjJzdDZlVXdoZUxoOWFKNDhXOVZ5WnJncTFQZzR3dF9UVjktRHd5anB0TkxtWXdZYUNrWDVJWFpFajZsRkpGMFI1TkZxVDJYMGpQNW04ZjhXWG1kRW1NYlozWjhuUW5LXzFtNEVJcW1sU1NjUDBw0gGSAkFVX3lxTFBuOTdhcFMxSW1jaGduaHpWeTdsZ05STmc2YlZPTWFXQjd0QjQ4TktwaFB0aGpRMzJPTGwyVmg5dWdPbkwtOWN4aE5ud281cFpBT3JYVWlZUm5DOUVMdUNJcUZUNXQ5N1JZMTJfcVdXZGNoX25FNXVvSFBzNUlXV0RmcUtXUXdlX3d2a0RmWEpiT2J4TXc5TXplYkN4djdHVmVTbmRTOGoyVHVRZFdRMW0wRVNEcWIwb2U5UDJqbzRYOHBsakJnN3pDaE9FdjVZOVJfanBvZHliSWpnRWgxVFZHT1NsenduRXN5VkFJbjRtSjRKb2VJRThudEdTcUlvdlNjZUxOVWUtTXJua1JyakJGMmc?oc=5",
+     "fecha": "2026-12-16",
+     "sentido": "mencion"
+    },
+    {
+     "tipo": "medio",
+     "fuente": "SPORT",
+     "titulo": "Cambios para los autónomos en 2027: Feijóo propone eliminar el IVA para quienes facturen menos de 85.000 euros tras la etapa de Sánchez",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNVFhZ2cwOHpXN3psdWpaUEVMZHZ0MXp5SzNJaS1XWFZpMUJ3RWxJUTRzbWxiVHY5UTZ1cjlPdHQ3djBJMzlua094dE1UYjh2VmpCNkVTZDdVWG5JcUFkcVYzelRTMVR6LU1rbXhkcDRTT0phcmZpcEwtTnR6Skw1cXRua1lzRUZNUGp1bDRfUjl2RU1hMUHSAZYBQVVfeXFMT1htcDVxd1liZGJRSWpwNHNhWDVhZ1RlZ1NGTFVVM0dlakRFLUlUN2ZkMGJfZi1mcGRELVVodFlJUThHR2FURGJRYXc0dmpuNzdLSmFKUjBRNnJNUnAxdmNmTHNFNDdySTlfN1Y5MmNkTXFuV242X2hDQW1lOE92d2pOWTRNMm9HZFptbUVFOU1ZS21PLUh3?oc=5",
+     "fecha": "2026-12-14",
+     "sentido": "mencion"
     }
    ]
   }

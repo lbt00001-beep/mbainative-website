@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 export const SITE_URL = 'https://mbainative.com';
 export const pages: Record<string, [string, string]> = {
+  '/mejores-practicas/doctrina-viva': ['Doctrina viva MBAI: dirección y formación para empresas nativas en IA', 'Evidencia científica, principios de organización humano-IA, currículo ejecutivo, gobernanza, casos sectoriales y economía de la inteligencia.'],
   '/empresa-nativa-ia': ['Qué es una empresa nativa en IA', 'Un recorrido visual para comprender cómo cambian el trabajo, los procesos y las responsabilidades en una empresa nativa en inteligencia artificial.'],
   '/empresa-nativa-ia/procesos': ['Procesos, agentes y responsables', 'Explora ejemplos de Compras, Ventas, Finanzas y Operaciones. Descubre qué hace cada agente, quién supervisa y cómo se aprueba cada acción.'],
   '/arquitectura-solucion': ['Arquitectura de la solución de una empresa nativa en IA', 'Del ERP y las redes locales a los agentes: arquitectura centralizada, distribuida e híbrida, NVIDIA PAIR, servidores y supervisión humana.'],

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T06:48:25.513Z",
+ "actualizado": "2026-12-19T13:28:36.025Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,10 +7,10 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.0144,
+  "costeUSD": 0.0135,
   "ventana": {
-   "desde": "2026-12-15",
-   "hasta": "2026-12-17"
+   "desde": "2026-12-17",
+   "hasta": "2026-12-19"
   },
   "fuentes": {
    "boe": {
@@ -20,7 +20,7 @@
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1857,
+    "piezas": 1652,
     "errores": []
    }
   }
@@ -276,12 +276,21 @@
   },
   "T13.061": {
    "estado": "sin_iniciar",
-   "confianza": 0.95,
-   "justificacion": "Las evidencias son solo declaraciones y titulares de prensa (10-14 dic 2026) en los que el PP reitera que derogará la ley. El Gobierno aún no está constituido (investidura pendiente) y no consta ninguna iniciativa formal registrada ni aprobada.",
+   "confianza": 0.97,
+   "justificacion": "El Gobierno aún no se ha constituido (investidura y toma de posesión pendientes) y no consta iniciativa formal de derogación. La única evidencia es una petición de la Junta de Castilla-La Mancha, un tercero, que no altera el estado.",
    "motivo": null,
-   "actualizado": "2026-12-14T04:53:33.926Z",
+   "actualizado": "2026-12-19T13:28:06.622Z",
    "modelo": "anthropic/claude-sonnet-5.5",
    "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "ENCLM",
+     "titulo": "La Junta pide al futuro Gobierno de Feijóo mantener la Ley de Memoria Democrática",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVlFyVXFlTnBCV1AzcHV0SUFaVVFzRU53QXRZMjVSUHBTb0tGSVdwcW1KYTF6cEtiTV9KRzduaVJJTTd1Z3hWYVRlcnRSMHVvVlJ2Tno1VDgxUzhvZUYwQ0dVdDk3blZ2TEhuRkgybVBkdXYzX2p5eG5rM1RZMTBpUnJSN3lHQWVSLVA5Y1BOUUhwckttZTJoTnFDT1JkQ0xIY1E5bmJ6VTIySGpGcFNBU3VGMENGS1pGQzFyUEJ2Z3FEUFhSbXFj?oc=5",
+     "fecha": "2026-12-18",
+     "sentido": "mencion"
+    },
     {
      "tipo": "medio",
      "fuente": "Confidencial Digital",
@@ -469,6 +478,25 @@
      "extracto": "",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNVFhZ2cwOHpXN3psdWpaUEVMZHZ0MXp5SzNJaS1XWFZpMUJ3RWxJUTRzbWxiVHY5UTZ1cjlPdHQ3djBJMzlua094dE1UYjh2VmpCNkVTZDdVWG5JcUFkcVYzelRTMVR6LU1rbXhkcDRTT0phcmZpcEwtTnR6Skw1cXRua1lzRUZNUGp1bDRfUjl2RU1hMUHSAZYBQVVfeXFMT1htcDVxd1liZGJRSWpwNHNhWDVhZ1RlZ1NGTFVVM0dlakRFLUlUN2ZkMGJfZi1mcGRELVVodFlJUThHR2FURGJRYXc0dmpuNzdLSmFKUjBRNnJNUnAxdmNmTHNFNDdySTlfN1Y5MmNkTXFuV242X2hDQW1lOE92d2pOWTRNMm9HZFptbUVFOU1ZS21PLUh3?oc=5",
      "fecha": "2026-12-14",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T01.035": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "Las elecciones fueron el 29-N de 2026 y no hay investidura ni Gobierno constituido, por lo que no existe iniciativa formal estatal. La evidencia [0] es una medida autonómica en Extremadura, que es contexto y no cuenta como cumplimiento.",
+   "motivo": null,
+   "actualizado": "2026-12-19T13:28:35.170Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Demócrata",
+     "titulo": "Ampliación | El PP respalda elevar a 1.500 euros la deducción por alquiler habitual en Extremadura",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWXpDaXpseFZGb0JvU3JvRlVaUlJVWlFvU2NzNDF6bXBwZGFiMmVUWm9BeXJxWHV6cDNhN1NqUmNreFRpSWNBN29YZHdianpDYjZ3bTJKTVV0R1VralZxZEdka21mMTQtbHpFQ0lRQXJCN1o5VUx2akdlblFxcTZsTEI4bWxxRkg3ZXRlNmdRYTZkSjF5N0o1aURDU1B6UWg0dllZWWdGbUZ6UG5DSngzWG1KczRHVW15VUZLTEJvYm0tc2xCZDZFSF9pOE9UdmPSAdQBQVVfeXFMTmFacnQ5UHJQNzVWRE80VmkwTXY5czhCLUJsYXVXOW9NSnBlWWlMd0otS0VvX0RJTi1WTlpqSFI5UmZBNUZsb1l3X1AwR2JSaXVMWC1jX3BXRWUzZjZvOVVRT2hjeXdSTEdONUdWY3dHdmdBUGRLblBKeUt6dlBJMktITmo2YjlyUENfZnVmS1pYbkpyekY2VlRHMkp6VzljRUVGLWpNbEthOW5Cd2RlSmszdUpvNTk5dFZ1ZjZEWWwtekY3LWpFVjNWM0FrOGxFUFRDdFM?oc=5",
+     "fecha": "2026-12-16",
      "sentido": "mencion"
     }
    ]

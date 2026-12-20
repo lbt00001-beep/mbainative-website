@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T13:28:36.025Z",
+ "actualizado": "2026-12-20T02:52:44.054Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.0135,
+  "costeUSD": 0.0103,
   "ventana": {
-   "desde": "2026-12-17",
-   "hasta": "2026-12-19"
+   "desde": "2026-12-18",
+   "hasta": "2026-12-20"
   },
   "fuentes": {
    "boe": {
     "dias": 3,
-    "piezas": 87,
+    "piezas": 68,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1652,
+    "piezas": 1564,
     "errores": []
    }
   }
@@ -34,12 +34,21 @@
  "estados": {
   "T06.026": {
    "estado": "sin_iniciar",
-   "confianza": 0.95,
-   "justificacion": "Las elecciones fueron el 29-N de 2026 y la investidura y la toma de posesión están pendientes, así que no hay Gobierno del PP ni iniciativa formal. La noticia sobre la paralización por comunidades del PP es contexto autonómico, no cumplimiento ni renuncia.",
+   "confianza": 0.96,
+   "justificacion": "Las elecciones fueron el 29-N de 2026; la investidura y la toma de posesión del Gobierno siguen pendientes. La única evidencia es un artículo de prensa sobre la Agencia como asunto pendiente, sin iniciativa formal del PP. No hay paso verificable.",
    "motivo": null,
-   "actualizado": "2026-12-04T15:44:50.688Z",
+   "actualizado": "2026-12-20T02:51:50.581Z",
    "modelo": "anthropic/claude-sonnet-5.5",
    "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "Demócrata",
+     "titulo": "La Agencia Estatal de Salud Pública, otra pieza pendiente en el tablero sanitario del próximo Gobierno",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSjUzUEIxSmwyRG9KOW9mQ2o2R19xQVloVkpBTHotOTRBY3Y4RlA2TTl5X1BBWHRqVkxwTjB5TTVuUG1RdzF0bjdzX1hQV1BUNlNNNXBDdXNuYzF0ZkVpcmRFWmJYTjZpbE1MREE3UjhhUndvNDIybXQxZmNiS3JLT2Y3YlpGTUZMWGxGLXFtZjI4bTNjWU5xdEFsaVpob25JSW40TGZLV1IyTjN3ZUlUNEln0gG3AUFVX3lxTFBnLXloVk1EbXJVdlJBdFFiU2tjc3RaaTNNYkxiN0FyUkVZeDZhZjF5d2ZZQ0dZcFJmVDFldE03VFRUMGU1TW02cHhRc0pEbEhrQllWaXBMMzlBWEE2Qm45TzdYWlNjWkxLLTJXX1JBN0dhR0tjV3ZDSTZkWnRncVdHZjUyekI2TWhkRnBrV00tNGx5aVc5Y2NGTUNKeldpN3RpMUdzc3NqVEpncW80cjJoaFoxRnY0cw?oc=5",
+     "fecha": "2026-12-17",
+     "sentido": "mencion"
+    },
     {
      "tipo": "medio",
      "fuente": "EL PAÍS",

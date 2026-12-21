@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-20T20:29:54.107Z",
-  "scheduleSlot": "evening",
+  "generatedAt": "2026-12-21T12:43:57.545Z",
+  "scheduleSlot": "noon",
   "principle": {
-    "id": 15,
-    "title": "Mejora continua automatizada",
-    "icon": "🔄"
+    "id": 16,
+    "title": "Human-in-the-loop",
+    "icon": "👤"
   },
   "post": {
-    "type": "recent_video",
-    "content": "🔄 Principio #15: Mejora continua automatizada\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Hill climbing: how to make your AI better\"\n\n▶️ youtube.com/watch?v=GWrRNXdbK-I",
+    "type": "guru_quote",
+    "content": "👤 Principio #16: Human-in-the-loop\n\n🧠 Andrej Karpathy\n\n\"ANDREJ KARPATHY | LLMs Automate What You Can Verify\"\n\n▶️ youtube.com/watch?v=ystn3XK28co",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "UltimaHora",
+      "GurusIA",
       "andrejkarpathy"
     ],
-    "url": "https://youtube.com/watch?v=GWrRNXdbK-I",
-    "imageUrl": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=ystn3XK28co",
+    "imageUrl": "https://i.ytimg.com/vi/ystn3XK28co/mqdefault.jpg"
   }
 }

@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-22T12:27:54.737Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-22T17:48:09.896Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 17,
     "title": "Innovación acelerada",
     "icon": "💡"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "💡 Principio #17: Innovación acelerada\n\n🧠 Jensen Huang (NVIDIA)\n\n\"The Digital Onboarding Playbook: How to Secure and Deploy Enterprise AI Agents\"\n\n▶️ youtube.com/watch?v=qqAp70hbNtw",
+    "type": "recent_video",
+    "content": "💡 Principio #17: Innovación acelerada\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Hill climbing: how to make your AI better\"\n\n▶️ youtube.com/watch?v=GWrRNXdbK-I",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "jensenhuang"
+      "UltimaHora",
+      "andrejkarpathy"
     ],
-    "url": "https://youtube.com/watch?v=qqAp70hbNtw",
-    "imageUrl": "https://i.ytimg.com/vi/qqAp70hbNtw/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=GWrRNXdbK-I",
+    "imageUrl": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg"
   }
 }

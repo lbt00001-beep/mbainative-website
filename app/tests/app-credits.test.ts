@@ -4,8 +4,8 @@ import {readFile} from 'node:fs/promises';
 import {findAppCredit, formatAppCredit, appCredits} from '../lib/app-credits';
 
 test('Todas las rutas alojadas tienen autor, modelo, versión y año explícitos', async () => {
-  assert.equal(appCredits.length,25);
-  assert.equal(new Set(appCredits.map(c=>c.route)).size,25);
+  assert.equal(appCredits.length,26);
+  assert.equal(new Set(appCredits.map(c=>c.route)).size,26);
   for(const credit of appCredits){
     assert.ok(credit.model.trim());assert.match(credit.version,/^\d+\.\d+(?:\.\d+)?$/);
     assert.equal(credit.year,2026);assert.match(formatAppCredit(credit),/^By Luis Benedicto Tuzón with .+ · versión .+ · 2026$/);
@@ -34,7 +34,7 @@ test('Conserva los modelos de creación documentados y no usa los modelos del se
 });
 
 test('Los accesos independientes incluyen su crédito y la versión electoral coincide con health',async()=>{
-  for(const [file,route] of [['benchmarks-ia/index.html','/benchmarks-ia/index.html'],['voto-23j/index.html','/voto-23j/index.html'],['restaurador-super8/index.html','/restaurador-super8/index.html'],['observatorio-ccaa/index.html','/observatorio-ccaa/index.html'],['huelga-general-11n/index.html','/huelga-general-11n/index.html'],['elecciones-2026/index.html','/elecciones-2026/index.html'],['compromisos-pp/index.html','/compromisos-pp/index.html'],['pensiones-sostenibilidad/index.html','/pensiones-sostenibilidad/index.html'],['subtly-doblaje/index.html','/subtly-doblaje/index.html'],['scriptorium-studio/index.html','/scriptorium-studio/index.html'],['avatar-voz/index.html','/avatar-voz/index.html'],['youtube-audio/index.html','/youtube-audio/index.html'],['playlist-notebooklm/index.html','/playlist-notebooklm/index.html']]){
+  for(const [file,route] of [['benchmarks-ia/index.html','/benchmarks-ia/index.html'],['voto-23j/index.html','/voto-23j/index.html'],['restaurador-super8/index.html','/restaurador-super8/index.html'],['observatorio-ccaa/index.html','/observatorio-ccaa/index.html'],['huelga-general-11n/index.html','/huelga-general-11n/index.html'],['elecciones-2026/index.html','/elecciones-2026/index.html'],['compromisos-pp/index.html','/compromisos-pp/index.html'],['pensiones-sostenibilidad/index.html','/pensiones-sostenibilidad/index.html'],['subtly-doblaje/index.html','/subtly-doblaje/index.html'],['scriptorium-studio/index.html','/scriptorium-studio/index.html'],['avatar-voz/index.html','/avatar-voz/index.html'],['youtube-audio/index.html','/youtube-audio/index.html'],['playlist-notebooklm/index.html','/playlist-notebooklm/index.html'],['editorgravity/index.html','/editorgravity/index.html']]){
     const html=await readFile(new URL('../public/'+file,import.meta.url),'utf8');assert.ok(html.includes(formatAppCredit(findAppCredit(route)!)),file);
   }
   const electoral=await readFile(new URL('../vendor/electoral/index.html',import.meta.url),'utf8');assert.ok(electoral.includes(formatAppCredit(findAppCredit('/aplicaciones/observatorio-electoral')!)));

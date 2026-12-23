@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EditorGravity — del libro al documental | MBAI Native</title>
+<meta name="description" content="EditorGravity convierte un libro o un documento en un documental narrado: guion, voz, música, imagen, montaje, títulos y créditos. Una herramienta de Bene Films.">
+<meta property="og:title" content="EditorGravity — del libro al documental">
+<meta property="og:description" content="Un libro entra; sale un documental narrado, montado y comprobado.">
+<meta property="og:image" content="https://mbainative.com/editorgravity/media/poster.jpg">
+<link rel="canonical" href="https://mbainative.com/editorgravity/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plata: #dce1e5;
+    --papel: #eef1f3;
+    --tinta: #18222d;
+    --gris: #4a5562;
+    --linea: #b9c2ca;
+    --granate: #7a2b24;
+    --bronce: #86683f;
+    --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+    --serif: "Libre Caslon Text", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--plata);
+    color: var(--tinta);
+    font: 400 17px/1.6 var(--sans);
+  }
+  a { color: var(--granate); text-underline-offset: 3px; }
+  a:hover { color: var(--tinta); }
+  :focus-visible { outline: 3px solid var(--granate); outline-offset: 3px; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  .ancho { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  /* Cabecera */
+  .cabecera { background: var(--tinta); color: #e9edf0; }
+  .cabecera nav { display: flex; justify-content: space-between; align-items: baseline; padding-block: 20px; font-size: 15px; }
+  .cabecera nav a { color: #c9d1d8; text-decoration: none; }
+  .cabecera nav a:hover { color: #fff; text-decoration: underline; }
+  .marca { font-family: var(--display); font-size: 22px; color: #fff; }
+
+  /* Portada: el propio documental */
+  .portada { padding-block: 56px 72px; }
+  .portada h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(42px, 7.4vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    margin: 0 0 24px;
+    max-width: 16ch;
+    color: #fff;
+  }
+  .portada .entrada { font-size: clamp(17px, 1.6vw, 20px); max-width: 60ch; color: #c9d1d8; margin: 0 0 40px; }
+  .pantalla { background: #000; box-shadow: 0 0 0 1px #2c3946; }
+  .pantalla video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .ficha-pelicula {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px;
+    padding-top: 14px; font-size: 15px; color: #a9b4be;
+  }
+  .ficha-pelicula strong { color: #fff; font-weight: 500; }
+
+  /* Secciones */
+  section { padding-block: 88px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(32px, 4.2vw, 52px);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    max-width: 20ch;
+  }
+  .intro { max-width: 62ch; color: var(--gris); margin: 0 0 48px; }
+
+  /* Guion de rodaje: se oye / se ve */
+  .guion { border-top: 2px solid var(--tinta); }
+  .guion-cabeza {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px;
+    padding: 10px 0; border-bottom: 1px solid var(--linea);
+    font-size: 14px; color: var(--gris);
+  }
+  .toma {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center;
+    padding-block: 28px; border-bottom: 1px solid var(--linea);
+  }
+  .toma blockquote { margin: 0; }
+  .toma p {
+    font-family: var(--serif); font-size: clamp(19px, 1.9vw, 23px); line-height: 1.5; margin: 0;
+  }
+  .toma .tiempo { display: block; margin-top: 12px; font-size: 14px; color: var(--bronce); font-family: var(--sans); }
+  .toma img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+  /* Proceso */
+  .proceso { background: var(--papel); }
+  .pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+  .pasos li { counter-increment: paso; padding: 28px 0 32px; border-top: 1px solid var(--linea); }
+  .pasos li::before {
+    content: counter(paso);
+    display: block; font-family: var(--display); font-size: 56px; line-height: 1; color: var(--granate); margin-bottom: 12px;
+  }
+  .pasos h3 { font-size: 19px; font-weight: 600; margin: 0 0 8px; }
+  .pasos p { margin: 0; color: var(--gris); }
+
+  /* Comprobaciones */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .parte { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .parte caption { text-align: left; font-size: 14px; color: var(--gris); padding-bottom: 10px; }
+  .parte th, .parte td { text-align: left; padding: 13px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  .parte th { font-weight: 500; padding-right: 24px; width: 48%; }
+  .parte td { color: var(--gris); }
+  .parte tr:first-child th, .parte tr:first-child td { border-top: 2px solid var(--tinta); }
+
+  /* Motores */
+  .motores dl { margin: 0; }
+  .motores dt { font-weight: 600; margin-top: 18px; }
+  .motores dd { margin: 4px 0 0; color: var(--gris); }
+  figure { margin: 0; }
+  figure img { border: 1px solid var(--linea); }
+  figcaption { font-size: 14px; color: var(--gris); margin-top: 10px; max-width: 60ch; }
+
+  /* Créditos finales */
+  .creditos { background: var(--tinta); color: #c9d1d8; text-align: center; }
+  .creditos h2 { color: #fff; margin-inline: auto; }
+  .rollo { list-style: none; padding: 0; margin: 40px auto 0; max-width: 560px; }
+  .rollo li { padding-block: 14px; }
+  .rollo span { display: block; font-size: 14px; color: #8f9ba6; }
+  .rollo b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; color: #fff; }
+  .creditos .nota { margin: 48px auto 0; max-width: 58ch; font-size: 15px; color: #8f9ba6; }
+
+  footer { background: var(--tinta); color: #8f9ba6; border-top: 1px solid #2c3946; font-size: 14px; }
+  footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px; }
+  footer a { color: #c9d1d8; }
+
+  @media (max-width: 860px) {
+    section { padding-block: 64px; }
+    .guion-cabeza { display: none; }
+    .toma { grid-template-columns: 1fr; gap: 16px; }
+    .toma img { order: -1; }
+    .pasos { grid-template-columns: 1fr; }
+    .dos { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="ancho">
+    <nav aria-label="Principal">
+      <span class="marca">EditorGravity</span>
+      <a href="/aplicaciones" target="_top">Volver a las aplicaciones</a>
+    </nav>
+  </div>
+  <div class="ancho portada">
+    <h1>Del libro al documental, sin cámara</h1>
+    <p class="entrada">EditorGravity lee un libro o un documento y lo convierte en un documental narrado: escribe el guion, graba la voz, compone la música, crea cada plano con inteligencia artificial, monta la película y comprueba el resultado antes de entregarlo.</p>
+    <div class="pantalla">
+      <video controls preload="metadata" poster="media/poster.jpg" playsinline>
+        <source src="media/documental.mp4" type="video/mp4">
+        <track kind="subtitles" src="media/subtitulos.vtt" srclang="es" label="Español" default>
+        Tu navegador no puede reproducir este vídeo. <a href="media/documental.mp4">Descárgalo aquí</a>.
+      </video>
+    </div>
+    <div class="ficha-pelicula">
+      <span><strong>Marxismo, Cristianismo y Decadencia de Europa.</strong> Videoensayo basado en la obra de Manuel Arias-Dávila Balmaseda.</span>
+      <span>4 min 54 s. Producido con EditorGravity en diciembre de 2026.</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="t-guion">
+    <div class="ancho">
+      <h2 id="t-guion">Cada frase tiene su imagen</h2>
+      <p class="intro">El programa escucha lo que dice el narrador en cada momento y escribe para ese instante una descripción detallada del plano: el lugar, la época, las personas, lo que hacen y cómo se mueve la cámara. Estos son fotogramas reales del documental junto a la frase que suena mientras se ven.</p>
+
+      <div class="guion">
+        <div class="guion-cabeza" aria-hidden="true"><span>Se oye</span><span>Se ve</span></div>
+        <div class="toma">
+          <blockquote><p>En mil ochocientos treinta y seis obreros alemanes fundaron en París una sociedad secreta entre la propaganda y la conspiración revolucionaria.</p><span class="tiempo">Minuto 0:25</span></blockquote>
+          <img src="media/plano_1.jpg" width="960" height="540" loading="lazy" alt="Cuatro artesanos se inclinan sobre una mesa a la luz de un quinqué; uno despliega un trozo de tela.">
+        </div>
+        <div class="toma">
+          <blockquote><p>A pesar de presentarse como paladín proletario, Karl Marx recibió durante décadas cuantiosas sumas equivalentes a fortunas familiares acomodadas.</p><span class="tiempo">Minuto 0:43</span></blockquote>
+          <img src="media/plano_2.jpg" width="960" height="540" loading="lazy" alt="Un hombre de barba canosa, en un sillón de cuero de un salón lujoso, mira un reloj de bolsillo; una mujer espera junto a la ventana.">
+        </div>
+        <div class="toma">
+          <blockquote><p>Poco antes de estallar las revoluciones europeas de mil ochocientos cuarenta y ocho, vio la luz el documento fundacional de la lucha.</p><span class="tiempo">Minuto 1:01</span></blockquote>
+          <img src="media/plano_3.jpg" width="960" height="540" loading="lazy" alt="Un filósofo barbudo explica algo con la mano a dos hombres en una taberna alemana con jarras de cerveza.">
+        </div>
+        <div class="toma">
+          <blockquote><p>Tras el derrocamiento del orden burgués se imponía una dictadura implacable respaldada por el uso sistemático de la fuerza.</p><span class="tiempo">Minuto 1:55</span></blockquote>
+          <img src="media/plano_4.jpg" width="960" height="540" loading="lazy" alt="Un preso agarrado a los barrotes de su celda mientras un guardia pasa por el pasillo de piedra.">
+        </div>
+        <div class="toma">
+          <blockquote><p>Durante el espectacular crecimiento industrial alemán, el partido socialdemócrata acumuló millones de votos y una sólida red organizativa.</p><span class="tiempo">Minuto 2:12</span></blockquote>
+          <img src="media/plano_5.jpg" width="960" height="540" loading="lazy" alt="Un orador de traje habla ante obreros con gorra en una sala de reuniones iluminada por un ventanal.">
+        </div>
+        <div class="toma">
+          <blockquote><p>La crisis demográfica actual amenaza con apagar lentamente el futuro de Europa y de su milenaria cultura civilizatoria.</p><span class="tiempo">Minuto 2:47</span></blockquote>
+          <img src="media/plano_6.jpg" width="960" height="540" loading="lazy" alt="Un anciano con abrigo oscuro cruza solo una gran plaza europea vacía y gris.">
+        </div>
+        <div class="toma">
+          <blockquote><p>El debilitamiento deliberado de las soberanías nacionales favorece el control absoluto de entidades supranacionales alejadas de los ciudadanos.</p><span class="tiempo">Minuto 3:05</span></blockquote>
+          <img src="media/plano_7.jpg" width="960" height="540" loading="lazy" alt="Tres altos cargos entran en un edificio de cristal mientras los ciudadanos esperan detrás de una valla.">
+        </div>
+        <div class="toma">
+          <blockquote><p>El inmenso poder económico alcanzado por gigantes asiáticos desafía la hegemonía comercial y geopolítica del mundo occidental tradicional.</p><span class="tiempo">Minuto 3:32</span></blockquote>
+          <img src="media/plano_8.jpg" width="960" height="540" loading="lazy" alt="Un gran puerto de contenedores al amanecer, con una grúa cargando un buque mercante.">
+        </div>
+        <div class="toma">
+          <blockquote><p>Frente a esta profunda crisis secular, los valores espirituales y cristianos perduran como un contrapeso histórico fundamental.</p><span class="tiempo">Minuto 4:08</span></blockquote>
+          <img src="media/plano_9.jpg" width="960" height="540" loading="lazy" alt="Una anciana con manto negro enciende una vela en una iglesia en penumbra.">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proceso" aria-labelledby="t-proceso">
+    <div class="ancho">
+      <h2 id="t-proceso">Cómo se hace una película</h2>
+      <p class="intro">Basta con darle el documento y la duración que se quiere. El resto lo hace la aplicación, paso a paso, y avisa si algo necesita una decisión.</p>
+      <ol class="pasos">
+        <li><h3>Lee el documento</h3><p>Repasa la obra entera y anota los lugares, épocas y personajes que pueden filmarse.</p></li>
+        <li><h3>Escribe el guion</h3><p>Divide la historia en escenas con su narración, respetando la duración pedida, de un minuto a hora y media.</p></li>
+        <li><h3>Graba la voz</h3><p>Un narrador sintético lee cada escena; la aplicación vuelve a escuchar la toma y la repite si no coincide con el texto.</p></li>
+        <li><h3>Compone la música</h3><p>Una banda sonora original e instrumental, a la medida del tono y la duración de la película.</p></li>
+        <li><h3>Crea los planos</h3><p>Genera cada plano con modelos de vídeo, sin letras ilegibles en la imagen, y un supervisor repite los que no encajan con lo que se narra.</p></li>
+        <li><h3>Monta y comprueba</h3><p>Une imagen, voz y música, añade el título y los créditos, y revisa la película antes de darla por terminada.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-control">
+    <div class="ancho dos">
+      <div>
+        <h2 id="t-control">Nada sale sin revisar</h2>
+        <p class="intro">Al terminar el montaje, la aplicación vuelve a ver y escuchar la película completa. Si alguna comprobación falla, dice cuál y dónde, en lugar de entregarla.</p>
+      </div>
+      <table class="parte">
+        <caption>Resultado de las comprobaciones de este documental</caption>
+        <tbody>
+          <tr><th scope="row">Duración y pistas</th><td>294,2 s previstos y obtenidos, 1280×720, con imagen y sonido</td></tr>
+          <tr><th scope="row">Sin imágenes congeladas</th><td>Movimiento continuo en toda la película</td></tr>
+          <tr><th scope="row">La narración coincide con el guion</th><td>99 % de coincidencia palabra a palabra</td></tr>
+          <tr><th scope="row">La última frase se oye completa</th><td>«…que la vieron nacer.»</td></tr>
+          <tr><th scope="row">Cierre limpio</th><td>La voz termina antes del fundido a negro</td></tr>
+          <tr><th scope="row">Volumen de emisión</th><td>−15,7 LUFS, con −16 como objetivo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="proceso motores" aria-labelledby="t-motores">
+    <div class="ancho dos">
+      <div>
+        <h2 id="t-motores">Varios motores, un solo control</h2>
+        <p class="intro">Cada servicio de vídeo tiene su calidad, su coste y su cupo. La aplicación sabe lo que queda en cada uno y, cuando uno se agota, sigue con el siguiente sin parar la película.</p>
+        <dl>
+          <dt>Muse Video 2, de Meta</dt>
+          <dd>La imagen más cuidada, con planos de 4 a 30 segundos.</dd>
+          <dt>Google Flow</dt>
+          <dd>Planos de hasta 10 segundos con los créditos mensuales de Google.</dd>
+          <dt>Google Colab</dt>
+          <dd>Modelos abiertos en la nube cuando los demás no tienen cupo.</dd>
+          <dt>En el propio ordenador</dt>
+          <dd>La voz del narrador y la música se generan en local, sin coste.</dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="media/app.jpg" width="1211" height="908" loading="lazy" alt="Pantalla principal de EditorGravity: menú, barra con los saldos de Google Flow, Google Colab y Muse, y la biblioteca de películas terminadas.">
+        <figcaption>La pantalla principal: bajo el menú, lo que queda en cada servicio y cuándo se renueva; debajo, las películas ya terminadas.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="creditos" aria-labelledby="t-creditos">
+    <div class="ancho">
+      <h2 id="t-creditos">Créditos</h2>
+      <ul class="rollo">
+        <li><span>Producción</span><b>Bene Films</b></li>
+        <li><span>Dirección</span><b>Luis Benedicto Tuzón</b></li>
+        <li><span>Guion y supervisión de planos</span><b>Google Gemini</b></li>
+        <li><span>Narración</span><b>Qwen3-TTS (Alibaba Qwen)</b></li>
+        <li><span>Música original</span><b>Stable Audio 3 (Stability AI)</b></li>
+        <li><span>Imagen</span><b>Muse Video 2 (Meta) y Google Flow</b></li>
+        <li><span>Montaje y postproducción</span><b>EditorGravity y FFmpeg</b></li>
+      </ul>
+      <p class="nota">EditorGravity funciona en un PC con Windows de la productora. Todo lo que aparece en el documental está generado por inteligencia artificial; ninguna imagen es material de archivo real.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <span>EditorGravity · Herramienta de <a href="/aplicaciones" target="_top">mbainative.com/aplicaciones</a></span>
+    <span>By Luis Benedicto Tuzón with Claude Opus 5.5 · versión 2.1.0 · 2026</span>
+  </div>
+</footer>
+</body>
+</html>

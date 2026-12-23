@@ -9,6 +9,7 @@ app/public/scriptorium-studio/** -text
 app/public/avatar-voz/** -text
 app/public/youtube-audio/** -text
 app/public/playlist-notebooklm/** -text
+app/public/editorgravity/** -text
 
 # The frozen catalogue SHA-256 is defined on canonical LF bytes.
 app/vendor/electoral/data/polls.json text eol=lf

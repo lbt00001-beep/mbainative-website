@@ -192,6 +192,13 @@ export const categorias = [
         estado: "disponible"
       },
       {
+        nombre: "EditorGravity — Del libro al documental",
+        descripcion: "Convierte un libro o un documento en un documental narrado: guion, voz, música original, planos generados con IA (Muse, Google Flow o Colab), montaje con títulos y créditos, y comprobación final. Incluye un documental de 5 minutos de ejemplo.",
+        url: "/editorgravity/index.html",
+        tipo: "interno",
+        estado: "disponible"
+      },
+      {
         nombre: "Scriptorium Studio — Vídeo editorial y tipografía cinética",
         descripcion: "Convierte textos, PDFs, DOCX o URLs en vídeos MP4 1080p a 60 fps con 6 estilos cinematográficos y diseño sonoro procedural. Versión portable gratuita para Windows con modo autónomo local sin API.",
         url: "/scriptorium-studio/index.html",

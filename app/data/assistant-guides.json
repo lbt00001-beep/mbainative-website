@@ -8180,6 +8180,136 @@
           "b0f74f932cdd65badc020215"
         ]
       }
+    ],
+    "/editorgravity/index.html": [
+      {
+        "title": "Cada frase tiene su imagen",
+        "match": "Cada frase tiene su imagen",
+        "selector": "",
+        "tag": "h2",
+        "occurrence": 0,
+        "segments": [
+          "c36c70bceea245aa771b7f43",
+          "21dac88cd3b6ffc9b17a3f6a",
+          "5cb905607e768d59ceb09892",
+          "803a846fbd81e47f4aca18ba",
+          "03be684ed7bebe81e05e5c70",
+          "786867d8f0dc0b9ec131ef79",
+          "4341f7afda16e7c1358160a4",
+          "66554c7f176dddbaa587b8c8",
+          "341729e1a39a42798bde1a6b",
+          "16aeb949ee41b5aa2708cc80",
+          "4820eb2eba100efdfd164dc9"
+        ]
+      },
+      {
+        "title": "Cómo se hace una película",
+        "match": "Cómo se hace una película",
+        "selector": "",
+        "tag": "h2",
+        "occurrence": 0,
+        "segments": [
+          "6d92e35093324239db043d69"
+        ]
+      },
+      {
+        "title": "Lee el documento",
+        "match": "Lee el documento",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "e1d39196d4df790200750b3c"
+        ]
+      },
+      {
+        "title": "Escribe el guion",
+        "match": "Escribe el guion",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "46406a3523f256a23da81d9e"
+        ]
+      },
+      {
+        "title": "Graba la voz",
+        "match": "Graba la voz",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "8c2266a4e7b652db993492c2"
+        ]
+      },
+      {
+        "title": "Compone la música",
+        "match": "Compone la música",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "ef02aaf7e15f6d6e3d723afd"
+        ]
+      },
+      {
+        "title": "Crea los planos",
+        "match": "Crea los planos",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "5eb0c8b88ed38a02f5c1c51f"
+        ]
+      },
+      {
+        "title": "Monta y comprueba",
+        "match": "Monta y comprueba",
+        "selector": "",
+        "tag": "h3",
+        "occurrence": 0,
+        "segments": [
+          "5e0053cc7b6a2db6a4b46d73"
+        ]
+      },
+      {
+        "title": "Nada sale sin revisar",
+        "match": "Nada sale sin revisar",
+        "selector": "",
+        "tag": "h2",
+        "occurrence": 0,
+        "segments": [
+          "17c082e9e67cef99cb350ecf",
+          "f42531c3cfdaacc22849c90f"
+        ]
+      },
+      {
+        "title": "Varios motores, un solo control",
+        "match": "Varios motores, un solo control",
+        "selector": "",
+        "tag": "h2",
+        "occurrence": 0,
+        "segments": [
+          "05cf7b6e6d4a0991f2f226e8",
+          "48889139245d71cdd5459563",
+          "49cf6332ff924a54471ec955",
+          "dfa33d7cca429392864f3629",
+          "47d0c98f3006582168557992"
+        ]
+      },
+      {
+        "title": "Créditos",
+        "match": "Créditos",
+        "selector": "",
+        "tag": "h2",
+        "occurrence": 0,
+        "segments": [
+          "2ee106f12b856b06628d6b93",
+          "21e609bfa97fc11ae56910f7",
+          "56777fcaf2bc2430302c08c1",
+          "d1006c3578e355c9f45de605"
+        ]
+      }
     ]
   },
   "segments": {
@@ -9858,6 +9988,35 @@
     "bd3b24cad7c97e3b9328d18c": "CIS Abierto y Transparente. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
     "b3bb4067b5f903be5105b734": "Estudio de sostenibilidad de pensiones. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
     "a087dd47776419522f0457d3": "Restaurador Super8. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
-    "3a37bfe959c06ac6ff090524": "Análisis del voto 23J. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios."
+    "3a37bfe959c06ac6ff090524": "Análisis del voto 23J. Este recorrido explica cómo explorar la página. Los controles de la aplicación permiten seleccionar datos, opciones o escenarios.",
+    "c36c70bceea245aa771b7f43": "Cada frase tiene su imagen. El programa escucha lo que dice el narrador en cada momento y escribe para ese instante una descripción detallada del plano:",
+    "21dac88cd3b6ffc9b17a3f6a": "el lugar, la época, las personas, lo que hacen y cómo se mueve la cámara. Estos son fotogramas reales del documental junto a la frase que suena mientras se ven.",
+    "5cb905607e768d59ceb09892": "En mil ochocientos treinta y seis obreros alemanes fundaron en París una sociedad secreta entre la propaganda y la conspiración revolucionaria.",
+    "803a846fbd81e47f4aca18ba": "A pesar de presentarse como paladín proletario, Karl Marx recibió durante décadas cuantiosas sumas equivalentes a fortunas familiares acomodadas.",
+    "03be684ed7bebe81e05e5c70": "Poco antes de estallar las revoluciones europeas de mil ochocientos cuarenta y ocho, vio la luz el documento fundacional de la lucha.",
+    "786867d8f0dc0b9ec131ef79": "Tras el derrocamiento del orden burgués se imponía una dictadura implacable respaldada por el uso sistemático de la fuerza.",
+    "4341f7afda16e7c1358160a4": "Durante el espectacular crecimiento industrial alemán, el partido socialdemócrata acumuló millones de votos y una sólida red organizativa.",
+    "66554c7f176dddbaa587b8c8": "La crisis demográfica actual amenaza con apagar lentamente el futuro de Europa y de su milenaria cultura civilizatoria.",
+    "341729e1a39a42798bde1a6b": "El debilitamiento deliberado de las soberanías nacionales favorece el control absoluto de entidades supranacionales alejadas de los ciudadanos.",
+    "16aeb949ee41b5aa2708cc80": "El inmenso poder económico alcanzado por gigantes asiáticos desafía la hegemonía comercial y geopolítica del mundo occidental tradicional.",
+    "4820eb2eba100efdfd164dc9": "Frente a esta profunda crisis secular, los valores espirituales y cristianos perduran como un contrapeso histórico fundamental.",
+    "6d92e35093324239db043d69": "Cómo se hace una película. Basta con darle el documento y la duración que se quiere. El resto lo hace la aplicación, paso a paso, y avisa si algo necesita una decisión.",
+    "e1d39196d4df790200750b3c": "Lee el documento. Repasa la obra entera y anota los lugares, épocas y personajes que pueden filmarse.",
+    "46406a3523f256a23da81d9e": "Escribe el guion. Divide la historia en escenas con su narración, respetando la duración pedida, de un minuto a hora y media.",
+    "8c2266a4e7b652db993492c2": "Graba la voz. Un narrador sintético lee cada escena; la aplicación vuelve a escuchar la toma y la repite si no coincide con el texto.",
+    "ef02aaf7e15f6d6e3d723afd": "Compone la música. Una banda sonora original e instrumental, a la medida del tono y la duración de la película.",
+    "5eb0c8b88ed38a02f5c1c51f": "Crea los planos. Genera cada plano con modelos de vídeo, sin letras ilegibles en la imagen, y un supervisor repite los que no encajan con lo que se narra.",
+    "5e0053cc7b6a2db6a4b46d73": "Monta y comprueba. Une imagen, voz y música, añade el título y los créditos, y revisa la película antes de darla por terminada.",
+    "17c082e9e67cef99cb350ecf": "Nada sale sin revisar. Al terminar el montaje, la aplicación vuelve a ver y escuchar la película completa.",
+    "f42531c3cfdaacc22849c90f": "Si alguna comprobación falla, dice cuál y dónde, en lugar de entregarla.",
+    "05cf7b6e6d4a0991f2f226e8": "Varios motores, un solo control. Cada servicio de vídeo tiene su calidad, su coste y su cupo. La aplicación sabe lo que queda en cada uno y, cuando uno se agota, sigue con el siguiente sin parar la película.",
+    "48889139245d71cdd5459563": "Muse Video 2, de Meta. La imagen más cuidada, con planos de 4 a 30 segundos. Google Flow. Planos de hasta 10 segundos con los créditos mensuales de Google.",
+    "49cf6332ff924a54471ec955": "Google Colab. Modelos abiertos en la nube cuando los demás no tienen cupo. En el propio ordenador.",
+    "dfa33d7cca429392864f3629": "La voz del narrador y la música se generan en local, sin coste. La pantalla principal: bajo el menú, lo que queda en cada servicio y cuándo se renueva;",
+    "47d0c98f3006582168557992": "debajo, las películas ya terminadas.",
+    "2ee106f12b856b06628d6b93": "Créditos. ProducciónBene Films. DirecciónLuis Benedicto Tuzón. Guion y supervisión de planosGoogle Gemini.",
+    "21e609bfa97fc11ae56910f7": "NarraciónQwen3-TTS (Alibaba Qwen). Música originalStable Audio 3 (Stability AI). ImagenMuse Video 2 (Meta) y Google Flow.",
+    "56777fcaf2bc2430302c08c1": "Montaje y postproducciónEditorGravity y FFmpeg. EditorGravity funciona en un PC con Windows de la productora.",
+    "d1006c3578e355c9f45de605": "Todo lo que aparece en el documental está generado por inteligencia artificial; ninguna imagen es material de archivo real."
   }
 }

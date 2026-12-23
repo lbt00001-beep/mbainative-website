@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-23T12:02:02.528Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-23T17:41:03.530Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 18,
     "title": "Formación continua obligatoria",
     "icon": "🎓"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "🎓 Principio #18: Formación continua obligatoria\n\n🧠 Demis Hassabis (DeepMind)\n\n\"Demis Hassabis: flip education for the AGI era\"\n\n▶️ youtube.com/watch?v=zl--Iv1I0ik",
+    "type": "recent_video",
+    "content": "🎓 Principio #18: Formación continua obligatoria\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Hill climbing: how to make your AI better\"\n\n▶️ youtube.com/watch?v=GWrRNXdbK-I",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "demishassabis"
+      "UltimaHora",
+      "andrejkarpathy"
     ],
-    "url": "https://youtube.com/watch?v=zl--Iv1I0ik",
-    "imageUrl": "https://i.ytimg.com/vi/zl--Iv1I0ik/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=GWrRNXdbK-I",
+    "imageUrl": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg"
   }
 }

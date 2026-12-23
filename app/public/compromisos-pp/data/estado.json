@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T02:52:44.054Z",
+ "actualizado": "2026-12-23T00:54:39.930Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.0103,
+  "costeUSD": 0.0106,
   "ventana": {
-   "desde": "2026-12-18",
-   "hasta": "2026-12-20"
+   "desde": "2026-12-20",
+   "hasta": "2026-12-23"
   },
   "fuentes": {
    "boe": {
-    "dias": 3,
-    "piezas": 68,
+    "dias": 4,
+    "piezas": 94,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1564,
+    "piezas": 1804,
     "errores": []
    }
   }
@@ -506,6 +506,25 @@
      "extracto": "",
      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWXpDaXpseFZGb0JvU3JvRlVaUlJVWlFvU2NzNDF6bXBwZGFiMmVUWm9BeXJxWHV6cDNhN1NqUmNreFRpSWNBN29YZHdianpDYjZ3bTJKTVV0R1VralZxZEdka21mMTQtbHpFQ0lRQXJCN1o5VUx2akdlblFxcTZsTEI4bWxxRkg3ZXRlNmdRYTZkSjF5N0o1aURDU1B6UWg0dllZWWdGbUZ6UG5DSngzWG1KczRHVW15VUZLTEJvYm0tc2xCZDZFSF9pOE9UdmPSAdQBQVVfeXFMTmFacnQ5UHJQNzVWRE80VmkwTXY5czhCLUJsYXVXOW9NSnBlWWlMd0otS0VvX0RJTi1WTlpqSFI5UmZBNUZsb1l3X1AwR2JSaXVMWC1jX3BXRWUzZjZvOVVRT2hjeXdSTEdONUdWY3dHdmdBUGRLblBKeUt6dlBJMktITmo2YjlyUENfZnVmS1pYbkpyekY2VlRHMkp6VzljRUVGLWpNbEthOW5Cd2RlSmszdUpvNTk5dFZ1ZjZEWWwtekY3LWpFVjNWM0FrOGxFUFRDdFM?oc=5",
      "fecha": "2026-12-16",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T12.022": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "Tras el 29-N la investidura y la toma de posesión del Gobierno siguen pendientes, así que no hay iniciativa formal del Ejecutivo del PP. La única evidencia es una crítica sindical al Gobierno anterior o en funciones, que es contexto y no cambia el estado.",
+   "motivo": null,
+   "actualizado": "2026-12-23T00:54:03.799Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "PressDigital",
+     "titulo": "Sindicatos de Policía critican la máxima distinción jurídica a Marlaska tras no reconocerles como profesión de riesgo",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPRmZ3cTZPSzZkSVBaYnZuQTRzLUdKLUlEaTRUUzJyRDJVV2NpMU1PdnZjc2dDSXZjWkdDSzktdmRFWHNuYVNYTWhuVVNIaXpXTHVpUFppcG1LTDBPNnpBU0ZHQW9SeXp2OVlLY0xzM0VlNUJhX3o5NjdXa1d2Y1VBbnRsNGZFTjFvQ19GY0FESzZBZjJTLVlGZEU5dk9JSTlLYUV6eXd5SURRQWNrZ3FVRzNjd2dIRjdMUExETWVTUElBUU9JZ2FEYm4wSkRSRndjSU1aTk5pV1JRYTREUXR4RnlHTUItdzNLMHRJM2d1dWk3dnE3R2dtVFVB?oc=5",
+     "fecha": "2026-12-22",
      "sentido": "mencion"
     }
    ]

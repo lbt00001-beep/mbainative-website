@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-24T12:11:16.987Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-24T17:29:56.383Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 19,
     "title": "La empresa como plataforma",
     "icon": "🏢"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "🏢 Principio #19: La empresa como plataforma\n\n🧠 Jensen Huang (NVIDIA)\n\n\"Enterprise AI backbone: Anthropic locks in Fortune 500 in May 2026\"\n\n▶️ youtube.com/watch?v=YIwgsQXKlCY",
+    "type": "recent_video",
+    "content": "🏢 Principio #19: La empresa como plataforma\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Hill climbing: how to make your AI better\"\n\n▶️ youtube.com/watch?v=GWrRNXdbK-I",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "jensenhuang"
+      "UltimaHora",
+      "andrejkarpathy"
     ],
-    "url": "https://youtube.com/watch?v=YIwgsQXKlCY",
-    "imageUrl": "https://i.ytimg.com/vi/YIwgsQXKlCY/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=GWrRNXdbK-I",
+    "imageUrl": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg"
   }
 }

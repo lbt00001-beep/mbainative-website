@@ -1,4 +1,4 @@
-// MBAI proposals added in v2.0.1. Not findings attributed to the cited authors.
+// MBAI proposals from v2.0.1 and 2026-12-25. Not findings attributed to the cited authors.
 export const DOCTRINE_EXTENSIONS = [
   {
     "id": 21,
@@ -93,5 +93,13 @@ export const DOCTRINE_EXTENSIONS = [
       "macro",
       "frontier"
     ]
+  },
+  {
+    "id": 25,
+    "title": {"es":"La resiliencia es una condición de la autonomía","en":"Resilience is a condition for autonomy"},
+    "thesis": {"es":"Delegar a agentes exige poder contener daños y recuperar operaciones dentro de límites acordados. La IA defensiva no recibe autoridad ilimitada: identidad, mínimo privilegio, segmentación, verificación independiente, parada y restauración probada preceden a la ampliación. Presupuestar también el coste de proteger y recuperar el proceso.","en":"Delegation to agents requires damage containment and recovery within agreed limits. Defensive AI is not granted unrestricted authority: identity, least privilege, segmentation, independent verification, stop and tested recovery precede scaling. Budget for protection and recovery as well."},
+    "test": {"es":"En un entorno aislado con datos sintéticos, simular una orden ilegítima, pérdida del proveedor y falso positivo. Comprobar bloqueo, revocación, restauración desde copia verificada y autorización humana para reanudar.","en":"In an isolated environment with synthetic data, simulate an illegitimate instruction, vendor outage and false positive. Verify blocking, revocation, recovery from verified backup and human approval to resume."},
+    "metric": {"es":"Acciones no autorizadas, tiempo hasta contener y recuperar, pérdidas máximas de datos, falsos bloqueos y coste total por resultado aceptado.","en":"Unauthorised actions, time to containment and recovery, maximum data loss, false blocks and full cost per accepted outcome."},
+    "refs": ["nadellaCyber","csf","security","nist"]
   }
 ] as const;

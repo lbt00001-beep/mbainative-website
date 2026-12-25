@@ -34,5 +34,8 @@ export const SOURCE_NOTES_EN:Record<string,string> = {
   "macro": "Economic model connecting task-level changes with aggregate effects under assumptions. Projections are not observed business outcomes.",
   "iese": "May 2026 announcement of an MBA redesign from September 2026, spanning human–AI systems, work redesign and managerial judgment.",
   "ie": "Official International MBA study plan: business foundations, labs and concentrations. Programme design is not an independent outcome evaluation.",
-  "mit": "Executive education discussion of coordinating AI strategy with business objectives, governance and implementation."
+  "mit": "Executive education discussion of coordinating AI strategy with business objectives, governance and implementation.",
+  "nadellaCyber": "Reproduction of Nadella’s 20 December essay on X. Early access for defenders, lower costs and infrastructure redesign are strategic proposals, not causal findings or security guarantees.",
+  "microsoftCyber": "Brad Smith proposes governance and cooperation measures. Account for the vendor’s interests and distinguish recommendations from tested controls.",
+  "csf": "Govern, Identify, Protect, Detect, Respond and Recover. An outcome framework, not certification or proof that specific measures eliminate threats."
 };

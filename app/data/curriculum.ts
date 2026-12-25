@@ -89,13 +89,13 @@ export const CURRICULUM = [
         "en": "Finance: net present value, cost of capital, scenarios and the option to wait."
       },
       {
-        "es": "Economía de inferencia: entrada, salida, caché, reintentos, herramientas, supervisión y energía.",
-        "en": "Inference economics: input, output, caching, retries, tools, review and energy."
+        "es": "Economía de inferencia: entrada, salida, caché, reintentos, herramientas, supervisión, energía, protección, recuperación y pérdidas esperadas bajo escenarios.",
+        "en": "Inference economics: input, output, caching, retries, tools, review, energy, protection, recovery and expected losses under scenarios."
       }
     ],
     "exercise": {
-      "es": "Usa el laboratorio de costes con 1.000 expedientes al mes. Compara un proceso manual y uno híbrido; duplica intentos, reduce aceptación y añade amortización. Separa capacidad liberada y ahorro realizable de caja.",
-      "en": "Use the cost lab with 1,000 monthly cases. Compare manual and hybrid processes; double attempts, reduce acceptance and add amortisation. Separate released capacity from realisable cash savings."
+      "es": "Usa el laboratorio de costes con 1.000 expedientes al mes. Compara un proceso manual y uno híbrido; duplica intentos, reduce aceptación y añade amortización. Separa capacidad liberada y ahorro realizable de caja. Compara además los gastos incrementales de ciberdefensa y tres escenarios hipotéticos de pérdida; evita contar dos veces incidentes y retrabajo.",
+      "en": "Use the cost lab with 1,000 monthly cases. Compare manual and hybrid processes; double attempts, reduce acceptance and add amortisation. Separate released capacity from realisable cash savings. Also compare incremental cyber defence expenses and three hypothetical loss scenarios; avoid double counting incidents and rework."
     },
     "assessment": {
       "es": "Memoria de inversión con estados financieros básicos, VAN a tres escenarios, presupuesto de riesgo y regla de abandono. Incluir tabla de sensibilidad y supuestos editables.",
@@ -155,8 +155,8 @@ export const CURRICULUM = [
         "en": "Identity, least privilege, idempotency, budgets and step limits."
       },
       {
-        "es": "Observabilidad: trazas, latencia p95, evaluación, contingencia y recuperación.",
-        "en": "Observability: traces, p95 latency, evaluation, fallback and recovery."
+        "es": "Observabilidad: trazas, latencia p95, evaluación, contingencia; segmentación, aislamiento y recuperación ensayada con objetivos RTO/RPO.",
+        "en": "Observability: traces, p95 latency, evaluation, fallback; segmentation, isolation and tested recovery with RTO/RPO targets."
       }
     ],
     "exercise": {
@@ -178,7 +178,8 @@ export const CURRICULUM = [
       "standards",
       "security",
       "dataSecurity",
-      "manufacturing"
+      "manufacturing",
+      "csf"
     ],
     "question": {
       "es": "¿Qué sucede cuando la llegada de trabajo supera la capacidad de revisión?",
@@ -285,17 +286,17 @@ export const CURRICULUM = [
         "en": "AI Act, data protection, intellectual property and sector controls: analysis by use case and jurisdiction."
       },
       {
-        "es": "Amenazas agénticas: inyección, identidad, memoria, cadena de herramientas e incidentes.",
-        "en": "Agentic threats: injection, identity, memory, tool chains and incidents."
+        "es": "Amenazas agénticas: inyección, identidad, memoria y cadena de herramientas; confianza cero, respuesta y recuperación acotadas, autoridad humana y economía de la defensa.",
+        "en": "Agentic threats: injection, identity, memory and tool chains; zero trust, bounded response and recovery, human authority and defence economics."
       }
     ],
     "exercise": {
-      "es": "Redacta una matriz RACI y un registro de riesgos. Con el laboratorio de autonomía, intenta una operación fuera de presupuesto, con identidad no verificada y una acción reservada. Ensaya quién detiene, comunica y restaura.",
-      "en": "Write a RACI matrix and risk register. In the autonomy lab, attempt an over-budget action, an unverified identity and a reserved action. Rehearse who stops, communicates and restores."
+      "es": "Redacta una matriz RACI y un registro de riesgos. Con el laboratorio de autonomía, intenta una operación fuera de presupuesto, con identidad no verificada y una acción reservada. Ensaya quién detiene, comunica y restaura. En un entorno aislado con datos ficticios, simula indisponibilidad, una alerta errónea y una orden no autorizada; documenta el tiempo de contención y restauración frente a objetivos acordados.",
+      "en": "Write a RACI matrix and risk register. In the autonomy lab, attempt an over-budget action, an unverified identity and a reserved action. Rehearse who stops, communicates and restores. In an isolated environment with fictional data, simulate an outage, a false alert and an unauthorised instruction; document containment and restoration times against agreed targets."
     },
     "assessment": {
-      "es": "Expediente de gobernanza con revisión de jurisdicción, derechos, controles, plan de formación, reclamación y acta de incidente.",
-      "en": "Governance dossier with jurisdiction review, rights, controls, training plan, complaint pathway and incident record."
+      "es": "Expediente de gobernanza con revisión de jurisdicción, derechos, controles, plan de formación, reclamación y acta de incidente. Adjuntar evidencias de revocación, recuperación y autorización de reanudación; ningún control crítico puede compensarse con una nota alta.",
+      "en": "Governance dossier with jurisdiction review, rights, controls, training plan, complaint pathway and incident record. Attach evidence of revocation, recovery and authorised resumption; no high score can compensate for a failed critical control."
     },
     "rubric": {
       "es": "Responsables 20 · riesgos y derechos 30 · eficacia de controles 30 · transición laboral 20.",
@@ -308,7 +309,9 @@ export const CURRICULUM = [
       "ilo",
       "oecd",
       "security",
-      "health"
+      "health",
+      "csf",
+      "nadellaCyber"
     ],
     "question": {
       "es": "¿Un humano que acepta automáticamente todas las propuestas constituye control efectivo?",
@@ -323,8 +326,8 @@ export const CURRICULUM = [
     "practiceHours": 20,
     "readingHours": 8,
     "readingGuide": {
-      "es": "Seleccionar organización, motivación, liderazgo y cambio. Después relacionar un riesgo del caso con NIST, OCDE y el texto normativo correspondiente.",
-      "en": "Select organisation, motivation, leadership and change. Then connect a case risk with NIST, OECD and the relevant legal text."
+      "es": "Seleccionar organización, motivación, liderazgo y cambio. Después relacionar un riesgo del caso con NIST, OCDE y el texto normativo correspondiente. Contrastar la opinión de Nadella con las seis funciones del CSF 2.0 y sus límites.",
+      "en": "Select organisation, motivation, leadership and change. Then connect a case risk with NIST, OECD and the relevant legal text. Contrast Nadella’s views with the six CSF 2.0 functions and their limitations."
     }
   },
   {

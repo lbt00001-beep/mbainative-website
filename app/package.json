@@ -18,7 +18,7 @@
     "mammoth": "^1.12.2",
     "next": "^15.5.29",
     "nodemailer": "10.2.1",
-    "parse5": "^8.0.0",
+    "parse5": "^8.1.1",
     "pdfjs-dist": "^6.4.299",
     "proper-lockfile": "^4.1.2",
     "react": "^19.2.8",
@@ -46,7 +46,11 @@
     "sharp": "$sharp",
     "mammoth": {
       "argparse": "^2.0.1"
-    }
+    },
+    "linkedom": {
+      "htmlparser2": "11.0.0"
+    },
+    "domutils": "4.1.2"
   },
   "engines": {
     "node": ">=22.13.0"

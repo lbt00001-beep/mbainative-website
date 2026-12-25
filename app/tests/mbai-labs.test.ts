@@ -31,6 +31,11 @@ test('stop, identity, evidence, reservation and budget override human approval a
 test('curriculum hours, evidence references, translations and route pairs remain coherent',()=>{
  assert.equal(CURRICULUM.reduce((n,m)=>n+m.hours,0),240);
  for(const m of CURRICULUM){assert.equal(m.guidedHours+m.practiceHours+m.readingHours,m.hours);assert.equal(m.units.length,4);for(const id of m.refs)assert.ok(SOURCES[id]);assert.ok(m.assessment.en&&m.assessment.es);}
- assert.deepEqual(PRINCIPLES_EN.map(p=>p.id),REVIEWS.map(p=>p.id));assert.deepEqual(DOCTRINE_EXTENSIONS.map(p=>p.id),[21,22,23,24]);for(const p of DOCTRINE_EXTENSIONS)for(const id of p.refs)assert.ok(SOURCES[id]);
+ assert.deepEqual(PRINCIPLES_EN.map(p=>p.id),REVIEWS.map(p=>p.id));assert.deepEqual(DOCTRINE_EXTENSIONS.map(p=>p.id),[21,22,23,24,25]);for(const p of DOCTRINE_EXTENSIONS)for(const id of p.refs)assert.ok(SOURCES[id]);
  for(const [es,en] of Object.values(learningRoutes)){assert.ok(pages[es]&&pages[en]);assert.deepEqual(pageMetadata(es).alternates?.languages,pageMetadata(en).alternates?.languages);}
+});
+
+test('cyber resilience hypothesis and governance training reference appropriate sources',()=>{
+ const p=DOCTRINE_EXTENSIONS.find(p=>p.id===25);assert.ok(p);assert.ok(p.test.es.includes('restauración'));assert.ok(p.test.en.includes('recovery'));assert.ok(p.refs.includes('csf'));
+ const governance=CURRICULUM.find(m=>m.id==='gobernanza');assert.ok(governance);assert.ok(governance.refs.includes('csf'));assert.ok(governance.assessment.es.includes('recuperación'));
 });

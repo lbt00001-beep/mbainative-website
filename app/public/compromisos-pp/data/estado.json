@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T00:54:39.930Z",
+ "actualizado": "2026-12-26T03:52:09.204Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.0106,
+  "costeUSD": 0.007,
   "ventana": {
-   "desde": "2026-12-20",
-   "hasta": "2026-12-23"
+   "desde": "2026-12-23",
+   "hasta": "2026-12-26"
   },
   "fuentes": {
    "boe": {
     "dias": 4,
-    "piezas": 94,
+    "piezas": 159,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1804,
+    "piezas": 1705,
     "errores": []
    }
   }

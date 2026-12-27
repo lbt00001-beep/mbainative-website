@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-27T11:38:32.928Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-27T17:14:05.636Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 2,
     "title": "Los empleados de silicio",
     "icon": "🤖"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "🤖 Principio #2: Los empleados de silicio\n\n🧠 Fei-Fei Li (Stanford)\n\n\"The Future of Work with AI\"\n\n▶️ youtube.com/watch?v=mv8i4M3JoIo",
+    "type": "recent_video",
+    "content": "🤖 Principio #2: Los empleados de silicio\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Hill climbing: how to make your AI better\"\n\n▶️ youtube.com/watch?v=GWrRNXdbK-I",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "feifeili"
+      "UltimaHora",
+      "andrejkarpathy"
     ],
-    "url": "https://youtube.com/watch?v=mv8i4M3JoIo",
-    "imageUrl": "https://i.ytimg.com/vi/mv8i4M3JoIo/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=GWrRNXdbK-I",
+    "imageUrl": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg"
   }
 }

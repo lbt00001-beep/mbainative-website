@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-27T21:17:54.413Z",
-  "scheduleSlot": "evening",
+  "generatedAt": "2026-12-28T13:58:09.626Z",
+  "scheduleSlot": "noon",
   "principle": {
-    "id": 2,
-    "title": "Los empleados de silicio",
-    "icon": "🤖"
+    "id": 3,
+    "title": "Organización por tareas, no por puestos",
+    "icon": "📋"
   },
   "post": {
-    "type": "recent_video",
-    "content": "🤖 Principio #2: Los empleados de silicio\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Hill climbing: how to make your AI better\"\n\n▶️ youtube.com/watch?v=GWrRNXdbK-I",
+    "type": "guru_quote",
+    "content": "📋 Principio #3: Organización por tareas, no por puestos\n\n🧠 Andrew Ng (Landing AI)\n\n\"The AI Agent Revolution: Andrew Ng&#39;s Million Dollar Prediction\"\n\n▶️ youtube.com/watch?v=ELna-RzMQG0",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "UltimaHora",
-      "andrejkarpathy"
+      "GurusIA",
+      "andrewng"
     ],
-    "url": "https://youtube.com/watch?v=GWrRNXdbK-I",
-    "imageUrl": "https://i.ytimg.com/vi/GWrRNXdbK-I/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=ELna-RzMQG0",
+    "imageUrl": "https://i.ytimg.com/vi/ELna-RzMQG0/mqdefault.jpg"
   }
 }

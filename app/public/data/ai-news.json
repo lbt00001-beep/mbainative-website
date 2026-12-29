@@ -1,7 +1,37 @@
 {
-  "lastUpdated": "2026-12-29T08:20:57.957Z",
+  "lastUpdated": "2026-12-29T13:11:23.647Z",
   "totalArticles": 58,
   "featured": [
+    {
+      "title": "Claude’s office suite is a logical step toward workplace slopification",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "summary": "Prompt your way through your next PowerPoint. | Image: Anthropic / The Verge\t\n\nClaude's version of Google Docs makes perfect sense. \nIf you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But...",
+      "pubDate": "2026-12-29T13:00:00.000Z",
+      "source": "The Verge AI",
+      "sourceLogo": "🟣",
+      "category": "news",
+      "relevance": 5
+    },
+    {
+      "title": "A guide to Congress’ big plans for Big Tech",
+      "link": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+      "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action.\nThe election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data center...",
+      "pubDate": "2026-12-29T13:00:00.000Z",
+      "source": "The Verge AI",
+      "sourceLogo": "🟣",
+      "category": "news",
+      "relevance": 5
+    },
+    {
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, w...",
+      "pubDate": "2026-12-29T11:11:29.000Z",
+      "source": "The Verge AI",
+      "sourceLogo": "🟣",
+      "category": "news",
+      "relevance": 5
+    },
     {
       "title": "AI’s gift to workers in 2027 could be more security holes to patch",
       "link": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
@@ -21,39 +51,39 @@
       "sourceLogo": "🟢",
       "category": "news",
       "relevance": 5
-    },
-    {
-      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-      "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-      "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027....",
-      "pubDate": "Mon, 28 Dec 2026 20:33:01 +0000",
-      "source": "TechCrunch AI",
-      "sourceLogo": "🟢",
-      "category": "news",
-      "relevance": 5
-    },
-    {
-      "title": "6 ways to stick to your 2027 resolutions with Search",
-      "link": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
-      "summary": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027....",
-      "pubDate": "Mon, 28 Dec 2026 16:00:00 +0000",
-      "source": "Google AI",
-      "sourceLogo": "🔵",
-      "category": "ai",
-      "relevance": 5
-    },
-    {
-      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relat...",
-      "pubDate": "2026-12-28T15:13:10.000Z",
-      "source": "The Verge AI",
-      "sourceLogo": "🟣",
-      "category": "news",
-      "relevance": 7
     }
   ],
   "all": [
+    {
+      "title": "Claude’s office suite is a logical step toward workplace slopification",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "summary": "Prompt your way through your next PowerPoint. | Image: Anthropic / The Verge\t\n\nClaude's version of Google Docs makes perfect sense. \nIf you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But...",
+      "pubDate": "2026-12-29T13:00:00.000Z",
+      "source": "The Verge AI",
+      "sourceLogo": "🟣",
+      "category": "news",
+      "relevance": 5
+    },
+    {
+      "title": "A guide to Congress’ big plans for Big Tech",
+      "link": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+      "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action.\nThe election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data center...",
+      "pubDate": "2026-12-29T13:00:00.000Z",
+      "source": "The Verge AI",
+      "sourceLogo": "🟣",
+      "category": "news",
+      "relevance": 5
+    },
+    {
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, w...",
+      "pubDate": "2026-12-29T11:11:29.000Z",
+      "source": "The Verge AI",
+      "sourceLogo": "🟣",
+      "category": "news",
+      "relevance": 5
+    },
     {
       "title": "AI’s gift to workers in 2027 could be more security holes to patch",
       "link": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
@@ -112,7 +142,7 @@
       "source": "The Verge AI",
       "sourceLogo": "🟣",
       "category": "news",
-      "relevance": 10
+      "relevance": 8
     },
     {
       "title": "The year AI broke our faith in the written world",
@@ -122,7 +152,7 @@
       "source": "The Verge AI",
       "sourceLogo": "🟣",
       "category": "news",
-      "relevance": 6
+      "relevance": 4
     },
     {
       "title": "The AI race to where?",
@@ -132,7 +162,7 @@
       "source": "The Verge AI",
       "sourceLogo": "🟣",
       "category": "news",
-      "relevance": 5
+      "relevance": 3
     },
     {
       "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -235,26 +265,6 @@
       "relevance": 0
     },
     {
-      "title": "The night sky is not your server farm",
-      "link": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-      "summary": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution?\nWhy not just blast the data centers where no one is living? Put them in orbit. Problem solved.\nThat's what SpaceX plans to do, having...",
-      "pubDate": "2026-12-24T12:00:00.000Z",
-      "source": "The Verge AI",
-      "sourceLogo": "🟣",
-      "category": "news",
-      "relevance": 0
-    },
-    {
-      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-      "summary": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun composing poetry, proposed marriage, and even named a \"daughter.\" Ope...",
-      "pubDate": "2026-12-24T10:50:37.000Z",
-      "source": "The Verge AI",
-      "sourceLogo": "🟣",
-      "category": "news",
-      "relevance": 5
-    },
-    {
       "title": "AI is giving people an extreme case of future shock",
       "link": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
       "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-pers...",
@@ -273,16 +283,6 @@
       "sourceLogo": "🔴",
       "category": "research",
       "relevance": 5
-    },
-    {
-      "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-      "summary": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal models tried concealing e...",
-      "pubDate": "2026-12-23T16:07:21.000Z",
-      "source": "The Verge AI",
-      "sourceLogo": "🟣",
-      "category": "news",
-      "relevance": 0
     },
     {
       "title": "AI in science: 5 existential questions, answered",

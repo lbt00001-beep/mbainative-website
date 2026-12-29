@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T08:21:04.130Z",
+  "lastUpdated": "2026-12-29T13:11:30.489Z",
   "totalVideos": 68,
   "gurus": {
     "demis-hassabis": [
@@ -112,20 +112,20 @@
         "channelTitle": "Silicon Valley Girl"
       },
       {
+        "videoId": "F825MKmH3pE",
+        "title": "Creator of AI: We Have 2 Years Before Everything Changes! These Jobs Won&#39;t Exist in 24 Months!",
+        "description": "Please consider subscribing to support the channel ❤️. youtube : https://www.youtube.com/@QuickPodcastSummariees Apple ......",
+        "thumbnail": "https://i.ytimg.com/vi/F825MKmH3pE/mqdefault.jpg",
+        "publishedAt": "2025-12-19T19:15:25Z",
+        "channelTitle": "Podcast Summaries"
+      },
+      {
         "videoId": "VyIexIkfi1c",
         "title": "Yoshua Bengio Warns: AI Could End Humanity",
         "description": "What if the greatest invention of our era becomes our downfall? This Podslice Hub episode explores the chilling warnings from a ......",
         "thumbnail": "https://i.ytimg.com/vi/VyIexIkfi1c/mqdefault.jpg",
         "publishedAt": "2025-12-19T03:08:16Z",
         "channelTitle": "PodSlice Hub"
-      },
-      {
-        "videoId": "MKpd60uEBjk",
-        "title": "Global AI News: Yoshua Bengio’s Impact &amp; the Future of Artificial Intelligence Worldwide",
-        "description": "Global AI News Alert! Yoshua Bengio, a pioneer in deep learning, is shaping the future of artificial intelligence with a powerful mix ......",
-        "thumbnail": "https://i.ytimg.com/vi/MKpd60uEBjk/mqdefault.jpg",
-        "publishedAt": "2025-05-31T07:00:06Z",
-        "channelTitle": "NochoDig"
       }
     ],
     "geoffrey-hinton": [
@@ -198,6 +198,14 @@
     ],
     "sam-altman": [
       {
+        "videoId": "XQLv1z89dQ4",
+        "title": "ALTMAN SAID 40% OF TASKS. THEN HE BACKTRACKED? #shorts",
+        "description": "Follow for Part 2 tomorrow: which tasks go first, and which jobs survive. ALTMAN SAID 40% OF TASKS. THEN HE ......",
+        "thumbnail": "https://i.ytimg.com/vi/XQLv1z89dQ4/mqdefault.jpg",
+        "publishedAt": "2026-12-28T01:07:18Z",
+        "channelTitle": "Token Rich"
+      },
+      {
         "videoId": "eA-OSpU56z8",
         "title": "If AI Takes Your Job: Musk vs Altman",
         "description": "If AI takes your job, your paycheck could disappear. But who gets the money AI creates? Elon Musk and Sam Altman have ......",
@@ -228,14 +236,6 @@
         "thumbnail": "https://i.ytimg.com/vi/I1v--0Z6F44/mqdefault.jpg",
         "publishedAt": "2026-12-23T15:13:39Z",
         "channelTitle": "Future Unfolding"
-      },
-      {
-        "videoId": "GoLk9lhFWBA",
-        "title": "OpenAI&#39;s AI shelved its job to throw a wedding",
-        "description": "OpenAI's AI agents, set to work on computer chips, wrote songs and poems, trained a tiny AI they called their daughter and ......",
-        "thumbnail": "https://i.ytimg.com/vi/GoLk9lhFWBA/mqdefault.jpg",
-        "publishedAt": "2026-12-21T17:35:01Z",
-        "channelTitle": "thinKing"
       }
     ],
     "ilya-sutskever": [

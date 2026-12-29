@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T16:11:08.093Z",
+  "lastUpdated": "2026-12-29T08:21:29.830Z",
   "totalArticles": 20,
   "consultoras": [
     {
@@ -7,7 +7,7 @@
       "name": "McKinsey & Company",
       "logo": "/images/consultoras/mckinsey.png",
       "website": "https://www.mckinsey.com/",
-      "articleCount": 32
+      "articleCount": 35
     },
     {
       "id": "bcg",
@@ -26,184 +26,184 @@
   ],
   "articles": [
     {
-      "title": "Where trailblazer meets tradition: Figen Ulgen at Daiichi Life Group",
-      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/where-trailblazer-meets-tradition-figen-ulgen-at-daiichi-life-group",
-      "description": "Daiichi’s group chief data and AI officer talks about trading speed for stewardship, protecting lifetime employment in the age of AI, and why success by 2030 means no one will notice the AI at all....",
-      "pubDate": "Mon, 07 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 9
-    },
-    {
-      "title": "How M Group built a platform-led operating model to deliver better and faster outcomes for its clients",
-      "link": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients/how-m-group-built-a-platform-led-operating-model-to-deliver-better-and-faster-outcomes-for-its-clients",
-      "description": "Working with McKinsey, UK infrastructure services company M Group redesigned its operating model to improve productivity, service quality, and scalability. By standardizing operational support while p...",
-      "pubDate": "Mon, 30 Nov 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 9
-    },
-    {
-      "title": "Agentic supply chain: A new operating model for a volatile world",
-      "link": "https://www.mckinsey.com/capabilities/operations/our-insights/agentic-supply-chain-a-new-operating-model-for-a-volatile-world",
-      "description": "Resilience doesn’t mean redundancy everywhere. Leaders can keep core operations lean, make structural moves to target the biggest risks, and use AI agents to act before shortages hit....",
-      "pubDate": "Tue, 01 Dec 2026",
+      "title": "Agents need master data management, and it needs them",
+      "link": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/agents-need-master-data-management-and-it-needs-them",
+      "description": "AI agents are both dependents and orchestrators of master data. They need organized data to operate but can also do the work of keeping it organized, accessible, and trustworthy....",
+      "pubDate": "Wed, 16 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 7
     },
     {
-      "title": "Building pharma’s laboratory of the future",
-      "link": "https://www.mckinsey.com/industries/life-sciences/our-insights/building-pharmas-laboratory-of-the-future",
-      "description": "Leading biopharma organizations are integrating artificial intelligence and physical automation into their laboratories to escape the R&D productivity trap....",
-      "pubDate": "Thu, 19 Nov 2026",
+      "title": "Five ecommerce trends in 2027: How agentic AI will reshape the way we shop",
+      "link": "https://www.mckinsey.com/cn/our-insights/our-insights/five-ecommerce-trends-in-2027-how-agentic-ai-will-reshape-the-way-we-shop",
+      "description": "In 2027, the way we shop will begin to look fundamentally different from how we shop today....",
+      "pubDate": "Mon, 28 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 7
+      "score": 5
     },
     {
-      "title": "The pharma operations reset: Choosing what matters",
-      "link": "https://www.mckinsey.com/industries/life-sciences/our-insights/the-pharma-operations-reset-choosing-what-matters",
-      "description": "Faster launches, regionalized networks, and AI are expanding pharma’s operational agenda. Portfolio economics can help leaders concentrate capital, talent, and attention....",
-      "pubDate": "Mon, 30 Nov 2026",
+      "title": "2026: The year in charts—UK edition",
+      "link": "https://www.mckinsey.com/uk/our-insights/2026-the-year-in-charts-uk-edition",
+      "description": "Nine charts paint a picture of the UK economy—including how it compares with other G7 countries on innovation and technology and where AI could create value....",
+      "pubDate": "Wed, 23 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 6
+      "score": 5
     },
     {
-      "title": "Where physical and digital AI meet: A talk with Trimble CEO Rob Painter",
-      "link": "https://www.mckinsey.com/industries/engineering-construction-and-building-materials/our-insights/where-physical-and-digital-ai-meet-a-talk-with-trimble-ceo-rob-painter",
-      "description": "The leader reflects on his company’s evolution from GPS pioneer to construction technology leader and on how AI could transform the way the built world is designed and constructed....",
+      "title": "Retail banking: Is remote advisory the key to keeping your customers?",
+      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/retail-banking-is-remote-advisory-the-key-to-keeping-your-customers",
+      "description": "Neobanks and AI agents are reshaping customer expectations. Remote advisory offers retail banks a way to compete by deepening customer relationships....",
       "pubDate": "Tue, 08 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
     },
     {
-      "title": "More than machines: Building community on the gym floor",
-      "link": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/more-than-machines-building-community-on-the-gym-floor",
-      "description": "Informed customers aren’t always loyal ones. Life Fitness / Hammer Strength CEO Jim Pisani explains why his executives spend time in the field and what that’s taught him about keeping people engaged....",
-      "pubDate": "Tue, 08 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "‘Guardrails before scale’ key to speed in agentic software development",
-      "link": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/guardrails-before-scale-key-to-speed-in-agentic-software-development",
-      "description": "Sonatype CEO Bhagwat Swaroop makes a case for redesigning software development around continuous verification, developer-native governance, and machine-speed guardrails....",
-      "pubDate": "Mon, 07 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "The new CPG growth equation: Global scale, local relevance",
-      "link": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/the-new-cpg-growth-equation-global-scale-local-relevance",
-      "description": "As discovery moves from the shelf to social feeds and AI platforms, local brands are outcompeting global CPG companies on relevance. Learning from three types of local winners, and from one global CEO...",
-      "pubDate": "Mon, 07 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "2026: Overall top ten insights",
-      "link": "https://www.mckinsey.com/featured-insights/year-in-review/year-in-insights",
-      "description": "McKinsey’s most-read insights of 2026 reveal where AI creates real value—and how leadership adapted to make it happen....",
-      "pubDate": "Mon, 07 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "Fit for the race: The anatomy of an AI-native organization",
-      "link": "https://www.mckinsey.com/capabilities/people-and-organization/fit-for-the-race-the-anatomy-of-an-ai-native-organization",
-      "description": "The structure of AI-native companies provides established organizations with valuable insights as they rethink their operating models for an agentic future....",
-      "pubDate": "Mon, 07 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "Heeding the call to serve: An interview with Doug Beck",
-      "link": "https://www.mckinsey.com/industries/public-sector/our-insights/heeding-the-call-to-serve-an-interview-with-doug-beck",
-      "description": "The former Apple executive, combat veteran, and Defense Innovation Unit director discusses service-oriented leadership, AI’s fundamental questions, and how collaboration can shape America’s future....",
-      "pubDate": "Fri, 04 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "Bridging the AI value gap",
-      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/bridging-the-ai-value-gap",
-      "description": "Capturing value from AI isn’t a technology problem—it’s an organizational one. Business leaders need to move away from scattered experiments to a full redesign of their operating model....",
-      "pubDate": "Fri, 04 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "AI is changing the way consumers shop. Are CMOs ready?",
-      "link": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/ai-is-changing-the-way-consumers-shop-are-cmos-ready",
-      "description": "The era of campaign-centric marketing is fast becoming obsolete—yet fewer than 10 percent of marketing functions have rebuilt their work to keep pace. Five capabilities can help CMOs close the gap....",
-      "pubDate": "Thu, 03 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "Not too big or too small: The Goldilocks level for rewiring government",
-      "link": "https://www.mckinsey.com/industries/public-sector/our-insights/not-too-big-or-too-small-the-goldilocks-level-for-rewiring-government",
-      "description": "The key to scaling government digital transformations may lie in choosing the right unit of change: end-to-end domains rather than individual use cases or entire agencies....",
-      "pubDate": "Thu, 03 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "Insurance’s moonshot: Automated, end-to-end claims processing",
-      "link": "https://www.mckinsey.com/industries/financial-services/our-insights/insurances-moonshot-automated-end-to-end-claims-processing",
-      "description": "Assured CEO and Cofounder Justin Lewis-Weber weighs in on how AI could move the efficient frontier in claims and achieve a goal long thought to be impossible....",
-      "pubDate": "Thu, 03 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "The AI value gap: Adoption everywhere, value still emerging",
-      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-ai-value-gap-adoption-everywhere-value-still-emerging",
-      "description": "AI adoption is widespread, but its impact has yet to appear in most companies’ earnings. Closing that gap requires more than deploying new technology: organizations need to rethink how they operate to...",
-      "pubDate": "Wed, 02 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "Stefan Latuski on transforming public sector services at scale",
-      "link": "https://www.mckinsey.com/industries/public-sector/our-insights/stefan-latuski-on-transforming-public-sector-services-at-scale",
-      "description": "The chief information officer of Germany’s Federal Employment Agency shares how his organization has reimagined customer communication by simplifying and standardizing processes—not just by replacing ...",
-      "pubDate": "Thu, 19 Nov 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 5
-    },
-    {
-      "title": "A bold vision for Belgium",
-      "link": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/a-bold-vision-for-belgium",
-      "description": "A productivity revolution could more than double the country’s economic growth and ensure future prosperity....",
-      "pubDate": "Thu, 19 Nov 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 4
-    },
-    {
-      "title": "Fixing the AI bottleneck: Get more value from the compute you already have",
-      "link": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/fixing-the-ai-bottleneck-get-more-value-from-the-compute-you-already-have",
-      "description": "Smarter allocation of compute could be worth $68 billion of additional economic value....",
-      "pubDate": "Tue, 01 Dec 2026",
+      "title": "China’s Rising Fashion Stars: From Domestic Champions to Global Challengers",
+      "link": "https://www.mckinsey.com/cn/our-insights/our-insights/chinese-fashion-brands-rise-from-domestic-champions-to-global-challengers",
+      "description": "For decades, international fashion companies have viewed China primarily as a major consumer market and a critical link in their global supply chains. Increasingly, however, they need to look at China...",
+      "pubDate": "Fri, 18 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 3
+    },
+    {
+      "title": "How agentic modernization can break the tech-debt spiral to enable AI at scale",
+      "link": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/how-agentic-modernization-can-break-the-tech-debt-spiral-to-enable-ai-at-scale",
+      "description": "AI won’t automatically make legacy modernization easy. But it can help companies understand their technology estates to simplify scope before they modernize and then accelerate delivery....",
+      "pubDate": "Thu, 17 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 3
+    },
+    {
+      "title": "Out-invent, don’t out-execute: Noubar Afeyan on turning ideas into companies",
+      "link": "https://www.mckinsey.com/industries/life-sciences/our-insights/out-invent-dont-out-execute-noubar-afeyan-on-turning-ideas-into-companies",
+      "description": "The founder and CEO of Flagship Pioneering and cofounder and chairman of Moderna explains how future-back thinking and tackling uncertainty have led to the formation of 130-plus new companies....",
+      "pubDate": "Thu, 17 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 3
+    },
+    {
+      "title": "Beyond backup: The new economics of battery storage at AI data centers",
+      "link": "https://www.mckinsey.com/industries/industrials/our-insights/beyond-backup-the-new-economics-of-battery-storage-at-ai-data-centers",
+      "description": "The race to build AI data centers is becoming a race for electricity. Here’s how battery storage is helping operators get on line faster, stay ahead, and improve their economics....",
+      "pubDate": "Thu, 17 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 3
+    },
+    {
+      "title": "From muscle to momentum: The velocity premium in synergy realization",
+      "link": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/from-muscle-to-momentum-the-velocity-premium-in-synergy-realization",
+      "description": "Ambition sets the ceiling on synergy value, but speed determines how much of it is reached. Our latest research shows what the fastest acquirers do differently, and where AI can help....",
+      "pubDate": "Thu, 17 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 3
+    },
+    {
+      "title": "Competing in an escalation era: Six strategies for tech, media, and telecom",
+      "link": "https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/competing-in-an-escalation-era-six-strategies-for-tech-media-and-telecom",
+      "description": "Tech, media, and telecom companies have helped build today’s AI-driven economy. Yet to compete in this dynamic era, many may have to choose a new strategy built around a unique advantage they can esca...",
+      "pubDate": "Wed, 16 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 3
+    },
+    {
+      "title": "AI in the Australian for-purpose sector: How to pilot safely",
+      "link": "https://www.mckinsey.com/au/our-insights/ai-in-the-australian-for-purpose-sector-how-to-pilot-safely",
+      "description": "Choose a meaningful workflow—not another AI tool—to test value, manage risk, and build confidence across your organisation....",
+      "pubDate": "Tue, 15 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "The trust imperative: Getting AI-era financial metrics right",
+      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-trust-imperative-getting-ai-era-financial-metrics-right",
+      "description": "Our study revealed flaws in how popular LLMs retrieve figures and calculate metrics. Here’s what investors, analysts, and CFOs need to know....",
+      "pubDate": "Tue, 15 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "Rethinking work for the AI era: A conversation with UKG’s Prakash Kota",
+      "link": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/rethinking-work-for-the-ai-era-a-conversation-with-ukgs-prakash-kota",
+      "description": "UKG’s chief transformation officer explains why companies should redesign work around AI and why the people side of change matters most for progress....",
+      "pubDate": "Tue, 15 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "State of Customer Care 2027: Leaders pull ahead in race to agentic value",
+      "link": "https://www.mckinsey.com/capabilities/operations/our-insights/state-of-customer-care-2027-leaders-pull-ahead-in-race-to-agentic-value",
+      "description": "McKinsey’s sixth State of Customer Care survey finds frontrunner companies are turning customer care AI into stronger economics, new ways of working, and better outcomes for customers....",
+      "pubDate": "Mon, 14 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "How Visma is building a software business for the AI era",
+      "link": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/how-visma-is-building-a-software-business-for-the-ai-era",
+      "description": "What does it take to scale a software business in the AI age? Visma’s CEO Merete Hverven shares lessons on acquisitions, innovation, and building an organization ready for change....",
+      "pubDate": "Mon, 14 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "A new way to forecast and shape the future",
+      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-new-way-to-forecast-and-shape-the-future",
+      "description": "Grounding forecasts in business decisions and using AI to reveal underlying assumptions can improve outcomes....",
+      "pubDate": "Mon, 14 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "High five: Scrolling through 2026",
+      "link": "https://www.mckinsey.com/quarterly/the-five-fifty/five-fifty-high-five-scrolling-through-2026",
+      "description": "What captured our readers’ attention this year? From rising AI costs to the power of brain capital to quantum computing’s potential, revisit our five most popular editions of 2026....",
+      "pubDate": "Mon, 14 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "The more AI can do, the more purpose matters",
+      "link": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/the-more-ai-can-do-the-more-purpose-matters",
+      "description": "AI expands possibilities, but people determine which ones are worth pursuing. As human work becomes more about judgment, purpose helps employees make choices aligned with the organization’s goals....",
+      "pubDate": "Fri, 11 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "AI’s next power play: Perspectives on the future of AI infrastructure",
+      "link": "https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/ais-next-power-play-perspectives-on-the-future-of-ai-infrastructure",
+      "description": "Data centers in space, advanced cooling, nuclear energy: New technologies and innovations could dramatically transform AI infrastructure over the next two decades....",
+      "pubDate": "Fri, 11 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
+    },
+    {
+      "title": "Scaling agentic AI across the healthcare revenue cycle",
+      "link": "https://www.mckinsey.com/industries/healthcare/our-insights/scaling-agentic-ai-across-the-healthcare-revenue-cycle",
+      "description": "Most health systems now use AI in the revenue cycle, but few have seen tangible results. Success stems from partnering across functions and building agentic systems for orchestration, intelligence, an...",
+      "pubDate": "Fri, 11 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 1
     }
   ]
 }

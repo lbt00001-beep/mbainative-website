@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T16:19:28.201Z",
+  "lastUpdated": "2026-12-29T08:21:29.873Z",
   "youtubers": {
     "lex-fridman": {
       "name": "Lex Fridman",
@@ -7,15 +7,22 @@
       "photo": "/images/gurus/lex-fridman.jpg",
       "videos": [
         {
+          "videoId": "Ghu6Od2nCuA",
+          "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming | Lex Fridman Podcast #507",
+          "description": "Boris Cherny is the creator & lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic.\nThank you for listening ❤ Check out our sponsors: https://lexfridman.com/s...",
+          "thumbnail": "https://i.ytimg.com/vi/Ghu6Od2nCuA/hqdefault.jpg",
+          "publishedAt": "2026-12-20T21:24:17Z"
+        },
+        {
           "videoId": "69lmLakvDdE",
-          "title": "Danger of AI Superintelligence and the Future of Human Civilization | Lex Fridman Podcast #506",
+          "title": "Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506",
           "description": "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author of AI 2040, detailed scenarios of how the transition to superintelligent AI cou...",
           "thumbnail": "https://i.ytimg.com/vi/69lmLakvDdE/hqdefault.jpg",
           "publishedAt": "2026-12-01T20:53:53Z"
         },
         {
           "videoId": "v1X9Fqs5a14",
-          "title": "GTA 6, Crime, Jewel Heists, Prison, Corrupt Cops, Mafia, Miami & Money | Lex Fridman Podcast #505",
+          "title": "GTA 6, Crime, Money, Prison & the Biggest Jewel Thief in US History | Lex Fridman Podcast #505",
           "description": "Larry Lawton is one of the most notorious and prolific jewelry thieves in US history, who was eventually caught by the FBI, spent more than a decade in prison, including a lot of time in the hole, and...",
           "thumbnail": "https://i.ytimg.com/vi/v1X9Fqs5a14/hqdefault.jpg",
           "publishedAt": "2026-11-19T03:15:09Z"
@@ -36,7 +43,7 @@
         },
         {
           "videoId": "FGCP2F_7rQk",
-          "title": "Taiwan's AI Revolution w/ Jensen Huang | Lex Fridman",
+          "title": "Inside Taiwan's Night Markets & AI Revolution w/ Jensen Huang & Lex Fridman",
           "description": "I've been traveling the world a bit. One of the most incredible experiences was getting to visit Taiwan with Jensen Huang. It was wild 🤯 Huge crowds, insanely good street food at night markets, and o...",
           "thumbnail": "https://i.ytimg.com/vi/FGCP2F_7rQk/hqdefault.jpg",
           "publishedAt": "2026-10-13T21:26:16Z"
@@ -68,13 +75,6 @@
           "description": "Gary Gallagher is a historian of the American Civil War.\nThank you for listening ❤ Check out our sponsors: https://lexfridman.com/sponsors/ep499-sb\nSee below for timestamps, transcript, and to give fe...",
           "thumbnail": "https://i.ytimg.com/vi/XyXBwO5jYpw/hqdefault.jpg",
           "publishedAt": "2026-07-28T20:02:11Z"
-        },
-        {
-          "videoId": "pv1TUJSEM2k",
-          "title": "The Rise and Fall of the Roman Empire and the Byzantine Empire | Lex Fridman Podcast #498",
-          "description": "Anthony Kaldellis is a historian of the Roman Empire and author of \"The New Roman Empire\", a comprehensive history of the Byzantine Empire (Eastern Roman Empire).\nThank you for listening ❤ Check out o...",
-          "thumbnail": "https://i.ytimg.com/vi/pv1TUJSEM2k/hqdefault.jpg",
-          "publishedAt": "2026-06-30T21:16:13Z"
         }
       ]
     }

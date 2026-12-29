@@ -226,4 +226,8 @@ async function main() {
     console.log(`   Output: ${outputPath}`);
 }
 
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+// rss-parser deja abiertas las conexiones de los feeds que devuelven error (404, 429…)
+// y Node no terminaría nunca: se cierra el proceso de forma explícita.
+main()
+    .then(() => process.exit(0))
+    .catch(error => { console.error(error.message); process.exit(1); });

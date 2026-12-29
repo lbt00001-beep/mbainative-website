@@ -178,4 +178,8 @@ async function main() {
     console.log(`   Output: ${outputPath}`);
 }
 
-main().catch(console.error);
+// rss-parser deja abiertas las conexiones de los feeds que devuelven error (404, 429…)
+// y Node no terminaría nunca: se cierra el proceso de forma explícita.
+main()
+    .catch(console.error)
+    .finally(() => process.exit(0));

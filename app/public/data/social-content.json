@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-29T13:21:29.510Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-29T18:26:41.621Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 4,
     "title": "El nuevo organigrama es una ciencia",
     "icon": "🏗️"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "🏗️ Principio #4: El nuevo organigrama es una ciencia\n\n🧠 gary-marcus\n\n\"AI IN THE DOCK (Sam Altman, Gary Marcus)\"\n\n▶️ youtube.com/watch?v=DeSXnESGxr4",
+    "type": "recent_video",
+    "content": "🏗️ Principio #4: El nuevo organigrama es una ciencia\n\n🔥 Recién publicado sobre Sam Altman\n\n\"ALTMAN SAID 40% OF TASKS. THEN HE BACKTRACKED? #shorts\"\n\n▶️ youtube.com/watch?v=XQLv1z89dQ4",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "garymarcus"
+      "UltimaHora",
+      "samaltman"
     ],
-    "url": "https://youtube.com/watch?v=DeSXnESGxr4",
-    "imageUrl": "https://i.ytimg.com/vi/DeSXnESGxr4/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=XQLv1z89dQ4",
+    "imageUrl": "https://i.ytimg.com/vi/XQLv1z89dQ4/mqdefault.jpg"
   }
 }

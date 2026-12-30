@@ -177,6 +177,30 @@ def scene(k):
    sail=P('M-3 -64L-3 -1H-57Q-23 -29 -3 -64Z','W','H',1.4)+P('M4 -61Q39 -40 52 -6H4Z','M','L',1.3)+line(0,-71,0,10,'H',2)+P('M0 -70l21 6 -21 5Z','A','L',1)
    return G(x,y,hull+sail,scale)
   return sea+vessel(176,143,.95,'M')+vessel(308,151,.9,'A')+P('M231 88Q246 69 264 86','none','H',1.6)+arrow(254,79,264,86,'H')
+ if k=='r82':
+  # Suspension bridge, seen in perspective, with a visibly twisting deck.
+  water=wave(58,217,365,3,7,'L',.42)+wave(83,228,330,3,5,'H',.48)
+  towers=''
+  for x,y,sc in [(130,132,.78),(345,145,1)]:
+   t=poly([(-13,15),(-13,-70),(-4,-75),(-4,15)],'M','L')+poly([(16,13),(16,-73),(25,-77),(25,12)],'M','L')
+   t+=poly([(-13,-70),(16,-73),(25,-77),(-4,-75)],'W','H')+line(-5,-52,17,-55,'H',4)+line(-5,-31,17,-34,'H',3)
+   t+=line(-4,-51,17,-34,'L',1)+line(16,-54,-4,-34,'L',1)
+   towers+=G(x,y,t,sc)
+  cables=''
+  for off in [0,13]:
+   cables+=P(f'M63 {151+off}Q95 {133+off} 122 {73+off}Q229 {218+off} 337 {68+off}Q374 {123+off} 411 {155+off}','none','H',2)
+   for x in range(143,330,13):
+    t=(x-122)/215; cy=(1-t)**2*73+2*(1-t)*t*218+t*t*68+off
+    deck=148+(x-122)*.028
+    cables+=line(x,cy,x,deck,'L',.85,.75)
+  top=[];bottom=[]
+  for i in range(35):
+   t=i/34;x=64+t*350;y=151+12*t;tw=13*math.sin(3*math.pi*t)
+   top.append((x,y-6+tw));bottom.append((x+8,y+7-tw))
+  deck=poly(top+bottom[::-1],'M','L',1.5)
+  deck+=''.join(line(*a,*b,'H',1,.75) for a,b in zip(top[::2],bottom[::2]))
+  wind=''.join(arrow(x,y,x+29,y-5,'H') for x,y in [(62,82),(83,96),(55,111),(249,52),(271,63)])
+  return water+towers+cables+deck+wind
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

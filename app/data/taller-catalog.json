@@ -923,5 +923,26 @@
     "driveId": "15iToGDrxXMqxtiFVprGH2RK8pwdL9Bas",
     "poster": "/taller-media/el-barco-de-teseo-video.jpg",
     "durationSec": 116
+  },
+  {
+    "slug": "el-puente-que-bailaba-con-el-viento-r82",
+    "title": "El puente que bailaba con el viento",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Compara un empuje periódico con la realimentación aeroelástica y experimenta con el amortiguamiento.",
+    "resource": "el-puente-que-bailaba-con-el-viento-r82.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-puente-que-bailaba-con-el-viento-video",
+    "title": "El puente que bailaba con el viento",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Una maqueta 3D del puente de Tacoma explica por qué el viento puede alimentar el giro del tablero.",
+    "resource": "el-puente-que-bailaba-con-el-viento-r82.html",
+    "date": "2026-12-31",
+    "driveId": "1HZjkyz1hsYKYYNeEqKcEqdWdtSNgUUi-",
+    "poster": "/taller-media/el-puente-que-bailaba-con-el-viento-video.jpg",
+    "durationSec": 127
   }
 ]

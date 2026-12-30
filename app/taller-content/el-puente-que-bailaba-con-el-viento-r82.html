@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tacoma · El puente que bailaba con el viento</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1170px;background:#081f2c;color:#e7f5f4;font:17px/1.53 system-ui}h1,h2,h3{font:normal clamp(40px,6.8vw,82px)/1.02 Georgia;color:#ffebc9;margin:.38em 0}h2{font-size:34px}h3{font-size:26px}p{max-width:80ch}small,b,summary,output,a{color:#83e9e3}small{letter-spacing:2px}strong{color:#ffb365}section,article{padding:clamp(13px,2vw,25px);border-radius:13px;background:#113648;margin:14px 0}main,.sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sliders{grid-template-columns:repeat(3,1fr)}button,input,summary{cursor:pointer}button{font:inherit;color:white;padding:10px 14px;border-radius:22px;border:1px solid #70a6b2;background:#16495d;margin:4px 0}button:focus-visible,button:hover{background:#ffbd6c;color:#092031}input{width:100%;height:32px;accent-color:#ffbd6c}output{float:right;font-variant-numeric:tabular-nums}svg{width:100%;display:block}summary{padding:12px 0;font-weight:bold}code{color:#ffdfa9;font-size:17px;overflow-wrap:anywhere}article p{margin:5px 0}.read{font-variant-numeric:tabular-nums}footer{font-size:15px;border-top:1px solid #628491;padding:18px 0} @media(max-width:735px){main,.sliders{display:block}body{font-size:16px}.sliders label{display:block;margin-bottom:4px}button{font-size:15px;padding:10px}article{margin:10px 0}}
+</style>
+<small>INGENIERÍA / TACOMA NARROWS</small><h1>El puente que bailaba<br>con el viento</h1>
+<p>Empuja un columpio a intervalos regulares. Ahora imagina una superficie que cambia el flujo de aire al girar y recibe un nuevo impulso por ese mismo giro. ¿Qué ocurre si cambias el ritmo de los empujones sin tocar el viento?</p>
+<nav aria-label="Experimentos"><button>En sintonía</button> <button>Fuera de ritmo</button> <button>Más viento</button> <button>Más amortiguamiento</button> <button>Calma</button></nav>
+<section><div class="sliders">
+<label>Amortiguamiento ζ <output id="zv"></output><input id="z" type="range" min="1" max="18" value="5"></label>
+<label>Viento relativo U <output id="uv"></output><input id="u" type="range" min="0" max="100" value="35"></label>
+<label>Frecuencia externa <output id="fv"></output><input id="f" type="range" min="20" max="200" step="5" value="100"></label></div>
+<button id="play">Reproducir</button> <button id="back">Volver al inicio</button>
+<label>Tiempo del ensayo <output id="tv"></output><input id="time" type="range" min="0" max="2000" value="800"></label>
+<div id="diagnosis" aria-live="polite"></div></section>
+<main id="panels"></main>
+<p>Ambos dibujos miran el tablero de frente. Los extremos de una misma sección suben y bajan juntos en flexión vertical. En torsión, uno sube cuando baja el otro. Aquí aislamos el giro en ambos ensayos para comparar su origen. El ángulo se amplía visualmente y ambas gráficas comparten escala vertical. La línea blanca recorre 20 segundos simulados.</p>
+<section><small>01 / QUÉ MEDIMOS</small><h2>¿Quién marca el compás?</h2>
+<p>Las dos secciones empiezan con 0,04 radianes de inclinación, en reposo. Su frecuencia natural sin amortiguamiento es 1 Hz. U varía de 0 a 1 y representa intensidad hipotética. Ni ese valor ni los segundos o amplitudes del ejercicio corresponden a mediciones de Tacoma.</p>
+<p><b>Ensayo A · empuje externo.</b> Un momento periódico prefijado actúa incluso si el tablero está quieto. Cerca de la frecuencia natural puede acumularse una respuesta grande. El amortiguamiento limita el pico y puede desplazarlo ligeramente.</p>
+<p><strong>Ensayo B · realimentación.</strong> El momento inducido depende de la velocidad de giro. Cuando aporta más de lo que disipan las pérdidas, una perturbación pequeña crece. La frecuencia externa carece de efecto en B. Hemos añadido pérdidas no lineales para acotar la amplitud, sin modelar rotura.</p>
+<details><summary>Ecuaciones, integrador y balance de energía</summary>
+<p>θ es el giro en radianes, v = θ′, ω = 2π rad/s, f es la frecuencia del empuje en Hz. Momentos por unidad de inercia. Coeficientes elegidos para enseñar el mecanismo.</p>
+<p><code>A · θ″ = −ω²θ − 2ζωv + 0,045 U ω² sen(2πft)</code></p>
+<p><code>B · θ″ = −ω²θ + 2ω(0,12 U − ζ − 1,8 U θ²)v</code></p>
+<p>La energía por unidad de inercia es (v² + ω²θ²)/2. En B su derivada es 2ω(0,12 U − ζ − 1,8 U θ²)v². Para giros pequeños importa el signo de 0,12 U − ζ. Si es positivo, hay ganancia cerca del origen. El término cuadrático introduce disipación a mayor amplitud. Con θ y v exactamente nulos no se inicia el movimiento.</p>
+<p>Integración de Runge–Kutta de cuarto orden con paso de 0,005 s. Se muestra una muestra cada 0,01 s. La lectura RMS es la raíz de la media de θ² en los cinco últimos segundos del ensayo completo. El giro dibujado es 0,94 × tanh(2θ) rad para que quepa en pantalla.</p>
+<p>Una sola coordenada y una ley inventada de momento no reproducen la aerodinámica no estacionaria, el acoplamiento de modos, las tensiones de los cables ni la pérdida de resistencia. No permiten obtener una velocidad crítica o evaluar la seguridad de un puente.</p></details></section>
+<h2>Tres preguntas para experimentar</h2>
+<details><summary>1. Si cambias solo la frecuencia, ¿qué gráfica permanece idéntica?</summary>Alterna «En sintonía» y «Fuera de ritmo». B coincide punto por punto porque su ecuación no contiene f. En A la diferencia de fase entre empuje y velocidad cambia el trabajo acumulado.</details>
+<details><summary>2. ¿Puede crecer el giro sin ráfagas periódicas?</summary>Elige «Más viento». U permanece constante durante todo el ensayo. En B, la propia velocidad de giro modula el momento. Una pequeña desviación permite que el flujo entregue energía. El movimiento puede ser periódico aunque no exista un reloj externo.</details>
+<details><summary>3. ¿Por qué no basta con conocer la velocidad del viento?</summary>Compara «Más viento» y «Más amortiguamiento». La intensidad es idéntica, pero el segundo ensayo pierde más energía. En un puente real también importan geometría, rigidez y respuesta aerodinámica. Prueba «Calma» para observar cómo ambos modelos recuperan la misma oscilación libre amortiguada.</details>
+<section><small>02 / EL PUENTE REAL</small><h2>Lo que ocurrió en 1940</h2>
+<p>El primer puente de Tacoma Narrows, en Washington, abrió el 1 de julio. Su vano central medía 2.800 pies, equivalentes a 853,44 m. Las vigas laterales de alma llena tenían 8 pies de canto. El 7 de noviembre se derrumbaron secciones del vano. La FHWA cita 42 millas por hora cuando se cerró al tráfico, unos 68 km/h. Es una observación histórica, no un umbral transferible.</p>
+<p>WSDOT distingue la ondulación vertical del posterior flameo torsional y describe el intercambio entre el movimiento del tablero y el flujo. Puede haber desprendimiento de vórtices y sincronización sin que un empuje sinusoidal impuesto explique por sí solo el colapso. La energía procede del aire.</p>
+<p>Los relatos no coinciden en todos los detalles. La FHWA sitúa al inicio un fallo del elemento de suspensión central norte. WSDOT describe el deslizamiento de una abrazadera del cable en el centro del vano asociado al cambio de modo. No resolvemos aquí la secuencia exacta. La película ilustra los modos en una maqueta original de proporciones alteradas, con dos mitades en contrafase. Las flechas indican viento y no presiones calculadas. El montaje vuelve al puente intacto y no reconstruye la fractura.</p></section>
+<footer><h3>Fuentes y créditos</h3>
+<p><a href="https://wsdot.wa.gov/TNBHistory/bridges-failure.htm">Washington State Department of Transportation · Tacoma Narrows Bridge History</a> · investigación de la caída y explicación del flameo torsional.</p>
+<p><a href="https://www.fhwa.dot.gov/bridge/pubs/hif11016/hif11016.pdf#page=66">Federal Highway Administration · FHWA-HIF-11-016</a> · página 66 del PDF, apartado 5.2.1. Fechas, dimensiones, oscilaciones y lecciones de diseño.</p>
+<p>Guion, geometría y gráficos originales. Voz sintética <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">Piper Sharvard es_ES, locutora 1</a>. <a href="https://datashare.ed.ac.uk/handle/10283/574">Corpus Sharvard</a> de Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke, bajo <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. El modelo parte de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a> (E. Bakhturina, V. Lavrukhin, B. Ginsburg y Y. Zhang; voz base de Cori Samuel), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sin imágenes de archivo ni música. El laboratorio es autónomo. Las referencias externas requieren conexión.</p></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:4}),w=2*Math.PI,colors=['#83e9e3','#ffb365']
+let data=[],running=false,last=0,position=8
+function solve(mode,z,u,f){
+ let x=.04,v=0,t=0,h=.005,out=[x]
+ function acc(t,x,v){return -w*w*x-2*w*z*v+(mode?2*w*(.12*u-1.8*u*x*x)*v:.045*u*w*w*Math.sin(w*f*t))}
+ for(let j=1;j<=4000;j++){
+ let a=acc(t,x,v),v2=v+h*a/2,b=acc(t+h/2,x+h*v/2,v2),v3=v+h*b/2,c=acc(t+h/2,x+h*v2/2,v3),v4=v+h*c,d=acc(t+h,x+h*v3,v4)
+ x+=h*(v+2*v2+2*v3+v4)/6;v+=h*(a+2*b+2*c+d)/6;t=j*h;if(j%2===0)out.push(x)
+ }return out
+}
+for(let i=0;i<2;i++)$('panels').insertAdjacentHTML('beforeend','<article><h3 style="color:'+colors[i]+'">'+['A · Empuje periódico','B · Realimentación'][i]+'</h3><svg viewBox="0 0 400 215" role="img" aria-label="Sección del tablero"><path d="M12 104H388" stroke="#8da4ad" stroke-dasharray="5 6"/><g id="deck'+i+'"><rect x="76" y="97" width="248" height="19" fill="#f4efd9"/><path d="M76 87V118" stroke="#ff9644" stroke-width="13"/><path d="M324 87V118" stroke="#53e9fd" stroke-width="13"/><circle cx="200" cy="104" r="6" fill="#082633"/></g></svg><p class="read" id="read'+i+'"></p><svg viewBox="0 0 400 182" role="img" aria-label="Giro en función del tiempo" id="plot'+i+'"></svg><p id="rms'+i+'"></p></article>')
+function paint(){
+ let j=Math.round(position*100);$('time').value=j;$('tv').value=fmt(j/100)+' s'
+ data.forEach((a,i)=>{let x=a[j];$('deck'+i).setAttribute('transform','rotate('+(-.94*Math.tanh(2*x)*180/Math.PI)+' 200 104)');$('read'+i).textContent='Giro instantáneo · '+fmt(x)+' rad';$('line'+i).setAttribute('transform','translate('+(10+.19*j)+' 0)')})
+}
+function update(){
+ let z=$('z').value/100,u=$('u').value/100,f=$('f').value/100
+ ;[z,u,f].forEach((v,j)=>{let k='zuf'[j],s=fmt(v)+(j==2?' Hz':'');$(k+'v').value=s;$(k).setAttribute('aria-valuetext',s)})
+ $('diagnosis').textContent='B · '+(Math.abs(.12*u-z)<1e-9?'Balance lineal neutro.':.12*u>z?'El giro pequeño tiende a crecer.':'El giro pequeño tiende a disminuir.')+' Coeficiente 0,12 U − ζ = '+fmt(.12*u-z)+'.'
+ data=[0,1].map(i=>solve(i,z,u,f))
+ let peak=Math.max(.05,...data.flat().map(Math.abs))*1.04
+ data.forEach((a,i)=>{
+ $('plot'+i).innerHTML='<path d="M10 88H390M10 27H390M10 149H390" stroke="#577584"/><polyline stroke="'+colors[i]+'" fill="none" stroke-width="2" points="'+a.map((x,j)=>(10+.19*j)+','+(88-61*x/peak)).join(' ')+'"/><path id="line'+i+'" d="M0 27V149" stroke="white"/><g fill="white" font-size="17"><text x="10" y="19">± '+fmt(peak)+' rad</text><text x="10" y="173">0 s</text><text x="184" y="173">10 s</text><text x="350" y="173">20 s</text></g>'
+ $('rms'+i).textContent='RMS final · '+fmt(Math.sqrt(a.slice(1500).reduce((s,x)=>s+x*x,0)/501))+' rad'
+ });paint()
+}
+function stop(){running=false;$('play').textContent='Reproducir'}
+function tick(now){if(!running)return;position=Math.min(20,position+(now-last)/1000);last=now;paint();if(position>=20)stop();else requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(running)return stop();if(position>=20)position=0;running=true;last=performance.now();$('play').textContent='Pausa';requestAnimationFrame(tick)}
+$('back').onclick=()=>{stop();position=0;paint()}
+$('time').oninput=()=>{stop();position=$('time').value/100;paint()}
+for(let k of 'zuf')$(k).oninput=update
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{stop();position=8;[...('zuf')].forEach((k,j)=>$(k).value=[[5,35,100],[5,35,65],[5,90,65],[15,90,65],[5,0,100]][i][j]);update()})
+update()
+</script></html>

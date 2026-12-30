@@ -129,10 +129,13 @@
     "slug": "madrid-1919-el-dia-en-que-la-ciudad-descendio-al-subsuelo-t022",
     "title": "Madrid, 1919 · El día en que la ciudad descendió al subsuelo",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Viaja de Sol a Cuatro Caminos y entra en una recreación de Chamberí. Distingue el 17 del 31 de octubre.",
     "resource": "madrid-1919-el-dia-en-que-la-ciudad-descendio-al-subsuelo-t022.html",
-    "date": "2026-12-29"
+    "date": "2026-12-29",
+    "driveId": "1v8yXsUAIBSK-jiTzrlc5gvLQ83m_eh2H",
+    "poster": "/taller-media/madrid-1919-el-dia-en-que-la-ciudad-descendio-al-subsuelo-t022.jpg",
+    "durationSec": 111
   },
   {
     "slug": "la-memoria-de-la-empresa-t024",
@@ -192,10 +195,13 @@
     "slug": "san-martin-de-fromista-t030",
     "title": "San Martín de Frómista",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Reconoce las tres naves y la cabecera del templo en una recreación del románico.",
     "resource": "san-martin-de-fromista-t030.html",
-    "date": "2026-12-29"
+    "date": "2026-12-29",
+    "driveId": "1wtymsiXOSQ1Dgthh5xHul6euo7ZEy5VG",
+    "poster": "/taller-media/san-martin-de-fromista-t030.jpg",
+    "durationSec": 89
   },
   {
     "slug": "desaparecen-las-pequenas-empresas-o-se-multiplican-gracias-a-la-ia-t031",
@@ -210,10 +216,13 @@
     "slug": "los-marx-en-londres-t032",
     "title": "Los Marx en Londres",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Sitúa a Jenny, Karl y sus hijas en la ciudad del exilio a través de cartas y lugares.",
     "resource": "los-marx-en-londres-t032.html",
-    "date": "2026-12-29"
+    "date": "2026-12-29",
+    "driveId": "1lMBaXmThMAzBMwwY2RyUng1X-qA2hEht",
+    "poster": "/taller-media/los-marx-en-londres-t032.jpg",
+    "durationSec": 165
   },
   {
     "slug": "del-proceso-al-agente-t033",
@@ -255,10 +264,13 @@
     "slug": "la-alhambra-el-agua-que-ordena-la-piedra-t037",
     "title": "La Alhambra, el agua que ordena la piedra",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Sigue el desnivel desde las conducciones hasta los patios y albercas nazaríes.",
     "resource": "la-alhambra-el-agua-que-ordena-la-piedra-t037.html",
-    "date": "2026-12-29"
+    "date": "2026-12-29",
+    "driveId": "1NYb5MmTdcc343HvwYtDWEZKtMQS5Aj2m",
+    "poster": "/taller-media/la-alhambra-el-agua-que-ordena-la-piedra-t037.jpg",
+    "durationSec": 131
   },
   {
     "slug": "mapa-de-oportunidades-industriales-de-la-ia-t038",
@@ -327,10 +339,13 @@
     "slug": "canfranc-la-estacion-que-quiso-unir-dos-mundos-t046",
     "title": "Canfranc, la estación que quiso unir dos mundos",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Cruza el Somport y descubre por qué importaba el cambio de ancho ferroviario.",
     "resource": "canfranc-la-estacion-que-quiso-unir-dos-mundos-t046.html",
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "driveId": "1LgMZ_ZkUQIGPQE-LLcb4qvptHMrC1Sux",
+    "poster": "/taller-media/canfranc-la-estacion-que-quiso-unir-dos-mundos-t046.jpg",
+    "durationSec": 145
   },
   {
     "slug": "el-chip-que-no-basta-fabricar-t047",
@@ -363,10 +378,13 @@
     "slug": "una-biblioteca-para-comprender-el-mundo-t051",
     "title": "Una biblioteca para comprender el mundo",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Descubre cómo el espacio y los frescos de El Escorial ordenan los saberes renacentistas.",
     "resource": "una-biblioteca-para-comprender-el-mundo-t051.html",
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "driveId": "1BjWX7Apjl-MU_lWIW-lPsPD1ayqysWZd",
+    "poster": "/taller-media/una-biblioteca-para-comprender-el-mundo-t051.jpg",
+    "durationSec": 113
   },
   {
     "slug": "el-cuello-de-botella-de-la-empresa-agentica-t052",
@@ -417,10 +435,13 @@
     "slug": "el-templo-que-viajo-del-nilo-a-madrid-t057",
     "title": "El templo que viajó del Nilo a Madrid",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Recorre el exterior del templo de Debod y sitúa su traslado desde Egipto.",
     "resource": "el-templo-que-viajo-del-nilo-a-madrid-t057.html",
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "driveId": "1Wo47RFV9qQqMAz0jutFkvAMW0Qgoksb6",
+    "poster": "/taller-media/el-templo-que-viajo-del-nilo-a-madrid-t057.jpg",
+    "durationSec": 88
   },
   {
     "slug": "la-luz-mas-antigua-del-universo-t058",
@@ -444,10 +465,13 @@
     "slug": "madrid-bajo-madrid-t061",
     "title": "Madrid bajo Madrid",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Desciende a los viajes de agua y descubre cómo abastecían las fuentes por gravedad.",
     "resource": "madrid-bajo-madrid-t061.html",
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "driveId": "1sk3wzvLxIk7SBwVLwCCT2mVJ1a2io0z-",
+    "poster": "/taller-media/madrid-bajo-madrid-t061.jpg",
+    "durationSec": 106
   },
   {
     "slug": "volveran-el-papel-y-el-microfilm-t062",
@@ -498,10 +522,13 @@
     "slug": "el-dia-en-que-se-midio-la-tierra-t067",
     "title": "El día en que se midió la Tierra",
     "category": "ciencia",
-    "kind": "ficha",
-    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "kind": "video",
+    "description": "Reconstruye la medición de Eratóstenes con sombras y ángulos. Prueba después el experimento.",
     "resource": "el-dia-en-que-se-midio-la-tierra-t067.html",
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "driveId": "1_lZKEGDbbd5ShP0f-tu-EQbQ-IeQuFT5",
+    "poster": "/taller-media/el-dia-en-que-se-midio-la-tierra-t067.jpg",
+    "durationSec": 79
   },
   {
     "slug": "el-frio-que-necesita-la-inteligencia-t068",
@@ -579,10 +606,13 @@
     "slug": "san-juan-de-la-pena-r64",
     "title": "San Juan de la Peña",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica, guion y atribuciones del documental sobre el monasterio bajo la montaña.",
+    "kind": "video",
+    "description": "Un documental sobre el monasterio bajo la montaña, con fotografías acreditadas y una recreación arquitectónica.",
     "resource": "san-juan-de-la-pena-r64.html",
-    "date": "2026-12-30"
+    "date": "2026-12-30",
+    "driveId": "110R4hiuPh-hiudVnDSpjIUZsNLPX14-z",
+    "poster": "/taller-media/san-juan-de-la-pena-r64.jpg",
+    "durationSec": 123
   },
   {
     "slug": "la-riqueza-que-no-se-ve-en-la-nomina-r65",
@@ -633,10 +663,13 @@
     "slug": "santa-maria-del-naranco-r70",
     "title": "Santa María del Naranco",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha de la recreación arquitectónica, con referencias y créditos de las fotografías.",
+    "kind": "video",
+    "description": "Una visita narrada a Santa María del Naranco, con una recreación geométrica y vistas del edificio.",
     "resource": "santa-maria-del-naranco-r70.html",
-    "date": "2026-12-30"
+    "date": "2026-12-30",
+    "driveId": "1JehN3y1YUkGXUy_hBfG0aWiFqLt3Z6ta",
+    "poster": "/taller-media/santa-maria-del-naranco-r70.jpg",
+    "durationSec": 155
   },
   {
     "slug": "quien-ha-mejorado-su-nivel-de-vida-r71",
@@ -687,10 +720,13 @@
     "slug": "los-milagros-de-merida-r76",
     "title": "Los Milagros de Mérida",
     "category": "historia",
-    "kind": "ficha",
-    "description": "Ficha histórica y licencias del documental sobre el acueducto romano de Mérida.",
+    "kind": "video",
+    "description": "Una vuelta ascendente alrededor del acueducto romano, con fotografías, diagramas hidráulicos y cautelas arqueológicas.",
     "resource": "los-milagros-de-merida-r76.html",
-    "date": "2026-12-30"
+    "date": "2026-12-30",
+    "driveId": "16d5_kWrop8sVCBLpyASNoYKhtMyxEZKb",
+    "poster": "/taller-media/los-milagros-de-merida-r76.jpg",
+    "durationSec": 148
   },
   {
     "slug": "arco-al-alba",
@@ -698,9 +734,10 @@
     "category": "historia",
     "kind": "video",
     "description": "Travelling a ras del agua bajo un arco de piedra en un paisaje mediterráneo al amanecer. Recreación artística 3D.",
-    "media": "/taller-media/arco-al-alba.mp4",
     "poster": "/taller-media/arco-al-alba.jpg",
-    "date": "2026-12-30"
+    "date": "2026-12-30",
+    "driveId": "1Za9M-PkBYPdK9qWltFRC0_nCAisXU6Kf",
+    "durationSec": 10
   },
   {
     "slug": "orbita-de-cobre",
@@ -708,8 +745,78 @@
     "category": "ciencia",
     "kind": "video",
     "description": "Sobrevuelo cinematográfico de un planeta rocoso con relieve y horizonte atmosférico. Visualización artística 3D.",
-    "media": "/taller-media/orbita-de-cobre.mp4",
     "poster": "/taller-media/orbita-de-cobre.jpg",
-    "date": "2026-12-30"
+    "date": "2026-12-30",
+    "driveId": "1X7CGnBUOQUmHZSD7KPgQ6CXjrZu6EOy9",
+    "durationSec": 10
+  },
+  {
+    "slug": "el-universo-sin-centro-t003-video",
+    "title": "El universo sin centro",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Cambia de galaxia observadora y sigue a un fotón para distinguir distancia propia, coordenadas comóviles y tiempo cósmico.",
+    "resource": "el-universo-sin-centro-t003.html",
+    "date": "2026-12-27",
+    "driveId": "1EcXYxVvOZGb3q_I9jvCXnmkrfa6rYHfc",
+    "poster": "/taller-media/el-universo-sin-centro-t003-video.jpg",
+    "durationSec": 39
+  },
+  {
+    "slug": "el-dia-en-que-se-midio-la-tierra-t067-laboratorio",
+    "title": "El día en que se midió la Tierra",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Laboratorio visual de sombras y geometría para comprender la medición de la Tierra.",
+    "resource": "el-dia-en-que-se-midio-la-tierra-t067.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "un-convento-en-el-meandro-video",
+    "title": "Un convento en el meandro",
+    "category": "historia",
+    "kind": "video",
+    "description": "El río Duratón guía la mirada desde el agua hasta las paredes calizas y las ruinas de Nuestra Señora de los Ángeles de la Hoz.",
+    "date": "2026-12-27",
+    "resource": "un-convento-en-el-meandro-video.html",
+    "driveId": "1VHsiWBDf1HqlUXLcHwsS-5WdlM5VqhRq",
+    "poster": "/taller-media/un-convento-en-el-meandro-video.jpg",
+    "durationSec": 72
+  },
+  {
+    "slug": "el-agua-que-desafia-a-la-gravedad-video",
+    "title": "El agua que desafía a la gravedad",
+    "category": "historia",
+    "kind": "video",
+    "description": "Las fuentes de La Granja vistas desde el depósito hasta el surtidor. Una sección hidráulica explica el desnivel y las pérdidas por rozamiento.",
+    "date": "2026-12-27",
+    "resource": "el-agua-que-desafia-a-la-gravedad-video.html",
+    "driveId": "1g9iUuF6bS8qic7qaISJg6kxKoCqhp4NP",
+    "poster": "/taller-media/el-agua-que-desafia-a-la-gravedad-video.jpg",
+    "durationSec": 80
+  },
+  {
+    "slug": "manchester-1844-video",
+    "title": "Manchester, 1844: la ciudad que cambió a Engels",
+    "category": "historia",
+    "kind": "video",
+    "description": "Sigue a Engels por la ciudad industrial y distingue sus observaciones de los testimonios y de lo que permiten concluir los documentos.",
+    "date": "2026-12-27",
+    "resource": "manchester-1844-video.html",
+    "driveId": "13obMPIYXn5P0nYiLZUhyxS1l0uXhKdvd",
+    "poster": "/taller-media/manchester-1844-video.jpg",
+    "durationSec": 131
+  },
+  {
+    "slug": "alcantara-dos-mil-anos-video",
+    "title": "Alcántara, dos mil años sobre el Tajo",
+    "category": "historia",
+    "kind": "video",
+    "description": "Recorre los seis arcos del puente romano y descubre cómo transmiten las dovelas la compresión hacia los pilares.",
+    "date": "2026-12-27",
+    "resource": "alcantara-dos-mil-anos-video.html",
+    "driveId": "1KreSVb9wIcRccuQTfZOOMpdVuvIOli6H",
+    "poster": "/taller-media/alcantara-dos-mil-anos-video.jpg",
+    "durationSec": 93
   }
 ]

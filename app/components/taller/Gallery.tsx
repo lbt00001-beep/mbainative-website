@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {useMemo, useState} from 'react';
-import {catalog,categories,kindLabel,type Category,type TallerItem} from '@/lib/taller';
+import {catalog,categories,kindLabel,durationLabel,type Category,type TallerItem} from '@/lib/taller';
 import {Cover} from './Cover';
 import styles from './taller.module.css';
 
@@ -14,7 +14,7 @@ function Card({item}:{item:TallerItem}) {
     <div className={styles.cover}>
       {item.poster ? <Image src={item.poster} alt="" width={960} height={540} unoptimized className={styles.poster}/> : <Cover category={item.category} id={item.slug}/>}
       {item.kind==='video' && <span className={styles.play} aria-hidden="true">▶</span>}
-      <span className={styles.badge}>{kindLabel[item.kind]}</span>
+      <span className={styles.badge}>{kindLabel[item.kind]}{item.kind==='video' && item.durationSec ? ' · '+durationLabel(item.durationSec) : ''}</span>
     </div>
     <div className={styles.cardBody}>
       <span className={styles.topic}>{categories[item.category]}</span>
@@ -84,6 +84,7 @@ export default function Gallery() {
       </div>
       {filtered.length ? <div className={styles.grid}>{filtered.slice(0,limit).map(x=><Card key={x.slug} item={x}/>)}</div>
         : <div className={styles.empty}>No hay resultados con esos filtros. <button type="button" onClick={reset}>Ver todo el catálogo</button></div>}
+      <p className={styles.creditNote}>Las portadas son ilustraciones conceptuales o fotogramas de los vídeos. Cada obra incluye sus fuentes y créditos.</p>
       {limit<filtered.length && <div className={styles.more}><button type="button" onClick={()=>setLimit(n=>n+12)}>Mostrar más</button></div>}
     </section>
   </div>;

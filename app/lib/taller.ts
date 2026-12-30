@@ -11,8 +11,14 @@ export const categories = {
 export type Category = keyof typeof categories;
 export type TallerItem = {
   slug: string; title: string; category: Category; kind: 'interactivo' | 'ficha' | 'video';
-  description: string; date: string; resource?: string; media?: string; poster?: string; driveId?: string;
+  description: string; date: string; resource?: string; media?: string; poster?: string; driveId?: string; durationSec?: number;
 };
 export const catalog = data as TallerItem[];
 export const findItem = (slug: string) => catalog.find(item => item.slug === slug);
 export const kindLabel = { interactivo: 'Experiencia interactiva', ficha: 'Ficha documental', video: 'Vídeo' } as const;
+
+export function durationLabel(seconds?:number){
+  if(!seconds || seconds<1)return '';
+  const n=Math.round(seconds);
+  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}

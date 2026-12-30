@@ -1,0 +1,190 @@
+"""Generate original, topic-specific editorial illustrations for the Taller.
+No external assets or fonts are fetched. Run from app/: python3 scripts/generate-taller-covers.py
+"""
+from pathlib import Path
+import json, math, re, html, colorsys, hashlib
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'public/taller-covers'
+OUT.mkdir(parents=True,exist_ok=True)
+CAT=json.loads((ROOT/'data/taller-catalog.json').read_text())
+PALETTES={
+ 'industria':[('#102438','#16516a','#70e7df','#f3be75'),('#18213c','#364d81','#84b8ff','#ffc77d')],
+ 'empresa':[('#211d3c','#4b3b73','#c4aaff','#f8c77d'),('#142942','#285880','#87d9ff','#ffbf86')],
+ 'economia':[('#102e2d','#246052','#95e8c1','#f6c982'),('#172940','#31567a','#83d9ec','#f5bd79')],
+ 'ciencia':[('#181a3e','#383c78','#a8b8ff','#ffd289'),('#10253b','#264e73','#89dbff','#eeb2db')],
+ 'historia':[('#362336','#73474d','#ffcb88','#9dcde6'),('#28263a','#544a69','#eac189','#a0e3db')],
+ 'educacion':[('#17334a','#346b83','#97e7e0','#ffd485'),('#262743','#524c84','#c0b9ff','#ffd087')],
+}
+def col(c):return {'M':'url(#metal)','A':'url(#accent)','W':'url(#warm)','G':'url(#glass)','S':'#102035','L':'var(--l)','H':'var(--h)','D':'var(--d)','B':'var(--b)'}.get(c,c)
+def P(d,f='none',s='L',w=1.5,op=1):
+ return f'<path d="{d}" fill="{col(f)}" stroke="{col(s)}" stroke-width="{w}" opacity="{op}"/>'
+def R(x,y,w,h,f='none',s='none',r=0,op=1):
+ return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{col(f)}" stroke="{col(s)}" opacity="{op}"/>'
+def C(x,y,r,f='none',s='none',op=1):
+ return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col(f)}" stroke="{col(s)}" opacity="{op}"/>'
+def E(x,y,rx,ry,f='none',s='none',op=1):
+ return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{col(f)}" stroke="{col(s)}" opacity="{op}"/>'
+def G(x,y,a,scale=1,rot=0):
+ return f'<g transform="translate({x} {y}) rotate({rot}) scale({scale})">{a}</g>'
+def shadow(x=260,y=234,rx=128,ry=13):return E(x,y,rx,ry,'#071323','none',.35)
+def line(x,y,a,b,s='L',w=1.4,op=1):return P(f'M{x} {y}L{a} {b}','none',s,w,op)
+def poly(pts,f='M',s='L',w=1.2,op=1):return P('M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in pts)+'Z',f,s,w,op)
+def cube(x,y,w,h,d,f='M'):
+ return poly([(x,y),(x+d,y-d*.48),(x+w+d,y-d*.48),(x+w,y)],'G')+poly([(x+w,y),(x+w+d,y-d*.48),(x+w+d,y+h-d*.48),(x+w,y+h)],'D')+R(x,y,w,h,f,'L',2)
+def ball(x,y,r,f='G'):
+ return C(x,y,r,f,'L')+E(x-r*.28,y-r*.35,r*.23,r*.12,'#ffffff','none',.32)
+def ring(x,y,r,th=6):
+ return C(x,y,r,'none','H')+C(x,y,r-th,'none','L',.65)
+def gear(x,y,r,teeth=12):
+ pts=[]
+ for i in range(teeth*4):
+  a=math.tau*i/(teeth*4);rr=r*(1 if i%4 in (1,2) else .83)
+  pts.append((x+rr*math.cos(a),y+rr*math.sin(a)))
+ return poly(pts,'M','L')+C(x,y,r*.54,'D','H')+C(x,y,r*.23,'G','L')
+def chip(x,y,w=98,h=72):
+ a=''
+ for i in range(8):
+  xx=x+8+i*(w-16)/7;a+=line(xx,y-8,xx,y,'H',3)+line(xx,y+h,xx,y+h+8,'H',3)
+ for i in range(5):
+  yy=y+9+i*(h-18)/4;a+=line(x-8,yy,x,yy,'H',3)+line(x+w,yy,x+w+8,yy,'H',3)
+ return a+R(x,y,w,h,'M','L',5)+R(x+12,y+12,w-24,h-24,'G','H',3)+P(f'M{x+18} {y+h-18}l14 -18 13 9 18 -20','none','L',1)
+def book(x,y,w=82,h=50):
+ return poly([(x,y),(x+w*.48,y+9),(x+w*.48,y+h),(x,y+h-9)],'M')+poly([(x+w*.48,y+9),(x+w,y),(x+w,y+h-9),(x+w*.48,y+h)],'G')+''.join(line(x+7,y+10+i*7,x+w*.4,y+17+i*7,'L',.8,.7)+line(x+w*.56,y+16+i*7,x+w-7,y+8+i*7,'L',.8,.7) for i in range(3))
+def coin(x,y,r=17):
+ return E(x,y+5,r,r*.75,'D','H')+E(x,y,r,r*.75,'W','L')+E(x,y,r*.67,r*.5,'none','L',.8)
+def paper(x,y,w=70,h=90):
+ return R(x+4,y+5,w,h,'D','none',4)+R(x,y,w,h,'M','L',4)+''.join(line(x+9,y+15+i*10,x+w-9-(i%3)*6,y+15+i*10,'D',1.2,.7) for i in range(5))
+def lens(x,y,r=30):
+ return line(x+r*.68,y+r*.68,x+r*1.65,y+r*1.65,'H',7)+C(x,y,r,'G','L')+C(x,y,r-5,'none','H',.7)+P(f'M{x-r*.55} {y-r*.1}q2 -12 12 -16','none','#ffffff',2,.65)
+def node(x,y,r=6):return C(x,y,r+3,'D','none',.8)+C(x,y,r,'A','L',.95)
+def wave(x,y,w,h,cycles=2,s='L',op=1):
+ pts=[(x+i*w/100,y+h*math.sin(math.tau*cycles*i/100)) for i in range(101)]
+ return P('M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in pts),'none',s,2,op)
+def arch(x,y,w=70,h=90):
+ return P(f'M{x} {y+h}V{y+w/2}a{w/2} {w/2} 0 0 1 {w} 0V{y+h}h-12V{y+w/2}a{w/2-12} {w/2-12} 0 0 0 {-w+24} 0V{y+h}Z','M','L')
+def sat(x,y):
+ return G(x,y, R(-18,-12,36,24,'M','L',4)+R(-65,-14,40,28,'G','L',2)+R(25,-14,40,28,'G','L',2)+''.join(line(i,-14,i,14,'L',.8,.7) for i in [-55,-45,-35,35,45,55])+line(-25,0,-18,0,'H',3)+line(18,0,25,0,'H',3)+P('M-8 -12l8 -13 8 13','W','L'))
+def moon(x,y,r,phase=0):
+ return ball(x,y,r,'G')+C(x-r*.25,y-r*.15,r*.13,'D','L',.45)+C(x+r*.35,y+r*.28,r*.18,'D','L',.45)+C(x+r*.05,y-r*.52,r*.1,'D','L',.5)+('' if phase==0 else P(f'M{x} {y-r}A{r} {r} 0 0 {0 if phase>0 else 1} {x} {y+r}Q{x+phase*r} {y} {x} {y-r}Z','D','none',1,.85))
+def stars(n=35,seed=1):
+ return ''.join(C(30+(i*79+seed*31)%420,15+(i*47+seed*17)%230,1+(i%5==0)*1.2,'L','none',.35+(i%4)*.15) for i in range(n))
+def graph(x=90,y=50,w=290,h=160):
+ return P(f'M{x} {y}v{h}h{w}','none','L',1.6)+''.join(line(x,y+i*h/4,x+w,y+i*h/4,'L',.7,.18) for i in range(1,4))
+def network(pts,edges):
+ return ''.join(line(*pts[a],*pts[b],'L',1.5,.65) for a,b in edges)+''.join(node(x,y,5+(i%3)) for i,(x,y) in enumerate(pts))
+def arrow(x,y,a,b,s='H'):
+ ang=math.atan2(b-y,a-x);q=8
+ return line(x,y,a,b,s,2)+poly([(a,b),(a-q*math.cos(ang-.5),b-q*math.sin(ang-.5)),(a-q*math.cos(ang+.5),b-q*math.sin(ang+.5))],s,'none')
+def coil(x,y):
+ return R(x,y,78,100,'D','L',5)+R(x+12,y+10,54,80,'M','L',3)+''.join(E(x+39,y+16+i*10,31,7,'none','H') for i in range(8))
+def pylon(x,y,h=150):
+ return P(f'M{x-28} {y+h}L{x-8} {y}h16l20 {h}M{x-20} {y+h*.7}h40M{x-16} {y+h*.45}h32M{x-11} {y+h*.2}h22M{x-20} {y+h*.7}l36 -{h*.25} -32 -{h*.25} 24 -{h*.2}M{x-26} {y+h*.24}h52','none','L',2)
+def scene(k):
+ if k=='t001':return shadow()+network([(80,160),(149,95),(220,155),(285,80),(354,146),(411,75)],[(0,1),(0,2),(1,2),(1,3),(2,3),(2,4),(3,4),(4,5)])+G(280,104,chip(0,0,56,38),.8)
+ if k=='t003':return stars(50,3)+''.join(E(245,135,34+i*22,15+i*10,'none','L',.22+i*.035) for i in range(7))+''.join(ball(75+(i*71)%320,52+(i*39)%160,3+i%3,'W') for i in range(8))
+ if k=='t004':return shadow()+cube(155,113,85,76,31)+cube(265,87,68,61,26,'G')+P('M120 111Q190 35 284 63','none','H',3)+arrow(282,63,306,76)+P('M355 153Q305 220 225 210','none','L',3)+arrow(225,210,207,197)
+ if k=='t006':return shadow()+pylon(140,46,157)+pylon(325,62,143)+P('M114 85Q225 134 299 98M166 85Q233 113 351 98','none','H',2)+C(225,118,6,'W','L')
+ if k=='t007':return shadow()+E(245,134,100,64,'G','L')+C(245,134,44,'M','H')+C(245,134,25,'D','L')+C(245,134,9,'W','none')+''.join(line(115+i*13,211,148+i*13,226,'H',1,.5) for i in range(16))
+ if k=='t008':return stars(28,8)+E(240,209,225,48,'W','none')+P('M15 210Q140 160 230 193T466 190','none','H',2)+G(190,138,cube(0,0,67,34,22)+C(8,41,12,'D','L')+C(68,41,12,'D','L')+line(45,0,51,-28,'L',3)+R(43,-34,22,10,'G','H',2),1.25)
+ if k=='t009':return shadow()+''.join(G(104+i*43,157-i*12,cube(0,0,31,25,12,'G')) for i in range(6))+P('M108 97Q200 46 350 57','none','H',2)+''.join(C(119+i*43,97-i*7,3,'W') for i in range(6))
+ if k=='t014':return stars(45,14)+G(245,135,E(0,0,98,57,'none','L',.5)+E(0,0,81,46,'none','H',.75)+E(0,0,65,38,'none','L')+ball(0,0,23,'W'),1, -22)+C(112,66,4,'W')+C(376,199,5,'A')
+ if k=='t015':return shadow()+''.join(C(125+(i*37)%140,64+(i*53)%136,3+(i%3),'A','none',.7) for i in range(40))+lens(274,124,43)
+ if k=='t016':return shadow()+G(135,82,coil(0,0),1.15)+G(242,82,coil(0,0),1.15)+line(142,78,325,78,'H',8)+R(155,206,186,12,'M','L',3)
+ if k=='t018':return shadow()+graph(107,48,265,165)+''.join(R(242-(i+1)*(9+i*1.6),59+i*16,(i+1)*(9+i*1.6),11,'A','none',2,.8)+R(247,59+i*16,(i+1)*(8+i*1.5),11,'W','none',2,.8) for i in range(9))
+ if k=='t019':return stars(25,19)+P('M149 48Q236 88 325 48L270 136l55 85Q236 181 149 221l55 -85Z','G','L',2,.9)+E(237,48,88,17,'M','H')+E(237,221,88,17,'M','H')+line(237,51,237,218,'H',1,.55)
+ if k=='t020':return shadow()+cube(182,107,81,86,24)+R(195,123,14,18,'G','L',2)+R(218,123,14,18,'G','L',2)+network([(101,84),(143,62),(296,57),(359,90),(375,157)],[(0,1),(1,2),(2,3),(3,4)])
+ if k=='t021':return shadow()+line(240,70,240,211,'H',5)+P('M135 105L345 88','none','L',5)+C(240,96,10,'W','L')+P('M135 105l-34 60h68Z M345 88l-32 58h64Z','none','L',1.7)+E(135,165,37,8,'M','L')+E(345,146,37,8,'M','L')+G(119,139,coin(0,0),.7)+G(328,118,coin(0,0),.8)+R(195,208,90,9,'M','L',4)
+ if k=='t024':return shadow()+''.join(G(120+i*38,82+(i%2)*7,R(0,0,31,115,'M','L',3)+R(5,12,21,6,'W','none',1)+line(7,95,24,95,'H',2)) for i in range(5))+lens(327,138,29)
+ if k=='t025':return shadow()+G(105,79,book(0,0,118,75),1,-7)+G(258,102,book(0,0,105,66),1,8)+arrow(221,91,262,94,'H')+P('M121 61Q225 32 346 69','none','L',1,.6)
+ if k=='t026':return shadow()+E(230,161,101,41,'M','L')+E(230,155,97,37,'G','H')+''.join(line(147+i*18,133,147+i*18,177,'L',.8,.45) for i in range(10))+''.join(E(230,145+i*7,85-i*4,16,'none','L',.42) for i in range(4))+P('M332 55q-29 37 0 44q29 -7 0 -44Z','A','L',2)
+ if k=='t027':return stars(22,27)+G(240,133,C(0,0,12,'W','L')+''.join(E(0,0,70,24,'none','L',.75) if i==0 else f'<g transform="rotate({i*60})">{E(0,0,70,24,"none","L",.75)}</g>' for i in range(3))+C(69,0,6,'A','L'),1.25,12)
+ if k=='t028':return shadow()+G(145,74,paper(0,0,80,105),1,-9)+G(200,63,paper(0,0,80,105),1,6)+G(281,133,coin(0,0,28),1)+G(285,161,coin(0,0,28),1)+G(286,189,coin(0,0,28),1)
+ if k=='t029':return shadow()+G(160,115,R(-35,-35,70,70,'M','L',10)+''.join(C(a,b,5,'D','H') for a,b in [(-19,-19),(19,-19),(0,0),(-19,19),(19,19)]),1,16)+wave(225,110,143,20,2,'H')+arrow(231,171,365,171)
+ if k=='t031':return shadow()+''.join(G(92+i*85,127,cube(0,0,51,58,14)+P('M-5 0L25 -23 57 0Z','W','L'),.88) for i in range(3))+P('M101 104Q235 52 367 82','none','H',2)+node(237,72)
+ if k=='t033':return shadow()+cube(98,145,60,55,18)+cube(191,115,60,55,18,'G')+cube(285,79,60,55,18,'W')+arrow(158,147,190,126)+arrow(250,118,283,94)
+ if k=='t034':return graph(92,45,285,175)+''.join(C(105+(i*47)%255,56+(i*31)%140,2+(i%4)*.7,['H','L','A'][i%3],'none',.9) for i in range(37))+P('M120 66Q216 76 331 199','none','H',1,.7)
+ if k=='t035':return shadow()+poly([(118,80),(207,52),(287,80),(358,65),(385,145),(326,199),(229,211),(140,169)],'G','L')+''.join(P(d,'none','L',1,.65) for d in ['M118 80l102 49 67 -49','M140 169l80 -40 9 82','M220 129l106 70','M287 80l-5 60 103 5','M282 140l44 59'])+node(220,129,8)+node(282,140,6)
+ if k=='t036':return graph(102,49,280,167)+P('M109 65Q175 173 245 184T371 204','none','H',3)+G(271,112,coin(0,0,21),1)+G(270,131,coin(0,0,21),1)+G(268,150,coin(0,0,21),1)
+ if k=='t038':return shadow()+network([(235,129),(145,66),(117,155),(169,206),(320,57),(365,133),(329,207)],[(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(1,2),(4,5)])+G(218,110,chip(0,0,36,30),1)
+ if k=='t039':return shadow()+G(239,131,gear(0,0,78,14),1,12)+C(239,131,45,'G','L')+''.join(P(f'M239 131q-12 -21 3 -43q22 9 24 24Z','W','L',1,.85) if i==0 else f'<g transform="rotate({i*45} 239 131)">{P("M239 131q-12 -21 3 -43q22 9 24 24Z","W","L",1,.85)}</g>' for i in range(8))+C(239,131,11,'D','H')
+ if k=='t040':return shadow()+G(143,135,R(-24,-24,48,48,'M','L',7)+''.join(C(a,b,4,'D') for a,b in [(-12,-12),(12,-12),(0,0),(-12,12),(12,12)]),1,20)+lens(260,112,38)+G(330,173,R(-17,-17,34,34,'W','L',5)+C(0,0,4,'D'),1,-15)
+ if k=='t041':return graph(95,49,280,165)+''.join(R(121+i*37,194-i*15,20,20+i*15,'M','L',2) for i in range(6))+P('M112 92Q199 111 282 97T373 75','none','H',2.5)
+ if k=='t042':return shadow()+arch(110,80,105,125)+arch(265,80,105,125)+G(200,80,book(0,0,78,48),.9,-8)+P('M120 68Q238 25 357 68','none','H',1.5,.7)
+ if k=='t043':return C(173,112,58,'W','H')+C(202,107,18,'D','L')+graph(244,152,132,57)+P('M250 166h27l5 22h39l5 -22h48','none','H',2.5)+stars(15,43)
+ if k=='t044':return shadow()+paper(137,66,90,120)+''.join(P(f'M149 {91+i*23}l5 5 10 -12','none','H',2.4) for i in range(3))+G(288,119,ring(0,0,34,6)+P('M0 0l17 -17','none','H',3)+C(0,0,4,'W'),1)
+ if k=='t047':return shadow()+''.join(G(155,168-i*22,cube(0,0,106,14,32,'G'),1) for i in range(4))+G(185,65,chip(0,0,62,40),1)+line(142,218,320,218,'H',2)
+ if k=='t049':return stars(24,49)+ball(164,132,48,'W')+moon(278,132,35,1)+ball(377,132,23,'G')+line(109,186,401,186,'L',1,.6)+P('M208 109L352 122M208 155l144 -12','none','H',1,.6)
+ if k=='t050':return shadow()+G(160,132,P('M-35 -19l18 13 15 -7 -12 -18 11 -16 22 17 2 17 -8 16 -45 48 -13 -13 43 -46Z','M','L',2),1,15)+coil(270,91)
+ if k=='t052':return shadow()+network([(97,81),(97,132),(97,183),(185,130),(274,130),(352,92),(352,169)],[(0,3),(1,3),(2,3),(3,4),(4,5),(4,6)])+R(248,105,48,50,'G','H',5)
+ if k=='t053':return shadow()+''.join(G(111+i*50,187-i*23,coin(0,0,21),1) for i in range(5))+P('M91 214h54v-23h50v-23h50v-23h50v-23h60','none','L',2)+paper(350,73,43,59)
+ if k=='t054':return shadow()+P('M115 154L340 97','none','H',12)+poly([(206,211),(239,150),(274,211)],'M','L')+ball(134,148,19,'W')+ball(329,100,24,'G')+line(107,216,370,216,'L',2)
+ if k=='t055':return shadow()+ball(160,132,32,'G')+P('M193 132Q240 132 259 87T344 69M193 132Q243 132 268 159T356 184','none','L',2)+arrow(304,69,346,69,'H')+arrow(319,183,356,184,'A')+ring(363,69,14,4)+ring(372,184,14,4)
+ if k=='t056':return shadow()+''.join(P(f'M80 {85+i*24}C180 {85+i*24} 215 {170-i*20} 350 {110+i*8}S405 {96+i*5} 424 {93+i*4}','none',['L','H','A'][i%3],3,.8) for i in range(5))+''.join(C(82,85+i*24,5,'W','L') for i in range(5))
+ if k=='t058':return stars(45,58)+graph(102,58,270,151)+P('M106 204Q134 201 163 151T213 90T273 122T354 195','none','H',3)+P('M106 206Q145 197 174 163T216 101T271 126T354 202','none','L',1.5,.8)
+ if k=='t059':return shadow()+''.join(C(240+(40+j*23)*math.cos(math.pi+i*math.pi/14),200+(40+j*23)*math.sin(math.pi+i*math.pi/14),5,'A' if i<8 else 'W','L') for j in range(5) for i in range(15))+line(111,213,369,213,'L',1)
+ if k=='t062':return shadow()+G(120,72,paper(0,0,65,92),1,-8)+R(229,77,125,94,'D','L',7)+''.join(R(239+i*16,85,10,75,'G','H',2) for i in range(7))+C(291,185,23,'M','L')+C(291,185,8,'D','H')
+ if k=='t063':return shadow()+P('M98 99Q175 71 221 116T349 98L380 170Q293 204 226 165T105 180Z','G','L',1.5)+P('M125 148Q208 95 324 143','none','H',2)+''.join(node(x,y,5) for x,y in [(125,148),(195,124),(264,127),(324,143)])+G(207,133,P('M-16 0h32l-7 9h-18Z','W','L')+P('M0 -23v23h16Z','M','L'),1)
+ if k=='t064':return shadow()+G(148,130,gear(0,0,47,10),1)+G(226,162,gear(0,0,29,9),1)+G(295,94,chip(0,0,61,45),1)+P('M108 96v-29h63v29M119 67v-15h40v15','none','H',5)+arrow(252,102,283,102)
+ if k=='t065':return graph(87,48,295,160)+wave(94,128,280,8,2,'L',.45)+P('M94 128Q155 130 200 126T265 125q18 -2 27 -12t18 24q9 -42 16 -28t11 30q6 -44 11 -36t7 26q7 -52 13 -46t8 39','none','H',2.6)
+ if k=='t066':return shadow()+paper(115,72,78,108)+network([(229,93),(281,126),(229,169),(339,126)],[(0,1),(2,1),(1,3)])+C(340,126,17,'G','H')+P('M331 126l6 6 11 -14','none','H',2.5)
+ if k=='t067lab':return graph(105,54,260,153)+P('M151 191L184 86 244 191Z','none','H',2)+P('M244 191l48 -88 59 88Z','none','L',2)+line(184,86,292,103,'L',1,.6)+C(184,86,5,'W')
+ if k=='t068':return shadow()+chip(121,117,78,54)+P('M115 130H92V80h155v93h87v-70','none','A',8)+P('M115 130H92V80h155v93h87v-70','none','L',1.2)+G(315,75,coil(0,0),.75)+''.join(C(112+i*24,80,3,'H') for i in range(5))
+ if k=='t069':return shadow()+R(149,100,177,104,'M','L',12)+P('M193 100v-19q0 -13 14 -13h59q14 0 14 13v19','none','H',6)+R(170,108,13,87,'G','H',3)+R(291,108,13,87,'G','H',3)+C(241,147,14,'W','L')+P('M234 147l5 5 10 -12','none','D',2)
+ if k=='t070':return shadow()+''.join(G(108+i*63,91+(i%2)*20,cube(0,0,38,95-(i%2)*20,13,'M')+''.join(R(7+j*11,12+k*16,6,9,'G','none',1) for j in range(3) for k in range(4)),1) for i in range(4))+G(316,193,coin(0,0,20),1)
+ if k=='t071':return shadow()+P('M155 215V119Q155 77 236 42Q317 77 317 119v96Z','M','L',2)+P('M173 207v-87q0 -32 63 -62q63 30 63 62v87Z','G','H',2)+''.join(line(236,122,236+52*math.cos(i*math.tau/12),122+52*math.sin(i*math.tau/12),'H',1,.85) for i in range(12))+ring(236,122,28,5)
+ if k=='t072':return shadow()+sat(340,62)+C(183,139,61,'M','L')+C(183,139,50,'G','H')+P('M183 139l0 -32M183 139l28 12','none','H',3)+C(183,139,4,'W')+P('M242 94Q301 62 363 101','none','L',1.5,.65)
+ if k=='r61':return graph(92,47,290,168)+P('M102 164l31 -20 27 15 26 -41 26 12 27 -26 26 10 34 -44 34 8 34 -32','none','H',3)+G(112,63,R(-7,-27,14,52,'M','L',7)+C(0,28,12,'W','L')+R(-3,-8,6,34,'W','none',3),1)
+ if k=='r62':return shadow()+C(203,112,48,'G','L',.8)+C(263,112,48,'A','L',.65)+C(233,162,48,'W','L',.55)+C(233,130,5,'#fff','none')
+ if k=='r63':return graph(93,49,285,164)+wave(104,133,261,23,3,'L',.7)+wave(104,133,261,41,3,'H',.8)+network([(125,213),(196,214),(267,214),(337,213)],[(0,1),(1,2),(2,3)])
+ if k=='r65':return shadow()+poly([(119,127),(173,79),(227,127)],'W','L')+R(129,126,88,63,'M','L',3)+R(164,150,19,39,'G','H',2)+G(264,137,coin(0,0,30),1)+G(279,163,coin(0,0,30),1)+G(291,190,coin(0,0,30),1)
+ if k=='r66':return stars(18,66)+''.join(moon(95+i*67,136,25,ph) for i,ph in enumerate([0,1,2,-1,-2]))+P('M89 191Q230 222 380 187','none','H',1.4,.8)
+ if k=='r67':return shadow()+G(147,73,paper(0,0,147,132),1,-5)+''.join(C(166+i*17,87,4,'D','H') for i in range(7))+''.join(moon(166+i*17,135,5,i%3) for i in range(7))
+ if k=='r68':return shadow()+R(107,95,134,93,'M','L',8)+''.join(R(119+i*29,105,23,72,'G','H',3) for i in range(4))+P('M241 117h35v-34h58v96h-58v-29h-35','none','H',6)+P('M241 117h35v-34h58v96h-58v-29h-35','none','L',1.5)
+ if k=='r69':return graph(90,49,285,165)+P('M100 92q31 0 48 9t33 1q14 30 28 3t34 4q12 39 29 4t41 2q20 16 50 4','none','H',3)+R(186,65,28,129,'A','none',2,.18)+R(263,65,27,129,'W','none',2,.2)
+ if k=='r71':return graph(95,48,280,165)+''.join(R(110+i*27,199-i*13,17,14+i*13,'M','L',2) for i in range(9))+P('M110 174Q223 151 358 69','none','H',2.5)
+ if k=='r72':return shadow()+paper(115,64,78,109)+G(265,134,C(0,0,42,'G','L')+''.join(P(f'M{-29+i*5} 14q-10 -25 6 -41q22 -16 39 2','none','H',1,.75) for i in range(7)),1)+P('M294 159l10 10 22 -28','none','W',4)
+ if k=='r73':return stars(48,73)+G(224,129,''.join(E(0,0,20+i*15,6+i*5,'none','H' if i%2 else 'L',.45+i*.07) for i in range(7))+ball(0,0,13,'W'),1,-20)+P('M112 162Q170 87 240 129T344 105','none','A',2)
+ if k=='r74':return shadow()+P('M110 191Q170 188 230 124T352 65M230 124Q271 174 363 192','none','L',3)+arrow(314,73,353,65,'H')+arrow(326,188,363,192,'A')+C(170,168,18,'G','L')+P('M170 168v-10m0 10 9 4','none','H',1.8)
+ if k=='r75':return shadow()+G(162,92,chip(0,0,106,76),1)+lens(291,118,34)+''.join(line(120+i*12,194,120+i*12,203+(i%3)*4,'H',1.5,.8) for i in range(15))
+ if k=='t067':return graph(95,45,280,170)+P('M142 189L195 88 247 189ZM247 189l45 -83 47 83Z','none','H',2)+line(195,88,292,106,'L',1,.7)+C(195,88,5,'W')
+ raise ValueError('No scene: '+k)
+def key(x):
+ if x['slug'].endswith('-laboratorio'):return 't067lab'
+ m=re.search(r'-(t\d{3}|r\d+)$',x['slug'])
+ if not m:raise ValueError(x['slug'])
+ return m.group(1)
+def varied(hexcolor,shift,brightness):
+ rgb=[int(hexcolor[j:j+2],16)/255 for j in (1,3,5)]
+ hue,sat,val=colorsys.rgb_to_hsv(*rgb)
+ rgb=colorsys.hsv_to_rgb((hue+shift)%1,sat,min(1,val*brightness))
+ return '#'+''.join(f'{round(v*255):02x}' for v in rgb)
+def artwork(x,i):
+ k=key(x);d,b,l,h=PALETTES[x['category']][i%2]
+ seed=int(hashlib.sha256(x['slug'].encode()).hexdigest()[:8],16)
+ shift=((seed%101)-50)/1250
+ d=varied(d,shift,1.05);b=varied(b,shift,1.04+(seed%7)*.035)
+ l=varied(l,shift,1);h=varied(h,-shift*.45,1)
+
+ defs=f'''<defs>
+ <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="{d}"/><stop offset=".62" stop-color="{b}"/><stop offset="1" stop-color="{d}"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="{l}" stop-opacity=".32"/><stop offset="1" stop-color="{l}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="{l}"/><stop offset=".22" stop-color="{b}"/><stop offset=".55" stop-color="{d}"/><stop offset=".85" stop-color="{b}"/><stop offset="1" stop-color="{l}"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{l}"/><stop offset="1" stop-color="{b}"/></linearGradient>
+ <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="{h}"/><stop offset="1" stop-color="{b}"/></linearGradient>
+ <radialGradient id="glass" cx=".28" cy=".2" r=".9"><stop stop-color="{l}"/><stop offset=".4" stop-color="{b}"/><stop offset="1" stop-color="{d}"/></radialGradient>
+ </defs>'''
+ grid=''.join(line(a,0,a,270,'L',.65,.085) for a in range(20,480,22))+''.join(line(0,a,480,a,'L',.65,.075) for a in range(18,270,22))
+ deco=E(266,135,195,103,'url(#glow)')+''.join(E(263,135,90+j*25,48+j*15,'none','L',.045) for j in range(5))
+ if seed%4==1:
+  grid=''.join(P(f'M{v-50} 270Q{v+20} 135 {v+100} 0','none','L',.7,.095) for v in range(-40,500,22))
+ elif seed%4==2:
+  grid=''.join(C(a,c,.8,'L','none',.16) for a in range(12,480,17) for c in range(12,270,17))
+ elif seed%4==3:
+  grid=''.join(E(390,25,35+j*26,20+j*18,'none','L',.085) for j in range(13))
+ body=f'<g transform="translate(240 135) scale({1.12+(seed%5)*.025:.3f}) translate(-240 -135)">{scene(k)}</g>'
+ out=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" style="--l:{l};--h:{h};--d:{d};--b:{b}"><title>{html.escape(x["title"])}</title>{defs}<rect width="480" height="270" fill="url(#bg)"/>{grid}{deco}<g stroke-linecap="round" stroke-linejoin="round">{body}</g><rect x=".5" y=".5" width="479" height="269" rx="3" fill="none" stroke="{l}" stroke-opacity=".16"/></svg>'
+ return out.replace('var(--l)',l).replace('var(--h)',h).replace('var(--d)',d).replace('var(--b)',b)
+for i,x in enumerate(CAT):
+ if x['kind']=='video':continue
+ (OUT/(x['slug']+'.svg')).write_text(artwork(x,i),encoding='utf8')
+print('Portadas editoriales:',len(list(OUT.glob('*.svg'))))

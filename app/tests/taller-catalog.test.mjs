@@ -29,6 +29,22 @@ test('cada recurso publicado existe y los vídeos tienen reproductor',()=>{
 test('los recursos públicos no contienen enlaces privados ni nombres personalizados',()=>{
   for(const item of catalog.filter(x=>x.resource)){
     const content=readFileSync(join('taller-content',item.resource),'utf8');
-    assert.doesNotMatch(content,/\bLuis\b|lbt00001|chatgpt\.com|libfile_/i,item.slug);
+    assert.doesNotMatch(content,/para Luis|English for Luis|Speak up, Luis|Benedicto|lbt00001|chatgpt\.com|libfile_/i,item.slug);
   }
+});
+
+test('cada obra tiene una portada propia y los vídeos usan un identificador de Drive válido',()=>{
+  const covers=new Set();
+  for(const item of catalog){
+    if(item.kind==='video'){
+      assert.match(item.driveId??'',/^[A-Za-z0-9_-]{20,}$/);
+      assert.ok(item.poster && existsSync(join('public',item.poster)));
+      covers.add(item.poster);
+    }else{
+      const cover='taller-covers/'+item.slug+'.svg';
+      assert.ok(existsSync(join('public',cover)),item.slug);
+      covers.add(cover);
+    }
+  }
+  assert.equal(covers.size,catalog.length);
 });

@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {catalog,categories,findItem,kindLabel} from '@/lib/taller';
+import {catalog,categories,findItem,kindLabel,durationLabel} from '@/lib/taller';
 import {Cover} from '@/components/taller/Cover';
 import VideoPlayer from '@/components/taller/VideoPlayer';
 import styles from '@/components/taller/taller.module.css';
@@ -19,7 +19,7 @@ export default async function TallerDetail({params}:Props){
   return <div className={styles.detail}>
     <Link href="/taller#catalogo" className={styles.back}>← Volver a la biblioteca</Link>
     <div className={styles.detailHeading}>
-      <div className={styles.kicker}><span/> {categories[item.category]} · {kindLabel[item.kind]}</div>
+      <div className={styles.kicker}><span/> {categories[item.category]} · {kindLabel[item.kind]}{item.kind==='video' && item.durationSec ? ' · '+durationLabel(item.durationSec) : ''}</div>
       <h1>{item.title}</h1><p>{item.description}</p>
     </div>
     {item.kind==='video' ? <VideoPlayer item={item}/> : <>
@@ -31,7 +31,7 @@ export default async function TallerDetail({params}:Props){
     {item.kind==='video' && item.resource && <a className={styles.driveLink} href={'/taller/recursos/'+item.slug} target="_blank" rel="noopener noreferrer">Consultar fuentes y créditos ↗</a>}
     <section className={styles.related}><h2>Seguir explorando</h2><div className={styles.relatedGrid}>
       {related.map(x=><Link className={styles.relatedCard} href={'/taller/'+x.slug} key={x.slug} prefetch={false}>
-        <div className={styles.miniCover}><Cover category={x.category} id={'rel-'+x.slug}/></div>
+        <div className={styles.miniCover}><Cover category={x.category} id={x.slug} poster={x.poster}/></div>
         <div><small>{kindLabel[x.kind]}</small><h3>{x.title}</h3></div>
       </Link>)}
     </div></section>

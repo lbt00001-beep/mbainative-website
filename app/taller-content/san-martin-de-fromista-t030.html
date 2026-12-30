@@ -1,0 +1,70 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>San Martín de Frómista · Cuaderno de rodaje</title>
+<style>body{margin:auto;max-width:840px;background:#f5f1e7;color:#172f39;font:18px/1.6 system-ui;padding:5vw}h1,h2{font:normal 2em Georgia}h1{font-size:clamp(36px,7vw,72px);line-height:1}a{color:#845020}b{color:#8a4826}header{background:#132b36;color:#fff8e7;padding:5%}small{color:#efc286;letter-spacing:.14em}li{margin-bottom:1em}code{overflow-wrap:anywhere}summary{cursor:pointer}img{width:100%}</style>
+<header><small>PALENCIA　 /　 CUADERNO DE RODAJE</small><h1>San Martín de Frómista</h1>Cómo se construye una iglesia románica · 89 segundos</header>
+<p>La cámara sigue una pregunta sencilla. ¿Se puede adivinar el interior desde la plaza? El viaje comienza junto a los ábsides, rodea la iglesia y vuelve al punto de partida en altura. El cambio de perspectiva permite reconocer el transepto que la planta apenas delata.</p>
+<h2>Cómo leer la película</h2>
+<p><b>00:00 — 00:24 · Tres curvas.</b> Los extremos semicirculares corresponden a las tres naves. El central sobresale en altura y profundidad. Las cuatro divisiones longitudinales de la nave se llaman tramos. La distribución de huecos varía según el muro.</p>
+<p><b>00:24 — 00:37 · Del arco a la bóveda.</b> El dibujo prolonga un semicírculo para obtener la superficie de un cañón. Los fajones lo atraviesan y conducen parte de las cargas hacia los apoyos. En obra, una cimbra puede sostener las piezas durante el montaje. El dibujo explica geometría, sin reconstruir los andamios, el orden de ejecución ni el equilibrio real de las fábricas.</p>
+<p><b>00:37 — 01:01 · La huella del restaurador.</b> El testamento de doña Mayor en 1066 documenta el monasterio en construcción. Esa fecha por sí sola no data cada muro de la iglesia conservada. La tipología tiene paralelos entre finales del XI y comienzos del XII. A finales del XIX Manuel Aníbal Álvarez intervino sobre un edificio con añadidos. Se retiró el cuerpo de campanas y se rehízo la portada occidental. La inauguración se celebró el 11 de noviembre de 1904. La aparente unidad actual también refleja decisiones modernas.</p>
+<p><b>01:01 — 01:29 · Dos ejes.</b> El transepto ocupa el ancho de las naves sin prolongarse lateralmente. En el cruce se pasa del cuadrado a la cúpula mediante trompas, pequeños elementos abovedados en las esquinas. El cimborrio es el volumen exterior que destaca sobre ese encuentro. El croquis mantiene la cabecera a la derecha mientras la cámara gira.</p>
+<h2>Fuentes y derechos</h2>
+<ol><li><a href="https://www.romanicodigital.com/sites/default/files/pdfs/files/palencia_FR%C3%93MISTA.pdf">Fundación Santa María la Real · Enciclopedia del Románico, Frómista</a>. Entrada de San Martín, texto firmado JLSGG. Historia documental, memorias de restauración, plantas, cimborrio y cubiertas. Los planos de esa publicación se consultaron sin reproducirlos.</li>
+<li><a href="https://www.spain.info/es/lugares-interes/iglesia-san-martin-fromista/">Turespaña · Iglesia de San Martín de Frómista</a>. Contraste de naves, bóvedas, ábsides y torres.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:San_Martin_de_Fromista-Planta.jpg">Planta de San Martín</a>, José-Manuel Benito y Ulamm, dominio público según Wikimedia Commons. Referencia para proporciones relativas, ejes y disposición de los apoyos.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:San_Mart%C3%ADn_de_Tours_2020_-_west.jpg">San Martín de Tours 2020 – west</a>, Fernando, y <a href="https://commons.wikimedia.org/wiki/File:Church_of_Saint_Martin_of_Tours%2C_Fr%C3%B3mista_-_Apse.jpg">Church of Saint Martin of Tours, Frómista – Apse</a>, Fernando Pascullo. Ambas bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Referencias visuales para perfiles, impostas y cornisas. No se insertan fotografías ni se proyectan sus píxeles sobre el modelo.</li>
+<li>Narración original en castellano sintetizada con <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">Piper es_ES Sharvard medium</a>, hablante 1. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Universidad de Edimburgo, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Frases nuevas, sin música.</li></ol>
+<h2>Qué se ha modelado</h2>
+<p>Maqueta digital original del exterior restaurado. Las proporciones se estiman visualmente. No hay escaneo, cotas levantadas, interior transitable ni simulación de cargas. La plaza, el color de la piedra, la luz y la cubierta son interpretaciones. Los vanos oscuros se representan sobre los paramentos. Se reducen a patrones simples las arquivoltas, los modillones y las torres. La pequeña portada meridional apuntada queda esquematizada con arco redondo. Se omiten relieves, detalles de remates y edificios vecinos. El sol permanece fijo y la órbita asciende hasta una vista oblicua alta.</p>
+<h2>Reproducir el proyecto</h2>
+<p>Descomprime el ZIP en una carpeta de trabajo. En Linux con Python 3.12, Mesa EGL con OpenGL 3.3, FFmpeg con libx264 y fuentes DejaVu en la ruta Debian, instala las dependencias de <code>requirements.txt</code> en un entorno virtual. Ejecuta <code>bash run prueba</code> para siete vistas o <code>bash run</code> para regenerar Fromista.mp4 en esa carpeta. Conserva aparte cualquier versión que quieras mantener.</p>
+<p><code>modelo.py</code> construye la geometría. <code>cine.py</code> contiene luz, sombreado, cámara, cartelas, sincronización y montaje. Para cambiar una frase, sustituye su línea en guion.txt y su WAV numerado desde 00, PCM mono de 16 bits a 22.050 Hz. Hay 24 intervenciones con 0,48 s entre ellas. Ajusta la duración y los tiempos de los esquemas si cambia la lectura. Los audios están incluidos. El montaje no necesita descargar pesos ni acceder a Internet.</p>
+<details><summary>Transcripción con tiempos</summary>
+<p><b>00:02</b>　En Frómista, una iglesia se puede leer desde fuera.
+</p>
+<p><b>00:05</b>　Empecemos por estas tres curvas de piedra.
+</p>
+<p><b>00:08</b>　Son los ábsides de San Martín de Tours.
+</p>
+<p><b>00:11</b>　El central avanza más y se eleva sobre los otros dos.
+</p>
+<p><b>00:14</b>　Cada uno remata una nave.
+</p>
+<p><b>00:16</b>　Si seguimos el muro, las ventanas nos dan el ritmo del interior.
+</p>
+<p><b>00:20</b>　La iglesia se divide en cuatro tramos antes del crucero.
+</p>
+<p><b>00:24</b>　¿Cómo se cubre un espacio tan largo con piedra?
+</p>
+<p><b>00:27</b>　Imaginemos un arco de medio punto.
+</p>
+<p><b>00:29</b>　Al prolongarlo a lo largo de la nave, aparece una bóveda de cañón.
+</p>
+<p><b>00:34</b>　Los arcos fajones la cruzan de lado a lado.
+</p>
+<p><b>00:36</b>　Las dos torres redondas señalan los pies de la iglesia.
+</p>
+<p><b>00:40</b>　Y entre ellas hay una sorpresa.
+</p>
+<p><b>00:42</b>　La portada que vemos se construyó durante la restauración.
+</p>
+<p><b>00:46</b>　A finales del siglo diecinueve, Manuel Aníbal Álvarez dirigió una profunda transformación.
+</p>
+<p><b>00:52</b>　Se desmontó buena parte del edificio y se eliminó el cuerpo de campanas.
+</p>
+<p><b>00:56</b>　La iglesia se inauguró de nuevo en noviembre de mil novecientos cuatro.
+</p>
+<p><b>01:01</b>　Desde arriba, fijémonos en el brazo transversal.
+</p>
+<p><b>01:04</b>　Apenas se distingue en la planta, porque no sobresale de los muros laterales.
+</p>
+<p><b>01:09</b>　En altura, en cambio, su cubierta dibuja una cruz.
+</p>
+<p><b>01:12</b>　En el encuentro de los dos ejes se levanta el cimborrio octogonal.
+</p>
+<p><b>01:16</b>　Debajo, una cúpula cubre el crucero.
+</p>
+<p><b>01:19</b>　Y al volver a la cabecera, las tres curvas ya tienen sentido.
+</p>
+<p><b>01:23</b>　Son el final de tres caminos paralelos bajo la piedra.
+</p>
+</details></html>

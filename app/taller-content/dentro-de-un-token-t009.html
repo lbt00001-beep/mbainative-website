@@ -1,0 +1,165 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Dentro de un token · La fábrica de inteligencia al microscopio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 66% 0,#163754 0,transparent 650px),#081321;color:#eff6ff;font:17px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;width:min(1150px,94%);padding:30px 0 64px}h1,h2,h3,p{margin:10px 0}h1{font-size:clamp(37px,5vw,64px);line-height:1.06;letter-spacing:-.045em}h2{font:normal 32px/1.15 Georgia}h3{font-size:19px}small,.label{color:#8cebdc;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold}header p{font:italic 23px Georgia;color:#c7d8e9}a{color:#93eada;text-underline-offset:4px}nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav{margin:19px 0;gap:8px 22px;font-size:16px}.between{justify-content:space-between}section,details,aside{background:#0f2237;border:1px solid #324962;border-radius:17px;padding:20px;margin:15px 0;min-width:0}aside{background:#102b37;border-color:#23605f}summary{cursor:pointer;font-weight:bold}.muted,figcaption{color:#b9cde1;font-size:15px}.yellow,b{color:#ffce88}strong{color:#a4f4df}input,button,select{font:inherit;accent-color:#7ae6cc}button,select,input[type=text]{color:#eef7ff;background:#1a3651;border:1px solid #4e6c87;border-radius:10px;padding:10px 13px;min-height:46px;max-width:100%}button{font-weight:600;cursor:pointer}button:hover{background:#24506c}button.action,button[aria-pressed=true]{background:#91ebd5;color:#0d2432;border-color:#91ebd5}button[aria-pressed=true]:hover,button.action:hover{background:#b5ffed}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ffcf86;outline-offset:3px}input[type=text]{flex:1;min-width:155px;background:#061728}input[type=range]{display:block;width:100%;min-height:34px}#error{color:#ffd2aa;overflow-wrap:anywhere}#tokens button{font-size:16px;display:grid;gap:2px;justify-items:center;min-width:72px}#tokens button span{font:13px monospace}#tokens button.future{border-style:dashed;color:#acbfd5;background:#101f32}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.steps button{text-align:left;position:relative;font-size:15px;padding:12px;min-width:0;overflow:hidden}.steps button span{display:block;font:600 21px/1.35 system-ui;overflow-wrap:anywhere}.steps button.active{border-color:#ffd488;box-shadow:inset 0 0 0 1px #ffd488}.steps button.active:after{content:"";position:absolute;bottom:0;left:0;height:3px;background:#ffc275;width:100%;animation:sweep 1.25s ease-out}#focus{color:#dce9f2;min-height:54px;border-left:3px solid #ffbf72;padding-left:14px}.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}.cols>section{margin-top:0}.scroll{overflow:auto;padding-bottom:7px}table{border-collapse:collapse;min-width:100%;font-size:15px;text-align:right}th,td{padding:7px 8px;border-bottom:1px solid #36526a;white-space:nowrap}th{color:#bad0e6}th:first-child{text-align:left}.current th{color:#ffcc82}.cell{min-width:55px;min-height:45px;padding:5px 7px;font-size:15px;background:rgba(19,140,135,var(--a));border-color:#35617a}.cell.chosen{box-shadow:inset 0 0 0 2px #ffcf86}.matrix td{padding:3px;text-align:center}.matrix th{text-align:center}.matrix th:first-child{text-align:left}.blocked{color:#a6b9d0;background:repeating-linear-gradient(135deg,#0b1c30 0 4px,#102239 4px 8px)}#explain,.formula{padding:14px;background:#08192c;border-radius:12px;font-size:16px;overflow-wrap:anywhere}.formula{margin-top:12px}.bars{margin:16px 0}.bar{display:grid;grid-template-columns:64px 1fr 79px;align-items:center;gap:7px;margin:6px 0;font-size:16px}.bar div{height:13px;background:#213c57;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:#77e6cb;transition:width .38s}.bar em{font-style:normal;text-align:right}.bar.top i{background:#ffc47b}.bar.top{color:#ffce88;font-weight:bold}#wheel{position:relative;margin:30px 0 10px;display:flex;height:25px;background:#0b1c2e;border-radius:7px}#wheel i{border-right:1px solid #0c1b30}#wheel .needle{position:absolute;top:-12px;height:47px;width:3px;background:white;box-shadow:0 0 0 1px #0c2032;transition:left .33s}#wheel .needle:before{position:absolute;content:'▼';left:-7px;top:-14px}#picked{font-size:18px;margin:17px 0}#guide p,#read p{max-width:78ch}#guide li{margin:12px 0}#read{background:transparent;border:none;padding:18px 0}#read article{border-top:1px solid #36516b;padding:20px 0}#read h3{font-size:23px}.mini{font-size:15px;padding:8px 10px}.pop{animation:pop .42s ease-out}#skip{position:absolute;left:-9999px}#skip:focus{left:4px;top:4px;background:#081321}footer{font-size:15px}footer li{margin:9px 0}label{display:block;margin:10px 0}label.row{margin:0}#trace{scroll-margin-top:8px}code{color:#c2e9ff;overflow-wrap:anywhere} @keyframes sweep{from{width:0}}@keyframes pop{from{opacity:.45;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:840px){.cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}main{padding-top:18px}section,details,aside{padding:14px}#tokens button{min-width:56px;padding:7px}#focus{min-height:0}.steps button span{font-size:17px}body{font-size:16px}th,td{padding:7px 5px}.bar{font-size:15px;grid-template-columns:52px 1fr 69px}.steps button{font-size:14px}nav{gap:6px 12px}}@media print{*{print-color-adjust:exact}.cols{display:block}.scroll{overflow:visible}}
+</style></head>
+<body><a id="skip" href="#input">Ir al laboratorio</a><main>
+<header><small>Laboratorio de IA　 /　 Modelo de bolsillo</small><h1>Dentro de un token</h1><p>La fábrica de inteligencia al microscopio</p></header>
+<nav><a href="#input">Frase</a><a href="#attention">Atención</a><a href="#output">Sorteo</a><a href="#guide">Reto</a><a href="#read">Cómo funciona</a><a href="#refs">Fuentes</a></nav>
+<section id="input"><div class="row between"><small>01　/　Mesa de pruebas</small><button id="reset" class="mini">Restablecer</button></div>
+<h2>¿Qué viene después de «el sol»?</h2>
+<p>Prueba a cambiar «sol» por «gato». Después sigue los números que hacen cambiar la respuesta. Este modelo tiene <b>una cabeza de atención y 57 parámetros elegidos a mano</b>. Todos los cálculos se ejecutan en este archivo. Los pesos son didácticos y ajenos a ChatGPT.</p>
+<form id="form"><label for="phrase">Frase de 1 a 8 tokens</label><div class="row"><input type="text" id="phrase" value="el sol" maxlength="120" autocomplete="off" spellcheck="false" aria-describedby="vocab error"><button class="action">Calcular</button></div></form>
+<p id="vocab" class="muted">Vocabulario cerrado · el, la, sol, luna, gato, brilla, duerme, y, punto (.). Las comas de esta lista no pertenecen al vocabulario.</p>
+<div class="row" id="examples"><button class="mini">el sol</button><button class="mini">el gato</button><button class="mini">la luna brilla.</button><button class="mini">el sol y la luna</button></div><div id="error" role="alert"></div>
+<p><strong>Contexto calculado</strong> · <span id="length"></span></p><div id="tokens" class="row" aria-label="Seleccionar la última posición visible"></div>
+<p id="prefix"></p><p class="muted">Arriba, cada ficha muestra una unidad y su identificador. Pulsa una ficha anterior para intentar predecir lo que sigue. Los tokens posteriores quedan fuera de esa predicción.</p></section>
+<div id="trace"><div class="row between"><button id="play" class="action">▶ Recorrer el cálculo</button><label class="row"><input type="checkbox" id="audio"> Clics suaves</label></div>
+<div class="steps" id="steps"></div><p id="focus" role="status"></p></div>
+<div class="cols"><section id="attention"><small>02　/　Atención causal</small><h2>¿Qué posiciones pesan más?</h2>
+<p>La fila es quien consulta. Las columnas ofrecen información. Pulsa una casilla para seguir su cálculo. El símbolo × bloquea el futuro.</p>
+<div id="matrix" class="scroll" tabindex="0" role="region" aria-label="Matriz de atención en porcentajes, desplazable"></div>
+<div id="explain"></div>
+<p id="mix"></p>
+<details id="vectors" open><summary>Ver X, Q, K y V</summary>
+<p class="muted">Cada pareja de números es un vector. X combina la ficha y su posición. Q formula la consulta, K sirve para comparar y V aporta el contenido que se mezcla.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Vectores por posición" id="rows"></div><div id="projection" class="formula"></div></details>
+<details><summary>Pesos manuales y receta completa</summary>
+<p>Filas en orden de identificador. E es el vector inicial de cada ficha. Cada fila de U y su sesgo b sirven para puntuar esa ficha como salida posible.</p>
+<div class="scroll" id="weights" tabindex="0" role="region" aria-label="Tabla de pesos"></div>
+<p>En la posición i, contando desde 1, añadimos P = [0,1 × (i − 1) · −0,05 × (i − 1)] a E. El punto centrado separa componentes. P es una regla fija.</p>
+<div id="ws"></div><p>Trabajamos con vectores fila. Multiplicar X por una matriz W significa multiplicar cada componente de X por la entrada correspondiente de una columna de W y sumar. Una columna da un número de salida.</p>
+<p>Q = XWq, K = XWk, V = XWv. Calculamos S = QKᵀ / √2. El superíndice T intercambia filas y columnas. Para j &gt; i sustituimos Sᵢⱼ por −∞. La función softmax por filas da A. El resultado contextual es Z = AV. Cada puntuación de salida es el producto escalar de Z con una fila de U más su sesgo.</p>
+<p>Hay 18 números en E, 12 en las tres proyecciones, 18 en U y 9 sesgos. Total 57. Los ceros cuentan. Los valores de X, Q, K, V y Z cambian con la entrada y no se cuentan como parámetros.</p>
+</details></section>
+<section id="output"><small>03　/　Siguiente token</small><h2>Una distribución, muchas salidas</h2><div id="which"></div>
+<label for="temp">Temperatura de salida · <b id="tempVal"></b></label><input id="temp" type="range" min="0" max="2" step=".05" value="1">
+<div class="row"><button id="zero" class="mini">Máximo · 0</button><button id="one" class="mini">Base · 1</button><button id="two" class="mini">Amplia · 2</button></div>
+<div class="bars" id="bars"></div><p id="mass" class="muted"></p>
+<details><summary>De puntuaciones a probabilidades</summary><p id="logit"></p><div class="scroll" id="scores" tabindex="0" role="region" aria-label="Puntuaciones y probabilidades"></div>
+<p>A temperatura positiva dividimos las puntuaciones por T y aplicamos softmax. A T = 1 se conserva la distribución base. Con T &gt; 1 se aplana. La temperatura de salida no recalcula la atención.</p><p>En T = 0 elegimos el mayor valor sin dividir. En un empate gana el ID menor. Es una convención de selección. El límite matemático de softmax cuando T tiende a cero por encima reparte la masa entre máximos empatados.</p></details>
+<h3>La aguja del sorteo</h3><p class="muted">Los tramos siguen el orden de las barras. Mueve la aguja o sortea otro número. Si cambia la temperatura con la aguja fija, las fronteras pueden pasar por debajo de ella.</p>
+<div id="wheel" aria-hidden="true"></div><label for="needle">Número u · <b id="uVal"></b></label><input id="needle" type="range" min="0" max="9999" value="5000">
+<p id="picked" role="status"></p><div class="row"><button id="roll">Sortear</button><button class="action" id="append">Añadir al contexto</button></div><p class="muted" id="limit"></p>
+<p id="cache"></p></section></div>
+<aside id="guide"><small>04　/　Reto guiado</small><h2>Haz que el futuro cambie</h2><p>¿Cambiará el pasado? Compruébalo en tres pasos. Puedes completar el reto sin activar el sonido.</p>
+<ol><li>Carga el primer caso. El microscopio se detendrá justo después de «sol». Observa las dos primeras columnas de la segunda fila.</li><li>Cambia solo el desenlace con el segundo botón. Compara las probabilidades del prefijo. Luego pulsa la última ficha y observa qué se transforma.</li><li>Con la última ficha seleccionada, baja la temperatura a cero. Sortea varias veces y después vuelve a 2. ¿Se modifica también la matriz de atención?</li></ol>
+<div class="row"><button id="case1">A · el sol brilla</button><button id="case2">B · el sol duerme</button></div><p id="comparison" role="status"></p>
+<details><summary>Solución y segunda prueba</summary><p>El cambio en la tercera posición no puede modificar la segunda fila. La máscara elimina el futuro antes de normalizar. En cambio, en la tercera posición también cambia la pregunta Q y la mezcla puede variar. La temperatura solo modifica la selección de salida. Prueba ahora «el sol y la luna» y «la luna y el sol». Incluso con las mismas fichas, cambia cuál queda al final y las posiciones donde aparecen.</p></details></aside>
+<section id="read"><small>05　/　Del juguete a un servicio real</small>
+<article><h2>El ejercicio de la palabra tapada</h2><p>Tapa «brilla» en «el sol brilla». Si un modelo asigna a la respuesta observada una probabilidad de 0,8, su pérdida para ese paso es −ln(0,8) ≈ 0,223. Si solo le da 0,1, la pérdida sube a 2,303. En el entrenamiento autorregresivo se acumulan pérdidas de muchas posiciones. Un optimizador usa sus derivadas para ajustar parámetros y reducir el error. La máscara permite trabajar con varias posiciones en paralelo sin que cada una lea su respuesta futura.</p>
+<p>Durante la <b>inferencia</b> ordinaria los parámetros permanecen fijos. La frase cambia los estados calculados y, con ellos, el pronóstico. Elegir un token y devolverlo a la entrada repite el ciclo. En este archivo puedes incluso añadir un punto y continuar porque no hay una ficha especial de fin. No hay entrenamiento ni corrección de gramática oculta.</p></article>
+<article><h2>Tres cosas que se suelen contar juntas</h2><p>Un <b>token</b> es una unidad del vocabulario. «El sol» tiene aquí dos tokens. «El sol.» tiene tres. Convertimos a minúsculas, separamos los puntos y descartamos espacios sobrantes. En un servicio real también pueden intervenir fragmentos de palabras, bytes, espacios o unidades para otras modalidades. El ID es un índice arbitrario. Dos identificadores cercanos no tienen por qué significar cosas parecidas.</p>
+<p>Un <b>parámetro</b> es uno de los números del modelo, por ejemplo una entrada de la matriz Wq. Repetir diez veces una palabra no crea diez copias entrenables de esa matriz. El <b>contexto</b> reúne la información disponible para el cálculo actual. Aquí hay ocho plazas como máximo por legibilidad. Una ventana mayor no garantiza que se aproveche bien toda la información.</p></article>
+<article><h2>Por qué se guardan las claves y los valores</h2><p>Si añadimos «brilla» a «el sol», las dos primeras fichas conservan los mismos vectores K y V. La causalidad protege las posiciones anteriores incluso en arquitecturas con varias capas causales. Al generar de izquierda a derecha podemos almacenar esas claves y valores por capa y calcular para el paso nuevo su Q, K y V. La nueva consulta sigue teniendo que comparar las claves anteriores en atención completa. La caché KV ahorra recálculo a cambio de memoria.</p>
+<p>Con seis posiciones y una cabeza de dos componentes hay 6 × 2 × 2 = 24 escalares de K y V. En una representación hipotética de 16 bits ocuparían 48 bytes sin metadatos. El laboratorio usa números de JavaScript y recalcula las filas para que puedas verlas. La estimación de memoria es ilustrativa. Una caché KV no es por sí misma una memoria autobiográfica entre conversaciones.</p></article>
+<article><h2>Qué se ha dejado fuera</h2><p>La dimensión de la clave es dos, de ahí √2. La división modera el tamaño de los productos antes de exponenciarlos. Este artefacto muestra una operación de atención causal con una salida lineal. Omite múltiples cabezas y capas, conexiones residuales, normalizaciones, bloques no lineales, entrenamiento masivo y métodos adicionales de selección. El Transformer original incluye codificador y decodificador. Aquí se aísla el mecanismo causal que interesa para generar texto.</p>
+<p>Los números manuales favorecen algunas asociaciones. No existe una coordenada universal llamada «sol» ni una regla que identifique el porcentaje de atención con cuánto ha entendido el modelo. La distribución indica preferencias internas dadas estas reglas. Una continuación muy probable puede ser falsa.</p></article>
+<article><h2>Cuotas, palabras y coste</h2><p>Una suscripción puede limitar mensajes, uso por ventanas de tiempo, acceso a modelos o trabajo con herramientas. El contexto admitido por petición, la cuota disponible del plan y el precio de procesar una entrada o generar una salida son magnitudes diferentes. Un encargo corto puede requerir varios pasos de herramientas y volver a procesar mucho contexto. Una misma frase puede ocupar cantidades distintas de tokens con dos tokenizadores.</p>
+<p>Para planificar una tarea, especifica el resultado, proporciona los archivos pertinentes y pide que se conserve un punto de continuidad. Consulta los límites vigentes de tu producto y el contador apropiado para el modelo real. Este simulador no lee la cuenta ni convierte una cuota en dinero, palabras o minutos. Ninguna sesión aquí consume créditos de un servicio de IA.</p></article></section>
+<footer id="refs"><h2>Fuentes para profundizar</h2><ol>
+<li><a href="https://arxiv.org/abs/1706.03762">Vaswani y colaboradores · Attention Is All You Need</a> (2017). Atención escalada, máscara y posición, secciones 3.2 y 3.5.</li>
+<li><a href="https://arxiv.org/abs/2005.14165">Brown y colaboradores · Language Models are Few-Shot Learners</a> (2020). Modelo de lenguaje autorregresivo y aprendizaje en contexto.</li>
+<li><a href="https://arxiv.org/abs/2309.06180">Kwon y colaboradores · Efficient Memory Management for Large Language Model Serving with PagedAttention</a> (2023). Caché de claves y valores en inferencia.</li>
+<li>Documentación de OpenAI sobre <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">tokenización</a> y <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">uso de Codex según el plan</a>. Las condiciones pueden cambiar.</li></ol>
+<p>El laboratorio y sus ejemplos funcionan sin conexión. Solo los enlaces externos necesitan internet. No se registra lo que escribes.</p><a href="#input">Volver al microscopio ↑</a></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),words=['el','la','sol','luna','gato','brilla','duerme','y','.'];
+const E=[[.2,.1],[.1,.2],[2,0],[1.7,.1],[0,2],[-1.6,0],[0,-1.6],[0,0],[-1,-1]],
+Wq=[[1,.25],[-.25,1]],Wk=[[1,-.1],[.1,1]],Wv=[[1,.1],[.2,1]],
+U=[[-.25,-.4],[-.4,-.25],[.3,.05],[.28,.1],[.05,.4],[1.5,-.35],[-.35,1.5],[-.75,-.6],[-1,-1]],
+bias=[-.3,-.3,.15,.1,.15,-.2,-.2,-.3,0],colors=['#79dac8','#99b5fc','#fbb39b','#b8abea','#ef9cc6','#ffd182','#7dd8ff','#abdd82','#e1ecf0'];
+const fmt=(x,d=3)=>(Math.abs(x)<.5*10**(-d)?0:x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),pct=x=>fmt(100*x,2)+' %',vec=x=>'['+x.map(v=>fmt(v,2)).join(' · ')+']',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((v,j)=>v*y[j])),proj=(x,w)=>w[0].map((_,j)=>dot(x,w.map(r=>r[j]))),pos=i=>[i*.1,-i*.05];
+function soft(s,temp=1){
+ const m=Math.max(...s);
+ if(temp===0)return s.map((_,j)=>+(j===s.indexOf(m)));
+ const a=s.map(x=>Math.exp((x-m)/temp)),total=sum(a);return a.map(x=>x/total)
+}
+function model(ids){
+ const X=ids.map((id,i)=>E[id].map((v,j)=>v+pos(i)[j])),[Q,K,V]=[Wq,Wk,Wv].map(w=>X.map(x=>proj(x,w)));
+ const S=Q.map((q,i)=>K.map((k,j)=>j<=i?dot(q,k)/Math.SQRT2:-Infinity)),A=S.map(s=>soft(s)),Z=A.map(a=>proj(a,V)),L=Z.map(z=>U.map((w,j)=>dot(z,w)+bias[j]));
+ return {X,Q,K,V,S,A,Z,L}
+}
+function tokenize(text){return text.toLowerCase().replaceAll('.',' . ').trim().split(/\s+/).filter(Boolean)}
+let ids=[],M,i=0,j=0,P=[],chosen=0,stage=0,timer=null,ctx=null;
+const label=k=>(k+1)+' · '+words[ids[k]],row=(arr,cl='')=>'<tr class="'+cl+'">'+arr.map((s,k)=>k?'<td>'+s+'</td>':'<th scope="row">'+s+'</th>').join('')+'</tr>',table=(head,body,cl='')=>'<table class="'+cl+'"><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+$('weights').innerHTML=table(['ID','Ficha','E','U','b'],words.map((w,k)=>row([k,w,vec(E[k]),vec(U[k]),fmt(bias[k],2)])).join(''));
+$('ws').innerHTML=table(['Matriz','Fila 1','Fila 2'],[Wq,Wk,Wv].map((w,k)=>row([['Wq','Wk','Wv'][k],...w.map(vec)])).join(''));
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Recorrer el cálculo'}
+function clickSound(){
+ if(!$('audio').checked||!window.AudioContext)return;
+ try{ctx=ctx||new AudioContext();if(ctx.state==='suspended')ctx.resume();let buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.055),ctx.sampleRate),a=buf.getChannelData(0);
+ for(let k=0;k<a.length;k++)a[k]=.052*(Math.random()*2-1)*Math.exp(-k/(ctx.sampleRate*.009));
+ let src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.start()}catch(e){$('audio').checked=false}
+}
+function load(text){
+ const t=tokenize(text),bad=t.filter(w=>!words.includes(w));
+ let error=!t.length?'Escribe al menos una ficha.':bad.length?'Fuera del vocabulario: '+bad.join(' ')+'. Prueba con las nueve fichas de la lista.':t.length>8?'La mesa admite hasta ocho fichas. Acorta la frase.':'';
+ $('error').textContent=error?error+' Se conserva el último cálculo válido.':'';
+ $('phrase').setAttribute('aria-invalid',String(!!error));if(error)return;
+ stop();ids=t.map(w=>words.indexOf(w));M=model(ids);i=j=ids.length-1;stage=0;
+ $('phrase').value=t.join(' ').replaceAll(' .','.');$('comparison').textContent='';render()
+}
+function select(a,b){
+ stop();i=a;j=b;stage=1;render()
+}
+function render(){
+ $('length').textContent=ids.length+' de 8';
+ $('tokens').innerHTML=ids.map((id,k)=>'<button aria-pressed="'+(k===i)+'" class="'+(k>i?'future':'')+'" aria-label="Posición '+(k+1)+', '+words[id]+', ID '+id+'">'+words[id]+'<span>ID '+id+'</span></button>').join('');
+ Array.from($('tokens').children).forEach((el,k)=>el.onclick=()=>{select(k,k);$('tokens').children[k].focus({preventScroll:true})});
+ let prefix=ids.slice(0,i+1).map(id=>words[id]).join(' ').replaceAll(' .','.');
+ $('prefix').textContent='Prefijo visible · '+prefix+(i<ids.length-1?'　 /　 Se ocultan '+(ids.length-1-i)+' fichas.':'');
+ $('which').textContent='Después de «'+prefix+'»';
+ $('matrix').innerHTML=table(['Q ↓ / K →',...ids.map((_,k)=>k+1)],M.A.map((a,k)=>'<tr class="'+(i===k?'current':'')+'"><th scope="row">'+label(k)+'</th>'+a.map((v,l)=>l>k?'<td class="blocked" aria-label="Futuro bloqueado">×</td>':'<td><button class="cell '+(k===i&&l===j?'chosen':'')+'" data-r="'+k+'" data-c="'+l+'" aria-pressed="'+(k===i&&l===j)+'" aria-label="Consulta '+label(k)+', clave '+label(l)+', '+pct(v)+'" style="--a:'+(v*.7+.08)+'">'+fmt(100*v,1)+'</button></td>').join('')+'</tr>').join(''),'matrix');
+ $('matrix').querySelectorAll('button').forEach(el=>el.onclick=()=>{let {r,c}=el.dataset;select(+r,+c);$('matrix').querySelector('[aria-pressed=true]').focus()});
+ const {Q,K,V,X,S,A,Z}=M,q=Q[i],k=K[j],s=S[i],m=Math.max(...s),e=s.map(x=>Math.exp(x-m));
+ $('explain').innerHTML='<p><strong>'+label(i)+' consulta a '+label(j)+'</strong></p><p>Q '+vec(q)+' × K '+vec(k)+'</p>Producto escalar = '+fmt(q[0]*k[0])+' + ('+fmt(q[1]*k[1])+') = '+fmt(dot(q,k))+'<p>Escala · '+fmt(dot(q,k))+' / √2 = <b>'+fmt(s[j])+'</b></p><p>Softmax · '+fmt(e[j],5)+' / '+fmt(sum(e),5)+' = <b>'+pct(A[i][j])+'</b></p><span class="muted">Elevamos e a cada puntuación visible menos la mayor de la fila ('+fmt(m)+'). Dividimos cada resultado por la suma. Restar el máximo evita desbordamientos sin alterar las proporciones. El futuro aporta cero.</span>';
+ $('mix').innerHTML='Cada V aporta su parte. La posición '+(j+1)+' aporta '+vec(V[j].map(x=>x*A[i][j]))+'. Sumando las '+(i+1)+' aportaciones, <strong>Z = '+vec(Z[i])+'</strong>.<br><span class="muted">Suma de la fila · '+pct(sum(A[i]))+'. Se redondea solo al mostrar.</span>';
+ $('rows').innerHTML=table(['Posición','X','Q','K','V'],ids.map((_,k)=>row([label(k),...[X,Q,K,V].map(t=>vec(t[k]))],i===k?'current':'')).join(''));
+ $('projection').innerHTML='X = '+vec(E[ids[i]])+' + '+vec(pos(i))+'<br>Primera componente de Q = '+fmt(X[i][0],2)+' × 1 + '+fmt(X[i][1],2)+' × (−0,25) = '+fmt(q[0],4)+'.';
+ $('cache').textContent='Para este prefijo, la caché KV guardaría '+(i+1)+' claves y '+(i+1)+' valores de dos componentes cada uno. Total · '+4*(i+1)+' números.';
+ $('append').disabled=i===7;$('limit').textContent=i===7?'Has llenado las ocho plazas. Selecciona un prefijo más corto para abrir otra rama.':i<ids.length-1?'Al añadir la ficha, se sustituirá todo lo que sigue al prefijo seleccionado.':'La ficha elegida se añadirá y se repetirá el cálculo.';
+ distribution();$('matrix').classList.remove('pop');void $('matrix').offsetWidth;$('matrix').classList.add('pop')
+}
+function distribution(){
+ const temp=+$('temp').value,L=M.L[i];P=soft(L,temp);let top=P.indexOf(Math.max(...P));
+ $('tempVal').textContent=fmt(temp,2);$('mass').textContent='Suma sin redondeo previo · '+pct(sum(P))+' · '+(temp===0?'Selección directa del máximo.':'Softmax de salida. Dorado = primer máximo.');
+ if(!$('bars').children.length)$('bars').innerHTML=words.map((w,k)=>'<div class="bar"><span>'+w+'</span><div><i></i></div><em></em></div>').join('');
+ P.forEach((p,k)=>{let a=$('bars').children[k];a.className='bar'+(k===top?' top':'');a.querySelector('i').style.width=100*p+'%';a.querySelector('em').textContent=pct(p)});
+ $('scores').innerHTML=table(['Ficha','Puntuación','P base','P elegida'],words.map((w,k)=>row([w,fmt(L[k],4),pct(soft(L)[k]),pct(P[k])])).join(''));
+ $('logit').textContent='Para «'+words[top]+'» combinamos Z '+vec(M.Z[i])+' con U '+vec(U[top])+' mediante producto escalar y sumamos el sesgo '+fmt(bias[top],2)+'. Puntuación antes de la temperatura · '+fmt(L[top],4)+'.';
+ $('wheel').innerHTML=P.map((p,k)=>'<i style="width:'+100*p+'%;background:'+colors[k]+';border-width:'+0+'px"></i>').join('')+'<span class="needle"></span>';pick();trace(stage)
+}
+function sample(p,u){let total=0;for(let k=0;k<p.length;k++){total+=p[k];if(u<total)return k}return p.length-1}
+function pick(){
+ let u=+$('needle').value/10000;chosen=sample(P,u);let left=sum(P.slice(0,chosen)),right=left+P[chosen];
+ $('needle').setAttribute('aria-valuetext',fmt(u,4));$('uVal').textContent=fmt(u,4);$('wheel').lastChild.style.left=100*u+'%';
+ $('picked').innerHTML='Sale <b>«'+words[chosen]+'»</b> · '+pct(P[chosen])+'<br><span class="muted">Intervalo aproximado ['+fmt(left,5)+' · '+fmt(right,5)+'). Se incluye el inicio y se excluye el final. La aguja usa 10.000 posiciones equiprobables al sortear, una aproximación discreta.</span>';
+ $('append').textContent='Añadir «'+words[chosen]+'»'
+}
+function trace(n){
+ stage=n;let a=M.A[i],max=a.indexOf(Math.max(...a)),top=P.indexOf(Math.max(...P));
+ let parts=[['1 · Entrada',words[ids[i]]+' → '+ids[i]],['2 · Atención',pct(a[max])],['3 · Mezcla',vec(M.Z[i])],['4 · Salida',words[top]+' '+pct(P[top])]];
+ if(!$('steps').children.length)$('steps').innerHTML='<button></button>'.repeat(4);
+ parts.forEach(([name,v],k)=>{let el=$('steps').children[k];el.innerHTML=name+'<span>'+v+'</span>';el.className=k===n?'active':'';el.setAttribute('aria-current',k===n?'step':'false');el.onclick=()=>{stop();trace(k);clickSound()}});
+ $('focus').textContent=[ 'El ID '+ids[i]+' busca la fila '+vec(E[ids[i]])+' de la tabla. Sumamos la posición y obtenemos X = '+vec(M.X[i])+'.',
+ 'La consulta de «'+words[ids[i]]+'» compara '+(i+1)+' claves. El mayor peso recae en la posición '+(max+1)+' («'+words[ids[max]]+'»). La selección de casillas permite examinar también los pesos pequeños.',
+ 'Multiplicamos cada valor V por su peso de atención y sumamos por columnas. Este vector contextual entra en el cálculo de las nueve puntuaciones.',
+ 'La ficha más probable es «'+words[top]+'». El sorteo puede elegir otra si hay más de una opción con probabilidad positiva. Baja a la aguja para probarlo.'][n]
+}
+$('form').onsubmit=e=>{e.preventDefault();load($('phrase').value)};
+$('examples').querySelectorAll('button').forEach(b=>b.onclick=()=>load(b.textContent));
+$('play').onclick=()=>{if(timer!==null)return stop();let n=0;trace(0);clickSound();$('play').textContent='Ⅱ Detener';timer=setInterval(()=>{trace(++n);clickSound();if(n===3)stop()},3200)};
+$('needle').oninput=pick;$('roll').onclick=()=>{$('needle').value=Math.floor(Math.random()*10000);pick();clickSound()};
+$('temp').oninput=distribution;['zero','one','two'].forEach((name,n)=>$(name).onclick=()=>{$('temp').value=n;distribution()});
+$('append').onclick=()=>{if(i<7){let w=words[chosen];load([...ids.slice(0,i+1).map(id=>words[id]),w].join(' '));$('error').textContent='';$('limit').textContent='Se añadió «'+w+'». '+$('limit').textContent}};
+function challenge(text){
+ $('temp').value=1;load(text);select(1,0);let a=model([0,2,5]),b=model([0,2,6]),diff=Math.max(...soft(a.L[1]).map((p,j)=>Math.abs(p-soft(b.L[1])[j])));
+ $('comparison').textContent='Caso cargado · '+text+'. Diferencia máxima entre las probabilidades A y B tras «el sol», con T = 1: '+fmt(diff,6)+'.';
+ $('tokens').children[1].focus();$('tokens').scrollIntoView({block:'start'})
+}
+$('case1').onclick=()=>challenge('el sol brilla');$('case2').onclick=()=>challenge('el sol duerme');
+$('reset').onclick=()=>{$('temp').value=1;$('needle').value=5000;$('audio').checked=false;load('el sol')};
+load('el sol')
+</script></body></html>

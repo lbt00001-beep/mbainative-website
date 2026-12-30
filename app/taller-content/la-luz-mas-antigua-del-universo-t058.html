@@ -1,0 +1,93 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La luz más antigua del universo · COBE/FIRAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091524;color:#e7eef5;font:17px/1.58 system-ui}main,header div{width:min(94%,1080px);margin:auto}header{background:radial-gradient(ellipse at 100% 120%,#883d28,transparent 55%),linear-gradient(120deg,#132d47,#182037);padding:38px 0}h1,h2,h3{font:normal clamp(40px,6.5vw,76px)/1.03 Georgia;letter-spacing:-.025em;margin:.4em 0}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:26px}small{font-weight:bold;letter-spacing:.11em}small,a,summary,output,b{color:#74e6d4}strong{color:#ffc28b}p{max-width:78ch}article,details{background:#102239;border:1px solid #30465c;border-radius:14px;padding:clamp(12px,2vw,22px);margin:15px 0}section{padding:24px 0;border-top:1px solid #30465c}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}label{font-weight:600;display:block;min-width:0;flex:1 1 245px}input,select{display:block;width:100%}input{accent-color:#7ce4d4;height:32px}button,select{font:inherit;border:1px solid #607792;border-radius:8px;background:#182f49;color:white;padding:10px;max-width:100%}button,summary{cursor:pointer}button:hover,#fit{background:#83e4d4;color:#082036}canvas{display:block;width:100%;height:295px;touch-action:pan-y}#res{height:230px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid div{background:#0a192b;padding:12px;border-radius:8px}.grid b{display:block;font:26px Georgia;margin-top:5px}.sub,footer{font-size:15px;color:#bed1e2}.scroll{overflow:auto;max-height:390px}table{font-size:15px;text-align:right;white-space:nowrap;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border-bottom:1px solid #36506b}th{position:sticky;top:0;background:#1f3851}tr.on{background:#315568}footer{padding-bottom:40px}summary{font-weight:bold}aside{border-left:3px solid #ffc28b;padding-left:14px;margin:20px 0}:focus-visible{outline:3px solid #ffc28b;outline-offset:3px}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:4px}.grid b{font-size:21px;display:inline;margin-left:8px}body{font-size:16px}header{padding:20px 0}button{font-size:15px}}
+</style>
+<header><div><small>COBE　/　FIRAS　　 43 CANALES</small><h1>La luz más antigua<br>del universo</h1><p>Un cielo que hoy parece frío conserva la forma de una radiación que estuvo en equilibrio con materia caliente. ¿Cuánto hay que cambiar la temperatura para que los datos delaten la diferencia?</p></div></header>
+<main><nav><a href=#lab>Experimento</a>　<a href=#physics>Expansión</a>　<a href=#method>Método</a>　<a href=#data>Tabla y fuentes</a></nav>
+<section id=lab><small>01　 /　 EL ESPECTRO MEDIO DEL CIELO</small><h2>Dos curvas que parecen una</h2>
+<p>Prueba primero <strong>+1 mK</strong>. Arriba apenas cambia nada. Abajo, al restar el modelo, aparece una desviación ordenada. Después pulsa «Ajustar Planck» y observa qué queda.</p>
+<article>
+<div class=row><label>Serie de referencia<select id=series><option>Residuos originales + Planck actual</option><option>Intensidad publicada por LAMBDA</option></select></label><label>Modelo<select id=model><option>Planck</option><option>Rayleigh–Jeans</option></select></label></div>
+<label>Temperatura　<output id=temp></output><input id=T type=range min=2500000 max=3000000 step=1 value=2725000></label>
+<div class=row><button id=fit>Ajustar Planck</button><button id=ref>2,725 K</button><button id=minus>−1 mK</button><button id=plus>+1 mK</button><button id=fine>Escala fina ±2 mK</button></div>
+<p><b>● Referencia</b>　<strong>━ Modelo</strong>　│ Canal elegido</p>
+<canvas id=spec role=img aria-label="Intensidad por frecuencia, con máximo térmico cerca de 160 GHz. Valores accesibles en la tabla."></canvas>
+<h3>Residuo = referencia − modelo</h3>
+<label>Escala vertical<select id=units><option>kJy/sr · barras de ±1 σ</option><option>Unidades de σ por canal</option></select></label>
+<canvas id=res role=img aria-label="Diferencias frente al modelo y barras de incertidumbre marginal."></canvas>
+<p class=sub>Las escalas se adaptan al modelo. Toca cualquier gráfico o mueve el selector para examinar la misma frecuencia en ambos. Las barras no son independientes.</p>
+<label>Canal　<output id=band></output><input id=idx type=range min=0 max=42 value=21></label>
+<p id=sample aria-live=polite></p><div class=grid id=metrics></div>
+<p id=note role=status></p>
+</article>
+<aside>La columna de intensidad de NASA ya incorpora una temperatura de referencia. El ajuste comprueba consistencia interna. Redescubrir 2,725 K en este archivo no equivale a calibrar de nuevo el instrumento.</aside>
+<details><summary>Ejercicio resuelto · ¿un canal discrepante?</summary>
+<p>Restablece la primera serie, Planck y 2,725 K. Selecciona el canal 22, número de onda 11,80 cm⁻¹. Multiplica por 29,9792458 para obtener 353,755 GHz. El residuo es +58 kJy/sr y la incertidumbre marginal 23 kJy/sr. El cociente es +2,52. Es la mayor desviación absoluta normalizada de los 43 canales en esta configuración.</p>
+<p>¿Se ha detectado una nueva componente? Elegimos el extremo después de mirar toda la tabla. Además, los canales están correlacionados. Habría que definir de antemano una forma espectral, contrastarla con la covarianza, comprobar foregrounds y calibración y tener en cuenta la búsqueda realizada. Un único extremo no basta.</p></details>
+</section>
+<section id=physics><small>02　 /　 HISTORIA TÉRMICA</small><h2>Cómo enfriar la luz sin deformar su espectro</h2>
+<p>Imagina una cavidad opaca. Tras suficientes intercambios de energía y procesos que crean y absorben fotones, la radiación en equilibrio térmico olvida cómo entró la energía. Su distribución queda determinada por una temperatura. En el universo temprano, esas condiciones se alcanzaron mucho antes de que la luz pudiera recorrer grandes distancias sin dispersarse.</p>
+<p>Al formarse átomos neutros disminuyeron los electrones libres y la dispersión se hizo infrecuente. Vemos una distribución de últimas dispersiones, alrededor de 380 000 años después del comienzo de la expansión caliente en el modelo cosmológico estándar. El título alude a ese fondo electromagnético observable. No identifica los primeros fotones creados.</p>
+<article><h3>Una frecuencia que viaja con la expansión</h3><label>Factor de expansión desde la emisión　<output id=factor></output><input id=exp type=range min=1 max=1100 value=1100></label><p id=red></p>
+<p>En propagación libre por un universo homogéneo, la frecuencia decrece como 1/a y se conserva Iν/ν³ a lo largo del rayo. Si a aumenta por un factor F, entonces Iν,hoy(ν) = F⁻³ Iν,antes(Fν). Al sustituir la ley de Planck se obtiene otra curva de Planck con T hoy = T antes / F. El cociente hν/kT permanece fijo. El selector ilustra esta identidad, sin medir el corrimiento al rojo con FIRAS.</p></article>
+<p>La forma térmica tan precisa limita la energía inyectada después de perderse la capacidad de restablecer el equilibrio. La expansión por sí sola también desplaza espectros no térmicos. La interpretación caliente se apoya además en evidencia independiente, como las abundancias primordiales y las anisotropías. El monopolo por sí solo no determina la edad, una singularidad inicial ni la existencia o ausencia de una causa metafísica.</p></section>
+<section id=method><small>03　 /　 LO QUE SE HA AJUSTADO</small><h2>El termómetro y los residuos</h2>
+<p>FIRAS comparó la radiación del cielo con una referencia calibrada. Este producto es el monopolo del fondo derivado tras modelar otras contribuciones, no interferogramas brutos. La quinta columna representa un modelo galáctico en los polos. Restarla de nuevo introduciría un error.</p>
+<article><h3>Planck por unidad de frecuencia</h3><p>Bν(T) = (2hν³/c²) / [exp(hν/kT) − 1]</p>
+<p>Se usa c = 299 792 458 m/s, h = 6,62607015 × 10⁻³⁴ J s y k = 1,380649 × 10⁻²³ J/K. La primera columna es número de onda en ciclos por centímetro. ν = 100 c × número de onda, en Hz. Para pasar de W m⁻² Hz⁻¹ sr⁻¹ a MJy/sr multiplicamos por 10²⁰. Un MJy equivale a mil kJy.</p>
+<p>El máximo de Bν ocurre en hν/kT ≈ 2,82144. A 2,725 K cae en 160,20 GHz. No es el máximo de Bλ transformado a frecuencia, porque cambia el ancho del intervalo espectral. Rayleigh–Jeans, 2kTν²/c², exige hν/kT ≪ 1. Incluso en el extremo bajo de esta tabla vale aproximadamente 1,20 a 2,725 K. La comparación usa la misma T, sin ajustar Rayleigh–Jeans.</p></article>
+<p><b>Dos lecturas del mismo archivo.</b> La tabla 4 de Fixsen y colaboradores (1996) aporta residuos r y errores σ. En su apartado 6.1 la escala de entonces daba 2,728 K. LAMBDA explica que la calibración posterior adoptó 2,725 ± 0,001 K para este producto de 2005. La intensidad publicada se describe como cuerpo negro de referencia más r. Con las constantes actuales y las frecuencias tabuladas, la diferencia máxima entre esa suma y la columna publicada es 7,60 kJy/sr en 6,35 cm⁻¹. El archivo no permite atribuirla de forma única a redondeo o convenciones. No se corrige silenciosamente.</p>
+<p>La primera vista usa Bν(2,725 K) + r/1000 y así reproduce exactamente los residuos a esa temperatura. La segunda conserva literalmente la columna 2. El RMS de los residuos originales es 71,54 kJy/sr, alrededor de 187 partes por millón del máximo muestreado. Es una media cuadrática sin ponderar, sensible al último canal. No es un límite publicado de distorsión.</p>
+<p><b>Ajuste correlacionado.</b> Para el vector de diferencias d en kJy/sr, minimizamos S = dᵀ C⁻¹ d entre 2,5 y 3 K por sección áurea. La aproximación publicada es Cᵢⱼ = σᵢ σⱼ Q[|i−j|]. La separación nominal de canales es 0,4538 cm⁻¹. Usamos índices, sin redondear distancias de columnas ya redondeadas. Los coeficientes Q de la publicación empiezan por 1, 0,176 y −0,203. Para calcular S resolvemos Lz = d con C = LLᵀ y sumamos z².</p>
+<p>El mínimo se sitúa a unos +0,26 µK y +15,23 µK respecto a la referencia, respectivamente. Son desplazamientos numéricos dependientes de la construcción elegida. Los dígitos del control sirven para reproducir el cálculo. La termometría absoluta, los ajustes previos de primeros planos y los parámetros ya estimados impiden interpretar esos dígitos como precisión física. No se asigna un valor p ni se cuenta cada canal como medición independiente.</p></section>
+<section id=data><small>04　 /　 ARCHIVO DE MEDIDA</small><h2>Los 43 canales</h2><p>Las cinco columnas originales se conservan en el CSV. Aquí se añade la frecuencia y la diferencia activa. Usa el número para elegir un canal. Desliza la tabla en móvil.</p><div id=table class=scroll tabindex=0></div>
+<p class=sub>I publicada en MJy/sr. Residuo publicado, σ, modelo galáctico y diferencia activa en kJy/sr. En el CSV las dos columnas Q son una tabla auxiliar de retardos 0–42, independiente de la frecuencia de la misma fila.</p></section>
+<footer><p><a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">NASA / LAMBDA · COBE FIRAS Monopole Spectrum</a> · <a href="https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt">Datos v1, mayo de 2005</a>. Crédito a NASA, COBE Science Working Group y LAMBDA.</p>
+<p><a href="https://arxiv.org/pdf/astro-ph/9605054">Fixsen et al. (1996), ApJ 473, 576</a>, expresión de C y Q, §6.1 y tabla 4. <a href="https://ui.adsabs.harvard.edu/abs/2002ApJ...581..817F/abstract">Fixsen y Mather (2002), ApJ 581, 817</a>, recalibración. <a href="https://science.nasa.gov/universe/overview/">NASA · Historia del universo</a>. Solo las referencias externas requieren conexión.</p></footer>
+<script>
+const [A,Q]=[[[2.27, 200.723, 5.0, 14.0, 4.0], [2.72, 249.508, 9.0, 19.0, 3.0], [3.18, 293.024, 15.0, 25.0, -1.0], [3.63, 327.77, 4.0, 23.0, -1.0], [4.08, 354.081, 19.0, 22.0, 3.0], [4.54, 372.079, -30.0, 21.0, 6.0], [4.99, 381.493, -30.0, 18.0, 8.0], [5.45, 383.478, -10.0, 18.0, 8.0], [5.9, 378.901, 32.0, 16.0, 10.0], [6.35, 368.833, 4.0, 14.0, 10.0], [6.81, 354.063, -2.0, 13.0, 12.0], [7.26, 336.278, 13.0, 12.0, 20.0], [7.71, 316.076, -22.0, 11.0, 25.0], [8.17, 293.924, 8.0, 10.0, 30.0], [8.62, 271.432, 8.0, 11.0, 36.0], [9.08, 248.239, -21.0, 12.0, 41.0], [9.53, 225.94, 9.0, 14.0, 46.0], [9.98, 204.327, 12.0, 16.0, 57.0], [10.44, 183.262, 11.0, 18.0, 65.0], [10.89, 163.83, -29.0, 22.0, 73.0], [11.34, 145.75, -46.0, 22.0, 93.0], [11.8, 128.835, 58.0, 23.0, 98.0], [12.25, 113.568, 6.0, 23.0, 105.0], [12.71, 99.451, -6.0, 23.0, 121.0], [13.16, 87.036, 6.0, 22.0, 135.0], [13.61, 75.876, -17.0, 21.0, 147.0], [14.07, 65.766, 6.0, 20.0, 160.0], [14.52, 57.008, 26.0, 19.0, 178.0], [14.97, 49.223, -12.0, 19.0, 199.0], [15.43, 42.267, -19.0, 19.0, 221.0], [15.88, 36.352, 8.0, 21.0, 227.0], [16.34, 31.062, 7.0, 23.0, 250.0], [16.79, 26.58, 14.0, 26.0, 275.0], [17.24, 22.644, -33.0, 28.0, 295.0], [17.7, 19.255, 6.0, 30.0, 312.0], [18.15, 16.391, 26.0, 32.0, 336.0], [18.61, 13.811, -26.0, 33.0, 363.0], [19.06, 11.716, -6.0, 35.0, 405.0], [19.51, 9.921, 8.0, 41.0, 421.0], [19.97, 8.364, 26.0, 55.0, 435.0], [20.42, 7.087, 57.0, 88.0, 477.0], [20.87, 5.801, -116.0, 155.0, 519.0], [21.33, 4.523, -432.0, 282.0, 573.0]], [1.0, 0.176, -0.203, 0.145, 0.077, -0.005, -0.022, 0.032, 0.053, 0.025, -0.003, 0.007, 0.029, 0.029, 0.003, -0.002, 0.016, 0.02, 0.011, 0.002, 0.007, 0.011, 0.009, 0.003, -0.004, -0.001, 0.003, 0.003, -0.001, -0.003, 0.0, 0.003, 0.009, 0.015, 0.008, 0.003, -0.002, 0.0, -0.006, -0.006, 0.0, 0.002, 0.008]],$=x=>document.getElementById(x),h=6.62607015e-34,k=1.380649e-23,c=299792458,T0=2.725,F=A.map(a=>a[0]*c/1e7),f=(x,d=2)=>x.toLocaleString('es-ES',{maximumFractionDigits:d}),B=(x,t,j=false)=>{let n=x*1e9;return 1e20*(j?2*k*t*n*n/c**2:2*h*n**3/c**2/Math.expm1(h*n/k/t))}
+let L=A.map(()=>Array(43).fill(0)),t=T0,fine=false
+for(let i=0;i<43;i++)for(let j=0;j<=i;j++){let s=A[i][3]*A[j][3]*Q[i-j];for(let l=0;l<j;l++)s-=L[i][l]*L[j][l];L[i][j]=i==j?Math.sqrt(s):s/L[j][j]}
+function ref(i){return $('series').selectedIndex?A[i][1]:B(F[i],T0)+A[i][2]/1000}
+function diff(t,j=false){return F.map((x,i)=>1000*(ref(i)-B(x,t,j)))}
+function score(d){let z=[],s=0;for(let i=0;i<43;i++){let a=d[i];for(let j=0;j<i;j++)a-=L[i][j]*z[j];z[i]=a/L[i][i];s+=z[i]**2}return s}
+function fit(){let a=2.5,b=3,u=(Math.sqrt(5)-1)/2;for(let i=0;i<58;i++){let x=b-u*(b-a),y=a+u*(b-a);if(score(diff(x))<score(diff(y)))b=y;else a=x}return (a+b)/2}
+function graph(id,values,errors,curve){
+let e=$(id),w=e.clientWidth,H=e.clientHeight;e.width=2*w;e.height=2*H
+let g=e.getContext('2d');g.scale(2,2)
+let M=Math.max(...values.map((v,i)=>Math.abs(v)+errors[i]),...curve)*1.07,lo=curve.length?0:-M,X=x=>65+(x-60)*(w-80)/590,Y=y=>24+(M-y)/(M-lo)*(H-62)
+function path(a,color,width=1){g.beginPath();a.forEach(([x,y])=>g.lineTo(x,y));g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+g.font='13px system-ui';g.fillStyle='#dae7f7';g.fillText(curve.length?'MJy/sr':$('units').selectedIndex?'d / σ':'kJy/sr',2,14)
+for(let i=0;i<=4;i++){let v=lo+(M-lo)*i/4,y=Y(v);path([[65,y],[w-15,y]],i==2&&!curve.length?'#a3b5cc':'#34506a');g.textAlign='right';g.fillText(Math.abs(v)>=10000?v.toExponential(1):f(v,1),60,y+4)}
+g.textAlign='center';for(let x of w<490?[100,300,500]:[100,200,300,400,500,600])g.fillText(x,X(x),H-16)
+g.fillText('GHz',w-22,H-16)
+let x=X(F[+$('idx').value]);path([[x,20],[x,H-38]],'#fff')
+if(curve.length)path(curve.map((v,i)=>[X(60+i),Y(v)]),'#ffb576',2.7)
+values.forEach((v,i)=>{let x=X(F[i]),a=Y(v-errors[i]),b=Y(v+errors[i]);path([[x,a],[x,b]],'#83e3d6',1.6);g.fillStyle='#7cf1df';g.beginPath();g.arc(x,Y(v),w<460?2:3,0,7);g.fill()})
+}
+function draw(){
+let j=$('model').selectedIndex,d=diff(t,j),u=$('units').selectedIndex,i=+$('idx').value
+$('temp').value=t.toFixed(6).replace('.',',')+' K'
+$('band').value=(i+1)+' / 43 · '+f(F[i],3)+' GHz'
+graph('spec',F.map((_,i)=>ref(i)),A.map(a=>a[3]/1000),Array.from({length:591},(_,i)=>B(i+60,t,j)))
+graph('res',d.map((v,i)=>u?v/A[i][3]:v),A.map(a=>u?1:a[3]),[])
+$('sample').textContent='Referencia '+f(ref(i),5)+' · Modelo '+f(B(F[i],t,j),5)+' MJy/sr · Diferencia '+f(d[i])+' ± '+A[i][3]+' kJy/sr ('+f(d[i]/A[i][3])+' σ)'
+let num=x=>Math.abs(x)>1e6?x.toExponential(3):f(x)
+$('metrics').innerHTML=['RMS · kJy/sr','S correlacionada','Máx. |d/σ|'].map((n,i)=>'<div>'+n+'<b>'+num([Math.sqrt(d.reduce((a,b)=>a+b*b,0)/43),score(d),Math.max(...d.map((v,i)=>Math.abs(v/A[i][3])))][i])+'</b></div>').join('')
+$('note').textContent=j?'Rayleigh–Jeans crece como ν². En esta banda no reproduce el descenso observado.':'Desplazamiento numérico respecto a 2,725 K · '+f((t-T0)*1e6)+' µK. Máximo de Bν en '+f(2.821439372*k*t/h/1e9)+' GHz.'
+A.forEach((a,l)=>{$('r'+l).className=i==l?'on':'';$('d'+l).textContent=f(d[l])})
+}
+$('table').innerHTML='<table><thead><tr><th>Canal</th><th>cm⁻¹</th><th>GHz</th><th>I publicada</th><th>Residuo</th><th>σ</th><th>Galaxia</th><th>d activa</th></tr></thead><tbody>'+A.map(([x,y,r,s,g],i)=>'<tr id=r'+i+'><td><button onclick="selectBand('+i+');location.hash=\'lab\'">'+(i+1)+'</button></td>'+[x,F[i],y,r,s,g].map(v=>'<td>'+f(v,4)+'</td>').join('')+'<td id=d'+i+'></td></tr>').join('')+'</tbody></table>'
+function selectBand(i){$('idx').value=i;draw()}
+function set(v){t=Math.max(2.5,Math.min(3,v));if(Math.abs(t-T0)>.00200001)fine=false
+let a=$('T');a.min=fine?2723000:2500000;a.max=fine?2727000:3000000;a.value=Math.round(t*1e6);$('fine').textContent=fine?'Escala completa':'Escala fina ±2 mK';draw()}
+$('fine').onclick=()=>{fine=!fine;set(fine?T0:t)}
+$('fit').onclick=()=>{$('model').selectedIndex=0;set(fit())}
+$('ref').onclick=()=>{$('model').selectedIndex=0;set(T0)}
+$('minus').onclick=()=>set(t-.001);$('plus').onclick=()=>set(t+.001)
+$('T').oninput=e=>set(e.target.value/1e6)
+for(let id of ['series','model','idx','units'])$(id).oninput=draw
+for(let id of ['spec','res'])$(id).onclick=e=>{let x=60+(e.offsetX-65)*590/(e.target.clientWidth-80);selectBand(F.reduce((a,v,i)=>Math.abs(v-x)<Math.abs(F[a]-x)?i:a,0))}
+function red(){let v=+$('exp').value;$('factor').value=v;$('red').textContent='Entonces · '+f(T0*v,3)+' K y máximo en '+f(160.20073*v)+' GHz. Hoy · 2,725 K y 160,20 GHz.'}
+$('exp').oninput=red;red();window.onresize=draw;draw()
+</script></html>

@@ -1,0 +1,102 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El reloj que demuestra la relatividad · GPS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091521;color:#edf5ff;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(93%,1120px);margin:auto;padding:36px 0}header{max-width:940px}h1,h2,h3{font:normal 36px/1.08 Georgia;margin:.4em 0}h1{font-size:clamp(39px,6vw,72px);letter-spacing:-.04em}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:26px}p{max-width:78ch;color:#cedde9}small,.muted{color:#bad0e0;font-size:15px}a,b,output{color:#78ebdb}a{text-underline-offset:4px}strong,em{color:#ffc178;font-style:normal}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{gap:20px;margin:22px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,aside,details{padding:clamp(14px,2vw,26px);background:#102538;border:1px solid #294459;border-radius:18px;min-width:0}section{margin:36px 0}aside{background:radial-gradient(ellipse at 50% 42%,#163954,#081521 70%)}svg{display:block;width:100%}button,select{font:inherit;border:1px solid #6689a1;border-radius:10px;padding:9px 12px;color:white;background:#17364a;max-width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{background:#86e4d8;color:#082133}input{accent-color:#7de4d4}input[type=range]{width:100%;height:26px;margin:8px 0}input[type=checkbox]{width:19px;height:19px;vertical-align:middle}label{display:block;margin-top:12px}output{float:right;font-weight:bold}.track{background:#20394e;height:12px;border-radius:4px;position:relative;margin:5px 0 12px}.track:before{content:'';position:absolute;left:50%;height:20px;top:-4px;border-left:1px solid white}.track i{position:absolute;height:100%;border-radius:3px}.num{font-size:clamp(26px,3.4vw,41px);line-height:1.2;display:block;margin:6px 0}.dial{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:12px;margin:18px 0}.dial svg{max-width:196px}hr{border:none;border-top:1px solid #365264;margin:20px 0}details{margin:12px 0}summary{cursor:pointer;color:#94f3e5;font-weight:bold}code{display:block;color:#ffe2b4;font-size:16px;overflow-wrap:anywhere;margin:12px 0}li{margin:12px 0}:focus-visible{outline:3px solid #ffbc68;outline-offset:4px}.tag{letter-spacing:.13em;color:#ffc178;font-size:14px;font-weight:bold}.row.space{justify-content:space-between}#orbit{max-height:420px}.notice{padding:15px;border-left:3px solid #ffc178;background:#182d3c} @media(max-width:800px){.grid{grid-template-columns:1fr}body{font-size:16px}main{padding-top:20px}nav{gap:12px}section{margin:22px 0}.row{gap:6px}button{padding:9px}.dial{grid-template-columns:32% 1fr}.num{font-size:24px}}
+</style>
+<main><header id=top><div class=tag>FÍSICA A BORDO &nbsp; / &nbsp; GPS</div><h1>El reloj que demuestra<br> la <em>relatividad</em></h1>
+<p>Sincroniza dos relojes ideales. Deja uno en el ecuador y pon el otro en una órbita circular. Al cabo de un día, ¿cuál habrá contado más tiempo? La respuesta cambia al subir el satélite.</p>
+<nav><a href=#lab>Simular</a><a href=#gps>GPS real</a><a href=#retos>Dos retos</a><a href=#modelo>Fórmulas</a><a href=#fuentes>Fuentes</a></nav></header>
+<section id=lab class=grid><aside>
+<div class="row space"><small>01 · ÓRBITA CIRCULAR</small><button id=play>Pausar</button></div>
+<svg id=orbit viewBox="-215 -215 430 430" role=img aria-label="Órbita circular alrededor de la Tierra y reloj de referencia en el ecuador">
+<defs><radialGradient id=blue cx=".27" cy=".23" r=".8"><stop stop-color="#70dbc9"/><stop offset=".56" stop-color="#17628a"/><stop offset="1" stop-color="#051324"/></radialGradient><pattern id=pan width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#2d6196" stroke="#90c4ec" stroke-width=".5"/></pattern></defs>
+<g id=stars></g><g fill=none stroke="#759db4" opacity=".4" stroke-dasharray="2 6"><circle r="190"/><path d="M-200 0H200M0 -200V200"/></g>
+<circle id=ring r=120 fill=none stroke="#83e6da" stroke-width="1.6"/>
+<g id=earth><circle r=100 fill="url(#blue)" stroke="#acefff" stroke-width="2"/><g stroke="#bcf9ff" opacity=".38" fill=none><ellipse rx=52 ry=100/><ellipse rx=100 ry=42/><path d="M-100 0H100M0-100V100"/></g></g>
+<g id=station><circle r=5 fill="#ffc178" stroke="#091521"/></g>
+<g id=sat><rect x="-23" y="-6" width=46 height=12 fill="url(#pan)" stroke="#a8cdea"/><rect x="-7" y="-9" width=14 height=18 rx=2 fill="#ffc178"/><path d="M-8 10Q0 20 8 10Z" fill="white"/><circle cy=16 r=2 fill="white"/></g></svg>
+<div class="row space"><b id=speed></b><strong id=period></strong></div><p class=muted>Vista polar inercial · punto dorado en el ecuador. Escala radial reajustada para cada órbita. Satélite y punto ampliados. Un día transcurre en 30 segundos de animación.</p>
+<label for=h>Altura <output id=height></output></label><input id=h type=range min=0 max=40000 step=1 value=20200>
+<div class=row id=buttons><button id=low>400 km</button><button id=zero>Equilibrio</button><button id=nom>GPS</button><button id=high>35 786 km</button></div>
+<label><input type=checkbox id=rot checked> Incluir la rotación terrestre</label>
+</aside>
+<article><small>02 · SATÉLITE MENOS TIERRA</small><h2>Dos efectos opuestos</h2>
+<p>Más arriba, el reloj gana tiempo porque está en un potencial gravitatorio mayor. Al moverse más rápido que el terrestre, pierde tiempo. Sube la órbita y verás que también baja la velocidad orbital.</p>
+<div id=bars></div><small>Microsegundos por día · de −55 a +55<br>El centro marca cero. 1 µs = 0,000001 s.</small>
+<hr><div class=tag>RELOJ DIFERENCIAL</div>
+<div class=dial><svg viewBox="-90 -90 180 180" aria-label="Aguja del desfase acumulado, una vuelta son cien microsegundos" role=img><circle r=83 fill="#081623" stroke="#7295a9"/><g id=ticks></g><g fill="#cbe5f7" font-size="14" text-anchor="middle"><text y="-50">0</text><text x="53" y="5">25</text><text y="60">50</text><text x="-53" y="5">75</text></g><path id=hand d="M-3 12L0 -68L3 12Z" fill="#ffc178"/><circle r=5 fill="#ffc178"/></svg>
+<div><small>Desfase acumulado</small><b class=num id=delta></b><small>Equivalencia en luz</small><strong class=num id=range></strong></div></div>
+<label for=t>Tiempo elegido <output id=hours></output></label><input type=range min=0 max=168 step=1 value=24 id=t>
+<div class=row><button id=day>Un día</button><button id=run>Animar hasta aquí</button></div>
+<p class=muted id=phase></p><p class=muted>Aguja amplificada · 100 µs por vuelta, horario si adelanta. El número conserva las vueltas y el signo. La animación del dial recorre el intervalo elegido en seis segundos, independientemente de la órbita.</p>
+</article></section>
+<article><h3 id=verdict aria-live=polite></h3><p id=why></p><p class=notice>La distancia indicada es c por el desfase firmado. Sirve para imaginar su magnitud. <strong>No es un error de posición calculado.</strong> Un reloj adelantado etiqueta la emisión demasiado tarde y, sin corregir, reduce el tiempo de vuelo inferido.</p></article>
+<section id=gps><div class=tag>03 · DEL RELOJ A LA POSICIÓN</div><h2>Qué corrige realmente el GPS</h2>
+<p>Imagina que llega una señal con la hora a la que salió. Una diferencia de un microsegundo representa casi 300 metros de recorrido de la luz. Para restar horas de relojes distantes necesitamos acordar qué sucesos se consideran simultáneos.</p>
+<div class=grid><article><h3>Una escala común</h3>
+<p>Cada reloj mide su tiempo propio. El sistema asigna a los sucesos un tiempo de coordenadas común, con una marcha de referencia ligada al geoide terrestre, una superficie de potencial efectivo constante. El tiempo GPS es continuo y se relaciona con UTC mediante parámetros difundidos. Una lectura local del reloj del teléfono no basta.</p>
+<p>El laboratorio compara relojes ya situados y sincronizados en el instante inicial del marco elegido. No incluye el lanzamiento ni el efecto Doppler de primer orden que aparece al observar una portadora en movimiento.</p></article>
+<article><h3>Primero, compensar la marcha</h3>
+<p>A unos 20 200 km, el cálculo circular con rotación da <b>+38,56 µs/día</b>. La especificación IS-GPS-200N establece un desplazamiento fraccional de frecuencia de <strong>−4,4647 × 10⁻¹⁰</strong>, equivalente a −38,575 µs/día aproximadamente. Se parte de una frecuencia ligeramente menor para compensar la ganancia orbital media.</p>
+<p>La referencia de 10,23 MHz se desplaza a 10,2299999954326 MHz. El pequeño desacuerdo con el laboratorio es esperable por la altura redondeada y la Tierra esférica en lugar del potencial de referencia real. La simulación muestra relojes libres, sin este ajuste.</p></article></div>
+<details open><summary>Después, corregir cada reloj en la emisión</summary>
+<p>En el mensaje clásico LNAV, el receptor usa los coeficientes difundidos para estimar sesgo, deriva y término cuadrático. Para una órbita elíptica hay también una variación periódica. Cerca del perigeo el satélite se mueve más deprisa y está más abajo. Ambos efectos reducen su marcha respecto de la media.</p>
+<code>Δtₛᵥ = a₀ + a₁(t − tₒ꜀) + a₂(t − tₒ꜀)² + Δtᵣ<br>Δtᵣ = F e √A sen E<br>t = tₛᵥ − Δtₛᵥ</code>
+<p>A es el semieje mayor en metros, e la excentricidad y E la anomalía excéntrica en la emisión. F = −4,442807633 × 10⁻¹⁰ s/√m. El instante de referencia de los coeficientes es tₒ꜀. Para e = 0 desaparece el término periódico. Una órbita circular conserva el desfase medio de los relojes libres. Aplicar otra vez los 38,6 µs diarios al mensaje ya compensado duplicaría la corrección.</p>
+<p>Ejemplo independiente de la órbita circular · para A = 26 560 km y e = 0,01, la amplitud es de unos 22,9 ns. Se han omitido los retardos específicos de cada señal y el tratamiento del cambio de semana.</p></details>
+<details open><summary>Por qué gira la Tierra durante el viaje de la señal</summary>
+<p>En un marco geocéntrico inercial aproximado, la señal conecta la posición del emisor al salir con la del receptor al llegar. En coordenadas solidarias con la Tierra, los ejes han girado entre ambos instantes. Antes de calcular la distancia se puede expresar la posición de emisión en los ejes de recepción. Es la corrección de rotación terrestre asociada al efecto Sagnac.</p>
+<p>En 70 ms el ecuador avanza unos 33 m. Esa longitud de arco ilustra la escala. La corrección de alcance depende de la geometría, puede cambiar de signo y no se suma de nuevo si el cálculo ya incorpora la rotación. La casilla del simulador modifica el reloj de suelo y su dibujo, sin simular el trayecto de la señal.</p></details>
+<details><summary>Cuatro incógnitas y el error común</summary><p>Por satélite, la pseudodistancia observada se aproxima por distancia geométrica + c × (sesgo del receptor − sesgo del satélite) + retardos y ruido. Un receptor ordinario estima tres coordenadas y el sesgo de su propio reloj con al menos cuatro observaciones de geometría adecuada.</p><p>Si todos los sesgos de emisión fueran iguales en una época y las posiciones de los satélites estuvieran bien determinadas, ese término común podría absorberse en el reloj estimado del receptor. Los errores diferentes entre satélites sí pueden deformar la posición. También intervienen las efemérides, la atmósfera, las reflexiones y la geometría.</p></details>
+</section>
+<section id=retos><div class=tag>04 · PRUEBA TU INTUICIÓN</div><h2>Dos experimentos</h2><div class=grid>
+<article><h3>1 · A 400 km</h3><p>El reloj está más alto. ¿Qué efecto gana en una órbita baja?</p><div class=row><button data-c=0>Gravedad</button><button data-c=1>Velocidad</button></div><p role=status id=a1></p></article>
+<article><h3>2 · La órbita de equilibrio</h3><p>Si duplicas el intervalo en el punto de equilibrio, ¿qué observas?</p><div class=row><button data-c=2>El doble de adelanto</button><button data-c=3>Desfase nulo</button></div><p role=status id=a2></p></article></div><a href=#lab>↑ Examinar la configuración en el simulador</a></section>
+<section id=modelo><div class=tag>05 · CUADERNO DE CÁLCULO</div><h2>De la energía al tiempo</h2>
+<article id=math><h3>Modelo circular de campo débil</h3>
+<p>Tomamos el potencial gravitatorio Φ negativo con cero en el infinito y velocidades medidas en el mismo marco geocéntrico inercial aproximado. A primer orden en 1/c², el tiempo propio τ por unidad de tiempo de coordenadas t cumple</p>
+<code>dτ/dt ≈ 1 + Φ/c² − v²/(2c²) &nbsp; · &nbsp; Φ = −μ/r</code>
+<p>Al restar las marchas se cancela el 1. La aceleración centrípeta v²/r igualada a μ/r² fija la velocidad. La altura h se introduce en km y el resto del cálculo usa metros y segundos.</p>
+<code>R = 6 378 137 m · r = R + 1000 h<br>μ = GM = 3,986005 × 10¹⁴ m³/s²<br>c = 299 792 458 m/s<br>ω = 7,2921151467 × 10⁻⁵ rad/s<br>v = √(μ/r) · periodo = 2πr/v<br>u = ωR en el ecuador, o 0 sin rotación</code>
+<p>g y k son diferencias fraccionales de marcha, sin unidades. El signo positivo indica que el satélite acumula más tiempo propio.</p>
+<code>g = μ(1/R − 1/r)/c²<br>k = (u² − v²)/(2c²)<br>Δτ = (g + k) × T segundos, con T en segundos<br>µs/día = (g + k) × 86 400 × 10⁶<br>Longitud equivalente firmada = c Δτ</code>
+<p>Con g + k = 0 resulta r = 3μ/(2μ/R + u²). El botón de equilibrio utiliza el radio sin redondear. El deslizador manual avanza por kilómetros enteros.</p>
+<p>La Tierra se representa por una esfera con radio ecuatorial y un campo monopolar. Se omiten achatamiento, armónicos gravitatorios, mareas, perturbaciones orbitales, atmósfera y términos de orden superior. Los efectos se separan en el marco elegido. Las alturas muy bajas son límites matemáticos. Una órbita que rozase el suelo sería inviable.</p>
+<h3>Controles numéricos</h3><ul><li>Dos relojes con el mismo potencial y la misma rapidez tienen diferencia nula. A h = 0 se anula solo g si uno sigue en órbita. Con rotación queda −29,94 µs/día.</li><li>Sin rotación el equilibrio cae en R/2 de altura, 3189,0685 km. Con rotación baja a 3172,54 km.</li><li>A 20 200 km con rotación, +45,66 y −7,10 dan +38,56 µs/día. Un día equivale a unos 11,56 km de luz. A tiempo cero, ambos acumulados son cero.</li><li>Al tender r a infinito, la velocidad orbital tiende a cero y la diferencia fraccional tiende a (μ/R + u²/2)/c². Es un límite del modelo aislado.</li></ul></article>
+<p><button id=download>Descargar fórmulas y mi cálculo · TXT</button></p></section>
+<section id=fuentes><h2>Fuentes y trazabilidad</h2><ol>
+<li><a href="https://archive.gps.gov/systems/gps/space/">GPS.gov · segmento espacial</a>. Altura aproximada de 20 200 km y unas dos vueltas al día.</li>
+<li><a href="https://archive.gps.gov/technical/icwg/IS-GPS-200N.pdf">IS-GPS-200N · 1 de agosto de 2022</a>. Páginas impresas 13–14, frecuencia de referencia y ajuste. Apartado 20.3.3.3.3.1, corrección de reloj LNAV y constantes. Tabla 20-IV, μ y velocidad angular terrestre. Se usa el valor de μ de esta interfaz, sin mezclarlo con otros ajustes geodésicos.</li>
+<li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA · Earth Fact Sheet</a>. Radio ecuatorial.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894/">Neil Ashby · Relativity in the Global Positioning System</a>, Living Reviews in Relativity 6, 1 (2003). Tiempo coordenado, geoide, sincronización, Sagnac y excentricidad.</li></ol>
+<p class=muted>Experimento matemático autónomo. No consulta ubicación, sensores, señales ni servicios de navegación. Solo los enlaces a las fuentes necesitan conexión.</p><a href=#top>Volver al principio ↑</a></section></main>
+<script>
+const $=i=>document.getElementById(i),txt=(i,v)=>$(i).textContent=v,R=6378137,M=3.986005e14,C=299792458,W=7.2921151467e-5,B=86400e6/C**2,fmt=(x,n=2)=>Math.abs(x).toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n}),sg=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?'':x>0?'+':'−')+fmt(x,n),u=()=>$('rot').checked?W*R:0,eq=()=> (1.5*M/(M/R+u()**2/2)-R)/1000
+function calc(h,s){let r=R+1000*h,v=Math.sqrt(M/r),g=M*(1/R-1/r)*B,k=(s*s-v*v)*B/2;return{r,v,g,k,n:Math.abs(g+k)<1e-10?0:g+k,P:2*Math.PI*r/v}}
+let H=20200,z,elapsed=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,start=null,last=performance.now()
+for(let j=0;j<130;j++)$('stars').innerHTML+='<circle cx="'+((73*j)%422-211)+'" cy="'+((j*j*47)%418-209)+'" r="'+(.45+j%4*.23)+'" fill="#bee4ff" opacity=".52"/>'
+$('ticks').innerHTML=Array.from({length:100},(_,i)=>'<path transform="rotate('+i*3.6+')" d="M0 -80v'+(i%5?4:10)+'" stroke="#99c6d9"/>').join('')
+function dial(f){let hours=+$('t').value*f,d=z.n*hours/24;txt('delta',sg(d)+' µs');txt('range',sg(C*d/1e6,1)+' m');$('hand').setAttribute('transform','rotate('+d*3.6+')');txt('phase','Lectura a las '+fmt(hours,2)+' h de comparación.')}
+function paint(){
+let scale=174/(z.r+1400000),r=z.r*scale,a=elapsed*2*Math.PI/z.P-.75,b=elapsed*u()/R
+$('earth').setAttribute('transform','scale('+R*scale/100+')');$('ring').setAttribute('r',r)
+$('station').setAttribute('transform','rotate('+(-b*180/Math.PI)+') translate('+R*scale+' 0)')
+$('sat').setAttribute('transform','rotate('+(-a*180/Math.PI)+') translate('+r+' 0) rotate(90)')}
+function change(h=H){
+H=h;z=calc(H,u());start=null;$('h').value=Math.round(H);txt('height',fmt(H,Number.isInteger(H)?0:2)+' km');$('h').setAttribute('aria-valuetext',$('height').textContent)
+txt('hours',$('t').value+' h');txt('period',fmt(z.P/3600)+' h por vuelta');txt('speed',fmt(z.v/1000,3)+' km/s')
+$('bars').innerHTML=[['Gravedad',z.g],['Velocidad',z.k],['Balance',z.n]].map(([s,v])=>'<div class="row space">'+s+'<b>'+sg(v)+' µs/día</b></div><div class=track><i style="left:'+(50+Math.min(0,v)/1.1)+'%;width:'+Math.abs(v)/1.1+'%;background:'+(v<0?'#ffbf7a':'#70e5d5')+'"></i></div>').join('')
+txt('verdict',z.n===0?'Los dos relojes marchan al mismo ritmo':z.n>0?'El satélite adelanta':'El satélite atrasa')
+txt('why',(H<160?'Límite teórico sin atmósfera ni superficie sólida. ':'')+(z.n===0?'La ganancia gravitatoria compensa exactamente la pérdida cinemática en esta aproximación.':z.n>0?'La ganancia por altura supera la pérdida debida a la velocidad.':'La rapidez orbital pesa más que la ganancia por altura.')+' El equilibrio está a '+fmt(eq())+' km con esta referencia.')
+for(let [i,v] of [['low',400],['zero',eq()],['nom',20200],['high',35786]])$(i).setAttribute('aria-pressed',H===v)
+dial(1);paint()}
+function pause(){txt('play',playing?'Pausar órbita':'Mover órbita')}
+$('play').onclick=()=>{playing=!playing;pause()}
+$('run').onclick=()=>{start=performance.now();dial(0)}
+$('h').oninput=()=>change(+$('h').value);$('rot').onchange=()=>change();$('t').oninput=()=>change();$('day').onclick=()=>{$('t').value=24;change()}
+for(let [i,v] of [['low',400],['nom',20200],['high',35786]])$(i).onclick=()=>change(v)
+$('zero').onclick=()=>change(eq())
+function frame(now){if(playing){elapsed+=Math.min(80,now-last)*2.88;paint()}last=now;if(start!==null){let f=Math.min(1,Math.max(0,(now-start)/6000));dial(f);if(f===1)start=null}requestAnimationFrame(frame)}
+pause();change();requestAnimationFrame(frame)
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{let i=+b.dataset.c;$('rot').checked=true;$('t').value=i<2?24:48;change(i<2?400:eq());txt(i<2?'a1':'a2',(i%2?'Correcto. ':'Prueba de nuevo. ')+(i<2?'La altura aporta +3,55 µs/día y la velocidad −28,16. El balance sin redondeos intermedios es −24,62 µs en 24 h.':'Al multiplicar una tasa nula por 48 h el desfase sigue siendo cero. Los dos efectos individuales continúan presentes.')+' Configuración cargada arriba.')})
+$('download').onclick=()=>{let d=z.n*+$('t').value/24,s=['El reloj que demuestra la relatividad',$('math').innerText,'Selección final','Altura (km) '+H,'Rapidez terrestre (m/s) '+u(),'Intervalo (h) '+$('t').value,'Gravedad, velocidad y total (µs/día) '+[z.g,z.k,z.n].join(' / '),'Desfase (µs) '+d,'c Δτ (m, equivalencia temporal) '+C*d/1e6,...[...document.querySelectorAll('#fuentes a[href^=https]')].map(a=>a.href)].join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download='Relatividad-GPS.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+</script></html>

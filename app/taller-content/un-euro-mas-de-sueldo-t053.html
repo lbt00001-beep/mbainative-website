@@ -1,0 +1,69 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Un euro más de sueldo</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f2e9;color:#11333c;font:18px/1.55 system-ui;font-variant-numeric:tabular-nums}header,section{padding:36px max(5vw,(100vw - 940px)/2);border-bottom:1px solid #d0cdc4}header,#real{background:#10333b;color:#fff9e8}h1,h2{font:normal clamp(36px,6vw,72px)/1.04 Georgia;margin:.35em 0;letter-spacing:-.04em}h2{font-size:36px}small{font:bold 14px system-ui;letter-spacing:.08em}a,header small,#real small{color:#ffcb93}p,li{max-width:73ch}button,select,input{font:inherit;color:inherit;max-width:100%;min-height:46px;border-radius:8px;border:1px solid #779198;background:white;padding:6px}button{cursor:pointer;margin:3px 0;font-size:16px}button:hover{background:#d1eee3}input[type=range]{width:100%;accent-color:#00776d}input[type=checkbox]{vertical-align:middle;width:22px;accent-color:#00776d}label{display:block;margin:5px 0}.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}article{background:white;border-radius:16px;padding:18px;min-width:0}output{font:bold clamp(32px,4vw,48px) system-ui;display:block;color:#007168}table{font-size:16px;width:100%;border-collapse:collapse}td,th{text-align:right;padding:7px 0;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}i{display:block;background:#00776d;height:12px;border-radius:4px}summary{font-weight:bold;cursor:pointer;padding:12px 0}details{border-top:1px solid #ccd6ce}#bars div{background:#eee;margin-bottom:10px;border-radius:4px}#bars{font-size:16px}#why{border-left:4px solid #cb642c;padding-left:12px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c34d16}@media(max-width:760px){.grid{grid-template-columns:100%}article{padding:12px}table{font-size:14px}}
+</style>
+<header><small>ECONOMÍA DE BOLSILLO　 /　 LABORATORIO</small><h1>Un euro más de sueldo.<br>¿Cuánto se queda Hacienda?</h1>
+<p>Imagina una tarifa que cobra el 10 % de los primeros 10.000 € y el 20 % de los siguientes. Al pasar de 10.000 a 10.001 €, la cuota sube de 1.000 a 1.000,20 €. Los primeros diez mil conservan su precio fiscal.</p>
+<p>Te quedan <b>80 céntimos más</b>. ¿Qué tendría que cambiar para que acabases perdiendo dinero?</p><a href="#real">Ir al caso español documentado ↓</a></header>
+<section><small>01　/　PAÍS IMAGINARIO · EUROS ANUALES</small><h2>Haz la prueba</h2>
+<p>Empieza por la tarifa sola. Después compara las dos retiradas en 20.000 €. Cada botón de escenario restablece los ajustes. No introduzcas datos personales.</p>
+<div class=grid><article>
+<button onclick="preset(10000,0)">Cambio de tramo</button> <button onclick="preset(20000,1)">Retirada gradual</button> <button onclick="preset(20000,2)">Corte brusco</button> <button onclick="preset(30000,0,1)">Liquidación</button>
+<label>Sueldo bruto · € <input id=s type=number min=0 max=60000 value=10000></label>
+<input id=r type=range min=0 max=60000 value=10000 aria-label="Mover sueldo">
+<button onclick="move(-1)">−1 €</button> <button onclick="move(1)">+1 €</button> <button onclick="move(1000)">+1.000 €</button>
+<label>Beneficio condicionado<br><select id=m><option>Sin beneficio</option><option>Reducción gradual</option><option>Ayuda con corte</option></select></label>
+<p id=rule></p>
+<label><input type=checkbox id=b> Reducir la base en 1.000 €</label>
+<label><input type=checkbox id=p> Mínimo personal de 5.000 €</label>
+<label><input type=checkbox id=c> Deducir hasta 200 € de cuota</label>
+<label>Retención sobre bruto <select id=w><option>0</option><option>10</option><option>15</option><option>25</option></select> %</label>
+</article><article aria-live=polite><small>CAMBIO DEL NETO POR +1 €</small><output id=g></output><div id=why></div><table><thead><tr><th>Anual · €</th><th>Antes</th><th>Con +1 €</th></tr></thead><tbody id=rows></tbody></table><p id=rate></p></article></div>
+<h2>¿Qué parte paga cada tipo?</h2><article id=bars></article>
+<p>Las barras miden euros de base antes del aumento, con una escala común de 60.000 €. El marginal de tarifa es el porcentaje del siguiente euro de base. El tipo medio o efectivo de este laboratorio divide la cuota final por el bruto. El marginal efectivo mide cuánto del euro de sueldo se pierde entre impuesto adicional y ayuda retirada.</p>
+<details><summary>Reglas reproducibles y límites</summary>
+<p>S es el bruto. Base B = máximo entre cero y S menos las reducciones. T(B) suma el 10 % de hasta 10.000, el 20 % de los 15.000 siguientes y el 30 % del resto. Cuota Q = máximo entre cero y T(B) − T(menor de B y mínimo) − deducción. Saldo = Q − retenciones. Positivo significa ingresar y negativo, devolución.</p>
+<p>Neto = S − Q + ayuda. Marginal efectivo = 100 × [Q(S+1) − Q(S) + ayuda(S) − ayuda(S+1)] por ciento para un incremento de un euro. Los cálculos usan céntimos enteros. Se admite un sueldo inicial entero de 0 a 60.000 €. Sin cotizaciones, otros ingresos ni impuestos. La ayuda es ficticia y exenta. No se guarda información.</p>
+<p>La tarifa es continua porque al abrir un tramo la parte nueva comienza en cero. Con tipos inferiores al 100 %, por sí sola deja siempre algo más de neto. Una retirada gradual puede incluso superar el 100 % efectivo si se combina con suficiente impuesto o pérdida de otras ayudas. Aquí la retirada gradual es más suave.</p></details></section>
+<section><small>02　/　EL RECIBO FICTICIO</small><h2>Cinco conceptos, un mismo sueldo</h2>
+<p>Activa <b>Liquidación</b>. Con 30.000 € la tarifa sola da 5.500 €. Sigue el orden para no contar dos veces un ahorro.</p>
+<ol><li><b>Reducción.</b> Restar 1.000 € de la base deja 29.000 €. La tarifa baja a 5.200 €. El ahorro es 300 €.</li>
+<li><b>Mínimo personal.</b> Calculamos aparte la tarifa de 5.000 € y descontamos 500 €. Quedan 4.700 €. Restar los 5.000 directamente de la base habría dado 3.800 €, un resultado distinto.</li>
+<li><b>Deducción.</b> Descontamos 200 € del impuesto. La cuota final queda en 4.500 €. Esta deducción ficticia se agota en cero.</li>
+<li><b>Retención.</b> La empresa ya adelantó el 15 %, o sea 4.500 €. Es un pago a cuenta.</li>
+<li><b>Resultado.</b> El saldo es cero aunque se hayan pagado 4.500 €. Sube la retención al 25 %. Te devuelven 3.000 € adelantados de más y el neto anual sigue en 25.500 €.</li></ol></section>
+<section id=real><small>03　/　ESPAÑA · IRPF 2025 · RÉGIMEN COMÚN</small><h2>Dos umbrales en una misma norma</h2>
+<p>El artículo 20 de la Ley 35/2006 ofrece un ejemplo real de los dos mecanismos. Tomamos el ejercicio 2025, por ejemplo un residente en Madrid, fuera de los regímenes forales. Aislamos la reducción del rendimiento del trabajo, anterior a la integración en la base. Es distinta de una reducción de la base imponible para obtener la liquidable.</p>
+<p>Llamemos R al rendimiento íntegro del trabajo menos los gastos de las letras a) a e) del artículo 19.2. El gasto de la letra f) queda fuera de este cálculo del umbral. Por eso <b>R no es el sueldo bruto</b>. Suponemos rendimiento suficiente para absorber la reducción, que no puede volverlo negativo.</p>
+<h3>Primera puerta · el propio trabajo</h3>
+<p>Si las demás rentas, excluidas las exentas, no superan 6.500 €, se aplica esta escala de reducción en euros anuales.</p>
+<ul><li>Hasta 14.852 € de R, corresponden 7.302 €.</li><li>Por encima y hasta 17.673,52 €, se restan de 7.302 € el 175 % del exceso sobre 14.852 €.</li><li>Por encima y por debajo de 19.747,50 €, se restan de 2.364,34 € el 114 % del exceso sobre 17.673,52 €.</li><li>Desde 19.747,50 €, cero.</li></ul>
+<p>De 16.000 a 16.001 € de R, la reducción pasa de 5.293 a 5.291,25 €. Con los demás gastos fijos, el rendimiento reducido sube 2,75 €. El 175 % expresa la velocidad de retirada del beneficio. Para saber cuánto aumenta el impuesto habría que aplicar el resto de la declaración.</p>
+<h3>Segunda puerta · otras rentas</h3>
+<p>Mantén R en 16.000 €. Si las únicas otras rentas son intereses íntegros no exentos sin gastos y pasan de 6.500 a 6.501 €, se pierde de golpe la reducción de 5.293 €. El salto se produce por un euro de <b>intereses</b>. No es una subida salarial ni se pagan 5.293 € más de impuesto. Los intereses tienen además su propio tratamiento en el ahorro.</p>
+<p>Se ha comprobado la regla en el texto consolidado del BOE y el manual del ejercicio indicado. El simulador mantiene todas sus cantidades ficticias. No liquida el IRPF español ni estima una nómina personal o ejercicios posteriores.</p>
+<p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a20">BOE · Ley 35/2006, arts. 19–20</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a56">Arts. 56, 63 y 74 sobre mínimo y escalas, 79 y 99 sobre pagos a cuenta</a></p>
+<p><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c03-rendimientos-trabajo/rendimiento-neto-trabajo-integrar-base-imponible/fase-3-determinacion-rendimiento-neto-reducido.html">AEAT · Renta 2025, capítulo 3, fase 3</a> · <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/ejemplo-practico-calculo-cuotas-integras-autonomica.html">AEAT · Ejemplo estatal y autonómico, Aragón</a></p></section>
+<section><small>04　/　PRÁCTICA · TARIFA INVENTADA</small><h2>Antes de abrir la solución</h2>
+<details><summary>1. Sin ajustes, ¿qué queda al pasar de 25.000 a 25.001 €?</summary>La cuota pasa de 4.000 a 4.000,30 €. Ganas 70 céntimos. El tipo medio inicial era 16 % y el marginal siguiente es 30 %.</details>
+<details><summary>2. Con la retirada gradual, ¿por qué 1 € genera 30 céntimos de impuesto en 20.000 €?</summary>La reducción baja de 2.000 a 1.999,50 €. La base aumenta 1,50 €. El 20 % de 1,50 € son 30 céntimos.</details>
+<details><summary>3. Con el corte, ¿cuánto hay que subir desde 20.000 € para recuperar el neto inicial?</summary>La ayuda perdida es 600 €. Mientras sigas en el segundo tramo conservas 80 céntimos por euro. Necesitas 600 ÷ 0,80 = 750 €. Tanto en 20.000 como en 20.750 € quedan 17.600 €. Prueba ambas cifras.</details>
+<p>Todo funciona sin conexión salvo la consulta de los enlaces oficiales. <a style="color:#00655c" href="#">Volver arriba ↑</a></p></section>
+<script>
+const e=id=>document.getElementById(id),f=n=>(n/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2})+' %',parts=n=>[Math.min(n,1e6),Math.max(0,Math.min(n-1e6,15e5)),Math.max(0,n-25e5)],tax=n=>parts(n).reduce((s,t,i)=>s+t*(i+1)/10,0)
+function calc(S,m,b,p,c,w){
+let s=S*100,R=Math.min(s,b*100000+(m===1?Math.max(0,Math.min(200000,(24000-S)*50)):0)),B=s-R,T=tax(B),M=tax(Math.min(B,p*500000)),D=Math.min(T-M,c*20000),Q=T-M-D,H=w*S,A=m===2&&S<=20000?60000:0;
+return [s,R,B,T,M,D,Q,H,Q-H,A,s-Q+A]}
+function preset(n,m,v=0){e('s').value=n;e('m').selectedIndex=m;for(let k of 'bpc')e(k).checked=!!v;e('w').value=v?15:0;draw()}
+function move(k){e('s').value=+e('r').value+k;draw()}
+function draw(){
+let n=Math.max(0,Math.min(60000,Math.round(+e('s').value||0)));e('s').value=e('r').value=n;
+let m=e('m').selectedIndex,args=[m,...[...'bpc'].map(k=>+e(k).checked),+e('w').value],a=calc(n,...args),z=calc(n+1,...args),g=z[10]-a[10],B=a[2];
+e('rule').textContent=['Solo tarifa y ajustes marcados.','La base se reduce en 2.000 € hasta 20.000 € de sueldo. Después se retiran 50 céntimos por euro hasta 24.000 €.','Se cobran 600 € hasta 20.000 € inclusive. Por encima se pierde toda la ayuda.'][m];
+e('g').textContent=(g>0?'+':'')+f(g)+' €';e('g').style.color=g<0?'#a13218':'#007168';
+e('why').textContent='Del euro extra se descuentan '+f(z[6]-a[6])+' € de impuesto adicional y '+f(a[9]-z[9])+' € de ayuda perdida.';
+e('rows').innerHTML=['Bruto','Reducción','Base','Tarifa','Por mínimo','Deducción','Cuota final','Retenido','Saldo','Ayuda','Neto'].map((k,i)=>'<tr><td>'+k+'</td><td>'+f(a[i])+'</td><td>'+f(z[i])+'</td></tr>').join('');
+e('rate').innerHTML='Tipo medio · '+(n?pct(a[6]/n):'sin definir')+'<br>Marginal de tarifa · '+pct(B<1e6?10:B<25e5?20:30)+'<br><b>Marginal efectivo · '+pct(100-g)+'</b>';
+e('bars').innerHTML=parts(B).map((v,i)=>f(v)+' € × '+(i+1)*10+' % = <b>'+f(v*(i+1)/10)+' €</b><div><i style="width:'+v/60000+'%"></i></div>').join('')+'Total antes del mínimo y la deducción · '+f(a[3])+' €'}
+e('r').oninput=()=>{e('s').value=e('r').value;draw()};for(let k of 'smbpcw')e(k).onchange=draw;draw()
+</script></html>

@@ -1,0 +1,102 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La fábrica que predice demasiado · MBA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#163440;font:17px/1.5 system-ui;font-variant-numeric:tabular-nums}header,main{padding:32px max(5%,(100% - 1120px)/2)}header,aside{background:#103340;color:white}small{letter-spacing:.1em;font-weight:bold}header small{color:#ffcc81}h1,h2,strong{font:normal clamp(34px,5vw,67px)/1.08 Georgia;margin:18px 0}h2{font-size:32px}strong{font-size:29px}p{max-width:78ch}section{margin:28px 0}article,aside{padding:17px;border-radius:10px}article{background:white;border-top:4px solid var(--c,#9fb6ba)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}button,select,summary{font:inherit;cursor:pointer;border-radius:6px;padding:10px;background:white;color:#103340;border:1px solid #91a9ad;margin:4px 3px 4px 0;max-width:100%}button:hover{background:#dbeee8}label{display:block}input{width:100%;accent-color:#07675d;height:26px}*:focus-visible{outline:4px solid #cb6819;outline-offset:3px}a{color:#005e65}svg{display:block;width:100%}b{color:var(--c,inherit)}.line{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e1e6e5;padding:5px 0}#cards strong{display:block;margin:10px 0}#chooser{display:flex;flex-wrap:wrap;gap:14px}details{margin:16px 0}summary{font-weight:bold}footer{font-size:16px}
+</style>
+<header><small>MBA　 /　 OPERACIONES　 ·　 CASO SINTÉTICO</small><h1>La fábrica que predice demasiado</h1><p>La tienda de repuestos vende unas cien cajas por semana. Una promoción eleva las ventas y varios camiones se retrasan. La fábrica recibe órdenes mucho mayores que la subida del consumo. ¿Le falta capacidad o está fabricando contra el eco de cuatro previsiones?</p>Pedidos →　Tienda　→　Distribuidor　→　Mayorista　→　Fábrica<br>Mercancía ←　Los envíos recorren la cadena en sentido contrario.</header>
+<main><small>01　 /　 REUNIÓN DE PLANIFICACIÓN</small><h2>Un mismo mercado, tres políticas</h2>
+<p>Elige el menor coste que cumpla el servicio mínimo. Antes de decidir, averigua si reducir la variación de pedidos deja al cliente esperando. Cada cambio vuelve a ejecutar las mismas 60 semanas para las tres políticas.</p>
+<div id=presets></div><section class=grid id=inputs></section>
+<div class=grid id=cards></div><p>Servicio inmediato en unidades y semanas con pedidos de clientes pendientes al cierre. El coste recoge las cuatro etapas. El látigo compara la varianza de las órdenes de producción con la de la demanda final. Un valor de 4 indica cuatro veces la varianza y el doble de desviación típica.</p>
+<aside id=decision aria-live=polite></aside>
+<section><small>02　 /　 SEGUIR LA ONDA</small><h2>¿Dónde se amplifica el pedido?</h2>
+<div id=chooser><label>Órdenes emitidas por <select id=stage></select></label><label>Detalle operativo <select id=policy></select></label></div>
+<article><div id=legend></div><div id=plot></div><div id=ratio></div></article>
+<label>Semana <output id=week></output><input type=range min=1 max=60 value=19 id=time></label>
+<p id=context></p><div id=chain class=grid></div><p id=explain></p>
+<button id=down>Descargar recorrido actual · CSV</button></section>
+<section><small>03　 /　 DEFENSA ANTE EL COMITÉ</small><h2>¿Pagarías por compartir la demanda?</h2>
+<p>Vuelve a «Doble choque». Exige un 91 % de servicio. ¿Qué presupuesto adicional admite la política compartida antes de perder su ventaja sobre la local? Eleva el requisito al 92 %. Después prueba «Solo retraso». Defiende qué cambiarías en el contrato de transporte antes de comprar un pronosticador.</p>
+<details><summary>Guía docente · solución y objeciones</summary>
+<p>En el doble choque, compartir la demanda cuesta 40.056 € frente a 50.259 € en local. Con un suelo del 91 %, ambas cumplen. Los 10.203 € de diferencia en 60 semanas son el máximo para empatar si todos los demás costes permanecen iguales. El agente cuesta 212 € menos que compartir, pero solo sirve de inmediato el 90,30 %. Al exigir el 92 % únicamente pasa la local.</p>
+<p>Con solo retraso, el agente alcanza el 92,02 % y la política compartida el 89,86 %. Aislar los choques ayuda a detectar el papel de las existencias de protección. La posición de inventario cuenta la mercancía que viaja aunque llegue tarde. La fecha de llegada no entra en el objetivo. Por eso puede caer el servicio sin que cambie el patrón de órdenes. Negocia plazos y visibilidad de llegadas y prueba después una política sensible al tiempo restante.</p>
+<p>En «Capacidad escasa» una ratio inferior a uno puede ser mero recorte de pedidos. Revisa los atrasos y cambia la semilla antes de generalizar. Local frente a compartida aísla la señal. Pasar al agente cambia varias reglas a la vez y no identifica el efecto individual de cada una. Para un piloto, compara semanas emparejadas, acuerda una regla de parada y revisa coste de integración y horas reales de supervisión.</p></details>
+<details open><summary>Libro de reglas · reconstruir una semana</summary>
+<p><b>Reloj.</b> Cada nodo comienza con 100 cajas disponibles, cero atrasos y 200 en tránsito, que llegan por mitades en las semanas 1 y 2. El pronóstico y el pedido previo valen 100. Se recibe lo previsto y se despacha primero la deuda antigua, hasta agotar existencias. La demanda sin servir se acumula. Los pedidos se comunican en la misma semana desde la tienda hasta la fábrica. Ningún envío físico vuelve ese mismo día.</p>
+<p><b>Mercado.</b> Cada semana se actualiza la semilla s = (1664525s + 1013904223) módulo 2³². La demanda es 100 + parte entera de [(2N+1)s/2³²] − N, más el incremento seleccionado en semanas 15–20. N es el ruido máximo. Cada envío entre nodos tarda dos semanas más el retraso seleccionado si sale en semanas 18–22. Un envío posterior puede adelantarlo. Los encargados observan las entradas actuales, sin conocer demanda ni retrasos futuros.</p>
+<p><b>Reposición.</b> Tras despachar, posición = existencias + pedidos propios aún sin recibir − atrasos a clientes. La previsión F suma a la anterior una fracción del error de la señal actual. Pedido bruto = máximo entre cero y el redondeo al entero más cercano de 3F + reserva − posición. Los medios se redondean hacia arriba. Tres cubre dos semanas de plazo normal y una de protección. En equilibrio, quedan 100 cajas y otras 100 por llegar. Pedir 300 − 200 mantiene el flujo de 100.</p>
+<p><b>Local y compartida.</b> Ambas corrigen el 35 % del error y usan reserva adicional cero. La local pronostica lo solicitado por su cliente inmediato. La compartida usa en todos los niveles la demanda final, incluso la que no pudo atenderse. Cada etapa sigue obligada a despachar lo que le pide la anterior.</p>
+<p><b>Agente ilustrativo.</b> Usa la señal compartida al 20 %. Su reserva adicional es 2U, con U inicial cero y U nueva = 0,8U anterior + 0,2 × error absoluto frente a la previsión previa. Es un indicador de incertidumbre, sin interpretación de intervalo estadístico. Si el bruto excede la capacidad semanal o cambia más de 30 cajas respecto al último pedido, se consulta al responsable. Con autorización se permite el salto. Sin ella, el cambio queda limitado a ±30. Siempre se aplica el techo de capacidad al pedido del agente en cada nodo. La decisión humana es una instrucción previa simulada, con revisión instantánea. Son reglas explícitas, sin modelo de IA entrenado ni evidencia sobre agentes comerciales.</p>
+<p><b>Producción.</b> En las tres políticas la fábrica añade su orden a una cola, lanza como máximo la capacidad semanal y recibe lo lanzado dos semanas después. La capacidad restringe producción, no expedición de existencias. Los demás nodos no fabrican.</p></details>
+<details><summary>Métricas, límites y controles contables</summary><p>Coste semanal por nodo en euros = existencias finales + 5 × cajas pendientes de servir + 15 por consulta. No se cobra por tránsito, fabricación ni cola de producción. Se excluyen pérdidas de ventas, valor terminal y costes de herramientas. El horizonte puede ocultar problemas posteriores. La cola de producción al final se muestra aparte.</p>
+<p>Servicio = unidades de demanda nueva atendidas esa semana tras saldar deuda antigua / demanda total, acumulando numerador y denominador por separado. Una semana de rotura exige atraso positivo en tienda. Látigo = varianza semanal del pedido emitido / varianza semanal de demanda del consumidor, ambas con divisor 60. Si esta última es cero se muestra «sin definir». No mide la volatilidad de las entregas.</p>
+<p>En cada cierre se exige que las existencias más tránsito y entregas acumuladas al consumidor igualen 1.200 cajas iniciales más producción lanzada. Las entregas más deuda de tienda deben igualar demanda acumulada. Los pedidos sin recibir deben coincidir con tránsito más deuda del proveedor o cola de producción.</p></details>
+<footer><b>Lecturas para contrastar</b><p><a href="https://doi.org/10.1287/mnsc.43.4.546">Lee, Padmanabhan y Whang (1997)</a>, Information Distortion in a Supply Chain. El procesamiento de señales de demanda es uno de varios mecanismos. Aquí no se modelan lotes comerciales, cambios de precio ni pedidos estratégicos ante racionamiento.</p><p><a href="https://scholars.cityu.edu.hk/en/publications/quantifying-the-bullwhip-effect-in-a-simple-supply-chain-the-impa/">Chen, Drezner, Ryan y Simchi-Levi (2000)</a>, Quantifying the Bullwhip Effect in a Simple Supply Chain. Previsión, plazos e información centralizada. <a href="https://web.mit.edu/jsterman/www/SDG/beergame.html">MIT · John Sterman, Beer Game</a>, referencia docente sobre decisiones descentralizadas y retardos. Este caso tiene reglas y datos propios. Solo las lecturas externas requieren conexión.</p></footer></section></main>
+<script>
+const names=['Local','Compartida','Agente'],stages=['Tienda','Distribuidor','Mayorista','Fábrica'],sets=[[42,10,40,2,150,1],[42,0,0,0,150,1],[42,10,40,0,150,1],[42,10,0,2,150,1],[42,10,40,2,110,0]],titles=['Doble choque','Equilibrio','Solo demanda','Solo retraso','Capacidad escasa']
+const sum=a=>a.reduce((x,y)=>x+y,0),variance=a=>{let m=sum(a)/a.length;return sum(a.map(x=>(x-m)**2))/a.length}
+function path([s,n,h,l]){
+return Array.from({length:60},(_,i)=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return [100+Math.floor(s/4294967296*(2*n+1))-n+(i>=14&&i<20?h:0),2+(i>=17&&i<22?l:0)]})}
+function run(P,k,[,,,,cap,yes]){
+let a=stages.map(()=>({stock:100,b:0,o:200,f:100,u:0,last:100,q:[100,100,...Array(70).fill(0)]})),made=0,sold=0,demand=0,rows=[],direct=0,job=0
+P.forEach(([d,L],t)=>{
+ demand+=d;let req=d
+ let row=a.map((z,i)=>{
+ let rec=z.q[t];z.stock+=rec;z.o-=rec
+ let ship=Math.min(z.stock,z.b+req),now=Math.max(0,ship-z.b)
+ if(i){a[i-1].q[t+L]+=ship}else{sold+=ship;direct+=now}
+ z.stock-=ship;z.b+=req-ship
+ let signal=k?d:req
+ z.u=.8*z.u+.2*Math.abs(signal-z.f)
+ z.f+= (k==2?.2:.35)*(signal-z.f)
+ let position=z.stock+z.o-z.b
+ let raw=Math.max(0,Math.round(3*z.f+(k==2?2*z.u:0)-position))
+ let flag=k==2&&(raw>cap||Math.abs(raw-z.last)>30)
+ let order=k!=2?raw:Math.min(cap,flag&&yes?raw:Math.max(z.last-30,Math.min(z.last+30,raw)))
+ let cost=z.stock+5*z.b+15*flag
+ z.last=order;z.o+=order
+ let prod=0
+ if(i==3){job+=order;prod=Math.min(cap,job);job-=prod;z.q[t+2]+=prod;made+=prod}
+ let r={req,rec,ship,now,stock:z.stock,b:z.b,o:z.o,f:z.f,u:z.u,raw,order,flag:+flag,cost,prod}
+ req=order;return r})
+ let transit=a.map(z=>sum(z.q.slice(t+1)))
+ if(sum(a.map(z=>z.stock))+sum(transit)+sold!==1200+made||sold+row[0].b!==demand||a.some((z,i)=>z.o!==transit[i]+(i==3?job:a[i+1].b)))throw Error('Balance')
+ rows.push(row)
+})
+let v=variance(P.map(x=>x[0]))
+return {rows,cost:sum(rows.flat().map(r=>r.cost)),service:100*direct/demand,miss:rows.filter(r=>r[0].b>0).length,flags:sum(rows.flat().map(r=>r.flag)),end:rows.at(-1)[0].b,job,ratios:stages.map((_,i)=>v?variance(rows.map(r=>r[i].order))/v:null)}
+}
+const $=i=>document.getElementById(i),colors=['#ae431a','#155aab','#007461'],fmt=(x,n=2)=>x==null?'sin definir':x.toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n}),labels=['Semilla','Ruido ± cajas','Aumento · cajas','Retraso extra · semanas','Capacidad · cajas/semana','Autorizar saltos · 0 no, 1 sí','Servicio mínimo · %']
+labels.forEach((l,i)=>$('inputs').insertAdjacentHTML('beforeend','<label>'+l+' · <b id=v'+i+'></b><input id=x'+i+' type=range min="'+[1,0,0,0,100,0,75][i]+'" max="'+[999,30,90,5,250,1,100][i]+'"></label>'))
+stages.forEach(n=>$('stage').add(new Option(n,n)));names.forEach(n=>$('policy').add(new Option(n,n)));$('stage').selectedIndex=3;$('policy').selectedIndex=2
+let A,P,R
+function set(i){[...sets[i],91].forEach((v,j)=>$('x'+j).value=v);update()}
+titles.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>set(i);$('presets').append(b)})
+function line(n,v){return '<div class=line><span>'+n+'</span><b>'+v+'</b></div>'}
+function update(){
+ A=labels.map((_,i)=>+$('x'+i).value);A.forEach((v,i)=>$('v'+i).textContent=v)
+ P=path(A);R=names.map((_,k)=>run(P,k,A))
+ $('cards').innerHTML=R.map((r,i)=>'<article style="--c:'+colors[i]+'"><b>'+names[i]+'</b><strong>'+fmt(r.cost,0)+' €</strong>'+line('Servicio',fmt(r.service)+' %')+line('Rotura · sem.',r.miss)+line('Látigo fábrica',fmt(r.ratios[3]))+line('Consultas',r.flags)+line('Deuda final tienda',r.end)+line('Cola final fábrica',r.job)+'</article>').join('')
+ let valid=R.filter(r=>r.service>=A[6]),best=Math.min(...valid.map(r=>r.cost))
+ $('decision').textContent=valid.length?'Menor coste con servicio ≥ '+A[6]+' % · '+names.filter((_,i)=>valid.includes(R[i])&&R[i].cost==best).join(' / ')+' · '+fmt(best,0)+' €':'Ninguna política cumple el mínimo. Examina el plazo y la capacidad.'
+ detail()
+}
+function detail(){
+ let i=$('stage').selectedIndex,k=$('policy').selectedIndex,t=$('time').value-1,w=$('plot').clientWidth,X=j=>45+(w-60)*j/59,seq=[P.map(x=>x[0]),...R.map(r=>r.rows.map(a=>a[i].order))],top=Math.ceil(Math.max(...seq.flat())/20)*20,Y=v=>228-v*200/top
+ let s='<svg role="img" aria-label="Cajas semanales de demanda y pedidos. Valores en el recorrido descargable" viewBox="0 0 '+w+' 260">'
+ for(let v of [0,top/2,top])s+='<text x="1" y="'+Y(v)+'" font-size="13">'+v+'</text><path stroke="#cbd7da" d="M45 '+Y(v)+'H'+(w-15)+'"/>'
+ for(let j of [0,14,29,44,59])s+='<text x="'+X(j)+'" text-anchor="middle" y="250" font-size="13">'+(j+1)+'</text>'
+ seq.forEach((a,j)=>s+='<polyline fill="none" stroke="'+(['#142329',...colors][j])+'" stroke-width="2.4" stroke-dasharray="'+['3 3','none','9 3','6 2 2 2'][j]+'" points="'+a.map((v,l)=>X(l)+','+Y(v)).join(' ')+'"/>')
+ $('plot').innerHTML=s+'<path stroke="#764808" d="M'+X(t)+' 15V230"/></svg>'
+ $('legend').textContent='Cajas por semana · Demanda punteada · '+stages[i]
+ $('ratio').innerHTML=names.map((n,j)=>'<b style="--c:'+colors[j]+'">'+n+' '+fmt(R[j].ratios[i])+'</b>').join('　 /　 ')
+ $('week').value=t+1;$('context').textContent='Demanda '+P[t][0]+' · Transporte '+P[t][1]+' sem. · '+names[k]+' · Pedidos de '+stages[i]+' (local / compartida / agente) '+seq.slice(1).map(x=>x[t]).join(' / ')
+ $('chain').innerHTML=R[k].rows[t].map((z,j)=>'<article style="--c:'+colors[k]+'"><b>'+stages[j]+'</b>'+line('Recibe',z.rec)+line('Le solicitan',z.req)+line('Entrega',z.ship)+line('Existencias',z.stock)+line('Atrasos',z.b)+line('Pide',z.order)+line('Por recibir',z.o)+(j==3?line('Lanza',z.prod):'')+'</article>').join('')
+ let z=R[k].rows[t][i];$('explain').textContent=stages[i]+' · Previsión '+fmt(z.f)+' · Reserva adicional '+fmt(k==2?2*z.u:0)+' · Propuesta '+z.raw+' → orden '+z.order+(z.flag?' · Revisión humana':'')
+}
+function csv(all){
+let a=['caso_sintetico;semilla;ruido;incremento;retraso;capacidad;autoriza;politica;semana;demanda;plazo_transporte;etapa;solicitud;recibido;enviado;inmediato;stock;atraso;por_recibir;prevision;error_suavizado;propuesta;orden;consulta;coste_EUR;produccion_lanzada']
+;(all?sets:[A.slice(0,6)]).forEach((p,j)=>{let q=path(p);names.forEach((n,k)=>run(q,k,p).rows.forEach((r,t)=>r.forEach((z,i)=>a.push([all?titles[j]:'Actual',...p,n,t+1,...q[t],stages[i],...Object.values(z)].map(x=>String(x).replace('.',',')).join(';')))))})
+return '\ufeff'+a.join('\r\n')}
+$('down').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(false)],{type:'text/csv'}));a.download='Latigo-actual.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('inputs').oninput=update;$('stage').onchange=$('policy').onchange=$('time').oninput=window.onresize=detail;set(0)
+</script></html>

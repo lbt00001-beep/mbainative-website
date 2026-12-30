@@ -1,0 +1,33 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El día en que se midió la Tierra · Dos sombras</title>
+<style>
+body{margin:0;background:#07182a;color:#fff4da;font:17px/1.5 system-ui,sans-serif}main{width:min(92%,840px);margin:30px auto}h1{font:normal clamp(38px,6vw,60px)/1.05 Georgia;margin:.4em 0}small,output,a{color:#ffcb74}button{background:#ffdf9f;border:none;border-radius:9px;padding:12px;color:#07182a;font:inherit;cursor:pointer;margin:4px}section{background:#123348;border-radius:15px;padding:16px}svg{display:block;width:100%}label{display:block}output{float:right}input{width:100%;accent-color:#7aebdf;height:26px}b{color:#7aebdf}#result{font:normal 26px Georgia}details{padding:16px 0;border-bottom:1px solid #406579}summary{cursor:pointer}li{margin:10px 0}:focus-visible{outline:3px solid #ff9252;outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr;gap:2px}}
+</style>
+<main><small>ERATÓSTENES &nbsp; / &nbsp; GEOMETRÍA DE CAMPO</small><h1>El día en que se midió la Tierra</h1>
+<p>Dos varas de un metro, sobre suelo horizontal, al mediodía solar del mismo día y en el mismo meridiano. Escribe el signo con el deslizador. Hacia el norte es positivo y hacia el sur, negativo.</p>
+<button id=a>Relato de Cleomedes</button><button id=b>Dos sombras</button><button id=c>Sentidos opuestos</button>
+<section><svg viewBox="0 0 420 168" role=img aria-label="Alzados locales. En cada dibujo el norte queda a la izquierda y la sombra aparece en turquesa." id=pic></svg>
+<div class=grid id=controls></div><div role=status><p id=angles></p><b id=result></b></div></section>
+<p>θ = arctan(sombra con signo / altura). Usa las mismas unidades y expresa θ en grados. La separación angular es |θ₁ − θ₂|. Divide 360° entre esa separación y multiplica por la distancia de arco. Las vistas locales giran con cada vertical.</p>
+<details open><summary>Qué viene de la Antigüedad</summary><p>El texto de Eratóstenes sobre esta medida se perdió. Cleomedes, en el libro I de su obra sobre los movimientos celestes, transmite un razonamiento con 5000 estadios y 1/50 de vuelta. La luz se trata como paralela y la Tierra como esférica. Aristóteles ya había argumentado su esfericidad en <i>Sobre el cielo</i> II, 14.</p><p>Siena de Egipto (Syene, hoy Asuán) y Alejandría no comparten exactamente meridiano. El cenit en Siena es una idealización. Las varas de un metro, la trigonometría y los ejemplos adicionales son reconstrucciones didácticas. Los otros dos ejemplos conservan 5000 estadios para aislar el efecto del ángulo. No son nuevas mediciones históricas.</p><p>Con 250 000 estadios, suponer 157,5 m da 39 375 km y suponer 185 m da 46 250 km. Son hipótesis, no límites de confianza. Elegir la primera porque se aproxima más al valor moderno sería razonar al revés.</p></details>
+<details><summary>Fuentes y créditos de la película</summary><ul>
+<li><a href="https://faculty.ucr.edu/~raphals/pubs/2003eastm.pdf#page=8">Lisa Raphals, A “Chinese Eratosthenes” Reconsidered</a>. Pasaje de Cleomedes en traducción inglesa y discusión de los supuestos, páginas 8–9 del PDF.</li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/BEA/eratosthenes_bea.pdf">Biographical Encyclopedia of Astronomers, Eratosthenes of Cyrene</a>, Springer, 2007.</li>
+<li><a href="https://doi.org/10.1007/s00407-022-00287-6">A common-sense approach to the problem of the itinerary stadion</a>, Archive for History of Exact Sciences. Discusión metrológica.</li>
+<li><a href="https://classics.mit.edu/Aristotle/heavens.2.ii.html">Aristóteles, Sobre el cielo, libro II</a>, traducción inglesa.</li></ul>
+<p>Ilustraciones y guion originales. Egipto es una evocación, sin escala cartográfica. Narración sintética Piper <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium">es_ES Sharvard</a>, hablante 1. Corpus Sharvard, Universidad de Edimburgo, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Solo los enlaces requieren conexión.</p></details></main>
+<script>
+const $=i=>document.getElementById(i),f=(v,d=2)=>v.toLocaleString('es-ES',{maximumFractionDigits:d}),rad=Math.PI/180,fields=[['Sombra A','cm',-60,60,.01],['Sombra B','cm',-60,60,.01],['Arco','estadios',100,10000,50],['Estadio','m',140,200,.5]]
+let exact=true
+$('controls').innerHTML=fields.map(([l,u,a,b,s],i)=>'<label>'+l+'<output id=o'+i+'></output><input aria-label="'+l+' en '+u+'" id=x'+i+' type=range min='+a+' max='+b+' step='+s+'></label>').join('')
+function draw(){
+let [a,b,d,e]=fields.map((r,i)=>+$('x'+i).value)
+if(exact)a=100*Math.tan(7.2*rad)
+let [u,v]=[a,b].map(z=>Math.atan(z/100)/rad),gap=Math.abs(u-v),cir=d*360/gap
+;[a,b,d,e].forEach((x,i)=>$('o'+i).textContent=f(x,3)+' '+fields[i][1])
+$('pic').innerHTML=[a,b].map((s,i)=>{let x=106+208*i;return '<g stroke-width="3"><path d="M'+(x-84)+' 130h168" stroke="#8da4ab"/><path d="M'+x+' 130V30" stroke="white" stroke-width="5"/><path d="M'+(x+s*.22)+' 8L'+(x-s)+' 130" stroke="#ffcb74"/><path d="M'+x+' 130h'+(-s)+'" stroke="#7aebdf" stroke-width="7"/><text fill="white" x="'+x+'" y="159" text-anchor="middle">'+(i?'B':'A')+' · '+f(i?v:u)+'°</text><text fill="#7aebdf" x="'+(x-92)+'" y="116">N</text></g>'}).join('')
+$('angles').textContent='Separación · '+f(gap,4)+'°'+(exact?' · Ángulo de 7,2° exacto, sombra redondeada en pantalla.':'')
+$('result').textContent=gap<1e-10?'Ángulos iguales. No se puede dividir por cero.':f(cir,0)+' estadios ≈ '+f(cir*e/1000,1)+' km'+(gap<1?' · Muy sensible a errores de medida.':'')
+}
+function preset(a,b){exact=a===null;[a??12.63,b,5000,157.5].forEach((v,i)=>$('x'+i).value=v);draw()}
+$('a').onclick=()=>preset(null,0);$('b').onclick=()=>preset(32.49,10.51);$('c').onclick=()=>preset(10,-10);$('controls').oninput=e=>{if(['x0','x1'].includes(e.target.id))exact=false;draw()};$('a').click()
+</script></html>

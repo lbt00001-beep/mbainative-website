@@ -1,0 +1,90 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>La increíble aventura de un átomo</title>
+<style>
+*{box-sizing:border-box}body{background:#fcf4de;color:#163749;margin:0 auto;padding:16px;max-width:990px;font:18px/1.45 system-ui}h1,h2{font: bold clamp(28px,4vw,42px)/1.1 Georgia;margin:12px 0}h2{font-size:28px}button,select,summary{cursor:pointer;font:700 17px system-ui;color:inherit;min-height:48px;padding:10px 14px;border:2px solid #214756;border-radius:16px;background:#fffdf6;box-shadow:0 3px #214756}button:hover,button[aria-current=true],button[aria-pressed=true]{background:#ffda72}button:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid #ad3d12;outline-offset:3px}.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}nav button{flex:1;padding:6px;min-width:42px}main{background:white;padding:clamp(12px,3vw,28px);border-radius:26px;border:2px solid #163749}svg{display:block;width:100%;border-radius:18px}p{margin:10px 0}small{font-size:15px}#board{background:#edf5ef;border-radius:16px;padding:12px;margin:12px 0}.ball{display:inline-grid;place-items:center;background:radial-gradient(circle at 30% 20%,#47708d,#14283c 74%);color:white;border-radius:50%;width:34px;height:34px;border:1px solid #193645;font:bold 18px system-ui;vertical-align:middle}.O{background:radial-gradient(circle at 30% 20%,#d44a3e,#891b28)}.H{color:#123847;background:white}.He{color:#492e18;background:#ffdb85}.mark{outline:4px solid #ffba00;outline-offset:1px;margin:4px}.piece{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin:4px 6px 4px 0;padding:5px;border-radius:12px;background:white;border:1px solid #9db4aa}.tray{min-height:56px;padding:7px;border:2px dashed #699389;border-radius:12px;background:#fffef9}.tray .piece{animation:pop .35s ease-out}.good,#next{background:#115d50;color:white}#msg{border-left:5px solid #ecaa37;padding:10px;background:#fff1ce}#msg.good{background:#115d50;border-color:#115d50}#turn{color:#175849;font-weight:bold}#family{padding:14px;background:#e6f3fa;border-radius:12px}.float{animation:float 3s ease-in-out infinite alternate}.travel{animation:fly 1s ease-out both}@keyframes float{to{transform:translateY(-8px)}}@keyframes fly{from{transform:translate(-90px,-30px);opacity:.1}}@keyframes pop{from{transform:scale(.6)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:560px){body{padding:9px;font-size:17px}nav{gap:5px}nav button{min-width:34px}.row{gap:8px}button,select{padding:9px;font-size:16px}.ball{width:29px;height:29px;font-size:16px}#board{padding:8px}}
+</style>
+<h1>La increíble aventura de un átomo</h1>
+<div class=row><label>Edad <select id=age><option>6–7</option><option>8–10</option></select></label><button id=coop aria-pressed=true>En familia ✓</button><button id=restart>Volver al inicio</button></div>
+<nav aria-label="Elige un capítulo"></nav>
+<main><div id=scene></div><h2 id=title tabindex=-1></h2><p id=story></p><div id=turn></div><div id=board></div><p id=msg role=status></p>
+<div class=row><button id=hint>Pista</button><button id=undo>Deshacer</button><button id=reset>Repetir reto</button><button id=next hidden>Continuar →</button></div><div id=family></div></main>
+<p><small>Las bolas son dibujos sin escala. C = carbono, O = oxígeno, H = hidrógeno. El aro dorado sigue a Cora, un carbono imaginario. Los átomos de verdad no llevan aros. Podéis parar cuando queráis. Al cerrar se borra la partida.</small></p>
+<details><summary>Para el abuelo · cómo jugar y fuentes</summary><p>Leed juntos la escena. Por turnos, tocad una pieza o usad Tab y Entrar. Antes de mover, explicad al compañero qué creéis que pasará. El botón En familia activa o desactiva turnos y conversación. Cambiar de edad inicia de nuevo el reto actual. Los números permiten viajar entre escenas.</p>
+<p>Los balances son resúmenes de muchas etapas. El oxígeno gaseoso de la fotosíntesis procede del agua. El balance neto no identifica por sí solo el origen de cada oxígeno. La respiración celular y la fotosíntesis siguen rutas diferentes. Las plantas también respiran.</p><p>Referencias consultadas, sin solicitudes de red durante el juego. NASA, El ciclo del dióxido de carbono. MIT Edgerton Center, Photosynthesis and Cellular Respiration. Departamento de Energía de EE. UU., Scientists Probe the Emergent Structure of the Carbon Nucleus. Direcciones en la guía.</p></details>
+<script>
+const $=id=>document.getElementById(id),titles=['Un punto en el viento','La cocina del manzano','El álbum de Cora','La ruta de la merienda','La fábrica de las células','Antes del manzano'];
+let j=0,hard=false,coop=true,steps=[],done=[],won=false,hints=0,route=0;
+const ball=(s,m=false)=>'<span class="ball '+s+(m?' mark':'')+'" aria-label="'+(m?'Carbono marcado':s)+'">'+s+'</span>',mol=(s,m=false)=>'<span class=piece>'+[...s].map((x,i)=>ball(x,m&&i==s.indexOf('C'))).join('')+'</span>';
+const tree='<path d="M118 195L111 103L82 71M114 130L162 78" fill="none" stroke="#814328" stroke-width="21"/><path d="M112 127C45 152 2 88 51 58C52 6 122 4 143 32C207 14 239 112 181 117Q146 151 112 127" fill="#147154"/><path d="M47 84Q95 60 128 105T195 77" fill="none" stroke="#429968" stroke-width="9"/>'+[[68,66],[145,61],[116,107],[179,86]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="#ff7050"/>').join('');
+const apple='<path d="M0 -31Q-8 -56 13 -66" stroke="#633419" stroke-width="7" fill="none"/><path d="M0 -46Q18 -79 46 -61Q31 -34 0 -46" fill="#217c49"/><path d="M0 -32C-66 -67 -67 39 -18 51Q0 46 18 51C67 39 66 -67 0 -32" fill="#d94632"/><path d="M-33 2Q-36 -12 -21 -17" stroke="#ffbb87" stroke-width="8" stroke-linecap="round" fill="none"/>';
+function scene(){
+let star=j==5,pic=star?Array.from({length:45},(_,i)=>'<circle cx="'+(i*173%720)+'" cy="'+(i*79%220)+'" r="'+(1+i%3)+'" fill="#fff8d5"/>').join('')+'<circle cx="352" cy="110" r="100" fill="#f77637"/><circle cx="352" cy="110" r="86" fill="#ffbc47"/><circle cx="352" cy="110" r="62" fill="#ffe792"/>':'<circle cx="621" cy="50" r="34" fill="#ffcf56"/><path d="M0 166Q150 87 370 162T720 111V220H0" fill="#86bf7c"/><path d="M0 190Q255 133 456 186T720 160V220H0" fill="#4b9962"/>'+tree;
+let art=['<path d="M222 41Q341 5 481 43T675 78M251 142Q381 181 553 122" fill="none" stroke="white" stroke-width="9" stroke-linecap="round"/>','<path d="M258 179Q254 19 565 36Q523 211 258 179" fill="#227951"/><path d="M220 200L516 63M330 149L339 76M410 113L479 135" stroke="#a8dc6b" stroke-width="7" fill="none"/>','<g transform="translate(397 119) scale(1.53)">'+apple+'</g>','<path d="M242 78Q320 4 449 90T670 127" fill="none" stroke="white" stroke-width="6" stroke-dasharray="9 8"/><g transform="translate(343 104)">'+apple+'</g>'+(route?'<path d="M507 183Q586 96 686 183" fill="#84513c"/><path d="M595 178V117" stroke="#f1debe" stroke-width="18"/><path d="M545 124Q593 42 645 124" fill="#af4427"/>':'<circle cx="565" cy="95" r="49" fill="#e9a46d"/><path d="M515 85Q521 5 616 67L614 88Q578 50 515 85" fill="#553734"/><path d="M503 210Q559 85 630 210" fill="#26567b"/><circle cx="543" cy="95" r="5"/><path d="M526 109q10 19 24 1" fill="none" stroke="#593d33" stroke-width="4"/>'),'<ellipse cx="404" cy="109" rx="151" ry="91" fill="#e7dbff" stroke="#624980" stroke-width="7"/><path d="M298 118Q303 43 431 83T465 160T298 118" fill="#de7656"/><path d="M322 118l23 -15 15 30 24 -35 24 36 18 -20 20 25" fill="none" stroke="#ffebaf" stroke-width="9"/>',''][j];
+
+let pos=star?[352,110]:[ [364,87],[379,100],[398,120],[route?555:430,123],[474,79]][j];
+$('scene').innerHTML='<svg role="img" aria-label="'+titles[j]+'" viewBox="0 0 720 220"><rect width="720" height="220" fill="'+(star?'#132a50':'#bce6ed')+'"/>'+pic+art+'<g transform="translate('+pos.join(' ')+')"><g class="float"><g class="travel"><circle r="29" fill="#19374a" stroke="#ffd058" stroke-width="6"/><text y="10" text-anchor="middle" fill="white" font-size="30" font-weight="bold">'+(star?'?':'C')+'</text></g></g></g></svg>'}
+const talks=['¿Cuántos átomos hay en una sola molécula de CO₂?','¿Qué aporta el Sol? ¿Podríamos sacar carbono de la luz?','¿Está vivo un átomo que forma parte de un árbol?','¿Y si el manzano guardase ese carbono en su tronco durante años?','¿Qué diferencia hay entre mover aire y liberar energía dentro de una célula?','¿Por qué al hacer azúcar sigue habiendo carbono y en la estrella aparece un elemento nuevo?'];
+const tips=[['Busca el único grupo con una C dorada.','Se lee O, C, O. En el reto mayor añade dos moléculas de agua.'],['Cada CO₂ aporta una C. Necesitamos seis.','Seis CO₂ y seis H₂O dan seis C, doce H y dieciocho O.'],['Una bola representa un átomo. Varias unidas forman una molécula.','El manzano y el hongo crecen y tienen células.'],['El carbono sale de la hoja dentro de azúcares.','Primero se forma el fruto. El CO₂ vuelve al aire después del trabajo de las células.'],['Empieza por repartir las seis C entre seis CO₂.','Los doce H llenan seis H₂O. Comprueba los dieciocho O.'],['Cada núcleo de helio aporta dos protones y dos neutrones.','Prueba con tres núcleos de helio. En el nivel mayor arma cada uno con 2 p y 2 n.']];
+const stories=['Soy Cora. El viento me lleva hacia un manzano. Encuentra mi molécula de CO₂ entre las que flotan.','En la hoja hay luz. Lleva CO₂ del aire y agua de las raíces hasta completar la receta de la fotosíntesis.','Parte del azúcar viaja al fruto. Allí guardo mis dibujos. Coloca cada dibujo en su cajón.','Elige una historia y toca las escenas en orden. Es solo una de muchas rutas posibles.','Dentro de una célula, la glucosa y el oxígeno permiten liberar energía. Reparte TODOS los átomos entre CO₂ y agua.','Rebobinamos miles de millones de años. En algunas estrellas se forman núcleos de carbono. Junta tres núcleos de helio 4.'];
+const endings=['¡A salvo en la hoja! La marca solo sirve para seguir a una C.','¡Hay azúcar! La luz aporta energía. Cora queda en el azúcar y puede viajar hasta una manzana.','¡Álbum completo! Un árbol está vivo. Sus moléculas por separado no son seres vivos.','¡Un camino posible! Acerquémonos a la célula para ver cómo puede producir CO₂.','¡Cora vuelve en CO₂! Se han conservado los 36 átomos. Las plantas también respiran.','¡Seis protones y seis neutrones! Es un núcleo de carbono 12. En la estrella se unen núcleos y sale energía. En la hoja se reorganizan átomos.'];
+let actions=[];
+function btn(label,id){return '<button data-id="'+id+'">'+label+'</button>'}
+function start(n){j=n;steps=[];won=false;hints=0;scene();render();$('title').focus({preventScroll:true});if(window.scrollY>150)$('scene').scrollIntoView()}
+function counts(){return [0,1].map(x=>steps.filter(a=>a===x).length)}
+function render(note='',focus){
+let html='',text=stories[j],n=steps.length,[a,b]=counts(),final=false;
+$('title').textContent=(j+1)+' · '+titles[j];
+if(j==0){
+let items=['OO','HOH','OCO','NN',...(hard?['HOH','OCO']:[])];text+=' N significa nitrógeno.'+(hard?' Lleva también dos moléculas de agua H₂O.':'');
+html='<div class=row>'+items.map((x,i)=>steps.includes(i)?'':btn(mol(x,i==2),i)).join('')+'</div><b>Entrada de la hoja</b><div class=tray>'+steps.map(i=>mol(items[i],i==2)).join('')+'</div>';let limit=hard?3:1;
+if(n>=limit){
+let plan=hard?'OCOHOH':'OCO',part=steps.slice(limit);
+text='¡Encontraste a Cora! Copia su molécula con bolas de dibujo.'+(hard?' Después copia una de agua.':'');
+html='<b>Modelo</b> '+mol('OCO',true)+(hard?mol('HOH'):'')+'<div class=tray>'+part.map((x,i)=>(i==3?' · ':'')+ball('COH'[x],i==1)).join('')+'</div><div class=row>'+['C','O','H'].map((s,i)=>btn(ball(s),i)).join('')+'</div><small>Las copias enseñan de qué está hecha cada molécula. El agua se dibuja en fila para contar.</small>';final=part.length==plan.length
+}
+}
+if(j==1||j==4){
+let photo=j==1,k=hard?1:2,tot=[a*k,2*b*k,(2*a+b)*k],left=tot.map((x,i)=>[6,12,18][i]-x),current=photo?tot:left;
+text+=hard?' Cada toque mueve una molécula.':' Cada toque mueve dos moléculas iguales.';
+html='<b>'+(photo?'Llegaron a la hoja':'Quedan por repartir')+'</b><div class=row>'+current.map((x,i)=>'<span>'+ball('CHO'[i])+' '+x+(photo?' / '+[6,12,18][i]:'')+'</span>').join('')+'</div><div class=row>'+['OCO','HOH'].map((s,i)=>btn(k+' × '+mol(s)+' '+(i?'Agua':'CO₂'),i)).join('')+'</div><div class=tray>'+steps.map((x,i)=>Array.from({length:k},(_,r)=>mol(x?'HOH':'OCO',!x&&steps.indexOf(0)==i&&!r)).join('')).join('')+'</div>';
+final=a*k==6&&b*k==6;
+let sugar='C₆H₁₂O₆ + 6 O₂',gas='6 CO₂ + 6 H₂O';
+html+='<p><b>'+(photo?'Luz ☀ · '+(final?gas:'¿Qué entra?')+' → '+sugar:sugar+' → '+(final?gas:'¿Qué sale?'))+'</b></p><small>Glucosa C₆H₁₂O₆ · Oxígeno O₂ · Balance resumido</small>';
+if(final)html+='<div class=tray>En la glucosa, por tipos de átomo<br>'+['CCCCCC','HHHHHHHHHHHH','OOOOOO'].map(x=>[...x].map((s,i)=>ball(s,s=='C'&&i==0)).join(' ')).join('<br>')+'<br>Y en el oxígeno<br>'+mol('OO').repeat(6)+'</div>'
+}
+if(j==2){
+let items=[mol('HOH'),ball('C',true),'🌳 Manzano',mol('OCO'), '🍄 Hongo',ball('O')],limit=hard?6:3;
+final=n==limit;html=(final?'':'<div class=tray>'+items[n]+'</div>')+'<div class=row>'+['Átomo','Molécula','Ser vivo'].map((s,i)=>btn(s,i)).join('')+'</div>'+['Átomos','Moléculas','Seres vivos'].map((s,i)=>'<div>'+s+' · '+steps.map((x,r)=>x==i?items[r]:'').join(' ')+'</div>').join('')
+}
+if(j==3){
+let arr=['Azúcar en la hoja','Azúcar en la manzana',route?'La fruta cae':'Un niño come la fruta',route?'Un hongo absorbe nutrientes':'La digestión libera nutrientes',route?'Respiración del hongo':'Respiración celular del niño',route?'CO₂ al aire':'El niño espira CO₂'];
+if(!hard)arr.splice(3,2,'Respiración de las células');
+html='<div class=row>'+btn('Merienda','eat')+btn('Fruta caída','fall')+'</div><b>'+(route?'El hongo':'El niño')+'</b><div class=tray>'+steps.map(i=>arr[i]).join(' → ')+'</div><div class=row>'+[2,0,4,1,5,3].filter(i=>i<arr.length&&!steps.includes(i)).map(i=>btn(arr[i],i)).join('')+'</div>';final=n==arr.length
+}
+if(j==5){
+let made=hard?Math.floor(n/4):n,partial=steps.slice(made*4);
+text+=hard?' Construye cada núcleo con dos protones p y dos neutrones n.':' Cada bola He representa ahora un núcleo, sin electrones.';
+html='<div class=row>'+(hard?btn('p · Protón',0)+btn('n · Neutrón',1):btn(ball('He')+' Añadir helio',0))+'</div><div class=tray>'+ball('He').repeat(made)+' '+partial.map(x=>ball(x?'n':'p')).join('')+'</div>';final=made==3;
+html+='<p>'+made+' de 3 núcleos preparados</p>'+(final?'<div class=tray>3 × ⁴He → ¹²C + energía<br>'+ball('p').repeat(6)+'<br>'+ball('n').repeat(6)+'</div>':'<small>Fusión estelar · resumen de varias etapas</small>')
+}
+won=final;if(j==5)$('scene').querySelector('text').textContent=final?'C':'?';if(final&&!done.includes(j))done.push(j);
+$('story').textContent=text;$('board').innerHTML=html;$('turn').textContent=final?'Lo habéis conseguido':coop?(n%2?'Turno del abuelo':'Turno infantil'):'Jugad juntos';
+$('msg').className=final?'good':'';$('msg').textContent=final?endings[j]:note||'Toca una pieza para empezar. Podéis deshacer cualquier paso.';
+$('family').hidden=!coop;$('family').textContent='Para hablar juntos · '+talks[j];$('hint').disabled=final;$('next').hidden=!final;$('next').textContent=j==5?'Volver al aire ↻':'Continuar →';
+document.querySelector('nav').innerHTML=titles.map((s,i)=>'<button aria-label="'+(i+1)+' '+s+'" aria-current="'+(i==j)+'" onclick="start('+i+')">'+(i+1)+(done.includes(i)?' ✓':'')+'</button>').join('');
+document.querySelectorAll('[data-id]').forEach(b=>{b.disabled=final&&!['eat','fall'].includes(b.dataset.id);b.onclick=()=>move(b.dataset.id)});
+if(focus!==undefined){let target=final?$('next'):document.querySelector('[data-id="'+focus+'"]')||document.querySelector('[data-id]');target.focus({preventScroll:true})}
+}
+function move(id){
+if(id=='eat'||id=='fall'){route=+(id=='fall');start(3);return}
+let x=+id,n=steps.length,msg='';
+if(j==0&&n>=(hard?3:1)){let target='OCOHOH'[n-(hard?3:1)];if('COH'[x]!=target)msg='Fíjate en el siguiente hueco. Busca la letra '+target+'.'}
+else if(j==0&&x!=2&&!(hard&&(x==1||x==4)))msg='Mira la marca dorada de Cora. '+(hard?'El agua también sirve si tiene dos H y una O.':'Busca una C entre dos O.');
+if((j==1||j==4)&&counts()[x]>=(hard?6:3))msg=x?'Ya usamos todos los H. Prueba con CO₂.':'Ya están las seis C. Busca agua.';
+if(j==2&&x!=[1,0,2,1,2,0][n])msg=['Varias bolas unidas forman una molécula.','Una única C es un átomo.','El árbol crece y tiene células.','Los tres átomos unidos forman una molécula.','El hongo es un ser vivo.','Una O aislada es un átomo.'][n];
+if(j==3&&x!=n)msg='Falta un paso anterior. '+(n==0?'Empieza en la hoja.':'Piensa qué puede pasar justo después de la última escena.');
+if(j==5&&hard&&steps.slice(n-n%4).filter(v=>v==x).length==2)msg='Ya hay dos de ese tipo en este núcleo. Añade del otro tipo.';
+if(msg){$('msg').textContent=msg;return}
+steps.push(x);render('¡Encaja! Mirad qué ha cambiado.',id)
+}
+$('hint').onclick=()=>{if(!won)$('msg').textContent=tips[j][Math.min(1,hints++)]};$('undo').onclick=()=>{if(steps.length){steps.pop();done=done.filter(x=>x!=j);render('Una pieza atrás.')}};$('reset').onclick=()=>start(j);$('next').onclick=()=>start((j+1)%6);$('restart').onclick=()=>{route=0;done=[];start(0)};$('age').onchange=()=>{hard=!!$('age').selectedIndex;done=[];start(j)};$('coop').onclick=()=>{coop=!coop;$('coop').setAttribute('aria-pressed',coop);$('coop').textContent='En familia'+(coop?' ✓':'');render()};start(0)
+</script></html>

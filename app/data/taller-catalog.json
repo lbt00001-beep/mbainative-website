@@ -1,0 +1,715 @@
+[
+  {
+    "slug": "la-economia-invisible-de-la-ia-t001",
+    "title": "La economía invisible de la IA",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Explora 34 sectores y sigue la demanda de chips y energía hasta sus proveedores. El resumen permite elegir qué hipótesis investigar.",
+    "resource": "la-economia-invisible-de-la-ia-t001.html",
+    "date": "2026-12-26"
+  },
+  {
+    "slug": "el-universo-sin-centro-t003",
+    "title": "El universo sin centro",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Cambia de galaxia observadora y sigue a un fotón para distinguir distancia propia, coordenadas comóviles y tiempo cósmico.",
+    "resource": "el-universo-sin-centro-t003.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "la-empresa-que-aprende-t004",
+    "title": "La empresa que aprende",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Toma decisiones durante una crisis de suministro. Reparte autoridad entre personas y agentes y comprueba el efecto sobre margen, plazo y riesgo.",
+    "resource": "la-empresa-que-aprende-t004.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "espana-ante-el-cuello-de-botella-electrico-de-la-ia-t006",
+    "title": "España ante el cuello de botella eléctrico de la IA",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Distingue megavatios solicitados de consumo efectivo. Cambia carga, potencia informática, PUE y precio para estimar la factura anual.",
+    "resource": "espana-ante-el-cuello-de-botella-electrico-de-la-ia-t006.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "entiende-lo-real-una-maquina-t007",
+    "title": "¿Entiende lo real una máquina?",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Un experimento mental enfrenta la inteligencia sentiente de Zubiri con el comportamiento de modelos generativos multimodales.",
+    "resource": "entiende-lo-real-una-maquina-t007.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "mision-marte-t008",
+    "title": "Misión Marte",
+    "category": "educacion",
+    "kind": "interactivo",
+    "description": "Abuelo y exploradores resuelven misiones de reparto, patrones y coordenadas con dos niveles de dificultad.",
+    "resource": "mision-marte-t008.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "dentro-de-un-token-t009",
+    "title": "Dentro de un token",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Sigue una frase por las matrices de atención y prueba cómo cambia la distribución del siguiente token al variar la temperatura.",
+    "resource": "dentro-de-un-token-t009.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "el-telescopio-que-fabrica-la-gravedad-t014",
+    "title": "El telescopio que fabrica la gravedad",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Desplaza una galaxia tras una lente gravitacional y observa cómo cambian las imágenes y el anillo de Einstein con la alineación.",
+    "resource": "el-telescopio-que-fabrica-la-gravedad-t014.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "la-cocina-electoral-bajo-el-microscopio-t015",
+    "title": "La cocina electoral bajo el microscopio",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Extrae muestras de una población ficticia. Compara voto directo, ponderación y participación con la verdad conocida en un experimento Monte Carlo.",
+    "resource": "la-cocina-electoral-bajo-el-microscopio-t015.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "el-cuello-de-botella-que-no-se-fabrica-en-silicon-valley-t016",
+    "title": "El cuello de botella que no se fabrica en Silicon Valley",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Sigue la fabricación de transformadores desde el acero eléctrico hasta el ensayo. Contrasta pedidos, capacidad y plazos.",
+    "resource": "el-cuello-de-botella-que-no-se-fabrica-en-silicon-valley-t016.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "atlas-de-la-espana-que-envejece-t018",
+    "title": "Atlas de la España que envejece",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Contrasta pirámides de población y territorios. Prueba qué cambia al variar empleo, migración y productividad por trabajador.",
+    "resource": "atlas-de-la-espana-que-envejece-t018.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "puede-haber-un-universo-eterno-y-creado-a-la-vez-t019",
+    "title": "¿Puede haber un universo eterno y creado a la vez?",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Cruza tiempo y dependencia en cuatro hipótesis. Contrasta a Tomás de Aquino con Aristóteles, Hume y Kant.",
+    "resource": "puede-haber-un-universo-eterno-y-creado-a-la-vez-t019.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "la-ia-que-realmente-utilizan-las-empresas-espanolas-t020",
+    "title": "La IA que realmente utilizan las empresas españolas",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Filtra las encuestas del INE y Eurostat por tamaño, actividad y tecnología. Tres casos del MBA llevan los datos a decisiones de empresa.",
+    "resource": "la-ia-que-realmente-utilizan-las-empresas-espanolas-t020.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "cuantos-trabajadores-sostienen-una-pension-t021",
+    "title": "¿Cuántos trabajadores sostienen una pensión?",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Compara altas por prestación en diciembre de 2015 y 2025, de 1,85 a 2,09. Prueba cómo influye el salario en el reparto.",
+    "resource": "cuantos-trabajadores-sostienen-una-pension-t021.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "madrid-1919-el-dia-en-que-la-ciudad-descendio-al-subsuelo-t022",
+    "title": "Madrid, 1919 · El día en que la ciudad descendió al subsuelo",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "madrid-1919-el-dia-en-que-la-ciudad-descendio-al-subsuelo-t022.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "la-memoria-de-la-empresa-t024",
+    "title": "La memoria de la empresa",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Ensaya búsquedas con permisos y compara qué fuentes recupera cada método en el archivo ficticio Bruma.",
+    "resource": "la-memoria-de-la-empresa-t024.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "el-viaje-de-una-frase-t025",
+    "title": "El viaje de una frase",
+    "category": "historia",
+    "kind": "interactivo",
+    "description": "Compara copias del Nuevo Testamento y sopesa variantes del texto griego.",
+    "resource": "el-viaje-de-una-frase-t025.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "la-quimica-que-hace-posible-un-chip-t026",
+    "title": "La química que hace posible un chip",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Relaciona materiales de proceso y agua ultrapura con la fabricación de semiconductores.",
+    "resource": "la-quimica-que-hace-posible-un-chip-t026.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "la-increible-aventura-de-un-atomo-t027",
+    "title": "La increíble aventura de un átomo",
+    "category": "educacion",
+    "kind": "interactivo",
+    "description": "Sigue el carbono de la hoja a la manzana y comprueba qué se conserva en una reacción.",
+    "resource": "la-increible-aventura-de-un-atomo-t027.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "a-quien-debe-dinero-espana-t028",
+    "title": "¿A quién debe dinero España?",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Distingue tenedores, intereses y saldo de deuda pública en relación con el PIB.",
+    "resource": "a-quien-debe-dinero-espana-t028.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "puede-haber-azar-sin-ausencia-de-causa-t029",
+    "title": "¿Puede haber azar sin ausencia de causa?",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Contrasta correlaciones locales y cuánticas en el experimento CHSH y examina sus límites filosóficos.",
+    "resource": "puede-haber-azar-sin-ausencia-de-causa-t029.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "san-martin-de-fromista-t030",
+    "title": "San Martín de Frómista",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "san-martin-de-fromista-t030.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "desaparecen-las-pequenas-empresas-o-se-multiplican-gracias-a-la-ia-t031",
+    "title": "¿Desaparecen las pequeñas empresas o se multiplican gracias a la IA?",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Explora demografía empresarial y prueba cuándo ahorrar costes deja de compensar la caída del precio.",
+    "resource": "desaparecen-las-pequenas-empresas-o-se-multiplican-gracias-a-la-ia-t031.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "los-marx-en-londres-t032",
+    "title": "Los Marx en Londres",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "los-marx-en-londres-t032.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "del-proceso-al-agente-t033",
+    "title": "Del proceso al agente",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Dirige un seminario sobre el paso de tareas aisladas a un flujo con responsabilidades y límites.",
+    "resource": "del-proceso-al-agente-t033.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "el-diagrama-que-revela-la-vida-de-las-estrellas-t034",
+    "title": "El diagrama que revela la vida de las estrellas",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Explora el color y la magnitud de estrellas de Gaia en el diagrama de Hertzsprung–Russell.",
+    "resource": "el-diagrama-que-revela-la-vida-de-las-estrellas-t034.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "la-geografia-del-voto-valencia-y-lhorta-sud-t035",
+    "title": "La geografía del voto · Valencia y l’Horta Sud",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Compara resultados electorales por municipio y convocatoria sin inferir transferencias individuales.",
+    "resource": "la-geografia-del-voto-valencia-y-lhorta-sud-t035.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "del-token-al-coste-real-de-una-empresa-t036",
+    "title": "Del token al coste real de una empresa",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Contrasta tarifas de API con el coste de llamadas, reintentos y supervisión.",
+    "resource": "del-token-al-coste-real-de-una-empresa-t036.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "la-alhambra-el-agua-que-ordena-la-piedra-t037",
+    "title": "La Alhambra, el agua que ordena la piedra",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "la-alhambra-el-agua-que-ordena-la-piedra-t037.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "mapa-de-oportunidades-industriales-de-la-ia-t038",
+    "title": "Mapa de oportunidades industriales de la IA",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Revisa el respaldo de cada hipótesis industrial antes de interpretar un anuncio de capacidad.",
+    "resource": "mapa-de-oportunidades-industriales-de-la-ia-t038.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "la-turbina-que-no-estaba-en-los-planes-t039",
+    "title": "La turbina que no estaba en los planes",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Separa reservas y pedidos de turbinas de gas y ensaya costes de electricidad firme.",
+    "resource": "la-turbina-que-no-estaba-en-los-planes-t039.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "los-detectives-del-azar-t040",
+    "title": "Los detectives del azar",
+    "category": "educacion",
+    "kind": "interactivo",
+    "description": "Investiga pistas con los nietos y compara una muestra pequeña con muchas repeticiones.",
+    "resource": "los-detectives-del-azar-t040.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "la-productividad-que-espana-no-ve-t041",
+    "title": "La productividad que España no ve",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Descompón la evolución sectorial del valor añadido y las horas trabajadas desde 2015.",
+    "resource": "la-productividad-que-espana-no-ve-t041.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "toledo-el-viaje-de-los-libros-t042",
+    "title": "Toledo, el viaje de los libros",
+    "category": "historia",
+    "kind": "interactivo",
+    "description": "Sigue el paso de obras del árabe al latín y sus vínculos con la recepción de Aristóteles.",
+    "resource": "toledo-el-viaje-de-los-libros-t042.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "encontrar-un-planeta-sin-verlo-t043",
+    "title": "Encontrar un planeta sin verlo",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Mide caídas de brillo en fotometría de Kepler y estima el tamaño relativo de un exoplaneta.",
+    "resource": "encontrar-un-planeta-sin-verlo-t043.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "quien-paga-por-demostrar-que-una-ia-funciona-t044",
+    "title": "¿Quién paga por demostrar que una IA funciona?",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Compara dos sistemas con tareas de distinta dificultad y examina los errores inadvertidos.",
+    "resource": "quien-paga-por-demostrar-que-una-ia-funciona-t044.html",
+    "date": "2026-12-29"
+  },
+  {
+    "slug": "canfranc-la-estacion-que-quiso-unir-dos-mundos-t046",
+    "title": "Canfranc, la estación que quiso unir dos mundos",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "canfranc-la-estacion-que-quiso-unir-dos-mundos-t046.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-chip-que-no-basta-fabricar-t047",
+    "title": "El chip que no basta fabricar",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Prueba cómo influye el rendimiento del apilado en el coste de la memoria HBM.",
+    "resource": "el-chip-que-no-basta-fabricar-t047.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "la-sombra-de-la-luna-t049",
+    "title": "La sombra de la Luna",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Compara el eclipse de agosto de 2027 en distintas localidades españolas y distingue magnitud de ocultación.",
+    "resource": "la-sombra-de-la-luna-t049.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "los-oficios-que-necesita-la-inteligencia-t050",
+    "title": "Los oficios que necesita la inteligencia",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Examina qué separa una vacante de una escasez de técnicos y ensaya capacidad formativa.",
+    "resource": "los-oficios-que-necesita-la-inteligencia-t050.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "una-biblioteca-para-comprender-el-mundo-t051",
+    "title": "Una biblioteca para comprender el mundo",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "una-biblioteca-para-comprender-el-mundo-t051.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-cuello-de-botella-de-la-empresa-agentica-t052",
+    "title": "El cuello de botella de la empresa agéntica",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Comprueba cómo acelerar una etapa puede saturar la revisión humana en otra.",
+    "resource": "el-cuello-de-botella-de-la-empresa-agentica-t052.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "un-euro-mas-de-sueldo-t053",
+    "title": "Un euro más de sueldo",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Mueve el salario y distingue tipo marginal, tipo efectivo y retirada de beneficios.",
+    "resource": "un-euro-mas-de-sueldo-t053.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-taller-del-pequeno-ingeniero-t054",
+    "title": "El taller del pequeño ingeniero",
+    "category": "educacion",
+    "kind": "interactivo",
+    "description": "Juega con palancas y poleas para explicar equilibrio, fuerza y distancia.",
+    "resource": "el-taller-del-pequeno-ingeniero-t054.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "puede-una-maquina-querer-t055",
+    "title": "¿Puede una máquina querer?",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Compara fines fijos y revisables para discutir qué cuenta como voluntad.",
+    "resource": "puede-una-maquina-querer-t055.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "la-carretera-invisible-de-la-ia-t056",
+    "title": "La carretera invisible de la IA",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Sigue el tráfico entre equipos y centros de datos hasta la fibra y el silicio fotónico.",
+    "resource": "la-carretera-invisible-de-la-ia-t056.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-templo-que-viajo-del-nilo-a-madrid-t057",
+    "title": "El templo que viajó del Nilo a Madrid",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "el-templo-que-viajo-del-nilo-a-madrid-t057.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "la-luz-mas-antigua-del-universo-t058",
+    "title": "La luz más antigua del universo",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Modifica la temperatura de un cuerpo negro y compara residuos con el espectro de COBE/FIRAS.",
+    "resource": "la-luz-mas-antigua-del-universo-t058.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "del-voto-al-escano-t059",
+    "title": "Del voto al escaño",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Examina cocientes D’Hondt de 2023 y compara provincias con una circunscripción única hipotética.",
+    "resource": "del-voto-al-escano-t059.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "madrid-bajo-madrid-t061",
+    "title": "Madrid bajo Madrid",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "madrid-bajo-madrid-t061.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "volveran-el-papel-y-el-microfilm-t062",
+    "title": "¿Volverán el papel y el microfilm?",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Contrasta archivo analógico y digital y separa preservación de copia de seguridad.",
+    "resource": "volveran-el-papel-y-el-microfilm-t062.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "los-caminos-de-pablo-t063",
+    "title": "Los caminos de Pablo",
+    "category": "historia",
+    "kind": "interactivo",
+    "description": "Sigue el itinerario de Hechos hacia Roma y coteja las ciudades con las cartas.",
+    "resource": "los-caminos-de-pablo-t063.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "de-la-maquina-de-vapor-al-agente-de-ia-t064",
+    "title": "De la máquina de vapor al agente de IA",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Contrasta la maquinaria en Marx con la automatización actual y prueba cambios de demanda y salarios.",
+    "resource": "de-la-maquina-de-vapor-al-agente-de-ia-t064.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "escuchar-una-colision-de-agujeros-negros-t065",
+    "title": "Escuchar una colisión de agujeros negros",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Compara los datos de Hanford y Livingston y escucha la señal transformada de GW150914.",
+    "resource": "escuchar-una-colision-de-agujeros-negros-t065.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-consejo-que-audita-a-sus-agentes-t066",
+    "title": "El consejo que audita a sus agentes",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Contrasta políticas de escalado para solicitudes de compra y localiza falsos permisos.",
+    "resource": "el-consejo-que-audita-a-sus-agentes-t066.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-dia-en-que-se-midio-la-tierra-t067",
+    "title": "El día en que se midió la Tierra",
+    "category": "ciencia",
+    "kind": "ficha",
+    "description": "Ficha histórica y fuentes del documental. El vídeo se incorporará cuando su reproducción pública esté verificada.",
+    "resource": "el-dia-en-que-se-midio-la-tierra-t067.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-frio-que-necesita-la-inteligencia-t068",
+    "title": "El frío que necesita la inteligencia",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Recorre el circuito de refrigeración líquida y separa caudal circulante de consumo de agua.",
+    "resource": "el-frio-que-necesita-la-inteligencia-t068.html",
+    "date": "2026-12-28"
+  },
+  {
+    "slug": "el-misterio-de-la-maleta-perdida-t069",
+    "title": "El misterio de la maleta perdida",
+    "category": "educacion",
+    "kind": "interactivo",
+    "description": "Resuelve en equipo una aventura de pistas y diálogos en inglés.",
+    "resource": "el-misterio-de-la-maleta-perdida-t069.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "cuantos-anos-de-trabajo-cuesta-una-vivienda-t070",
+    "title": "¿Cuántos años de trabajo cuesta una vivienda?",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Compara una vivienda de 80 m² con salarios brutos y prueba cuotas hipotecarias.",
+    "resource": "cuantos-anos-de-trabajo-cuesta-una-vivienda-t070.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "la-catedral-que-sostiene-la-luz-t071",
+    "title": "La catedral que sostiene la luz",
+    "category": "historia",
+    "kind": "interactivo",
+    "description": "Activa arbotantes y contrafuertes para seguir las fuerzas en un corte gótico de León.",
+    "resource": "la-catedral-que-sostiene-la-luz-t071.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "el-reloj-que-demuestra-la-relatividad-t072",
+    "title": "El reloj que demuestra la relatividad",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Cambia la altura orbital y compara los efectos de velocidad y gravedad en el tiempo GPS.",
+    "resource": "el-reloj-que-demuestra-la-relatividad-t072.html",
+    "date": "2026-12-27"
+  },
+  {
+    "slug": "el-termometro-de-espana-r61",
+    "title": "El termómetro de España",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Explora las series de temperatura y precipitación desde 1961 y cómo cambia la tendencia según el periodo elegido.",
+    "resource": "el-termometro-de-espana-r61.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "saber-creer-y-acertar-r62",
+    "title": "Saber, creer y acertar",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Siete ejemplos y dilemas para distinguir una creencia verdadera de una justificación.",
+    "resource": "saber-creer-y-acertar-r62.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "la-fabrica-que-predice-demasiado-r63",
+    "title": "La fábrica que predice demasiado",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Simula el efecto látigo en cuatro niveles de una cadena de suministro y compara políticas de planificación.",
+    "resource": "la-fabrica-que-predice-demasiado-r63.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "san-juan-de-la-pena-r64",
+    "title": "San Juan de la Peña",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica, guion y atribuciones del documental sobre el monasterio bajo la montaña.",
+    "resource": "san-juan-de-la-pena-r64.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "la-riqueza-que-no-se-ve-en-la-nomina-r65",
+    "title": "La riqueza que no se ve en la nómina",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Explora la Encuesta Financiera de las Familias y distingue patrimonio, renta y cambios entre generaciones.",
+    "resource": "la-riqueza-que-no-se-ve-en-la-nomina-r65.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "detectives-de-la-luna-r66",
+    "title": "Detectives de la Luna",
+    "category": "educacion",
+    "kind": "interactivo",
+    "description": "Seis misiones para comprender las fases de la Luna mediante observaciones y modelos.",
+    "resource": "detectives-de-la-luna-r66.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "diario-de-siete-noches-r67",
+    "title": "Diario de siete noches",
+    "category": "educacion",
+    "kind": "interactivo",
+    "description": "Guía imprimible para observar y dibujar las fases de la Luna en familia.",
+    "resource": "diario-de-siete-noches-r67.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "la-energia-que-sostiene-una-consulta-r68",
+    "title": "La energía que sostiene una consulta",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Investiga baterías, sistemas de alimentación ininterrumpida y electrónica de potencia en centros de datos.",
+    "resource": "la-energia-que-sostiene-una-consulta-r68.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "leer-la-atmosfera-de-un-planeta-r69",
+    "title": "Leer la atmósfera de un planeta",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Explora espectros de WASP-39 b y distingue una señal molecular de una afirmación sobre la vida.",
+    "resource": "leer-la-atmosfera-de-un-planeta-r69.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "santa-maria-del-naranco-r70",
+    "title": "Santa María del Naranco",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha de la recreación arquitectónica, con referencias y créditos de las fotografías.",
+    "resource": "santa-maria-del-naranco-r70.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "quien-ha-mejorado-su-nivel-de-vida-r71",
+    "title": "¿Quién ha mejorado su nivel de vida?",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Compara los cambios en renta disponible, desigualdad y pobreza en España desde 2015.",
+    "resource": "quien-ha-mejorado-su-nivel-de-vida-r71.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "la-prueba-de-autenticidad-r72",
+    "title": "La prueba de autenticidad",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Laboratorio de huellas digitales y firmas: la integridad de un documento no demuestra que su contenido sea verdadero.",
+    "resource": "la-prueba-de-autenticidad-r72.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "la-galaxia-que-gira-demasiado-deprisa-r73",
+    "title": "La galaxia que gira demasiado deprisa",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Experimenta con la curva de rotación de NGC 3198, la materia visible y modelos alternativos.",
+    "resource": "la-galaxia-que-gira-demasiado-deprisa-r73.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "puede-haber-libertad-en-un-mundo-de-causas-r74",
+    "title": "¿Puede haber libertad en un mundo de causas?",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Contrasta a Tomás de Aquino y filósofos contemporáneos con experimentos sobre la decisión.",
+    "resource": "puede-haber-libertad-en-un-mundo-de-causas-r74.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "el-negocio-de-medir-lo-que-no-se-ve-r75",
+    "title": "El negocio de medir lo que no se ve",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Compara inspección, metrología y pruebas de semiconductores con un simulador de coste por chip funcional.",
+    "resource": "el-negocio-de-medir-lo-que-no-se-ve-r75.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "los-milagros-de-merida-r76",
+    "title": "Los Milagros de Mérida",
+    "category": "historia",
+    "kind": "ficha",
+    "description": "Ficha histórica y licencias del documental sobre el acueducto romano de Mérida.",
+    "resource": "los-milagros-de-merida-r76.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "arco-al-alba",
+    "title": "Arco al alba",
+    "category": "historia",
+    "kind": "video",
+    "description": "Travelling a ras del agua bajo un arco de piedra en un paisaje mediterráneo al amanecer. Recreación artística 3D.",
+    "media": "/taller-media/arco-al-alba.mp4",
+    "poster": "/taller-media/arco-al-alba.jpg",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "orbita-de-cobre",
+    "title": "Órbita de cobre",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Sobrevuelo cinematográfico de un planeta rocoso con relieve y horizonte atmosférico. Visualización artística 3D.",
+    "media": "/taller-media/orbita-de-cobre.mp4",
+    "poster": "/taller-media/orbita-de-cobre.jpg",
+    "date": "2026-12-30"
+  }
+]

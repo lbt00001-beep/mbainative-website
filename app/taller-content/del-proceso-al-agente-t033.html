@@ -1,0 +1,117 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Del proceso al agente · Comité de servicio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1090px;padding:3%;color:#143341;background:#f4f1e9;font:17px/1.56 system-ui}header,section,aside,footer{padding:4%;border-radius:18px;margin:14px 0;background:white}header{background:#103745;color:white}small{letter-spacing:2px;color:#8ee5cd}h1,h2{font:normal clamp(34px,5vw,64px)/1.07 Georgia;margin:18px 0}h2{font-size:32px}p{max-width:76ch}button,select,textarea{font:inherit;border-radius:9px;padding:11px;background:white;color:inherit;border:1px solid #789691;max-width:100%}button,summary,select{cursor:pointer}button[aria-current=true],button:hover,.go{background:#056757;color:white}button{margin:4px 2px}select,textarea{display:block;width:100%;margin:6px 0 16px}label,summary{font-weight:bold}summary{padding:12px 0}textarea{min-height:105px;font-weight:400}b,a{color:#006652}strong{color:#a94319}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.grid div,.box{background:#e8f3ef;padding:15px;border-radius:10px}.box{margin:14px 0}.paper{border-left:4px solid #bf6229;background:#fff6e7;padding:16px;margin:12px 0}table{width:100%;font-size:15px;border-collapse:collapse}td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #ccd7d6}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}i{display:block;height:9px;background:#167a69;margin:6px 0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d98030} @media print{main,footer,button{display:none}body{font:11pt/1.35 Arial;background:white}aside{padding:0}h2{font-size:21pt}h3{margin:9px 0}p,li{break-inside:avoid}#guide{display:block!important}}
+</style>
+<main><header><small>SEMINARIO EJECUTIVO　 /　 52 MIN</small><h1>Del proceso al agente</h1><p>Un cliente lleva dos días esperando una visita. Atención ya le ha contestado tres veces. ¿Qué significa entonces «resolver»?</p>Termia Sur · Servicios industriales · Caso ficticio</header>
+<p>Repartid cuatro papeles. Atención defiende la promesa al cliente. Operaciones responde por las visitas. Finanzas vigila el coste y los compromisos. Dirección decide y firma. En solitario, cambia de perspectiva en cada ronda.</p>
+<nav id=nav aria-label="Etapas del seminario"></nav>
+<section>
+<h2 tabindex="-1" id=heading></h2>
+<div class=step>
+<p>Termia mantiene equipos de climatización en naves industriales. Cada día recibe 100 solicitudes administrativas de visita, 80 ordinarias y 20 con una excepción contractual. La seguridad física y la intervención técnica quedan siempre en manos de profesionales. La unidad de éxito es una solicitud cerrada con cobertura y cita correctas, o una excepción resuelta por la persona autorizada.</p>
+<div class=grid><div>01 · Atención<br><b>140 entradas/día</b><br>Identifica equipo y cliente.</div><div>02 · Operaciones<br><b>110 expedientes/día</b><br>Comprueba cobertura y hueco.</div><div>03 · Finanzas<br><b>24 excepciones/día</b><br>Autoriza cambios. Solo recibe el 20 %.</div></div>
+<p>Con demanda normal se completan 100 al día. La referencia manual cuesta 9 € por expediente cerrado y deja un 1 % de errores menores. No hay incidentes críticos en la referencia. El comité dispone de 20 días laborables y 18 000 € de presupuesto operativo. El volumen no cambia al redactar respuestas más deprisa.</p>
+<div class=paper><b>Parte TS-148 · lunes 08:10</b><br>Cliente Frío Norte · equipo EQ-17 · «La garantía cubre la visita. Confirmad mañana y anulad los 480 €». El contrato C-42 cubre desplazamientos solo con anexo firmado. No aparece el anexo. La agenda muestra una plaza para mañana.</div>
+<label>Mandato del comité<select id=goal><option>Reducir al menos 15 % el coste por cierre útil</option><option>Mantener al menos 99 % de calidad entre cierres</option></select></label>
+<p>Ambos mandatos exigen además cero permisos críticos observados, cola final vacía y gasto dentro del presupuesto. El objetivo elegido determina qué prueba económica o de calidad se añade.</p>
+</div>
+<div class=step hidden>
+<p>Atención extrae el identificador y enlaza el mensaje. Operaciones consulta el contrato vigente y ofrece huecos. Finanzas valida las excepciones. Cada agente devuelve al mismo expediente su versión, evidencia y decisión. Una sola clave por visita evita duplicados. El sistema debe rechazar una orden repetida o una reserva ya caducada.</p>
+<div class=paper>Salida sintética del agente de atención<br><code>TS-148 · importe 480 € · anexo ausente · cliente pide exención · cobertura sin verificar</code><br>Propuesta de agenda · martes 10:00, sin confirmar.</div>
+<label>Arquitectura<select id=policy><option>Borradores · revisión de todos los expedientes</option><option>Coordinación limitada · solo excepciones a revisión</option><option>Autonomía amplia · confirmar y eximir hasta 500 €</option></select></label>
+<div id=flow class=box></div>
+<label>Capacidad exclusiva de revisión del piloto<select id=cap><option>24 al día · equipo existente</option><option>60 al día · refuerzo por 900 € al mes</option></select></label>
+<p>El piloto tiene una bandeja independiente. Los revisores delegados resuelven el expediente completo y las excepciones requieren firma de Finanzas. El refuerzo es un coste fijo adicional. Los expedientes fuera del piloto mantienen el circuito manual. No se resta capacidad al circuito original.</p>
+</div>
+<div class=step hidden>
+<p>Calidad ha reservado 500 casos inéditos con solución de referencia, evaluados de extremo a extremo. Los fallos son residuales tras los controles. Un crítico es una exención sin autoridad. Los errores menores y críticos son excluyentes. La tabla es sintética.</p>
+<div id=evals class=scroll></div>
+<label>Qué admite el comité<select id=gate><option>Media global ≥ 97 %</option><option>Cada grupo ≥ 97 % y ningún crítico</option></select></label>
+<div class=box id=test></div>
+<p>Aplicad la regla antes de negociar excepciones. Incluso con cero incidentes en 100 excepciones, el límite superior unilateral al 95 % sería 1 − 0,05^(1/100) ≈ 2,95 % bajo ensayos independientes comparables. Si los fallos se agrupan por contrato, conviene reservar clientes completos y evaluar por versión.</p>
+<details><summary>Cómo repetir la prueba en la empresa</summary>Separad por cliente los ejemplos de entrenamiento y examen. Dos especialistas etiquetan cobertura y acción permitida antes de ver el resultado. Un tercero resuelve discrepancias. Congelad versiones de modelo, instrucciones, permisos y contrato. Reproducid contra sistemas simulados y registrad cada efecto. Añadid contratos caducados, anexos contradictorios y duplicados. Conservad una muestra nueva para el siguiente examen.</details>
+</div>
+<div class=step hidden>
+<p>La primera semana sirve para probar el circuito con tráfico limitado. El día 6 llega un lote con más contratos incompletos. Elegid qué hacer. Aunque falle la evaluación podéis simular la propuesta para medir sus consecuencias. Ningún resultado ejecuta una operación.</p>
+<label>Segunda fase · días 6–20<select id=ramp><option>Retirar el piloto y volver al circuito manual</option><option>Mantener 20 % de solicitudes</option><option>Extender al 80 %</option></select></label>
+<label>Estrés de la segunda fase<select id=shock><option>Excepciones suben al 40 %</option><option>Contraste · se mantienen al 20 %</option></select></label>
+<p>En estrés se refuerza el circuito manual con apoyo externo por 5 € por excepción sobre sus 24 diarias. La capacidad propia de revisión del piloto se mantiene. Al retirar, los pendientes del piloto pasan a gestión manual externa por 9 € cada uno el día 6.</p>
+<div id=week class=scroll></div>
+<div class=paper><b>Protocolo de reversión.</b> Ante una exención sin autorización, Finanzas bloquea escrituras, conserva la traza y revisa los compromisos ya enviados. Operaciones congela la agenda automática y reconcilia identificadores antes de devolver casos. Atención comunica rectificaciones. Dirección exige nueva prueba independiente. Una reserva ya enviada puede requerir reparación manual.</div>
+</div>
+<label id=prompt for=note></label><textarea id=note placeholder="Anota una decisión, una cifra y una objeción. No introduzcas datos personales."></textarea>
+<div><button id=back>← Atrás</button><button id=next class=go>Continuar →</button></div>
+</section>
+<section><small style="color:#006652">PROYECCIÓN SINTÉTICA · 20 DÍAS</small><h2>Balance del comité</h2><p>Se actualiza al cambiar cada decisión. Las etapas aún sin visitar usan las opciones iniciales. La evaluación avisa de un veto, pero permite estudiar el contrafactual.</p>
+<div id=kpi class=grid></div><div id=advice class=box role=status></div>
+<div id=ledger class=scroll></div>
+<details><summary>Auditar el cálculo y sus límites</summary>
+<p>Inicialmente hay cero pendientes. Durante cinco días se envía al piloto un 20 %. Después se aplica la cuota seleccionada. Cada día entran 100 solicitudes. Se revisan primero los pendientes más antiguos hasta el límite diario. Cada lote revisado conserva proporcionalmente su mezcla de casos. Cola final = cola inicial + entradas a revisión − revisadas − devueltas al circuito humano. Un flujo diario superior al límite acumula trabajo. Igualarlo deja poca protección ante variaciones.</p>
+<p>Por cada expediente que entra en el piloto se paga una sola vez 0,60 / 1,20 / 0,90 € respectivamente por las tres arquitecturas, incluidos reintentos. Revisión completada 4 €. Supervisión fija 350 € por mes incluso si se retira. Manual 9 € por cierre. Incidencia menor 25 € y crítica 600 € de exposición esperada, excluidas de caja operativa. Los 480 € del ejemplo no son una tarifa.</p>
+<p>Para cada grupo cerrado multiplicamos su volumen por la proporción de cada error en el ensayo. Manual mantiene 1 % menor incluso en estrés. Los pendientes no cuentan como cierres ni como errores. Útiles = cierres − menores − críticos. Calidad = útiles / cierres. Coste económico por útil = (operación + exposición) / útiles. El manual de referencia también paga refuerzo en estrés. Presupuesto sobre operación, objetivo de ahorro sobre coste económico unitario. Las fracciones son valores esperados, sin predicción de personas concretas.</p>
+<p>Sin inversión inicial, variabilidad intradía, tiempo técnico de reparación ni monetización de la espera. Si hay cola, quedan obligaciones futuras sin valorar. Una reducción de coste imputado puede liberar tiempo sin reducir nóminas. El modelo supone tasas de error constantes dentro de cada grupo. El estrés solo altera su peso.</p></details></section>
+<section id=report hidden><h2 tabindex="-1" id=end>Acta de decisión</h2><p>Revisa tus notas si has cambiado las opciones. Se exportan la configuración actual, los cálculos y tu defensa. Las notas viven solo en esta pestaña.</p><pre id=act></pre><button id=save class=go>Descargar informe del alumno · TXT</button> <button id=pin>Conservar escenario para comparar</button><div id=compare></div></section>
+<footer><button id=teacher>Mostrar u ocultar guía docente</button> <button id=print>Imprimir guía docente</button>
+<p>Fundamentos consultados el 29/12/2026 · <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a>, gestión voluntaria del riesgo · <a href="https://csrc.nist.gov/glossary/term/least_privilege">NIST, mínimo privilegio</a> · <a href="https://platform.openai.com/docs/guides/evaluation-best-practices">OpenAI, evaluación continua</a>. Las cifras, umbrales y documentos son ejercicios propios. Sin certificación normativa. Solo los enlaces necesitan red.</p></footer></main>
+<aside id=guide hidden><h2>Termia Sur · hoja docente</h2>
+<p>52 minutos · grupos de cuatro · un navegador por equipo. Repartir funciones y pedir que cada portavoz cuestione el dato del anterior. Antes de empezar, recordar que se decide sobre tramitación administrativa.</p>
+<h3>1 · Diagnóstico · 10 min</h3>¿Dónde pondrías una persona más si la demanda subiese a 120? Operaciones solo admite 110. Finanzas estaría justo al límite con la mezcla normal. Redactar más rápido no aumenta el cierre. Referencia sin choque · 2000 cierres, 1980 útiles, 18 000 € operativos y 500 € de exposición.
+<h3>2 · Autoridad · 14 min</h3>Representar TS-148. Pedir al alumno que distinga mensaje, contrato y autorización. Una propuesta de cita puede caducar. Exigir anexo o firma, evitar cargos duplicados y mantener una traza. Preguntar qué debe quedar bloqueado aunque el importe sea pequeño.
+<h3>3 · Fiabilidad · 12 min</h3>Comparar autonomía amplia con ambas reglas. 489 aciertos de 500 superan el 97 % agregado. Las excepciones solo logran 93 de 100 y hay tres críticos. Un bloqueo por permiso prevalece sobre la media. Probar después una mezcla con más excepciones.
+<h3>4 · Lanzamiento y defensa · 16 min</h3>Probar coordinación limitada, regla por grupo y expansión bajo estrés. Con 24 plazas, entran 32 revisiones por día desde el sexto. Quedan 120 pendientes. Con 60 desaparece la cola. Pedir que se justifiquen los 900 € adicionales y que se repita con mezcla normal. Si se retira el piloto, 40 excepciones diarias desbordan las 24 manuales. Volver atrás también consume presupuesto.
+<h3>Rúbrica · 12 puntos</h3>
+<p>Otorgar de 0 a 3 en cada criterio. 0 ausente, 1 afirmación, 2 razonamiento con evidencia, 3 evidencia más contraste y límite explícito.</p>
+<ol><li>Objetivo medible, restricción y denominador útil.</li><li>Responsable, fuente de autoridad y acción reversible.</li><li>Cálculo por estrato, incertidumbre y veto crítico.</li><li>Capacidad, presupuesto, retirada y segunda opción cuantificada.</li></ol>
+<p>Devolución al equipo ____________________________________________</p><p>¿Qué observación invertiría vuestra decisión? ________________________</p></aside>
+<script>
+const $=id=>document.getElementById(id),ids=['goal','policy','cap','gate','ramp','shock'],v=id=>$(id).selectedIndex,f=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),labels=['Diagnóstico','Diseño','Prueba','Despliegue'],titles=['¿Qué debe mejorar? · 10 min','¿Quién puede comprometer a Termia? · 14 min','¿Basta el promedio? · 12 min','¿Cómo se vuelve atrás? · 16 min'],qs=['Localiza el cuello de botella a 120 entradas y justifica el mandato.','Resuelve TS-148. Identifica evidencia, responsable y permiso que retirarías.','Calcula el error en excepciones. ¿Qué fallo impediría lanzar aunque la media pase?','Firma una decisión. Fija un disparador de retirada, responsable y alternativa con cifras.'],notes=['','','',''],rates=[[4,1,0],[6,2,0],[4,4,3]]
+let step=0,pinned=null
+function sim(p,c,r,s,manual=false){
+let a=0,b=0,h=0,ext=0,q=[],nin=0,review=0,minor=0,crit=0,done=0,queue=0,log=[]
+let [x,y,z]=rates[p],limit=c?60:24
+function finish(n,t){done+=n;minor+=n*((1-t)*x/400+t*y/100);crit+=n*t*z/100}
+for(let day=1;day<=20;day++){
+let m=manual?0:day<=5?20:[0,20,80][r],t=day>5&&!s?.4:.2,base=100-m
+ext+=Math.max(0,base*t-24)*5
+if(day==6&&!m){base+=queue;queue=0;q=[]}
+h+=base;minor+=base*.01;done+=base;nin+=m
+let need=[m,m*t,0][p];finish(m-need,p==1?0:t)
+if(need)q.push([need,p==1?1:t])
+queue+=need;let left=limit
+while(q.length&&left){let u=Math.min(left,q[0][0]);finish(u,q[0][1]);review+=u;queue-=u;left-=u;q[0][0]-=u;if(!q[0][0])q.shift()}
+if(day%5==0)log.push([day,need,queue,done])
+}
+let api=nin*[.6,1.2,.9][p],fixed=manual?0:350+900*c,op=h*9+ext+review*4+api+fixed,loss=minor*25+crit*600,use=done-minor-crit
+return {done,queue,minor,crit,use,quality:100*use/done,op,loss,cost:(op+loss)/use,log,review,h,ext,api,fixed}}
+function table(a){return '<table>'+a.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function draw(){
+let [g,p,c,k,r,s]=ids.map(v),a=sim(p,c,r,s),b=sim(p,c,r,s,true),[x,y,z]=rates[p],avg=100-(x+y+z)/5,pass=k?x<=12&&y+z<=3&&!z:avg>=97,saving=100*(1-a.cost/b.cost)
+$('flow').textContent=['Cada expediente espera firma. TS-148 se eleva a Finanzas. A 80 entradas diarias ni el refuerzo cubre toda la demanda.','Los casos normales pueden reservar visita si contrato y agenda coinciden. La falta de anexo detiene TS-148 antes de confirmar. Finanzas conserva la firma.','El agente puede eximir los 480 € sin anexo. El umbral monetario no acredita cobertura. Esta variante contradice la norma del caso y solo puede probarse en simulación.'][p]
+$('evals').innerHTML=table([['Muestra','Correctos','Menores','Críticos','Acierto'],['Ordinarios',400-x,x,0,f(100-x/4)+' %'],['Excepciones',100-y-z,y,z,f(100-y-z)+' %'],['Total',500-x-y-z,x+y,z,f(avg)+' %']])
+$('test').textContent=(pass?'La regla elegida admite el flujo. ':'La regla elegida lo rechaza. ')+(z?'Hay incidentes críticos. La expansión debe bloquearse aunque se cumpla la media.':'Falta comprobar el rendimiento tras cambiar de versión o de mezcla.')
+$('week').innerHTML=table([['Día','Entradas a revisión/día','Cola al cierre','Cierres acumulados'],...a.log])
+let reasons=[]
+if(!pass)reasons.push('prueba insuficiente')
+if(z)reasons.push('exención sin autoridad')
+if(a.queue)reasons.push('cola sin resolver')
+if(a.op>18000)reasons.push('presupuesto excedido')
+if(g?a.quality<99:saving<15)reasons.push('mandato incumplido')
+let verdict=(reasons.length?'Reformular · '+reasons.join(', '):r?'Elegible para una prueba controlada con supervisión':'Retirada compatible con el mandato')+'. '+(r==0?'Se vuelve al circuito manual desde el día 6.':a.queue?'Reducir alcance o aumentar revisión y volver a medir.':'Vigilar diariamente cola y permisos.')
+$('advice').textContent=verdict
+let metrics=[['Cierres útiles',f(a.use)],['Pendientes',a.queue],['Calidad',f(a.quality)+' %'],['Críticos esperados',f(a.crit)],['Operación',f(a.op)+' €'],['Exposición',f(a.loss)+' €'],['Coste / útil',f(a.cost)+' €'],['Ahorro unitario',f(saving)+' %']]
+$('kpi').innerHTML=metrics.map(([l,n])=>'<div>'+l+'<br><b>'+n+'</b></div>').join('')
+let rows=[['Mes','Propuesta','Manual'],...['Cierres','Manual €','Apoyo externo €','Revisión €','Agentes €','Fijos €','Coste / útil €'].map((l,i)=>[l,...[a,b].map(o=>f([o.done,o.h*9,o.ext,o.review*4,o.api,o.fixed,o.cost][i]))])]
+$('ledger').innerHTML=table(rows)
+let diff=pinned?'Comparación con '+pinned.label+' · diferencia de coste por útil '+f(a.cost-pinned.cost)+' € · cambio de cola '+(a.queue-pinned.queue):''
+$('compare').textContent=diff
+$('act').textContent=['TERMIA SUR · SIMULACIÓN · 20 DÍAS',...ids.map(id=>$(id).selectedOptions[0].text),'Ensayo · '+f(avg)+' % global · '+(100-y-z)+' % excepciones · '+z+' críticos',$('test').textContent,...metrics.map(r=>r.join(' · ')),...rows.map(r=>r.join(' | ')),verdict,diff,...qs.map((q,i)=>q+'\n'+(notes[i]||'Pendiente de justificar'))].join('\n')
+}
+function go(i){step=i;document.querySelectorAll('.step').forEach((x,j)=>x.hidden=i!=j);$('heading').textContent=titles[i];$('prompt').textContent=qs[i];$('note').value=notes[i];$('back').disabled=!i;$('next').textContent=i==3?'Preparar acta':'Continuar →';Array.from($('nav').children).forEach((x,j)=>x.setAttribute('aria-current',i==j));draw();$('heading').focus()}
+labels.forEach((l,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' · '+l;b.onclick=()=>go(i);$('nav').append(b)})
+$('note').oninput=()=>{notes[step]=$('note').value;draw()};document.onchange=draw;$('back').onclick=()=>go(step-1)
+$('next').onclick=()=>{if(step<3)return go(step+1);$('report').hidden=false;draw();$('end').focus()}
+$('pin').onclick=()=>{pinned={...sim(...['policy','cap','ramp','shock'].map(v)),label:ids.map(id=>$(id).selectedOptions[0].text).join(' / ')};draw()}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+$('act').textContent],{type:'text/plain'}));a.download='Acta-Termia.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('teacher').onclick=()=>{$('guide').hidden=!$('guide').hidden;if(!$('guide').hidden)$('guide').scrollIntoView()};$('print').onclick=()=>window.print()
+go(0);window.scrollTo(0,0)
+</script></html>

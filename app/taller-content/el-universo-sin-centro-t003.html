@@ -1,0 +1,106 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El universo sin centro · Laboratorio de expansión</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1200px,94%);background:radial-gradient(ellipse at 30% 0,#152640,transparent 60%),#050b16;color:#e9f3ff;font:16px/1.5 system-ui;padding:28px 0 65px}header,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{justify-content:space-between;margin-bottom:23px}h1,h2{font:normal clamp(32px,4vw,56px)/1.1 Georgia;margin:8px 0}h2{font-size:28px}small,.tag{font:600 12px/1.6 system-ui;letter-spacing:1.8px;color:#80e5e0;text-transform:uppercase}button,select{font:inherit;background:#122339;border:1px solid #324762;color:#e4f1ff;padding:10px 14px;border-radius:24px;cursor:pointer}button:hover,select:hover{border-color:#7eeae0}button[aria-pressed=true],#play{background:#92ece1;color:#09202a}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffd48a}section,aside,details{border:1px solid #293c56;border-radius:18px;background:#0b1627;overflow:hidden}main{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}aside,.pad,details{padding:19px}p{margin:10px 0;color:#c5d5e7}canvas{display:block;width:100%;height:400px;background:#050b18}#view{cursor:crosshair}#plot{height:172px;border-radius:10px;margin:14px 0}#range{flex:1;min-width:100px;accent-color:#85e5de;height:30px}output,b,.gold{color:#ffd391;font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:15px;gap:6px}.stats div{border-top:1px solid #2d425c;padding-top:8px;font-size:13px;color:#b3c8dc}.stats b{display:block;font-size:20px;font-weight:500}#title{text-transform:none}.pad{padding:14px 18px}.spread{justify-content:space-between}details{margin-top:14px}summary{cursor:pointer;font-size:18px}details p{max-width:82ch}a{color:#87e6db}#note{min-height:74px}.hint{font-size:14px;color:#b7cce0}#settings{margin-top:12px}#settings button{padding:8px 12px;font-size:15px}#settings select{padding:7px 10px} @media(max-width:850px){main{grid-template-columns:1fr}canvas{height:340px}header{margin-bottom:14px}body{padding-top:15px}button{padding:9px 11px}aside,.pad{padding:14px}.stats b{font-size:18px}#note{min-height:0}}@media(max-width:390px){button{font-size:14px}.stats b{font-size:16px}#settings{gap:5px;font-size:14px}#settings select{padding:6px}#settings button{padding:7px}}
+</style>
+<header><div><small>Cosmología　 /　 Laboratorio FLRW</small><h1>El universo sin centro</h1></div><nav><button id="net">01　Galaxias</button><button id="light">02　Fotón</button></nav></header>
+<main><section><div class="pad row spread"><span class="tag" id="title"></span><button id="frame"></button></div>
+<canvas id="view" aria-label="Mapa o diagrama de la trayectoria. Controles equivalentes bajo el gráfico."></canvas>
+<div class="pad"><div class="row"><button id="play">Iniciar</button><input type="range" id="range" aria-label="Tiempo cósmico" min="0" max="10000" value="10000"><output id="time"></output></div>
+<div id="settings" class="row"></div><div class="stats" id="data"></div></div></section>
+<aside><small id="chapter"></small><h2 id="question"></h2><p id="intro"></p><canvas id="plot" aria-label="Relación entre velocidad y distancia o evolución de la distancia del fotón"></canvas><div id="values"></div><p id="note"></p><div class="hint" id="hint"></div></aside></main>
+<details><summary>Reto de un minuto · ¿Puede llegar una señal que se aleja?</summary>
+<p>Elige A y ve a «Hoy». Anota la distancia a B. Cambia de observador a B y compara con A. Después, en Fotón, pulsa «Emisión». ¿Llegará la luz si en ese momento la separación crece? Antes de reproducir, cambia de coordenadas y predice qué curva tendrá un máximo.</p>
+<details><summary>Ver solución razonada</summary><p>A y B distan hoy 1 Gpc. Cada uno asigna al otro 70.000 km/s de recesión. Intercambiarlos invierte el vector relativo y conserva su módulo. Al emitir en a = 0,1, la luz ya avanza localmente hacia nosotros, pero H D supera c. La distancia propia crece hasta H D = c y luego decrece. La coordenada comóvil disminuye durante todo el viaje. Pulsa «Máximo» para localizar el cruce. Ambas distancias se anulan hoy porque elegimos precisamente el rayo que recibimos ahora.</p></details></details>
+<details><summary>La física de la máquina · parámetros, reglas y límites</summary>
+<p>Usamos un universo FLRW espacialmente plano, homogéneo e isótropo, con materia sin presión y constante cosmológica. H₀ = 70 km/s/Mpc, Ωₘ = 0,30 y ΩΛ = 0,70. Son valores didácticos. Ignoramos radiación, curvatura, velocidades peculiares y estructuras ligadas. La pantalla es un corte de una distribución ideal que continúa fuera del encuadre. Las galaxias son símbolos y sus tamaños no están a escala.</p>
+<p><b>Una misma hora cósmica.</b> Para marcas comóviles separadas por χ, la longitud propia es D(t) = a(t)χ. Hoy a = 1. Si restamos las posiciones de dos marcas cualesquiera, la diferencia también se multiplica por a. Al derivar, v = H(t)D, con H = ȧ/a = H₀√(0,3/a³ + 0,7). De ahí la misma pendiente en cualquier origen. Las flechas representan recesión en ambas vistas. En la cuadrícula comóvil las posiciones de las galaxias permanecen fijas.</p>
+<p>El modelo enseña por qué una expansión homogénea carece de centro espacial privilegiado. No prueba la homogeneidad real, el tamaño o la topología del cosmos. Tampoco muestra materia disparada desde un punto al espacio vacío. El mapa simultáneo no es una fotografía del cielo. La luz de galaxias lejanas sale en épocas distintas y su desplazamiento al rojo cosmológico cumple 1 + z = a de recepción / a de emisión. La aproximación v ≈ cz solo sirve a bajo z para la recesión actual.</p>
+<p><b>Reloj y regla.</b> Gyr significa mil millones de años y Gpc, mil millones de pársecs, unos 3.262 millones de años luz. El tiempo t se mide desde el inicio del modelo. Calculamos t(a) = 2 asinh(√(ΩΛ/Ωₘ) a³ᐟ²) / (3 H₀ √ΩΛ). Usamos 3,085677581 × 10¹⁹ km/Mpc y años de 365,25 días.</p>
+<p><b>Un rayo radial entrante.</b> dχ/dt = −c/a, con c = 299.792,458 km/s. Integramos χ(a) = ∫ₐ¹ c da′ / (a′² H(a′)) por Simpson tras sustituir u = √a′. El emisor permanece en χ(0,1), con z de emisión 9 respecto a hoy. La pendiente de D es H D − c. Una velocidad de recesión superior a c compara puntos distantes en cortes de tiempo cósmico, sin adelantar localmente a la luz.</p></details>
+<details><summary>Tres fronteras diferentes · de dónde puede llegarnos luz</summary>
+<p id="limits"></p><p><b>Esfera de Hubble.</b> Radio propio c/H donde la recesión vale c. Puede cambiar y ser atravesada por la luz. La curva discontinua muestra su evolución en las unidades de la vista elegida.</p>
+<p><b>Horizonte de partículas.</b> Distancia propia límite de señales que pudieron llegarnos desde el inicio del modelo hasta t. Es a(t) ∫₀ᵗ c dt′/a(t′). La extrapolación al inicio sin radiación es especialmente simplificada. No identifica la superficie de última dispersión.</p>
+<p><b>Horizonte de sucesos.</b> Límite de distancia propia actual desde donde una señal emitida ahora podrá alcanzarnos en el futuro, suponiendo que continúe este modelo. Es a(t) ∫ₜ^∞ c dt′/a(t′). Existe aquí porque la expansión acaba dominada por Λ. Para el valor de hoy integramos con x = 1/a desde 0 hasta 1.</p></details>
+<details><summary>Lecturas científicas y uso sin conexión</summary><p><a href="https://arxiv.org/abs/astro-ph/9905116">David W. Hogg · Distance measures in cosmology</a> (1999), especialmente las secciones sobre distancia comóvil y tiempo de viaje.</p><p><a href="https://arxiv.org/abs/astro-ph/0310808">Tamara M. Davis y Charles H. Lineweaver · Expanding Confusion</a> (2004), diagramas espacio-temporales, recesión y horizontes.</p><p>Todos los gráficos y cálculos se generan aquí. Solo los enlaces a los artículos necesitan internet. Con teclado, usa Tab para elegir un control y las flechas para mover el tiempo o seleccionar galaxias.</p></details>
+<script>
+const $=id=>document.getElementById(id),fmt=(x,n=2)=>x.toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n}),C=299792.458,K=3.085677581e19/31557600e9,L=Math.sqrt(.7),B=Math.sqrt(.7/.3),T=2*K/(210*L),age=a=>T*Math.asinh(B*a**1.5),scale=t=>(Math.sinh(t/T)/B)**(2/3),H=a=>70*Math.sqrt(.3/a**3+.7),today=age(1),start=age(.1),R=C/70000;
+function int(f,l=0,r=1){let n=256,h=(r-l)/n,s=f(l)+f(r);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(l+i*h);return s*h/3}
+const chi=a=>R*int(u=>2/Math.sqrt(.3+.7*u**6),Math.sqrt(a)),em=chi(.1);
+let lo=.1,hi=1;for(let i=0;i<55;i++){let a=(lo+hi)/2;if(H(a)*1000*a*chi(a)>C)lo=a;else hi=a}
+const peak=age(hi),points=[[0,0],[1,0],[-.65,.66],[.43,-.76],[-1.12,-.45],[1.38,.72],[-.34,1.14]],letters='ABCDEFG',mint='#84efdf',gold='#ffcf87',grey='#adbfd6';
+$('limits').innerHTML='Radios propios hoy en Gpc, calculados con los parámetros de este laboratorio. <b>Hubble '+fmt(R)+' · Partículas '+fmt(chi(0))+' · Sucesos '+fmt(R*int(x=>1/Math.sqrt(.7+.3*x**3)))+'</b>.';
+let seed=27;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+let stars=Array.from({length:1200},()=>[rnd(),rnd(),rnd()]),dust=Array.from({length:430},(_,i)=>{let r=rnd()**1.6*18,p=r*.28+i%2*Math.PI+rnd()*.7;return [r*Math.cos(p)+rnd()*3-1.5,r*Math.sin(p)*.54+rnd()*3-1.5,rnd()]});
+let field=[];for(let i=-7;i<=7;i++)for(let j=-7;j<=7;j++){let x=i*.53+rnd()*.38,y=j*.53+rnd()*.38;if(points.every(([u,v])=>Math.hypot(x-u,y-v)>.37))field.push([x,y])}
+let photon=false,com=false,o=0,target=1,t=today,playing=false,last,locations=[],w,h,g;
+function canvas(id){let el=$(id),d=Math.min(devicePixelRatio,2);w=el.clientWidth;h=el.clientHeight;if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}g=el.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.font='13px system-ui'}
+function line(x,y,u,v,color,width=1){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function dot(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function label(s,x,y,color=grey,align='left'){g.fillStyle=color;g.textAlign=align;g.fillText(s,x,y)}
+function glow(x,y,r,color){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,'transparent');dot(x,y,r,a)}
+function sky(){glow(w*.4,h*.45,w*.75,'#173653');for(let [x,y,r] of stars)dot(w*x,h*y,r*.94,'#c9e6ff55')}
+function galaxy(x,y,i,color,size){g.save();g.translate(x,y);g.rotate(i*2.1);g.scale(size,size);glow(0,0,29,color+'50');for(let [u,v,r] of dust)dot(u,v,r*.94,color+'90');glow(0,0,9,color);dot(0,0,2,'white');g.restore()}
+function map(a){
+sky();let [X,Y]=points[o],s=Math.min(w/3.6,h/2.85)*(com?1:a),cx=w/2,cy=h/2;
+for(let i=-12;i<=12;i++){let x=cx+(i*.5-X)*s,y=cy+(i*.5-Y)*s;line(x,0,x,h,'#83c5ea19');line(0,y,w,y,'#83c5ea19')}
+field.forEach(([x,y],i)=>{x=cx+(x-X)*s;y=cy+(y-Y)*s;if(x>0&&y>0&&x<w&&y<h)galaxy(x,y,i,'#b6cced',.23+a*.12)});
+locations=points.map(([x,y])=>[cx+(x-X)*s,cy+(y-Y)*s]);
+locations.forEach(([x,y],i)=>{if(i===o)return;let p=Math.atan2(y-cy,x-cx),r=Math.hypot(x-cx,y-cy),c=i===target?gold:mint+'99',k=Math.min(.85,.25*H(a)*a/70);line(cx,cy,x,y,i===target?gold+'aa':'#92eddb33');g.save();g.translate(x,y);g.rotate(p);let l=r*k;line(0,0,l,0,c,1.6);for(let j of [-1,1])line(l,0,l-6,j*4,c,1.6);g.restore()});
+locations.forEach(([x,y],i)=>{let c=i===o?mint:i===target?gold:'#cde3ff';galaxy(x,y,i,c,.5+a*.56);if(i===o||i===target){g.strokeStyle=c;g.beginPath();g.arc(x,y,14+a*8,0,7);g.stroke()}label(letters[i],x+10,y-14-a*8,c)});
+line(15,h-16,15+s*.5,h-16,grey,2);label('0,5 Gpc',15,h-24);label('Origen '+letters[o],w-14,23,mint,'right')}
+const samples=Array.from({length:301},(_,i)=>{let t=start+(today-start)*i/300,a=scale(t);return [t,a,chi(a),C/(1000*H(a))]});
+function axes(xm,ym,xname,yname,step,ystep){
+let x=v=>42+(w-64)*v/xm,y=v=>h-36-(h-78)*v/ym;
+for(let i=0;i<=ym+.001;i+=ystep){line(42,y(i),w-22,y(i),'#304564');label(fmt(i,ystep<1?1:0),34,y(i)+4,grey,'right')}
+for(let i=0;i<=xm+.001;i+=step){line(x(i),h-36,x(i),h-31,grey);label(fmt(i,step<1?1:0),x(i),h-16,grey,'center')}
+label(yname,13,22,mint);label(xname,w-12,22,grey,'right');return [x,y]}
+function ray(moving,big){
+if(big)sky();
+let [x,y]=axes(14,moving?10:5,'t · Gyr',moving?'χ · Gpc':'D · Gpc',2,moving?2:1);
+for(let k of [1,0]){g.beginPath();for(let [v,a,q,r] of samples)g.lineTo(x(v),y((k?r/a:q)*(moving?1:a)));g.lineWidth=k?1.6:2.6;g.strokeStyle=k?mint:gold;g.setLineDash(k?[5,5]:[]);g.stroke();g.setLineDash([])}
+let a=scale(t),v=chi(a)*(moving?1:a);line(x(t),y(0),x(t),y(v),gold+'90');glow(x(t),y(v),19,gold);dot(x(t),y(v),5,'white');
+if(big){let p=x(peak),q=y(chi(hi)*(moving?1:hi));dot(p,q,4,mint);label('Cruce',p+9,q+20);label('Hoy',x(today)-3,y(0)-12,grey,'right')}}
+function distance(i){return Math.hypot(points[o][0]-points[i][0],points[o][1]-points[i][1])}
+function hubble(a){let m=H(a)/100,[x,y]=axes(3,3,'D · Gpc','v · 10⁵ km/s',.5,1);
+line(x(0),y(0),x(Math.min(3,3/m)),y(Math.min(3,3*m)),mint,2);
+points.forEach((_,i)=>{let d=a*distance(i);dot(x(d),y(m*d),3.5,mint)});let d=a*distance(target);dot(x(d),y(m*d),6,gold)}
+function stats(items){$('data').innerHTML=items.map(([n,v])=>'<div>'+n+'<b>'+v+'</b></div>').join('')}
+function draw(){
+let a=scale(t),q=chi(a),D=a*q,hz=H(a),u=D*1000*hz/C;
+$('range').value=10000*(t-(photon?start:age(.35)))/(today-(photon?start:age(.35)));
+$('time').textContent=fmt(t)+' Gyr';$('frame').textContent=com?'Ver propia':'Ver comóvil';
+$('title').textContent=(com?'Comóvil χ':'Propia D')+'　·　a = '+fmt(a,3);
+canvas('view');if(photon)ray(com,true);else map(a);
+canvas('plot');if(photon)ray(!com,false);else hubble(a);
+if(photon){
+stats([['Propia · Gpc',fmt(D,3)],['Comóvil · Gpc',fmt(q,3)],['dD/dt en c',fmt(Math.abs(u-1)<1e-8?0:u-1,3)]]);
+$('values').innerHTML='<b>Viaje '+fmt(t-start)+' Gyr</b>　·　c/H = '+fmt(C/1000/hz)+' Gpc';
+$('note').textContent=Math.abs(t-peak)<.001?'Máxima distancia propia. En este instante HD = c. La luz sigue avanzando hacia nosotros a c en cada entorno local.':t>=today-1e-7?'Recepción. La distancia se anula. El tiempo de viaje multiplicado por c no da la distancia actual al emisor, que es '+fmt(em)+' Gpc.':u>1?'La separación propia crece. El fotón se acerca en coordenadas comóviles, pero HD supera a c.':'La separación propia disminuye. El fotón ya está dentro de la esfera de Hubble y HD es menor que c.';
+}else{
+let d=distance(target)*a;
+stats([['Par '+letters[o]+' ↔ '+letters[target],'χ '+fmt(distance(target))],['D · Gpc',fmt(d)],['v · km/s',fmt(d*1000*hz,0)]]);
+$('values').innerHTML='<b>H(t) = '+fmt(hz,1)+' km/s/Mpc</b>';
+$('note').textContent='La pendiente es la misma desde cualquier galaxia en esta época. El punto ámbar corresponde al par elegido. Cada punto usa distancia propia, incluso con el mapa comóvil.'}
+}
+function stop(){playing=false;$('play').textContent=t>=today?'↻ Recorrer':'Iniciar'}
+function jump(v){t=v;stop();draw()}
+function tick(now){if(!playing)return;t=Math.min(today,t+(now-last)/14000*(today-(photon?start:age(.35))));last=now;draw();if(t>=today)stop();else requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return stop();if(t>=today)t=photon?start:age(.35);last=performance.now();playing=true;$('play').textContent='Ⅱ Pausa';requestAnimationFrame(tick)};
+$('range').oninput=()=>{let l=photon?start:age(.35);jump(l+(today-l)*$('range').value/10000)};
+$('frame').onclick=()=>{com=!com;draw()};
+function choose(i){if(i===target)target=o;o=i;$('from').value=letters[o];$('to').value=letters[target];draw()}
+$('view').onclick=e=>{if(photon)return;let a=locations.map(([x,y])=>Math.hypot(x-e.offsetX,y-e.offsetY)),m=Math.min(...a);if(m<25)choose(a.indexOf(m))};
+function init(p){
+photon=p;com=false;$('net').setAttribute('aria-pressed',!p);$('light').setAttribute('aria-pressed',p);
+$('chapter').textContent=p?'02　/　Luz en viaje':'01　/　Ley de Hubble–Lemaître';
+$('question').textContent=p?'¿Se aleja la luz que viene hacia ti?':'¿Y si el centro eres tú?';
+$('intro').innerHTML=p?'<b>━ Fotón</b>　<span style="color:#84efdf">┄ Esfera de Hubble</span><br>Un mismo viaje con dos reglas. El eje horizontal marca tiempo cósmico desde el inicio.':'Pulsa una galaxia con letra para situarte en ella. Las flechas indican cómo aumenta la distancia propia. Arrastra el reloj para volver atrás.';
+$('hint').textContent=p?'La distancia propia D se mide a la vez que el reloj. La comóvil χ descuenta la expansión. Las dos curvas del fotón comparten instante y usan distintas escalas verticales.':'χ y D en Gpc. La cuadrícula sigue a las galaxias. Algunas salen del encuadre y siguen disponibles en los selectores. El fondo de estrellas es decorativo.';
+let opts=[...letters].map(v=>'<option>'+v+'</option>').join('');
+$('settings').innerHTML=p?'<button id="emit">Emisión</button><button id="max">Máximo</button>':'<label>Origen <select id="from">'+opts+'</select></label><label>Comparar <select id="to">'+opts+'</select></label>';
+if(p){$('emit').onclick=()=>jump(start);$('max').onclick=()=>jump(peak)}
+else{$('from').onchange=e=>choose(letters.indexOf(e.target.value));$('to').onchange=e=>{let i=letters.indexOf(e.target.value);if(i===o)choose(target);else{target=i;draw()}};$('from').value=letters[o];$('to').value=letters[target]}
+let b=document.createElement('button');b.textContent='Hoy';b.onclick=()=>jump(today);$('settings').append(b);jump(p?start:today)}
+$('net').onclick=()=>init(false);$('light').onclick=()=>init(true);onresize=draw;init(false)
+</script></html>

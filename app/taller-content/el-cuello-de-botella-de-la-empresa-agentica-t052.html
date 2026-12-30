@@ -1,0 +1,77 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El cuello de botella de la empresa agéntica</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f2eb;color:#14333b;font:17px/1.55 system-ui;font-variant-numeric:tabular-nums}header,section{padding:32px max(5vw,(100vw - 1080px)/2)}header,footer{background:#10323b;color:#fff9ed}h1,h2{font:normal clamp(36px,6vw,74px)/1.06 Georgia;letter-spacing:-.04em;margin:.35em 0}h2{font-size:34px}p,li{max-width:78ch}small{font:bold 14px system-ui;letter-spacing:.08em}header small{color:#ffbe78}button,select{font:inherit;color:inherit;background:white;border:1px solid #749493;border-radius:8px;padding:8px;min-height:45px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#125c56;color:white}nav,.grid{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}label,article{flex:1 1 140px;background:white;border-radius:12px;padding:15px}select{width:100%;margin-top:6px}article{flex-basis:210px;border-top:5px solid #12766c}b{color:#086860}strong{display:block;font: bold 32px system-ui}i{display:block;height:10px;background:#148378;margin:10px 0;border-radius:6px}#note{background:#ffe1bb;padding:16px;border-radius:10px}table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:right;padding:8px;border-bottom:1px solid #c1d0cd}td:first-child,th:first-child{text-align:left}tr:last-child{background:#d1eae1}details{border-top:1px solid #adc4bd}summary{font-weight:bold;cursor:pointer;padding:15px 0}a{color:#095d5b}svg{width:100%;background:white;border-radius:12px}section{padding-top:20px}input{width:100%;accent-color:#10685e}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d97423}@media(max-width:740px){label{flex-basis:43%;padding:8px}article{flex-basis:100%}td,th{padding:5px 2px;font-size:13px}thead th{overflow-wrap:anywhere}table{table-layout:fixed}th:first-child{width:29%}td{overflow-wrap:anywhere}}
+</style>
+<header><small>MBA　 /　 OPERACIONES　 ·　 CASO SINTÉTICO</small><h1>El cuello de botella de la empresa agéntica</h1><p>Norte Pieza distribuye recambios. Un agente prepara pedidos en un minuto en vez de seis. El viernes aún hay clientes esperando. Tienes 5.500 € para organizar 40 horas de trabajo. ¿Dónde pondrías el siguiente puesto?</p></header>
+<section><small>01　 /　 MESA DE OPERACIONES</small><nav id=nav></nav><div class=grid id=controls></div>
+<p>Los perfiles conservan demanda y semilla. El agente automatiza la preparación. Revisión y expedición son humanas. Se comprueban todas las alertas y el porcentaje elegido del resto. Los cambios recalculan la semana completa.</p>
+<div aria-live=polite><div id=note></div><div id=stations class=grid></div></div>
+<small>CARGA OFRECIDA · BARRA COMPLETA = 100 %</small><p>Las barras comparan minutos demandados con minutos disponibles si entrase todo el flujo. Una etapa anterior lenta puede ocultar la sobrecarga siguiente.</p>
+<h2>¿Qué queda sin entregar?</h2><svg id=plot viewBox="0 0 600 176" role=img aria-label="Pedidos abiertos cada cuatro horas, valores en el desplegable"></svg><p>Rojo · humana　 Violeta · automática　 Verde · híbrida　 Trazo negro · tu diseño (puede coincidir con otro perfil).</p><details><summary>Pedidos abiertos por hora de corte</summary><p id=history></p></details>
+<h2>Cuatro políticas, los mismos pedidos</h2><div id=tab></div><p>Los tiempos se refieren solo a entregados. P95 significa que al menos el 95 % de ellos tardó como máximo ese tiempo. Los más lentos pueden seguir abiertos. El coste por acierto divide todo el presupuesto usado por las entregas correctas, sin valorar el trabajo a medias.</p>
+<button id=save>Descargar mi escenario CSV</button> <button onclick="reset()">Restaurar semana</button>
+</section>
+<section><small>02　 /　 DEFENSA ANTE DIRECCIÓN</small><h2>¿Aprobarías el cambio?</h2>
+<p>Exige carga inferior al 100 % en cada etapa, al menos 97 % de calidad esperada, P95 observado de hasta 60 minutos y respeto al presupuesto. Son criterios de clase. Vuelve a probar con otras semillas antes de comprometer el servicio.</p>
+<details open><summary>Little y el inventario invisible</summary><p id=little></p>
+<p>En régimen estable, L = λW. Si pasan 12 pedidos por hora y cada uno permanece media hora, habrá 6 pedidos dentro en promedio. Deben coincidir la frontera del proceso y las unidades. Para contar solo espera se usa tiempo de espera. En una semana iniciada vacía no conviene multiplicar entregas por tiempo medio de entregados y olvidar a quienes siguen dentro.</p></details>
+<details><summary>Manual técnico · reproducir el experimento</summary>
+<p>Una semana de 2.400 minutos laborables continuos, vacía al inicio. Llegadas regulares cada 60/d minutos desde cero hasta antes del cierre, d pedidos/hora. Sin abandonos. El motor de eventos procesa las estaciones en orden porque no hay retornos aguas arriba. Ordena las llegadas por instante y después por identificador. Cada pedido reserva el primer servidor libre, con desempate por índice. Inicio = máximo entre llegada y liberación. La salida es el inicio más el servicio y alimenta el siguiente calendario. Se mide justo antes del cierre.</p>
+<p>Por pedido se extraen seis uniformes pseudoaleatorios en orden. Generador Park–Miller, estado siguiente = 16807 × estado módulo 2147483647, dividido por ese módulo para obtener U. El primero decide error con probabilidad p de 4 % humana o 25 % automática. El segundo genera alerta en el 80 % de errores y 15 % de correctos. El tercero decide la muestra adicional s sobre no alertados. Los tres últimos multiplican por 0,5 + U los tiempos medios de preparación (6 o 1 min), revisión (8 min si procede) y expedición (3 min). Se consumen incluso si se omite la revisión.</p>
+<p>Una revisión detecta perfectamente el error y obliga al expedidor a rehacer el pedido durante 12 minutos extra en el mismo turno de servicio. El error omitido se entrega. Los contadores de corrección y fallo solo incluyen salidas. La calidad observada conoce la verdad sintética. En la práctica exigiría auditoría independiente. Coste por hora reservada, incluido tiempo ocioso, de 30 € por preparador humano, 6 € por agente, 35 € por revisor y 30 € por expedidor. Sin penalizaciones, integración, descansos o costes de devolución.</p>
+<p>Detección D = 0,8 + 0,2s. Fracción revisada R = pD + (1−p)(0,15 + 0,85s). Minutos medios por llegada en las tres etapas = [6 o 1, 8R, 3 + 12pD]. Carga = demanda horaria × minutos medios / (60 × puestos). Calidad esperada = 1 − p(1−D). Una carga por encima de uno exige más trabajo del disponible a largo plazo. En uno no hay holgura para variabilidad. Una carga inferior no garantiza plazos cortos. P95 por rango superior, sin interpolación.</p>
+<p>El CSV usa punto y coma, decimales con coma y modo 1 para agente, 0 para humano. La semilla fija permite comparar con los mismos sorteos. El panel redondea, los criterios usan valores completos. El modelo no simula errores correlacionados, cambios de mezcla ni aprendizaje del equipo.</p></details>
+<details><summary>Guía del profesor · 30 minutos y solución</summary>
+<h3>0–8 min · ¿Dónde se forma la cola?</h3><p>Restaurad la semana. Pedid un pronóstico antes de elegir Automática. Con 12 pedidos/h un preparador humano solo puede sostener 10 de media. Automatizar toda la entrada libera ese freno. Incluso sin muestreo se corrige el 20 % de pedidos. Expedición necesita 5,4 minutos por llegada, o 64,8 por hora. Un segundo agente apenas ayuda. Comparad la cola al cierre y la pendiente del gráfico.</p>
+<h3>8–18 min · ¿Más controles siempre ayudan?</h3><p>Con dos expedidores y un revisor, pasad de 0 a 50 % de muestra. La tasa de revisión sube de 31,25 % a 65,625 %. A 12 por hora se demandan 63 minutos de revisión por hora. El atasco cambia de sitio. Con 100 % de muestra, un revisor solo procesa 7,5 por hora. Pedid justificar qué riesgo se acepta al reducir controles.</p>
+<h3>18–25 min · Propuesta defendible</h3><p>Híbrida reserva un agente, dos revisores y dos expedidores por 5.440 €. Al 50 % de muestra, las cargas son 20 %, 52,5 % y 57 %. La calidad esperada es 97,5 %. Comprobad el P95 y los defectos de cada semilla. Con los mismos puestos también cabe revisar el 100 % a 12/h, con carga del 80 % en revisión. A 16/h esa opción rebasa la capacidad. Comparad el coste de mantener holgura con el de fallar.</p>
+<h3>25–30 min · Contraejemplo</h3><p>Bajad a 6/h. La operación humana con un puesto por etapa cuesta 3.800 € y alcanza 99,2 % de calidad esperada. Preguntad si compensa el despliegue híbrido completo. Evaluad cada respuesta por diagnóstico de carga, tratamiento de pendientes y sensibilidad. Una semana favorable no estima la frecuencia de semanas malas. Para uso real habría que medir llegadas por hora, tiempos por complejidad y errores de revisores con muestras independientes.</p></details>
+<details><summary>Lecturas originales y alcance</summary><p><a href="https://doi.org/10.1287/opre.9.3.383">Little (1961), A Proof for the Queuing Formula</a> fundamenta la relación entre inventario, flujo y permanencia. <a href="https://doi.org/10.1080/00207549008942761">Spearman, Woodruff y Hopp (1990), CONWIP</a> estudian limitar trabajo en curso. Aquí se controla la muestra, sin implementar CONWIP. <a href="https://arxiv.org/abs/2406.12045">Yao y otros (2024), τ-bench</a> evalúan agentes en interacciones con herramientas y usuarios. Inspira la pregunta por la fiabilidad entre repeticiones. Ninguna cifra del caso procede de estos trabajos. Solo los enlaces requieren conexión.</p></details></section>
+<script>
+function sim([rate,seed,auto,a,b,c,sample]){
+let H=2400,N=40*rate,rand=()=> (seed=seed*16807%2147483647)/2147483647,p=auto?.25:.04,u=sample/100,detect=.8+.2*u,r=p*detect+(1-p)*(.15+.85*u),caps=[a,b,c],rho=[auto?1:6,8*r,3+12*p*detect].map((x,k)=>rate*x/60/caps[k]),jobs=[],times=[],bad=0,redo=0,area=0,wait=0,q=[],busy=[],trend=Array(11).fill(0)
+for(let i=0;i<N;i++){
+let t=i*60/rate,err=rand()<p,rev=rand()<(err?.8:.15)||false,extra=rand()<u;rev=rev||extra
+jobs.push({i,t,start:t,err,rev,d:[(auto?1:6)*(.5+rand()),8*(.5+rand())*rev,3*(.5+rand())+(err&&rev?12:0)]})
+}
+caps.forEach((n,k)=>{
+let free=Array(n).fill(0);q[k]=busy[k]=0
+jobs.sort((a,b)=>a.t-b.t||a.i-b.i)
+for(let j of jobs){
+if(!j.d[k])continue
+let h=free.indexOf(Math.min(...free)),t=Math.max(free[h],j.t),end=t+j.d[k]
+wait+=Math.min(H,t)-Math.min(H,j.t)
+if(j.t<H&&t>=H)q[k]++
+if(t<H&&end>=H)busy[k]++
+free[h]=j.t=end
+}})
+for(let j of jobs){
+area+=Math.min(H,j.t)-j.start
+trend.forEach((_,i)=>{if(j.start<i*240&&j.t>=i*240)trend[i]++})
+if(j.t<H){times.push(j.t-j.start);if(j.err)j.rev?redo++:bad++}
+}
+times.sort((a,b)=>a-b)
+let done=times.length,cost=40*((auto?6:30)*a+35*b+30*c)
+return {N,done,bad,redo,cost,mean:done?times.reduce((s,t)=>s+t,0)/done:0,p95:times[Math.ceil(.95*done)-1]||0,q,busy,rho,area,wait,trend,quality:100*(1-p*(1-detect))}
+}
+const $=id=>document.getElementById(id),names=['Humana','Automática','Híbrida','Tu diseño'],profiles=[[0,1,1,1,0],[1,1,1,1,0],[1,1,2,2,50]],labels=['Pedidos/h','Semilla','Preparación','Puestos iniciales','Revisores','Expedidores','Muestra extra %'],opts=[[6,10,12,16,20,24],[17,42,123,2026,9876],[0,1],[1,2,3],[1,2,3],[1,2,3],[0,25,50,75,100]],ctrl=labels.map((v,i)=>{let l=document.createElement('label');l.textContent=v;let s=document.createElement('select');opts[i].forEach(n=>s.add(new Option(i===2?['Humana','Agente'][n]:n,n)));l.append(s);$('controls').append(l);s.onchange=draw;return s})
+profiles.forEach((a,i)=>{let b=document.createElement('button');b.textContent=names[i];b.onclick=()=>use(a);$('nav').append(b)})
+function use(a){a.forEach((v,i)=>ctrl[i+2].value=v);draw()}
+function reset(){ctrl[0].value=12;ctrl[1].value=42;use(profiles[0])}
+const f=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2}),sum=a=>a.reduce((x,y)=>x+y,0)
+function draw(){
+let a=ctrl.map(s=>+s.value),all=profiles.map(p=>sim(a.slice(0,2).concat(p))).concat(sim(a)),z=all[3],peak=Math.max(...z.rho),j=z.rho.indexOf(peak),st=['Preparación','Revisión','Expedición']
+Array.from($('nav').children).forEach((b,i)=>b.setAttribute('aria-pressed',profiles[i].join()==a.slice(2).join()))
+let issues=[peak>=1&&'capacidad',z.cost>5500&&'presupuesto',z.quality<97&&'calidad esperada',z.p95>60&&'plazo P95'].filter(Boolean)
+$('note').textContent=(issues.length?'Revisar '+issues.join(' · '):'Cumple los cuatro criterios esta semana')+'. Mayor carga en '+st[j].toLowerCase()+'. De '+z.N+' pedidos quedan '+sum(z.q)+' esperando y '+sum(z.busy)+' en servicio.'
+$('stations').innerHTML=st.map((v,i)=>'<article>0'+(i+1)+'　'+v+'<strong>'+f(z.rho[i]*100)+' %</strong><i style="width:'+Math.min(100,z.rho[i]*100)+'%;background:'+(z.rho[i]>=1?'#ba482a':'#14766a')+'"></i>'+z.q[i]+' en cola · '+z.busy[i]+' en curso</article>').join('')
+let max=Math.max(...all.flatMap(v=>v.trend),1)
+$('plot').innerHTML='<path d="M42 14V143H580" stroke="#999" fill="none"/><text x="5" y="25">'+max+'</text><text x="14" y="145">0</text>'+[0,20,40].map(h=>'<text x="'+(42+h*13)+'" y="166">'+h+' h</text>').join('')+all.map((v,i)=>'<polyline fill="none" stroke="'+['#a73c22','#6357bc','#00766a','#102e3a'][i]+'" stroke-width="3" stroke-dasharray="'+(i===3?'6 5':'none')+'" points="'+v.trend.map((n,t)=>[42+t*53,143-128*n/max].join(',')).join(' ')+'"/>').join('')
+$('history').innerHTML='Horas · '+z.trend.map((_,i)=>i*4).join(' / ')+'<br>'+all.map((v,i)=>names[i]+' · '+v.trend.join(' / ')).join('<br>')
+let rows={'Entregas':v=>v.done,'Salida/h':v=>v.done/40,'Media min':v=>v.mean,'P95 min':v=>v.p95,'Abiertos':v=>v.N-v.done,'Rehechos':v=>v.redo,'Fallos':v=>v.bad,'Acierto %':v=>100*(1-v.bad/v.done),'Esperado %':v=>v.quality,'Coste €':v=>v.cost,'€/acierto':v=>v.cost/(v.done-v.bad)}
+$('tab').innerHTML='<table><thead><tr><th>Semana</th>'+['Hum.','Auto.','Híbr.','Tú'].map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+Object.entries(rows).map(([n,fn])=>'<tr><td>'+n+'</td>'+all.map(v=>'<td>'+f(fn(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+$('little').textContent='En tu diseño sumamos los minutos de cada pedido hasta la salida o el corte. El área de '+f(z.area)+' pedidos·min dividida por 2.400 da '+f(z.area/2400)+' pedidos abiertos de media, incluidos '+f(z.wait/2400)+' en espera. Los aún abiertos aportan '+f(z.area-z.done*z.mean)+' pedidos·min al área.'
+$('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['pedidos_h;semilla;agente;puestos;revisores;expedidores;muestra_pct;'+Object.keys(rows).join(';')+'\n'+a.concat(Object.values(rows).map(fn=>String(fn(z)).replace('.',','))).join(';')]));link.download='MiSemana.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+}
+reset()
+</script></html>

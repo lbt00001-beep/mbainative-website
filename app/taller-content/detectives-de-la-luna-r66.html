@@ -1,0 +1,74 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El observatorio del abuelo · Detectives de la Luna</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#203856,#09162b 70%);color:#f8f7eb;margin:0;font:18px/1.45 system-ui}main{max-width:1050px;padding:20px 4%;margin:auto}small{color:#ffd38c;letter-spacing:.14em;font-weight:bold}h1,h2{font:normal clamp(34px,5vw,58px)/1.1 Georgia;margin:10px 0}h2{font-size:28px}button,select,summary{padding:10px 13px;min-height:46px;margin:4px 2px;font:inherit;background:#1c3656;color:white;border:1px solid #7591b0;border-radius:14px;cursor:pointer;max-width:100%}button:hover,button[aria-pressed=true],#test{background:#ffda92;color:#122340}*:focus-visible{outline:4px solid #6ef5d8;outline-offset:3px}article{background:#fff4da;color:#162a43;padding:16px 20px;border-radius:20px;margin:13px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}figure{background:#091729;border:1px solid #425779;border-radius:20px;margin:0;padding:10px 0;min-width:0}svg{width:100%;max-height:288px;display:block;margin:auto}svg text{font:14px system-ui;fill:#fff2d1}output{display:block;font-weight:bold;color:#97eedb;margin:10px 0}#reply:not(:empty){padding:14px;background:#173a48;border-radius:12px}input{width:100%;height:28px;accent-color:#f7c573}#extra{margin:12px 0;text-align:center}a{color:#93efdd}footer{font-size:16px}p{margin:10px 0}#action{text-align:center}#meter{color:#a6e9dc}nav{display:flex;flex-wrap:wrap}#next{background:#a1efda;color:#122340}label{display:block} @media(max-width:540px){section{grid-template-columns:53fr 47fr;gap:4px}figure{font-size:14px}main{padding:12px 3%}nav button{font-size:16px;padding:8px}article{padding:12px}svg text{font-size:19px}}
+</style><main><small>✧　EL OBSERVATORIO DEL ABUELO</small><h1>Detectives de la Luna</h1>
+<label>Tripulación <select id=level><option>6–7 años · Primer vuelo</option><option>8–10 años · Investigación</option></select></label>
+<nav id=nav aria-label="Misiones"></nav><div id=meter></div>
+<article><h2 id=title></h2><p id=goal></p><b id=turn></b></article>
+<section><figure>Desde el norte ↓<svg id=orbit viewBox="0 0 300 300" role=img></svg>Luz solar desde la derecha</figure><figure>Desde la Tierra<svg viewBox="0 0 300 300" id=face role=img></svg><span id=phase></span></figure></section>
+<div id=action><button id=back aria-label="Retroceder una fase">← Atrás</button><button id=forward>Avanzar →</button><button id=home>Volver a nueva</button><div id=extra></div><button id=test>Comprobar</button><button id=hint>Pedir pista</button><button id=next hidden>Siguiente →</button></div>
+<output id=reply aria-live=polite></output>
+<details><summary>Cuaderno del abuelo · cómo jugar</summary><p>Leed el reto en voz alta. Antes de mover nada, señalad dónde debería estar la Luna. Uno lleva los mandos y otro pregunta «¿qué cambiará y por qué?». Intercambiad papeles al avanzar. Podéis hacer pausas, volver atrás y resolver las misiones en cualquier orden. Las marcas solo duran mientras la página siga abierta.</p>
+<p>Para los más pequeños, tapad con la mano la segunda vista, dibujad la respuesta en el aire y destapadla. En la misión del reloj podéis usar las palabras amanecer, comida, tarde y noche. Para investigar más, cambiad solo una cosa cada vez.</p></details>
+<details><summary>Lo que representan los dibujos</summary><p>Esquema de órbita circular visto desde el norte del plano orbital. La Luna avanza en sentido contrario a las agujas del reloj. El Sol se considera muy lejano. Desde la Tierra dibujamos el norte arriba y la creciente a la derecha. La apariencia local puede estar girada. El gris oscuro permite localizar el disco, incluso cuando en el cielo no lo verías. Los dibujos no tienen escala común ni indican la fase de hoy.</p>
+<p>Para un ángulo a desde la Luna nueva, la fracción visible iluminada es (1 − cos a)/2. El borde entre día y noche es la proyección de un semicírculo. Ocho saltos representan un ciclo de unos 29,5 días. La salida ideal se estima sumando a las 6 h tres horas por salto, en hora solar y con día y noche iguales. La inclinación, la latitud, el horizonte y el reloj civil cambian la hora real.</p>
+<p>La vista superior ignora la sombra terrestre. La misión 4 añade una vista lateral para distinguir el paso por encima de la sombra de un eclipse central. La Luna eclipsada puede verse rojiza por la atmósfera terrestre. En la misión 5 congelamos la dirección del Sol durante una órbita para aislar el giro. Respecto a estrellas lejanas la rotación y la vuelta tardan unos 27,3 días. La Tierra también viaja alrededor del Sol, por eso repetir fase lleva más tiempo. Omitimos la pequeña oscilación aparente llamada libración.</p>
+<p>La última regla compara centros. Distancia media 384.400 km dividida por el diámetro ecuatorial de la Tierra, 12.756 km, da 30,14 diámetros. Redondeamos a 30 y la distancia real varía. Los círculos de la regla son símbolos.</p></details>
+<footer><p>Para observar de verdad, usad la hoja de siete noches, a simple vista y con una persona adulta, después de anochecer. Nunca miréis al Sol.</p>Fuentes NASA para consultar con conexión · <a href="https://science.nasa.gov/moon/moon-phases/">Fases y horarios</a> · <a href="https://science.nasa.gov/moon/facts/">Giro y distancia</a> · <a href="https://science.nasa.gov/moon/eclipses/">Eclipses</a> · <a href="https://science.nasa.gov/earth/facts/">Tierra</a><p><button id=reset>Reiniciar las dos rutas</button></p></footer></main>
+<script>
+const $=id=>document.getElementById(id),names=['Luz','Fases','Reloj','Sombra','Giro','Distancia'],ph=['Nueva','Creciente fina','Cuarto creciente','Gibosa creciente','Llena','Gibosa menguante','Cuarto menguante','Menguante fina'],times=['06 · amanecer','09 · mañana','12 · mediodía','15 · tarde','18 · atardecer','21 · noche','00 · medianoche','03 · madrugada']
+let m=0,k=0,d=0,done=[new Set(),new Set()],spin=false,align=false,clock=0,dist=5
+const q=[
+['Busca la luz','¿Puedes conseguir que veamos todo el disco iluminado? Avanza desde la Luna nueva.','Busca la primera posición donde veamos más de la mitad iluminada, sin llegar a llena.','La luz viene de la derecha. En la posición izquierda vemos la mitad de la esfera que recibe el Sol.','El Sol ilumina aproximadamente media esfera. Al cambiar de lugar vemos distintas porciones de esa mitad.'],
+['Dos medias lunas','Haz que brille justo la mitad derecha del disco.','Encuentra el medio disco que se va haciendo más pequeño. ¿Qué verás al avanzar otro salto?','En nuestro dibujo, primero crece por la derecha. Tras la llena mengua por la izquierda.','Los dos cuartos muestran medio disco. Se llaman cuartos por la parte del ciclo recorrida.'],
+['El reloj del horizonte','Pon la Luna llena y elige cuándo empieza a salir.','Pon la Luna en cuarto menguante. Ajusta su hora de salida.','Nueva sale cerca del amanecer. Suma tres horas por salto, volviendo a cero después de las 23.','La llena está al lado opuesto del Sol y sale hacia el atardecer. El cuarto menguante sale unas seis horas después.'],
+['La sombra que casi nunca llega','Busca una Luna llena sin eclipse. Haz que pase por encima de la sombra.','Provoca un eclipse lunar central. Coloca primero la Luna y luego ajusta su altura.','En ambos retos necesitas la fase llena. Mira después el dibujo lateral.','La órbita está inclinada. En la mayoría de las lunas llenas la Luna evita la sombra terrestre. Sus fases ordinarias se deben al ángulo de visión.'],
+['La baliza naranja','Avanza dos saltos desde nueva. Elige cómo girar para que la baliza siga mirando a la Tierra.','Avanza seis saltos desde nueva. Haz que la baliza mire a la Tierra. ¿Cuánto habrá girado la Luna?','Prueba las dos posiciones del interruptor. La línea de puntos apunta al centro terrestre.','La Luna gira sobre sí misma una vuelta por órbita. Si no girase, desde la Tierra veríamos sucesivamente caras distintas. La baliza es imaginaria.'],
+['Un puente de Tierras','Si la Tierra fuera una canica de 1 cm, ¿a cuántos centímetros pondrías el centro de la Luna?','Si la Tierra midiera 2 cm de diámetro, ¿a qué distancia en centímetros colocarías ambos centros?','En la distancia media caben unos treinta diámetros terrestres. Multiplica por el tamaño de tu canica.','La regla cuenta diámetros entre centros. Al doblar el tamaño de todo el modelo se duplica también la separación.']]
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',stars=Array.from({length:65},(_,j)=>circle(j*113%300,j*j*31%300,j%4==0?1.2:.6,'#7991af')).join(''),gold='#ffdf97',dark='#364862',ice='#fff1c9'
+function light(a){return (1-Math.cos(a))/2}
+function paint(){
+let a=k*Math.PI/4,c=Math.cos(a),s=Math.sin(a),x=150+105*c,y=150-105*s,f=light(a),e=m==3&&align&&k==4
+let o=stars+'<circle cx="150" cy="150" r="105" fill="none" stroke="#6e95bc" stroke-dasharray="3 5"/>'
+for(let i=0;i<8;i++)o+=circle(150+105*Math.cos(i*Math.PI/4),150-105*Math.sin(i*Math.PI/4),3,'#a3bcd1')
+for(let j of [85,150,215])o+='<path d="M297 '+j+'h-20l6 -5m-6 5l6 5" fill="none" stroke="#ffcf73" stroke-width="3"/>'
+o+='<line x1="150" y1="150" x2="'+x+'" y2="'+y+'" stroke="#ffce80" stroke-dasharray="4 4"/>'+circle(150,150,31,'#194c7b')+'<path d="M150 119a31 31 0 0 1 0 62Z" fill="#67cdf0"/><path fill="#6ccbb0" d="M150 123l16 8 -3 7 12 10 -7 13 -10 9 -4 -17 -9 -5Z"/>'+circle(x,y,19,dark)+'<path d="M'+x+' '+(y-19)+'a19 19 0 0 1 0 38Z" fill="'+(e?'#b85e48':ice)+'"/>'
+if(m==4)o+=circle(x-16*(spin?c:1),y+16*(spin?s:0),7,'#ff7028')
+$('orbit').innerHTML=o;$('orbit').setAttribute('aria-label','Salto '+k+' desde nueva, ángulo '+45*k+' grados'+(m==4?(spin?' con giro sincronizado':' sin giro'):''))
+let path=[];for(let j=0;j<=240;j++){let y=j-120,r=Math.sqrt(14400-y*y),z=k<=4?1:-1;path.push([150+z*r,150+y,150+z*c*r])}
+let pts=path.map(p=>p[0]+','+p[1]).concat(path.reverse().map(p=>p[2]+','+p[1])).join(' ')
+let b=stars+circle(150,150,120,dark)+'<polygon points="'+pts+'" fill="'+(e?'#ba6146':ice)+'"/>'
+for(let [i,j,r] of [[98,110,28],[162,94,19],[188,145,25],[103,195,14],[130,217,8],[205,183,6],[81,149,11]])b+='<g opacity=".15">'+circle(i,j,r,'#18263c')+circle(i+2,j+3,r*.68,'#566881')+'</g>'
+if(m==4&&(spin||c>0.001))b+=circle(150-118*(spin?0:s),150,8,'#ff7028')
+$('face').innerHTML=b;let label=e?'Eclipse lunar':ph[k]+' · '+Math.round(f*100)+' %';$('face').setAttribute('aria-label',label);$('phase').textContent=label
+$('meter').textContent=done[d].size+' de 6 pistas resueltas en este nivel'+(done[d].size==6?' · ¡Equipo listo para observar!':'')
+Array.from($('nav').children).forEach((a,i)=>{a.textContent=(done[d].has(i)?'✓ ':i+1+' ')+names[i];a.setAttribute('aria-pressed',m==i)})
+if(m==3)$('side').innerHTML=k!=4?'<p>Busca la llena para ver el corte lateral.</p>':'<svg viewBox="0 0 320 110" role="img" aria-label="Vista lateral de la sombra"><path fill="#506079" d="M250 56L8 66V86L250 96Z"/>'+circle(250,76,21,'#589cd4')+circle(52,align?76:22,10,align?'#ba6146':ice)+'<text x="100" y="82">Sombra</text><text x="210" y="34">← Luz</text></svg>'
+if(m==5){$('cm').textContent=dist+' cm';$('rule').innerHTML='<path d="M12 35H312" stroke="white"/>'+Array.from({length:41},(_,j)=>'<path d="M'+(12+7.5*j)+' 35v'+(j%5?5:12)+'" stroke="white"/>').join('')+circle(12,35,7,'#6dc5ef')+circle(12+7.5*dist/(d+1),35,4,ice)+'<text x="5" y="68">0</text><text x="146" y="68">'+20*(d+1)+'</text><text x="288" y="68">'+40*(d+1)+'</text>'}
+}
+function change(){ $('reply').textContent='';$('next').hidden=true;paint()}
+function start(i){
+ m=i;k=[0,4,0,4,0,4][m];spin=false;align=!d;clock=0;dist=5
+ $('title').textContent=q[m][0];$('goal').textContent=q[m][1+d];$('turn').textContent=(i%2?'Abuelo al mando. ':'Explorador al mando. ')+'Primero decid qué esperáis ver.'
+ let ex=$('extra');ex.replaceChildren()
+ if(m==2){ex.innerHTML='<label>Salida aproximada · hora solar <select id=hour></select></label>';times.forEach((v,j)=>$('hour').add(new Option(v,j)));$('hour').onchange=()=>{clock=+$('hour').value;change()}}
+ if(m==3||m==4){let opts=m==3?['Por encima','En la sombra']:['Sin girar','Giro sincronizado'];ex.innerHTML=(m==3?'<div id=side></div>':'<p>Baliza naranja · si se oculta, está detrás o justo en el borde.</p>')+'<label>'+ (m==3?'Paso en luna llena':'Movimiento')+' <select id=mode><option>'+opts[0]+'</option><option>'+opts[1]+'</option></select></label>';$('mode').selectedIndex=m==3?+align:0;$('mode').onchange=()=>{if(m==3)align=!!$('mode').selectedIndex;else spin=!!$('mode').selectedIndex;change()}}
+ if(m==5)ex.innerHTML='<label>Separación · <b id=cm></b><input id=range type=range min=1 max="'+40*(1+d)+'" value=5></label><svg id=rule viewBox="0 0 320 78" aria-label="Regla en centímetros"></svg>'
+ if(m==5)$('range').oninput=()=>{dist=+$('range').value;change()}
+ for(let n of ['back','forward','home'])$(n).hidden=m==5
+ change()
+}
+names.forEach((n,i)=>{let b=document.createElement('button');b.onclick=()=>start(i);$('nav').append(b)})
+$('back').onclick=()=>{k=(k+7)%8;change()};$('forward').onclick=()=>{k=(k+1)%8;change()};$('home').onclick=()=>{k=0;change()}
+$('level').onchange=()=>{d=$('level').selectedIndex;start(m)}
+$('hint').onclick=()=>$('reply').textContent=q[m][3]
+$('test').onclick=()=>{
+ let target=[d?3:4,d?6:2,d?6:4,4,d?6:2,4][m]
+ let ok=k==target&&[true,true,clock==k,align==!!d,spin,dist==30*(d+1)][m]
+ if(ok){done[d].add(m);paint();$('next').hidden=false;$('next').textContent=done[d].size==6?'Volver a explorar':'Otra misión →'}
+ $('reply').textContent=ok?'¡Pista resuelta! '+q[m][4]+(m==4?' Aquí ha girado '+(d?'tres cuartos':'un cuarto')+' de vuelta.':'')+(m==1&&d?' Después veréis una franja fina a la izquierda.':''):'Sigamos investigando. '+(k!=target?'Prueba otra posición. ':'')+q[m][3]
+}
+$('next').onclick=()=>{let j=1;while(j<6&&done[d].has((m+j)%6))j++;start((m+j)%6);$('title').scrollIntoView()}
+$('reset').onclick=()=>{done=[new Set(),new Set()];d=0;$('level').selectedIndex=0;start(0)}
+start(0)
+</script></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Leer la atmósfera · WASP-39 b</title>
+<style>
+body{margin:auto;max-width:990px;padding:4vw;color:#e7effb;background:radial-gradient(ellipse at top right,#163450,transparent 45%),#081320;font:17px/1.58 system-ui}h1,h2{font:normal clamp(32px,5vw,62px)/1.04 Georgia;margin:22px 0}h2{font-size:32px}strong,a,small{color:#83e9db}small{letter-spacing:2px}p{max-width:75ch}section,details{padding:clamp(13px,3vw,32px);border:1px solid #33475c;border-radius:20px;background:#101f31;margin:24px 0}b,summary{color:#ffcd85}select,input{font:inherit;accent-color:#77dfca;max-width:100%}select{background:#213951;color:white;border:1px solid #647e99;border-radius:9px;padding:10px}label{display:inline-grid;margin:6px 14px 6px 0}canvas,input{width:100%}canvas{height:335px;display:block}input{margin:0;height:38px}summary{cursor:pointer}#res{font:32px Georgia;color:#ffcd85}svg{width:100%;max-width:450px;display:block;margin:auto}li{margin-bottom:12px}header{display:grid;grid-template-columns:3fr 2fr;align-items:center}@media(max-width:680px){header{display:block}svg{max-width:300px}body{font-size:16px}}
+</style>
+<small>01 / OBSERVATORIO · JWST + NIRSpec</small>
+<header><h1>Leer la atmósfera de un planeta que no podemos tocar</h1>
+<svg viewBox="0 0 360 250" role="img" aria-label="Tránsito esquemático con dos rayos rasantes, uno absorbido"><defs><radialGradient id="sun"><stop stop-color="#fff5c9"/><stop offset="1" stop-color="#ec813d"/></radialGradient></defs><circle cx="60" cy="125" r="111" fill="url(#sun)"/><circle cx="184" cy="125" r="77" fill="#66eed6" fill-opacity=".35"/><circle cx="184" cy="125" r="60" fill="#081320"/><path stroke="white" stroke-width="3" d="M60 56H350l-10 -5m10 5l-10 5M60 194H170"/><text x="211" y="38" fill="white">atraviesa</text><text x="178" y="212" fill="#ffcd85">se absorbe</text></svg></header>
+<p>Cuando WASP-39 b pasa delante de su estrella, una franja de luz roza el planeta. Si un gas absorbe con fuerza un color infrarrojo, incluso las capas altas bloquean parte de esa luz. A ese color el disco parece mayor. El dibujo exagera la atmósfera.</p>
+<p>Imagina un millón de partes de luz estelar. Si faltan 21 000, la profundidad del tránsito es del 2,1 %. Aquí <b>subir en la gráfica significa recibir menos luz</b> durante el paso. Cada punto resume ajustes a curvas de luz de distintos colores.</p>
+<section><small>02 / DATOS · 207 CANALES → 49 GRUPOS</small><h2>Una sombra que cambia de tamaño</h2>
+<label>Banda candidata<select id="band"><option>CO₂ · 4,2–4,5 µm</option><option>H₂O · 2,6–2,9 µm</option><option>H₂O · 1,3–1,5 µm</option></select></label>
+<label>Referencia<select id="ref"><option>Ambos lados</option><option>Izquierda</option><option>Derecha</option></select></label>
+<canvas id="plot" role="img" aria-label="Espectro de transmisión. Explore los valores con el deslizador inferior."></canvas>
+<label style="display:block">Explorar con el dedo o las flechas<input id="cursor" type="range" min="0" max="48" value="38"></label>
+<div id="read" aria-live="polite"></div><hr style="border:1px solid #31465b">
+<div id="res" aria-live="polite"></div><div id="stats"></div>
+<p>El contraste resta a la media de la banda un fondo local estimado. Los hombros pueden contener otras absorciones o una pendiente de dispersión. Cambia la referencia para medir esa fragilidad. Las barras verticales representan ± un error propagado y algunas quedan dentro del punto.</p>
+<details><summary>Cómo reproducir el cálculo</summary>Intervalos de 0,1 µm cerrados a izquierda, abiertos a derecha, según el centro del canal. Cada punto se dibuja en el centro del intervalo. Dentro de cada grupo se promedian por igual los canales, después se promedian por igual los grupos seleccionados. Para cada media usamos √Σσ² / n y para la diferencia √(σ² banda + σ² fondo). Suponemos errores independientes. La calibración, el tratamiento instrumental y la señal estelar compartida pueden correlacionarlos. Esta incertidumbre formal excluye la elección de fondo. Agrupar suaviza picos estrechos. El contraste no equivale a la significación de una detección molecular.</details></section>
+<small>03 / INTERPRETACIÓN</small><h2>¿Cómo se pone nombre a un pico?</h2>
+<p>Las moléculas vibran y giran con energías discretas. Al comparar muchas longitudes de onda con espectros calculados a diferentes temperaturas y presiones, se busca una combinación que explique también los valles. Rustamkulov y colaboradores identificaron, entre otras firmas, CO₂ cerca de 4,3 µm y vapor de agua en varias bandas. Los límites del selector son decisiones didácticas propias.</p>
+<p>Una nube alta puede ocultar las capas profundas y reducir el relieve espectral. Una atmósfera más compacta también lo reduce. Para estimar abundancias habría que modelar opacidades solapadas, nubes, temperatura, radio de referencia y posibles manchas estelares. Ni el agua ni el CO₂ de este gigante caliente establecen que haya vida.</p>
+<section><small>04 / PLANETA HIPOTÉTICO</small><h2>¿Cuánto abulta una atmósfera?</h2>
+<label>Temperatura (K)<input type=range id="temp" min=500 max=2000 value=1000 step=50></label>
+<label>Gravedad (m/s²)<input type=range id="grav" min=4 max=25 value=5></label>
+<label>Masa molecular media (u)<input type=range id="mass" min=2 max=30 step=".1" value="2.3"></label>
+<div id="model" aria-live="polite"></div>
+<p>En equilibrio hidrostático, con gas ideal, temperatura y gravedad constantes, la presión cae a un 37 % por cada altura de escala H = 8314,46 T / (μ g) en metros, con μ en unidades de masa atómica. Fijamos una diferencia ilustrativa de tres alturas entre dos colores. Para una estrella uniforme, el aumento en ppm es 10⁶ × [(R + 3H)² − R²] / R★² con radios de 90 000 y 620 000 km y H convertido a km. El experimento es independiente de la gráfica observada.</p></section>
+<h2>Tres pruebas en familia</h2>
+<ol><li>Busca la sombra más grande. ¿Qué parte de la luz falta?<details><summary>Comprobar</summary>Entre 4,3 y 4,4 µm faltan unas 22 637 partes por millón, un 2,264 %. Incluye el disco opaco.</details></li>
+<li>Elige agua a 2,7 µm. Alterna izquierda y derecha. ¿Qué lado reduce el contraste?<details><summary>Comprobar</summary>El derecho, porque el nivel de partida en 3,1–3,3 µm es superior al de 2,1–2,3 µm. La misma observación admite fondos diferentes.</details></li>
+<li>Dobla la gravedad de 5 a 10. ¿Se divide todo por dos?<details><summary>Comprobar</summary>H sí. El área adicional disminuye algo más de la mitad porque incluye un término cuadrático en H. Doblar también T restituye el valor inicial.</details></li></ol>
+<small>05 / PROCEDENCIA</small><p>NASA Exoplanet Archive, operado por Caltech/IPAC para NASA · <a href="https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+transitspec&format=csv">tabla transitspec completa</a> · <a href="https://exoplanetarchive.ipac.caltech.edu/docs/API_transitspec_columns.html">unidades</a>. Filtrar WASP-39 b, JWST NIRSpec PRISM, Rustamkulov et al., actualización de filas 09/02/2023. centralwavelng en µm, plntransdep y errores simétricos en porcentaje multiplicados por 10 000. Solo resultados derivados. <a href="https://arxiv.org/abs/2211.10487">Estudio original, 2022</a>. Los enlaces requieren conexión.</p>
+<script>
+const D=[[0.5, 0.6, 17, 21400.4771, 35.0705], [0.6, 0.7, 19, 21059.2053, 18.2076], [0.7, 0.8, 7, 20961.4771, 30.747], [0.8, 0.9, 3, 20778.5467, 48.3911], [0.9, 1.0, 3, 20898.88, 45.1855], [1.0, 1.1, 2, 20862.545, 77.8127], [1.1, 1.2, 2, 21078.915, 50.0396], [1.2, 1.3, 2, 21099.48, 42.9767], [1.3, 1.4, 1, 21316.03, 132.34], [1.4, 1.5, 2, 21391.77, 58.0184], [1.5, 1.6, 2, 21071.415, 55.5362], [1.6, 1.7, 3, 20802.7, 36.8386], [1.7, 1.8, 3, 21070.3633, 41.4999], [1.8, 1.9, 2, 21340.13, 35.088], [1.9, 2.0, 3, 21356.11, 25.6814], [2.0, 2.1, 3, 20973.91, 26.002], [2.1, 2.2, 2, 20932.39, 35.9128], [2.2, 2.3, 3, 20793.0033, 29.0594], [2.3, 2.4, 3, 21036.24, 28.6475], [2.4, 2.5, 4, 21293.5525, 25.9363], [2.5, 2.6, 3, 21596.5733, 33.7412], [2.6, 2.7, 3, 21785.8733, 33.7377], [2.7, 2.8, 4, 21879.2375, 31.4847], [2.8, 2.9, 3, 21995.23, 39.5429], [2.9, 3.0, 4, 21730.7175, 36.7788], [3.0, 3.1, 4, 21610.89, 38.3194], [3.1, 3.2, 4, 21390.795, 40.7461], [3.2, 3.3, 4, 21244.4075, 42.6569], [3.3, 3.4, 4, 21244.1475, 45.4315], [3.4, 3.5, 4, 21211.22, 47.9573], [3.5, 3.6, 5, 21205.666, 45.1717], [3.6, 3.7, 4, 21179.005, 53.7749], [3.7, 3.8, 5, 20993.776, 51.0902], [3.8, 3.9, 5, 21049.236, 54.7547], [3.9, 4.0, 5, 21085.164, 58.5694], [4.0, 4.1, 5, 21310.892, 61.4534], [4.1, 4.2, 5, 21130.3, 64.9187], [4.2, 4.3, 6, 22109.4017, 62.4055], [4.3, 4.4, 5, 22637.438, 73.4468], [4.4, 4.5, 6, 22350.555, 71.6335], [4.5, 4.6, 5, 21751.586, 80.8324], [4.6, 4.7, 4, 21532.9125, 81.1782], [4.7, 4.8, 4, 21680.895, 85.1006], [4.8, 4.9, 4, 21528.995, 90.863], [4.9, 5.0, 4, 21459.1775, 95.503], [5.0, 5.1, 4, 21314.215, 92.2813], [5.1, 5.2, 3, 21351.0333, 109.6088], [5.2, 5.3, 3, 21418.5633, 113.0741], [5.3, 5.4, 2, 21202.57, 139.6323]],$=id=>document.getElementById(id),f=x=>x.toLocaleString('es-ES',{maximumFractionDigits:1}),range=(a,b)=>f(a/10)+'–'+f(b/10)+' µm'
+function draw(){
+let [a,b,l,r]=[[42,45,37,48],[26,29,21,31],[13,15,11,16]][$('band').selectedIndex],s=$('ref').selectedIndex,k=+$('cursor').value
+let A=[],B=[],c=$('plot'),w=c.clientWidth;c.width=w*2;c.height=670
+let g=c.getContext('2d');g.scale(2,2);g.font='13px system-ui';let dx=(w-56)/49,X=i=>49+(i+.5)*dx,Y=y=>298-(y-20400)*.1
+g.fillStyle='#c7d7e9';g.fillText('Profundidad · ppm',4,16)
+for(let y=20500;y<=23000;y+=500){g.fillText(y,0,Y(y)+4);g.fillRect(46,Y(y),w-52,.35)}
+for(let j=1;j<=5;j++)g.fillText(j,X(j*10-5)-6,312)
+g.fillText('Longitud de onda · µm',w/2-48,332)
+D.forEach(([x,z,n,y,e],i)=>{
+let t=i+5,p=X(i),q=Y(y),color='#b5c6ea'
+if(t>=a&&t<b){A.push([y,e]);color='#ffcd85'}
+else if(s!=2&&t>=l&&t<l+2||s!=1&&t>=r&&t<r+2){B.push([y,e]);color='#83e9db'}
+g.fillStyle=color;if(color!='#b5c6ea'){g.globalAlpha=.13;g.fillRect(p-dx/2,24,dx,274);g.globalAlpha=1}
+g.fillRect(p-.75,Y(y+e),1.5,e*.2);g.beginPath();g.arc(p,q,Math.min(3,dx*.4),0,7);g.fill()
+if(i===k){g.strokeStyle='white';g.beginPath();g.arc(p,q,7,0,7);g.stroke()}
+})
+let avg=v=>v.reduce((u,t)=>u+t[0],0)/v.length,err=v=>Math.hypot(...v.map(t=>t[1]))/v.length
+g.fillStyle='#83e9db';for(let x=49;x<w;x+=8)g.fillRect(x,Y(avg(B)),4,1)
+c.onclick=e=>{$('cursor').value=Math.floor((e.offsetX-49)/dx);draw()}
+let [x,z,n,y,e]=D[k];$('read').textContent=range(k+5,k+6)+' · '+n+' canales · '+f(y)+' ± '+f(e)+' ppm'
+$('res').textContent=f(avg(A)-avg(B))+' ± '+f(Math.hypot(err(A),err(B)))+' ppm'
+$('stats').innerHTML='<b>Banda '+f(avg(A))+'</b> − <strong>fondo '+f(avg(B))+'</strong> ppm<br>Fondo en '+[s!=2?range(l,l+2):'',s!=1?range(r,r+2):''].filter(Boolean).join(' y ')
+let T=+$('temp').value,G=+$('grav').value,M=+$('mass').value,H=8.31446*T/G/M
+$('model').innerHTML=T+' K · '+G+' m/s² · '+f(M)+' u<br><strong>H = '+f(H)+' km</strong> · tres alturas añaden <b>'+f(1e6*((90000+3*H)**2-90000**2)/620000**2)+' ppm</b>'
+}
+onresize=oninput=draw;draw()
+</script></html>

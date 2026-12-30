@@ -1,0 +1,89 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El taller del pequeño ingeniero · Mover el mundo con una palanca</title>
+<style>
+*{box-sizing:border-box}body{background:#fcf4df;color:#123744;margin:auto;max-width:1030px;padding:3%;font:18px/1.45 system-ui}h1,h2,p{margin:.35em 0}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.05em;line-height:1.04}strong{color:#944020}button,select{font:bold 16px system-ui;padding:11px;border:2px solid #153944;background:white;color:inherit;border-radius:13px;min-height:46px;min-width:44px;cursor:pointer}button:hover,[aria-current=true],#go{background:#123744;color:white}nav,header,aside{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0}nav button{flex:1;padding:4px;min-width:38px}main{background:#fffefa;padding:3%;border-radius:24px;box-shadow:0 6px #e1cfad}svg{width:100%;display:block;border-radius:18px;margin:15px auto;background:#d6efec}input{accent-color:#a64019;height:46px;width:100%;min-width:0}aside{display:grid;grid-template-columns:auto 1fr auto}#msg{padding:14px;background:#fff0cf;border-radius:12px}.win{background:#c9efdb!important}summary{cursor:pointer;padding:14px 0;font-weight:bold}:focus-visible{outline:4px solid #bd470c;outline-offset:2px}small{font-size:16px} @media(min-width:800px){main{display:grid;grid-template-columns:54% 43%;gap:3%}}@media print{body>*:not(details){display:none}}
+</style>
+<strong>MOVER EL MUNDO CON UNA PALANCA</strong><h1>El taller del pequeño ingeniero</h1>
+<header><select id=l aria-label="Nivel"><option>1 · Exploro</option><option>2 · Investigo</option></select><button id=team>En pareja</button><button id=reset>Reiniciar reto</button></header>
+<nav aria-label="Retos" id=nav></nav>
+<main><div><h2 id=name></h2><p id=goal></p>
+<svg id=art viewBox="0 0 560 304" role=img aria-label="Maqueta del reto. Resultado explicado debajo de los controles"></svg><small id=key></small></div>
+<div><strong id=turn></strong><p><label for=x id=label></label></p><aside><button id=sub aria-label="Disminuir">−</button><input type=range id=x><button id=add aria-label="Aumentar">+</button></aside>
+<div id=msg aria-live=polite></div><header><button id=go>Probar</button><button id=hint>Pista</button><button id=next>Siguiente →</button></header><p id=tip aria-live=polite></p><b id=score></b></div></main>
+<details><summary>Para el abuelo · instrucciones y actividades imprimibles</summary><div id=sheet><h2>El taller del pequeño ingeniero</h2><b>Guía familiar · 6 a 10 años · 15 minutos o varias tardes</b>
+<p>Descarga Taller.html y ábrelo en el navegador. Empieza en Exploro. Investigo cambia los pesos o los límites. Elegid un número del 1 al 6. Uno predice en voz alta y otro arrastra el mando o usa − y +. Con teclado, Tab y flechas. Pulsad Probar para descubrir el motivo, marcar el reto resuelto y cambiar de turno. Pista da dos ayudas sucesivas. En pareja cambia al modo individual. Reiniciar restaura la maqueta y conserva los logros hasta cerrar o recargar.</p>
+<h3>En la mesa, con papel y lápiz</h3>
+<ol><li>Dibujad una barra con siete marcas y apoyo en la del medio. Colocad dos trocitos iguales de papel dibujados a un paso a la izquierda. ¿Dónde dibujaríais uno solo para compensar? Comprobad si dos pasos a la derecha dan el mismo giro.</li>
+<li>Doblad una hoja por la mitad y abridla. La línea pasa por su centro si el papel es uniforme. Doblad un extremo hacia dentro. ¿Hacia qué lado se mueve el centro respecto a la primera raya? Hacia donde se desplazó el papel doblado.</li>
+<li>Dibujad dos rampas que lleguen al mismo piso. Recorredlas con el dedo. ¿Cuál es más larga? En la maqueta, comparad la fuerza necesaria para subir por cada una.</li></ol>
+<p>Solo dibujos y papel. Dejad los pesos, cuerdas, torres y herramientas dentro del juego. No montéis aparatos ni subáis a muebles.</p>
+<h3>Comprobaciones para mayores</h3>
+<p>Soluciones posibles en orden. Exploro · 4 pasos, apoyo 4, azul 8, rojo 3, dos tramos, 4 m. Investigo · 6 pasos, apoyo 3, azul 8, rojo 2, cuatro tramos, 6 m.</p>
+<p>Palanca horizontal ideal sin peso. En el primer reto 2 × 2 = 1 × 4. En la torre y el puente ignoramos el peso del tablero. La vertical del centro debe caer dentro de la base para tener margen. Solo estudiamos vuelco lateral en el dibujo.</p>
+<p>Sin rozamiento, a velocidad constante, con cuerda y ruedas ideales, fuerza × recorrido = peso × altura. En Investigo la grúa da 3 × 8 y la rampa 4 × 6. Ambas requieren 24 julios. Un julio equivale a un newton por un metro en la dirección de la fuerza. La pantalla redondea a dos decimales cuando hace falta.</p>
+</div><button onclick="print()">Imprimir hoja</button></details>
+<script>
+const $=id=>document.getElementById(id),x=$('x'),ink='#123744',red='#bc4927',blue='#116d75',gold='#ffd063';
+let i=0,d=0,h=0,pair=true,t=0,won=new Set(),ok,why,tips;
+const rect=(a,b,w,z,c,r=6)=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+z+'" rx="'+r+'" fill="'+c+'" stroke="'+ink+'" stroke-width="3"/>',
+dot=(a,b,r,c)=>'<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+c+'" stroke="'+ink+'" stroke-width="3"/>',
+line=(a,b,c,e,col=ink,w=5)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+e+'" stroke="'+col+'" stroke-width="'+w+'"/>',
+txt=(a,b,s,c=ink)=>'<text x="'+a+'" y="'+b+'" fill="'+c+'" text-anchor="middle" font-size="25" font-weight="bold">'+s+'</text>',
+box=(a,b,n,c)=>rect(a-27,b-52,54,52,c,10)+txt(a,b-17,n,'white')+line(a-14,b-45,a+14,b-45,gold,4),
+X=n=>52+38*n,fmt=n=>+n.toFixed(2)+'',names=['El balancín','Mueve el apoyo','La torre torcida','El puente del río','La grúa de cuerda','La cuesta del garaje'];
+function init(){
+ d=$('l').selectedIndex;h=0;t=0;$('tip').textContent='';$('name').textContent=names[i];
+ x.min=[1,1,0,0,1,2][i];x.max=[6,11,12,12,3,8][i];x.value=[1,8,12,11,1,2][i];draw();menu()
+}
+function menu(){
+ $('nav').replaceChildren();names.forEach((s,j)=>{let b=document.createElement('button');b.textContent=(j+1)+(won.has(d*6+j)?'✓':'');b.setAttribute('aria-label',b.textContent+' '+s);b.setAttribute('aria-current',i===j);b.onclick=()=>{i=j;init()};$('nav').append(b)});
+ let n=[...won].filter(k=>Math.floor(k/6)===d).length;$('score').textContent=n===6?'¡Taller completo! Inventad otro reto.':n+' de 6 descubrimientos'
+}
+function turn(){$('team').textContent=pair?'En pareja ✓':'Individual';$('turn').textContent=pair?(t?'Abuelo mueve · Peque predice':'Peque mueve · Abuelo predice'):'Piensa antes de mover'}
+function draw(){
+ turn();let v=+x.value,s=dot(494,48,27,gold)+line(0,265,560,265,blue,6),g,k,m,l;
+ if(i<4){
+ let a=[4,d?3:2,d?2:1,d?3:2][i],b=[d?2:1,1,1,d?2:1][i],u=[d?3:5,0,d?5:4,v][i],w=[6+v,12,v,12][i],p=[6,v,6, d?6:6][i],C=(a*u+b*w)/(a+b),q=a*(p-u)-b*(w-p);
+ if(i===0&&!d){a=2;u=4;C=(a*u+b*w)/(a+b);q=4-v}
+ let angle=i<2?-Math.sign(q)*Math.min(10,Math.abs(q)*2):0;
+ if(i===3)s+=rect(0,223,560,75,'#72c8db')+txt(122,272,'≈  ≈  ≈')+txt(441,272,'≈  ≈  ≈');
+ s+=i<2?'<path d="M'+X(p)+' 165 l-38 100 h76 Z" fill="#efa644" stroke="#123744" stroke-width="4"/>':rect(X(5),165,76,100,blue)+rect(X(5)+10,185,56,18,gold);
+ s+='<g transform="rotate('+angle+' '+X(p)+' 165)">'+rect(23,152,514,26,gold);
+ for(let j=0;j<13;j++)s+=line(X(j),153,X(j),164)+txt(X(j),207,j);
+ s+='<g transform="translate('+X(u)+' 152) scale(.63 1)">'+box(0,0,a,red)+'</g><g transform="translate('+X(w)+' '+(u===w?100:152)+') scale(.63 1)">'+box(0,0,b,blue)+'</g>'+dot(X(p),165,8,'white')+'</g>';
+ if(i<2){
+ ok=q===0;g=i?'Desliza el triángulo hasta que la palanca quede horizontal.':'Separa la caja azul del centro hasta equilibrar la roja.';
+ l=i?'Lugar del apoyo':'Pasos a la derecha del 6';m=ok?'¡Horizontal!':q>0?'Baja la izquierda.':'Baja la derecha.';
+ k='Las cajas indican unidades de peso. Cada raya es un paso. La inclinación solo indica el giro.';
+ why='Peso × pasos al apoyo. Izquierda '+a+' × '+(p-u)+' = '+a*(p-u)+'. Derecha '+b+' × '+(w-p)+' = '+b*(w-p)+'. '+(ok?'Los giros se compensan.':'Gana el giro mayor.');
+ tips=[i?'Acerca el apoyo al lado que baja.':'Más lejos del apoyo, la misma caja gira más.',i?'Prueba la marca '+12/(a+1):'Prueba '+a*(6-u)/b+' pasos.']
+ }else{
+ s+=line(X(C),28,X(C),249,red,4)+dot(X(C),28,12,gold);
+ ok=i===2?Math.abs(C-6)<1:Math.abs(C-6)<1e-8;
+ g=i===2?'Mueve la caja azul. Deja la línea del peso dentro del pedestal, sin tocar los bordes.':'Construye un puente de un solo pilar. Mueve el contrapeso rojo para centrar la carga justo en el 6.';
+ l=i===2?'Marca azul':'Marca roja';k='Vista antes de soltar. Cajas sujetas al tablero. La línea señala el centro de gravedad horizontal. El apoyo va del 5 al 7.';
+ m='Centro en '+fmt(C).replace('.',',')+'. '+(Math.abs(C-6)===1?'Al límite.':Math.abs(C-6)>1?'Volcaría hacia la '+(C<6?'izquierda.':'derecha.'):ok?'¡Se sostiene!':'Estable, falta centrar.');
+ why='Cada unidad de peso cuenta una vez en la media. ('+a+' × '+u+' + '+b+' × '+w+') ÷ '+(a+b)+'. El centro se acerca a la caja más pesada.';
+ tips=['Mueve la caja hacia el lado contrario al vuelco o al desvío.', 'La línea pasa por el 6 si eliges '+(i===2?6+a*(6-u):6-6*b/a)+'.']
+ }
+ }else{
+ let pulley=i===4,n=2**(v-1),W=d?12:8,H=d?2:1,L=pulley?n*H:v,F=W*H/L,limit=pulley?(d?3:4):(d?4:2),budget=pulley?(d?8:2):(d?6:4);
+ ok=F<=limit&&L<=budget;
+ g='Sube '+W+' N a '+H+' m con hasta '+limit+' N de fuerza y '+budget+' m de '+(pulley?'cuerda recogida.':'camino.');
+ if(pulley){
+ l='Tramos que sostienen';s+=rect(95,19,290,20,blue)+rect(144,155,176,15,gold)+box(232,225,W,red);
+ for(let j=0;j<n;j++){let xx=232+(j-(n-1)/2)*44;s+=line(xx,39,xx,155,red,5)}
+ s+=dot(355,60,21,gold)+dot(355,60,6,ink)+line(376,60,376,142)+txt(376,161,'▼')+txt(447,188,'Tira');
+ k='Esquema de fuerzas. Cada tramo rojo tira igual hacia arriba. La rueda indica el cambio de dirección. Se omite el recorrido interno de la cuerda.';
+ }else{
+ l='Longitud en metros';let z=H*53,y=53*Math.sqrt(L*L-H*H);
+ s+='<path d="M60 264 h'+y+' v-'+z+' Z" fill="#efb55a" stroke="#123744" stroke-width="5"/><g transform="translate('+(60+y/2)+' '+(264-z/2)+') rotate('+(-Math.asin(H/L)*180/Math.PI)+')">'+box(0,-2,W,blue)+'</g>'+txt(60+y+32,271-z/2,H+' m')+txt(220,65,L+' m de camino');
+ k='Empuja paralelo a la cuesta. Si el camino mide lo mismo que la altura, subes en vertical.'
+ }
+ m=fmt(F).replace('.',',')+' N · '+L+' m. '+(F>limit?'Falta fuerza.':L>budget?'Te pasas de recorrido.':'¡Llega arriba!');
+ why='Menos fuerza exige más recorrido. Trabajo ideal = '+W+' × '+H+' = '+W*H+' julios. Fuerza exacta = '+W*H+' ÷ '+L+' N. N mide fuerza, m mide distancia.';
+ tips=[pulley?'Reparte el peso entre más tramos. Cada tramo recoge la misma altura.':'Alarga la cuesta para suavizarla.','Ajusta el recorrido a '+budget+' m.']
+ }
+ $('goal').textContent=g;$('art').innerHTML=s;$('key').textContent=k;$('label').textContent=l+' · '+(i===4?2**(v-1):v);x.setAttribute('aria-valuetext',$('label').textContent);$('msg').textContent=m;$('msg').className=ok?'win':''
+}
+x.oninput=draw;$('add').onclick=()=>{x.stepUp();draw()};$('sub').onclick=()=>{x.stepDown();draw()};$('hint').onclick=()=>$('tip').textContent=tips[Math.min(1,h++)];$('reset').onclick=$('l').onchange=init;$('team').onclick=()=>{pair=!pair;turn()};$('go').onclick=()=>{if(ok)won.add(6*d+i);draw();$('msg').textContent+=(ok?' ✓ ':' ')+why;t=1-t;turn();menu();$('tip').textContent=ok?'Explicad qué cambiaría al mover una marca.':'Cambiad una cosa y probad otra vez.'};$('next').onclick=()=>{i=(i+1)%6;init()};init()
+</script></html>

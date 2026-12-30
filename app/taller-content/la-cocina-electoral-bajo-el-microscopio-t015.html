@@ -1,0 +1,122 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>La cocina electoral bajo el microscopio</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#172f3b;margin:0;font:17px/1.53 system-ui;font-variant-numeric:tabular-nums}main{width:min(1230px,94%);margin:auto;padding:36px 0 90px}header,.tag{font-weight:750;letter-spacing:.13em;color:#08675c;text-transform:uppercase;font-size:14px}h1,h2{font:normal clamp(34px,4.7vw,64px)/1.07 Georgia;letter-spacing:-.035em;margin:12px 0}h2{font-size:clamp(29px,3vw,39px)}p{margin:.7em 0;max-width:87ch}nav,.flex,label{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{margin:22px 0}.grid{display:grid;grid-template-columns:34% 1fr;gap:18px}section,aside{padding:clamp(15px,2vw,27px);border-radius:19px;background:white;border:1px solid #d4dbda;margin-bottom:18px;min-width:0}aside{background:#13323e;color:white}aside .tag,output{color:#95efda}button,input,select{font:inherit;border:1px solid #9cafb4;border-radius:10px;padding:9px 13px;min-height:44px;max-width:100%;background:white;color:#12303b}button,summary,select{cursor:pointer;font-weight:650}button:hover,button[aria-pressed=true],.go{color:white;background:#096659}*:focus-visible{outline:4px solid #e88e20;outline-offset:2px}input[type=range]{width:100%;padding:0;min-height:28px;accent-color:#69dbbc;margin:0}label{justify-content:space-between;margin-top:9px}input[type=number]{width:138px}small{font-size:15px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px;white-space:nowrap}td,th{text-align:right;padding:10px;border-bottom:1px solid #dbe4e1}th:first-child{text-align:left}thead{background:#edf5f2}tr:last-child{color:#065e55}.track{position:relative;background:#e8eeec;height:15px;margin:7px 0 12px;border-radius:4px}.bar,.mid,.needle{position:absolute;height:100%;background:#127973;border-radius:3px}.needle,.mid{background:#a43d19;top:-4px;height:23px;width:3px}.mid{background:#102d3b;width:5px}.flex{justify-content:space-between}.note{background:#fcf1d6;padding:14px;border-radius:10px;margin:12px 0}a{color:#005d61}summary{padding:12px 0;color:#05645d}fieldset{border:1px solid #a5bab5;border-radius:12px;margin:14px 0}fieldset label{justify-content:start;flex-wrap:nowrap;margin:0}input[type=radio]{min-width:19px;accent-color:#096659}.feedback{color:#045e53}li{margin-bottom:10px}#status{font-size:15px}#status:empty{display:none}#truth{padding:10px 0;color:#096659;font-weight:700}#focus{display:flex;gap:7px}#focus button{min-width:44px} @media(max-width:860px){.grid{display:block}body{font-size:16px}main{padding-top:20px}td,th{padding:8px}button{padding:8px 10px}table{font-size:15px}.scroll th:first-child{position:sticky;left:0;background:#edf5f2}}
+</style><main>
+<header>Laboratorio de encuestas · elección sintética</header>
+<h1>La cocina electoral bajo el microscopio</h1>
+<h2>¿Puede una encuesta estar bien hecha y equivocarse?</h2>
+<p>Imagina que conoces el escrutinio antes de llamar. Quienes votaron a A contestan menos. ¿Basta con dar más peso a quienes recuerdan haberlo votado? Prueba primero con memoria fiel y después cambia solo el recuerdo.</p>
+<nav id=presets></nav>
+<div class=grid><aside><div class=tag>01 &nbsp; Trabajo de campo</div>
+<div id=controls></div>
+<label>Semilla <input id=seed type=number min=0 max=999999999 value=1844 step=1></label>
+<label>Repeticiones <select id=runs><option>200</option><option selected>1000</option><option>3000</option></select></label>
+<div class=flex style="margin:15px 0"><button id=next>Otra semilla</button><button id=reset>Restablecer</button></div>
+<small>Los controles recalculan todo. Con la misma semilla, cada contacto conserva sus sorteos al variar el sesgo. El tamaño indica invitaciones, no entrevistas.</small></aside>
+<section><div class=flex><div class=tag>02 &nbsp; Una muestra</div><div id=focus aria-label="Partido en los gráficos"></div></div>
+<h2 id=title></h2><div id=truth></div><div id=sample></div>
+<p id=summary role=status></p><div id=single></div><small>Escala de 0 a 100 %. La raya naranja marca el escrutinio. El error se expresa en puntos porcentuales (pp).</small>
+<details><summary>Ver A, B y C, pesos y entrevistas</summary><div class=scroll tabindex=0 id=all></div><p>n eficaz de Kish = (Σw)² / Σw². Resume la desigualdad de pesos, sin garantizar la precisión de un diseño concreto.</p><div class=scroll tabindex=0 id=cells></div></details></section></div>
+<section><div class=tag>03 &nbsp; Monte Carlo</div><h2 id=mt></h2><div id=status role=status></div>
+<p id=story class=note></p><div id=chart></div><p><small>Tramo verde · percentiles 2,5 y 97,5 de la estimación. Marca oscura · media. Naranja · verdad. Extremos y escala en porcentaje de voto.</small></p>
+<div class=scroll tabindex=0 id=stats></div>
+<p id=pairs></p><details><summary>Cómo leer los errores</summary><p>Si la verdad es 40 % y publicas 43 %, el error es +3 pp. El <b>sesgo</b> es la media de esos errores. Al calcular el <b>RMSE</b> elevamos cada error al cuadrado, promediamos y extraemos la raíz. Penaliza mucho los fallos grandes. Con divisor R en la desviación típica se cumple RMSE² = sesgo² + desviación².</p>
+<p>El intervalo central empírico resume el 95 % central de las estimaciones válidas en este mecanismo simulado. Usamos interpolación lineal en (R − 1)p, con R réplicas válidas. No es un intervalo de confianza calculado desde una encuesta. Una banda estrecha puede estar desplazada respecto a la verdad.</p><p>El margen habitual de muestreo cuantifica variación aleatoria bajo determinados supuestos. No cubre por sí solo la falta de cobertura, la no respuesta selectiva, los cambios de opinión ni errores sistemáticos de medición. Aquí la población permanece fija. Aumentar la muestra reduce el ruido, pero no repara una premisa equivocada.</p></details></section>
+<section><div class=tag>04 &nbsp; Abrir la cocina</div><h2>De 100.000 personas a 76.500 votos</h2>
+<p>Dos estratos de edad inventados. Todos votaron antes y todos tienen una preferencia actual A, B o C, incluso si se abstienen. Dentro de cada grupo de voto anterior, el 80 % mantiene su preferencia y el 10 % se pasa a cada otra opción. La participación es idéntica entre opciones dentro de cada estrato. El escrutinio se calcula con cantidades enteras.</p>
+<div class=scroll tabindex=0 id=pop></div><p id=counts></p>
+<ol><li><b>Directa.</b> Cada respuesta cuenta una vez. Es la preferencia declarada entre quienes responden. No hay indecisos, voto en blanco ni preguntas adicionales en esta ficción. En una encuesta publicada comprueba siempre el denominador.</li>
+<li><b>Edad.</b> Cada persona del estrato h pesa Nₕ/nₕ. Si los jóvenes responden menos, cada entrevista joven representa a más personas. Dentro de cada estrato puede seguir faltando un perfil.</li>
+<li><b>Edad y recuerdo.</b> Sustituimos el peso anterior por Nₕᵣ/nₕᵣ en seis celdas. El numerador usa el voto anterior real y el denominador, el recordado. Si muchos antiguos A dicen B, los pocos que aún dicen A pueden adquirir demasiado peso y B queda mezclado. Celdas pequeñas amplifican la variación.</li>
+<li><b>Edad y participación.</b> Multiplicamos los pesos de edad por la probabilidad prevista de votar. La previsión joven es 60 % más el desplazamiento elegido. La del otro grupo permanece en 90 %.</li>
+<li><b>Combinada.</b> Aplicamos esas mismas probabilidades a los pesos cruzados de edad y recuerdo. En todos los casos dividimos los votos ponderados de cada opción por la suma de pesos.</li></ol>
+<details><summary>Diseño, supuestos y reproducción exacta</summary><p>Se elige con reemplazo un índice uniforme de 0 a 99.999. Primero se ordenan los dos estratos, después el voto previo y, dentro de él, la preferencia actual en orden A, B, C. La participación se aplica como proporción exacta en cada subgrupo. No se utiliza la conducta futura individual para estimar.</p>
+<p>Probabilidad de respuesta = tasa general × (1 − reducción joven si procede) × (1 − reducción de antiguos A si procede). El recuerdo erróneo solo convierte A anterior en B declarado. Ambos procesos son independientes condicionados a edad y voto previo. La preferencia actual se declara fielmente. Son hipótesis didácticas y los objetivos cruzados exactos rara vez están disponibles para una elección real.</p>
+<p>Generador Mulberry32 de 32 bits. Tres sorteos por invitación para índice, respuesta y recuerdo, aunque se descarte el contacto. Réplica j desde cero con semilla inicial más j × 2654435761 módulo 2³². La primera es la muestra visible. Si falta un estrato o una celda exigida, el método se omite en esa réplica. Los resúmenes de cada fila se condicionan a su validez y la comparación emparejada exige ambas estimaciones. Si solo queda una, la dispersión observada cero carece de valor como medida de precisión.</p></details></section>
+<section><div class=tag>05 &nbsp; Práctica autocorregible</div><h2>¿Qué publicarías junto a la cifra?</h2><p>Prueba los escenarios de arriba. Cada pregunta vale un punto. Puedes cambiar las respuestas y repetir.</p><form id=quiz></form><p id=grade role=status></p></section>
+<section><h2>Lecturas y límites</h2><p>Estas reglas son públicas y ficticias. No reproducen los procedimientos del CIS ni de 40dB. Una desviación en una elección no identifica manipulación. Para comparar métodos harían falta muchas predicciones previas, los mismos objetivos, fechas comparables y reglas de evaluación fijadas de antemano.</p>
+<ul><li><a href="https://aapor.org/standards-and-ethics/best-practices/">AAPOR · Best Practices for Survey Research</a>. Diseño, cuestionario y transparencia.</li><li><a href="https://aapor.org/standards-and-ethics/standard-definitions/">AAPOR · Standard Definitions</a>. Clasificación de contactos y tasas de respuesta. Aquí todos los contactos son elegibles.</li><li><a href="https://www.pewresearch.org/methods/2018/01/26/how-different-weighting-methods-work/">Pew Research Center · How different weighting methods work</a>, 26 de enero de 2018. Ajustes de composición y sus supuestos.</li></ul><small>Sin datos personales ni conexiones automáticas. Solo los enlaces de lectura necesitan internet.</small></section></main>
+<script>
+const $=x=>document.getElementById(x),abc='ABC',methods=['Directa','Edad','Edad y recuerdo','Edad y participación','Combinada'],N=[27000,11250,6750,11000,27500,16500],H=[45000,55000],T=[.6,.9],sum=a=>a.reduce((u,v)=>u+v,0),fmt=x=>x.toFixed(2).replace('.',','),pct=x=>fmt(x)+' %',signed=x=>(x>0?'+':'')+fmt(x),range=n=>Array.from({length:n},(_,i)=>i)
+const votes=range(3).map(k=>sum(N.map((v,i)=>v*(i%3===k?.8:.1)*T[i<3?0:1]))),truth=votes.map(v=>100*v/sum(votes)),names=['18–44','45 o más']
+function table(head,rows){return '<table><thead><tr>'+head.map(x=>'<th scope=col>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope=row>'+r[0]+'</th>'+r.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+$('pop').innerHTML=table(['Edad','Personas','Antes A','Antes B','Antes C','Vota','Votantes'],H.map((h,i)=>[names[i],h,...N.slice(3*i,3*i+3),T[i]*100+' %',h*T[i]]))
+$('counts').textContent='Escrutinio sintético. '+votes.map((v,k)=>abc[k]+' · '+Math.round(v)+' votos ('+pct(truth[k])+')').join('   /   ')
+const specs=[['n','Invitaciones',0,5000,10,''],['r','Respuesta de partida',0,100,1,' %'],['y','Reducción joven',0,100,1,' %'],['a','Reducción de antiguos A',0,100,1,' %'],['m','Antiguos A que recuerdan B',0,100,1,' %'],['t','Desvío al prever voto joven',-60,40,1,' pp']]
+$('controls').innerHTML=specs.map(([id,name,min,max,step])=>'<label for="'+id+'">'+name+'<output id="'+id+'v"></output></label><input type=range id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'">').join('')
+const presets=[['Memoria fiel',1800,80,35,20,0,0],['Recuerdo alterado',1800,80,35,20,60,0],['Solo edad',1800,80,60,0,0,0],['Participación inflada',1800,80,0,0,0,35],['Estrato ausente',1800,80,100,0,0,0]]
+function rng(seed){return ()=>{let t=seed=(seed+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
+const population=new Uint8Array(100000)
+let cursor=0
+N.forEach((n,c)=>{for(let k=0;k<3;k++){let len=n*(c%3===k?.8:.1);population.fill(c*3+k,cursor,cursor+len);cursor+=len}})
+function estimate(z,t){
+let cells=range(6).map(j=>z[j*3]+z[j*3+1]+z[j*3+2]),h=[sum(cells.slice(0,3)),sum(cells.slice(3))],n=sum(h)
+let out=methods.map((_,i)=>{
+let cross=i===2||i===4
+if(!n||(i&&h.includes(0))||(cross&&cells.includes(0)))return null
+let totals=[0,0,0],sq=0
+for(let j=0;j<6;j++){let g=j<3?0:1,w=cross?N[j]/cells[j]:i?H[g]/h[g]:1
+if(i>=3)w*=g?.9:(60+t)/100
+for(let k=0;k<3;k++)totals[k]+=z[3*j+k]*w
+sq+=cells[j]*w*w}
+let v=sum(totals);return {p:totals.map(x=>100*x/v),eff:v*v/sq}})
+return {z,cells,h,n,out}}
+function sample([n,r,y,a,m,t],seed){
+let u=rng(seed),z=new Int32Array(18)
+for(let i=0;i<n;i++){
+let code=population[Math.floor(100000*u())],c=Math.floor(code/3),resp=u(),mem=u()
+if(resp<r/100*(c<3?1-y/100:1)*(c%3===0?1-a/100:1))z[code+(c%3===0&&mem<m/100?3:0)]++
+}return estimate(z,t)}
+function describe(a,v){
+if(!a.length)return null
+let b=a.slice().sort((x,y)=>x-y),n=b.length,mean=sum(b)/n,q=p=>{let x=p*(n-1),j=Math.floor(x);return b[j]+(x-j)*(b[Math.ceil(x)]-b[j])}
+return {n,mean,bias:mean-v,sd:Math.sqrt(sum(b.map(x=>(x-mean)**2))/n),rmse:Math.sqrt(sum(b.map(x=>(x-v)**2))/n),lo:q(.025),hi:q(.975)}}
+let party=0,first,series=[],timer,summary=[]
+function plot(label,lo,hi,mid,min,max,txt){let pos=x=>100*(x-min)/(max-min)
+return '<div class=flex><b>'+label+'</b><span>'+txt+'</span></div><div class=track><i class=bar style="left:'+pos(lo)+'%;width:'+(pos(hi)-pos(lo))+'%"></i>'+(mid==null?'':'<i class=mid style="left:'+pos(mid)+'%"></i>')+'<i class=needle style="left:'+pos(truth[party])+'%"></i></div>'}
+function params(){return specs.map(([id,,,max,,unit])=>{let v=+$(id).value;$(id+'v').textContent=v+unit;return v})}
+function show(){
+let n=params()[0],k=party,v=truth[k],b=first
+$('title').textContent='¿Cuánto obtiene '+abc[k]+'?'
+$('truth').textContent='Escrutinio · '+truth.map((x,j)=>abc[j]+' '+pct(x)).join('   /   ')
+$('sample').textContent=b.n+' respuestas de '+n+' invitaciones'+(n?' ('+pct(100*b.n/n)+')':'')+'.'
+$('summary').textContent=!b.n?'Sin entrevistas. No se calcula ninguna cuota.':b.h.includes(0)?'Falta un estrato de edad. Solo puede calcularse la directa.':b.cells.includes(0)?'Falta una celda de recuerdo. Se omiten los ajustes que la necesitan.':'Jóvenes entre quienes contestan: '+pct(b.h[0]*100/b.n)+' frente al 45 % de la población.'
+$('single').innerHTML=b.out.map((o,i)=>o?plot(methods[i],0,o.p[k],null,0,100,pct(o.p[k])+' · '+signed(o.p[k]-v)+' pp'):'<p>'+methods[i]+' · sin estimación</p>').join('')
+$('all').innerHTML=table(['Método','A %','B %','C %','n eficaz'],b.out.map((o,i)=>[methods[i],...(o?[...o.p.map(fmt),fmt(o.eff)]:Array(4).fill('—'))]))
+$('cells').innerHTML=table(['Edad · recuerdo','Objetivo','Respuestas','Peso cruzado'],b.cells.map((c,i)=>[names[+(i>=3)]+' · '+abc[i%3],N[i],c,c?fmt(N[i]/c):'—']))
+}
+function report(){
+let k=party,v=truth[k],R=series.length
+summary=methods.map((_,i)=>describe(series.filter(a=>a[i]).map(a=>a[i].p[k]),v))
+$('mt').textContent=R+' muestras para '+abc[k]
+let real=summary.filter(Boolean),min=Math.max(0,Math.floor(Math.min(v,...real.map(o=>o.lo))-2)),max=Math.min(100,Math.ceil(Math.max(v,...real.map(o=>o.hi))+2))
+$('chart').innerHTML='<div class=flex><small>'+min+' %</small><small>'+max+' %</small></div>'+summary.map((o,i)=>o?plot(methods[i],o.lo,o.hi,o.mean,min,max,fmt(o.lo)+' – '+pct(o.hi)):'').join('')
+$('stats').innerHTML=table(['Método','Válidas','Media %','Sesgo pp','Desv. pp','RMSE pp'],summary.map((o,i)=>[methods[i],...(o?[o.n+'/'+R,fmt(o.mean),signed(o.bias),fmt(o.sd),fmt(o.rmse)]:['0/'+R,'—','—','—','—'])]))
+let paired=series.filter(a=>a[3]&&a[4]),a=[3,4].map(i=>describe(paired.map(r=>r[i].p[k]),v))
+$('story').textContent=paired.length?'Con participación ajustada, añadir el recuerdo '+(a[1].rmse<a[0].rmse?'reduce':a[1].rmse>a[0].rmse?'aumenta':'mantiene')+' el RMSE de '+abc[k]+' de '+fmt(a[0].rmse)+' a '+fmt(a[1].rmse)+' pp en '+paired.length+' muestras comparables.':'No hay pares válidos. Revisa el tamaño y los grupos sin respuesta. No se inventan entrevistas.'
+let win=0,ties=0
+for(let r of paired){let diff=Math.abs(r[4].p[k]-v)-Math.abs(r[3].p[k]-v);if(Math.abs(diff)<1e-10)ties++;else if(diff<0)win++}
+$('pairs').textContent=paired.length?'El recuerdo se acercó más al resultado en '+win+' muestras y se alejó en '+(paired.length-win-ties)+'. Empates: '+ties+'. Una sola elección puede dar una impresión distinta del rendimiento medio.':'Sin comparación emparejada.'
+$('status').textContent=''}
+function run(){
+clearTimeout(timer);let cfg=params(),seed=+$('seed').value,R=+$('runs').value
+if(!$('seed').value||!$('seed').validity.valid){$('seed').value=seed=1844}
+first=sample(cfg,seed);show();series=[];['story','chart','stats','pairs'].forEach(id=>$(id).replaceChildren());$('status').textContent='Calculando…'
+timer=setTimeout(()=>{for(let j=0;j<R;j++)series.push((j?sample(cfg,(seed+Math.imul(j,2654435761))>>>0):first).out);report()},85)
+}
+function load(i){specs.forEach(([id],j)=>$(id).value=presets[i][j+1]);run()}
+presets.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>load(i);$('presets').append(b)})
+for(let k=0;k<3;k++){let b=document.createElement('button');b.textContent=abc[k];b.setAttribute('aria-pressed',k===0);b.onclick=()=>{party=k;for(let x of $('focus').children)x.setAttribute('aria-pressed',x===b);show();if(series.length)report()};$('focus').append(b)}
+for(let [id] of specs)$(id).oninput=run
+$('runs').onchange=$('seed').onchange=run;$('next').onclick=()=>{$('seed').value=(+$('seed').value+1)%1000000000;run()}
+$('reset').onclick=()=>{$('seed').value=1844;$('runs').value=1000;$('focus').firstChild.click();load(0)}
+const quiz=[
+['Si todas las personas jóvenes dejan de contestar, ¿qué procede?','Aumentar el peso del otro grupo.','Declarar que no se puede ajustar por edad.',1,'No existe una entrevista joven a la que asignar el peso.'],
+['Una estimación se concentra entre 44 y 46 % y la verdad es 39 %. ¿Qué sugiere?','Poca dispersión y sesgo positivo.','Una buena estimación por ser estrecha.',0,'La concentración indica precisión, pero el centro está desplazado.'],
+['¿Cuál es el error si una encuesta da 31 % y el escrutinio 35 %?','−4 % relativo.','−4 puntos porcentuales.',1,'Se restan porcentajes con el mismo denominador conceptual.'],
+['El ajuste acierta una vez. ¿Qué permite concluir?','Solo conocemos su error en esa ocasión.','Siempre tendrá el menor RMSE.',0,'La comparación exige repetir y evaluar sobre objetivos comunes.']]
+$('quiz').innerHTML=quiz.map(([q,a,b],i)=>'<fieldset><legend>'+q+'</legend>'+[a,b].map((t,j)=>'<label><input type=radio required name=q'+i+' value='+j+'>'+t+'</label>').join('')+'<div class=feedback id=f'+i+'></div></fieldset>').join('')+'<button class=go>Corregir</button>'
+$('quiz').onsubmit=e=>{e.preventDefault();let data=new FormData(e.target),score=0;quiz.forEach((q,i)=>{let ok=+data.get('q'+i)===q[3];score+=ok;$('f'+i).textContent=(ok?'Correcto. ':'Revísalo. ')+q[4]});$('grade').textContent=score+' de 4 puntos.'}
+load(0)
+</script></html>

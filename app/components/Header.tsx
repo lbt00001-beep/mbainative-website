@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const spanishLinks = [
   ['/empresa-nativa-ia', 'Descubrir'], ['/arquitectura-solucion', 'Arquitectura'], ['/services', 'Servicios'],
-  ['/mejores-practicas', 'Aprender'], ['/aplicaciones', 'Aplicaciones'],
+  ['/mejores-practicas', 'Aprender'], ['/aplicaciones', 'Aplicaciones'], ['/taller', 'Taller'],
 ];
 export default function Header() {
   const pathname = usePathname();
@@ -37,7 +37,7 @@ export default function Header() {
       </button>
       <nav id="navegacion-principal" aria-label={english?'Main navigation':'Navegación principal'} className={'site-nav' + (open ? ' is-open' : '')}>
         {links.map(([href, label]) => {
-          const isCurrent = pathname === href
+          const isCurrent = pathname === href || (href === '/taller' && pathname.startsWith('/taller/'))
             || (href === '/empresa-nativa-ia' && pathname.startsWith(href + '/'))
             || (href === '/aplicaciones' && (pathname.startsWith('/aplicaciones/') || pathname === '/intuiciones' || pathname.startsWith('/intuiciones/')));
           return <Link key={href} href={href} aria-current={isCurrent ? 'page' : undefined} onClick={() => setOpenPath(null)}>{label}</Link>;

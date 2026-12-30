@@ -1,0 +1,82 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Los detectives del azar</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;padding:3%;background:#fbf3de;color:#163c39;font:18px/1.5 system-ui}h1,h2{font: bold clamp(30px,5vw,52px)/1.1 Georgia;margin:14px 0}h2{font-size:31px}svg{width:100%;border-radius:24px;display:block}button,select,summary{font:inherit;font-weight:650;cursor:pointer;color:inherit}button,select{padding:11px 15px;border-radius:15px;background:#fffdf6;border:2px solid #1e6359;min-height:48px}button:hover,button[aria-current=true],.go{background:#175950;color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid #ba430b;outline-offset:3px}.row,nav{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0;align-items:center}nav button{flex:1}article,aside,details{background:#fffdf8;padding:4%;border-radius:23px;margin:15px 0}aside{background:#e1eddf}small{font-weight:bold;letter-spacing:1px;color:#89431d}.dots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.dots span{border-radius:50%;background:#146491;color:white;width:34px;height:34px;display:grid;place-items:center;font-weight:bold}.dots .sun{background:#ffc95b;color:#57320c}.track{background:#f0d79c;border-radius:9px;overflow:hidden;margin:5px 0 14px}.track i{display:block;height:14px;background:#146491}#feedback:not(:empty){background:#ffe5ac;padding:16px;border-radius:14px}dialog{border:0;border-radius:24px;color:inherit;max-width:90%}dialog::backdrop{background:#123c38cd}summary{padding:10px}#book{padding:0}li{margin:10px 0}@media print{main,summary,button,dialog{display:none!important}body{font-size:13pt;color:black}details{padding:0}#book{display:block}}
+</style>
+<main><small>CUADERNO FAMILIAR　·　EL BOSQUE DEL SILBIDO</small><h1>Los detectives del azar</h1>
+<svg viewBox="0 0 800 210" role=img aria-label="Una zorrita escucha junto a la caseta. Un pájaro azul observa desde el tejado.">
+<defs><g id=pine><path fill="#754327" d="M-5 0v-90H5V0"/><path fill="#226052" d="M0-158l-42 83h18l-33 50H57L24-75h18Z"/><path fill="#40856b" d="M0-158v133h-57l33-50h-18Z"/></g><g id=paw fill="#714527"><ellipse rx="9" ry="6"/><circle cx="-8" cy="-9" r="3"/><circle cy="-12" r="3"/><circle cx="8" cy="-9" r="3"/></g></defs>
+<path fill="#bde1dc" d="M0 0H800V210H0Z"/><circle cx="302" cy="66" r="44" fill="#fff1ae"/><path fill="#74aa8b" d="M0 120Q180 0 420 110T800 60V210H0Z"/><path fill="#bbd18a" d="M0 140Q500 60 800 140V210H0Z"/>
+<use href="#pine" x="40" y="170"/><use href="#pine" x="747" y="179"/><use href="#pine" x="674" y="165"/>
+<path fill="#f3b96d" d="M445 87H593V176H445Z"/><path fill="#9a4330" d="M420 94L520 23 618 94Z"/><path fill="#644532" d="M466 176V119H510V176Z"/><path fill="#173d44" d="M534 110H575V146H534Z"/><path stroke="#ffdf9f" stroke-width="4" d="M554 110V146M534 128H575"/>
+<g transform="translate(574 44)"><path fill="#1b6186" d="M-22 3Q-27-28-6-23Q7-21 10-6L39-8Q4 26-22 3"/><circle cx="-14" cy="-15" r="3"/><path fill="#bd5623" d="M-22-14l-13 5 14 3"/></g>
+<path fill="#cc5727" d="M169 182Q70 203 83 104Q137 112 155 159Q158 85 210 115L236 183Z"/><path fill="#fff0c7" d="M83 104Q80 139 94 151L120 120Z"/><path fill="#df652b" d="M137 46L184 73 217 71 259 37 249 120 200 149 145 119Z"/><path fill="#fff3d7" d="M145 115Q168 91 200 130Q221 92 249 115L200 149Z"/><g fill="#222d2f"><circle cx="176" cy="100" r="5"/><circle cx="223" cy="100" r="5"/><circle cx="200" cy="132" r="7"/></g>
+<use href="#paw" x="290" y="184"/><use href="#paw" x="333" y="166"/><use href="#paw" x="383" y="180"/><path d="M603 120q49-28 45-4t-16 4M600 133q54-8 40 14" stroke="white" stroke-width="5" fill="none"/></svg>
+<p>¡Fiuuu! Cada tarde suena algo junto a la caseta. Lía, la zorrita, sospecha del pájaro azul. ¿Y si se equivoca? El abuelo lee y el equipo investiga. Podéis hablar todo el tiempo que queráis.</p>
+<div class=row><label>Nivel <select id=level><option>Huellas · 6–7</option><option>Brújula · 8–10</option></select></label><button id=pause>Pausa</button><button id=restart>Empezar de nuevo</button></div>
+<nav aria-label="Investigaciones" id=nav></nav>
+<article><small id=number></small><h2 id=title tabindex="-1"></h2><p id=story></p><div id=picture></div>
+<div class=row><button id=turn></button><b id=role></b></div>
+<p id=question></p><div class=row id=answers></div><div id=feedback role=status></div>
+<details id=help><summary>Una pista</summary><p id=hint></p><details id=extra><summary>Otra pista</summary><p id=hint2></p></details></details>
+<aside><b id=lab></b><p id=rule></p><div class=row><button id=run>Probar</button><button id=again>Repetir la misma prueba</button></div><div id=result aria-live=polite></div></aside>
+<button class=go id=next>Seguir el rastro →</button></article>
+<p>Todo sucede en este cuento. Las pruebas son simulaciones. Al cerrar la página se borra la partida. Cambiar de nivel conserva por separado las pistas resueltas.</p></main>
+<dialog id=rest><h2>Descanso bajo el pino</h2><p>¿Qué os ha sorprendido? La página conserva vuestra partida mientras siga abierta.</p><button id=resume>Volver al bosque</button></dialog>
+<details id=guide><summary>Guion del abuelo · abrir e imprimir</summary><div id=book><h2>Los detectives del azar</h2><p>Leed una escena por turno. Antes de pulsar, pregunta «¿Qué crees que pasará? ¿Qué te haría cambiar de idea?». Deja que el niño señale, cuente o lo explique con sus palabras. Cambiad de papel y comparad la predicción con lo observado.</p>
+<ol><li>Contad los círculos azules y después todos los círculos. Con grupos distintos, comparad mitades.</li><li>Tapad las caras que no sirven y contad las restantes. El dado no recuerda la tirada anterior.</li><li>Predecid cuántas azules saldrán. Comparad dos pruebas y contad también las amarillas.</li><li>¿Qué muestra cambia más si cambiamos una sola bola? Una grande puede salir rara también.</li><li>Dos cosas pueden coincidir por casualidad. Buscad una tarde que contradiga «siempre».</li><li>Decid qué dejaríais igual. Alternad el orden de las pruebas para que la hora no decida por vosotros.</li></ol>
+<p>Para repetir una serie, anotad nivel, capítulo y número de prueba. Reiniciad y pulsad Probar ese número de veces en ese capítulo. En la última escena elegid el mismo plan, que ya ejecuta la primera prueba. Cambiar de plan reinicia esa serie. Cada capítulo y nivel tiene su contador. Las pruebas usan un generador determinista de 32 bits y sorteos equiprobables con rechazo. El final del cuento está escrito de antemano.</p><button onclick="window.print()">Imprimir solo el guion</button></div></details>
+<script>
+const $=id=>document.getElementById(id)
+let chapter=0,adult=false,records={},hard=()=>+$('level').selectedIndex,key=()=>hard()*6+chapter,state=()=>records[key()]??={done:false,n:0}
+const cases=[
+['Las bolsas del sendero','Lía saca una bolita a ciegas. La azul con luna indica el camino del arroyo. Todas pesan y miden igual.','¿Qué bolsa da más opciones de ir al arroyo?',['Bolsa A','Bolsa B','Las dos igual'],[0,1],['A tiene 3 azules de 4 y B solo 1 de 4.','A tiene 4 de 8, justo la mitad. B tiene 3 de 4, más de la mitad.'], 'Cuenta también las amarillas.','Imagina que partes cada bolsa en dos grupos iguales. ¿Hay más lunas que media bolsa?','Sacar y devolver','Sacamos 12 veces de cada bolsa. Siempre devolvemos la bola y mezclamos.'],
+['Las puertas de la senda','En el arroyo hay seis puertas numeradas. Un dado equilibrado elige cuál mirar. Detrás de las puertas marcadas hay huellas.','¿En cuántas caras encontramos huellas?',['En dos','En tres','En cuatro'],[1,2],['Las puertas 2, 4 y 6 son tres de seis.','Las pares son 2, 4 y 6. Añade 5. El 6 ya estaba contado. Son 4 de 6, o dos tercios.'],'Recorre las puertas de una en una.','Cuenta las caras marcadas una sola vez.','Rodar el dado','Hacemos 12 tiradas independientes. Cada cara tiene una posibilidad entre seis.'],
+['El cuaderno mojado','Las huellas llevan a una caja con una bola azul y otra amarilla. Lía saca una, anota el color y la devuelve. El agua borró parte del cuaderno.','',['','', ''],[2,0],['La mitad es la previsión. Pueden salir seis azules, por ejemplo.','Vimos 7 azules entre 10. La bolsa sigue teniendo una azul de dos.'],'Separa lo que ya pasó de lo que puede pasar.','Mira qué hay dentro tras devolver cada bola.','Otra página del cuaderno','Mezclamos antes de cada extracción. Las dos bolas tienen la misma oportunidad.'],
+['El puente de las muestras','La ardilla y el tejón usan esa misma caja. Una anota muy pocas extracciones y el otro muchísimas.','',['La ardilla','El tejón','Da igual'],[1,0],['Con 100 extracciones la proporción suele acercarse más a la mitad que con 4. No ocurre siempre.','Con 5 extracciones una bola cambia el resultado en 20 puntos de cada 100. Con 100 solo en uno.'],'Cambia una amarilla por una azul en tu lista.','Una sola bola pesa mucho en una lista corta.','Dos tamaños','Comparamos listas separadas. La raya de la mitad es la previsión para las dos.'],
+['El sospechoso azul','Justo cuando el pájaro aterrizó, sonó el silbido. Lía cree que lo hizo él. Imaginad que dos monedas independientes deciden por separado si viene el pájaro y si suena el silbido.','',['','',''],[1,2],['Pueden coincidir aunque ninguno cause lo otro. Una sola tarde no basta.','De cuatro parejas igual de probables, solo una tiene dos síes. La coincidencia tiene una opción de cuatro.'],'Primero piensa en el pájaro. Después en el sonido.','Dibuja dos filas y dos columnas. Solo una casilla reúne dos síes.','Tardes imaginarias','Cada suceso tiene una posibilidad entre dos. Contamos cuándo ocurren ambos en 20 tardes.'],
+['La rendija secreta','El abuelo ve una rendija en la ventana. En la maqueta del cuento, una corriente de aire pasa junto a ella. ¿Produce el silbido?','',['','',''],[0,1],['Con el mismo aire, abrir y tapar permite comparar el efecto de la rendija.','Comparar abierta y tapada con cada fuerza del aire separa el efecto de la rendija del efecto del viento.'],'Cambia una cosa cada vez.','Si cambian a la vez el viento y la rendija, ¿cómo sabrás cuál importa?','Mesa de pruebas','Elegid un plan arriba para ensayarlo. Probabilidades por ensayo independiente con viento suave y fuerte, respectivamente. Abierta, 5 y 9 de 10. Tapada, 1 de 10 en ambos casos. Las cifras son inventadas para el cuento.']]
+function dots(a,n){return '<div class=dots aria-hidden=true>'+Array.from({length:n},(_,i)=>i<a?'<span>☾</span>':'<span class=sun>☀</span>').join('')+'</div>'}
+function bags(){return hard()?[[4,8],[3,4]]:[[3,4],[1,4]]}
+function config(){
+let h=hard(),[t,s,q,A,right,why,...rest]=cases[chapter],pic=''
+if(!chapter)pic=bags().map(([a,n],j)=>'Bolsa '+ 'AB'[j]+' · '+a+' azules de '+n+dots(a,n)).join('')
+if(chapter==1){s+=h?' Hay huellas en los números pares o mayores que 4.':' Hay huellas en las puertas pares.';pic='<div class=row>'+[1,2,3,4,5,6].map(i=>'<b style="background:#ffe3ae;padding:10px;border-radius:20px 20px 0 0">'+i+((i%2==0||h&&i==5)?' ◆':'')+'</b>').join('')+'</div>◆ Huellas'}
+if(chapter==2){pic=h?'Página del cuento · 7 azules de 10'+dots(7,10):dots(1,2);q=h?'¿Qué opción tiene ahora la azul en la próxima extracción?':'En diez intentos, ¿saldrán cinco azules seguro?';A=h?['1 de 2','7 de 10','3 de 10']:['Sí, siempre','Nunca cinco','Puede que sí o que no']}
+if(chapter==3){pic='Ardilla · '+(h?5:4)+' bolas　 /　 Tejón · 100 bolas';q=h?'¿A quién le cambia más la proporción si corrige un solo color?':'¿Quién suele acercarse más a la mitad de azules?'}
+if(chapter==4){pic='Pájaro y sonido · pájaro solo · sonido solo · ninguno';q=h?'¿Qué probabilidad hay de que pasen las dos cosas en una tarde imaginaria?':'¿Una coincidencia demuestra que el pájaro silba?';A=h?['1 de 2','2 de 3','1 de 4']:['Sí','Faltan pistas','El pájaro nunca silba']}
+if(chapter==5){q='¿Qué plan permite comprobarlo mejor?';A=h?['Abierta con viento fuerte y tapada con suave','Probar abierta y tapada con cada viento','Solo abierta con dos vientos']:['Mismo viento, abierta y tapada','Mirar solo con la rendija abierta','Cambiar a la vez viento y rendija']}
+return {t,s,q,A,right:right[h],why:why[h],pic,rest}}
+function rng(seed){let a=seed;return n=>{let u;do{let t=a=a+0x6D2B79F5|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);u=(t^t>>>14)>>>0}while(u>=4294967296-4294967296%n);return u%n}}
+function simulate(){let r=state(),rand=rng(key()*1000003+r.n),out=[]
+function sample(name,n,d,test,show=false){let list=Array.from({length:n},()=>rand(d)),a=list.filter(test).length;out.push([name,a,n,show?list.map(x=>x+1).join(' · '):''])}
+switch(chapter){
+case 0:bags().forEach(([a,n],i)=>sample('Azules en '+'AB'[i],12,n,x=>x<a));break
+case 1:sample('Huellas',12,6,x=>x%2==1||hard()&&x==4,true);break
+case 2:sample('Azules · previsión 5 de 10',10,2,x=>!x);break
+case 3:for(let n of [hard()?5:4,100])sample('Azules',n,2,x=>!x);break
+case 4:sample('Dos síes',20,4,x=>!x);break
+case 5:for(let a of (hard()?[[1,2],[0,1,2,3],[0,1]]:[[1,3],[1],[1,2]])[r.plan])sample(['Abierta · suave','Abierta · fuerte','Tapada · suave','Tapada · fuerte'][a],10,10,x=>x<[5,9,1,1][a])
+}return out}
+function results(){let r=state();$('again').disabled=!r.n;$('run').disabled=chapter==5&&r.plan==null
+$('result').innerHTML=r.n?'<p>Prueba '+r.n+(chapter==5?' · silbidos':'')+'</p>'+simulate().map(([name,a,n,list])=>name+' · <b>'+a+' de '+n+'</b> '+(hard()?'('+String(Math.round(a/n*1000)/10).replace('.',',')+' %)':'')+'<div class=track style="'+(chapter==3?'position:relative':'')+'"><i style="width:'+100*a/n+'%"></i>'+(chapter==3?'<span style="position:absolute;left:50%;top:0;height:100%;border-left:3px solid black"></span>':'')+'</div>'+list+(chapter==2?dots(a,n)+'Amarillas · '+(n-a):'')).join(''):''}
+function turn(){$('role').textContent=adult?'Abuelo, explica. Peques, buscad otra posibilidad.':'Peques, decid «Creo que… porque…». Abuelo, escucha.'}
+function show(focus=true){let c=config(),r=state()
+$('nav').innerHTML=cases.map((a,i)=>'<button aria-label="'+(i+1)+' '+a[0]+(records[hard()*6+i]?.done?' resuelto':'')+'" aria-current="'+(i==chapter)+'" onclick="chapter='+i+';show()">'+(i+1)+(records[hard()*6+i]?.done?' ✓':'')+'</button>').join('')
+$('number').textContent='PISTA '+(chapter+1)+' DE 6';$('title').textContent=c.t;$('story').textContent=c.s;$('picture').innerHTML=c.pic;$('question').textContent=c.q
+$('answers').innerHTML=c.A.map((a,i)=>'<button onclick="choose('+i+')">'+a+'</button>').join('')
+;['hint','hint2','lab','rule'].forEach((id,i)=>$(id).textContent=c.rest[i])
+$('help').open=$('extra').open=false;$('feedback').textContent=r.done?c.why:'';$('next').textContent=chapter==5?'Reunir las pistas':'Seguir el rastro →';turn();results();if(focus)$('title').focus()}
+function choose(i){let c=config(),r=state(),ok=i==c.right
+if(chapter==5){if(r.plan!=i)r.n=0;r.plan=i;r.n++;results()}
+if(ok){r.done=true;let b=$('nav').children[chapter];b.textContent=(chapter+1)+' ✓';b.setAttribute('aria-label',c.t+' resuelto')}
+$('feedback').textContent=(ok?'¡Esa pista encaja! '+c.why:'Probemos otra idea. '+(chapter==5?(i==1&&!hard()||i==2&&hard()?'También necesitamos taparla.':'Han cambiado dos cosas a la vez.'):c.rest[0]))+(chapter==5?' Mira la prueba de abajo.':'')}
+$('turn').textContent='Cambiar turno';$('turn').onclick=()=>{adult=!adult;turn()}
+$('level').onchange=()=>show(false);$('pause').onclick=()=>$('rest').showModal();$('resume').onclick=()=>$('rest').close()
+$('restart').onclick=()=>{records={};adult=false;chapter=0;show()}
+$('run').onclick=()=>{state().n++;results()};$('again').onclick=()=>{results();$("result").insertAdjacentHTML("beforeend","<p>Misma serie, mismo resultado.</p>")}
+$('next').onclick=()=>{if(chapter<5){chapter++;adult=!adult;show();return}
+let i=cases.findIndex((_,j)=>!records[hard()*6+j]?.done)
+if(i>=0){chapter=i;show();$('feedback').textContent='Nos queda esta pista. Podéis abrir las ayudas juntos.';return}
+$('feedback').textContent='¡Misterio resuelto! En el cuento, Lía tapa la rendija y el silbido se apaga. La destapa y vuelve a sonar, mientras el pájaro duerme. El viento hacía cantar la ventana. ¿Qué prueba os hizo cambiar de opinión?';$('feedback').scrollIntoView({block:'center'})}
+window.onbeforeprint=()=>{$("guide").open=true};show(false)
+</script></html>

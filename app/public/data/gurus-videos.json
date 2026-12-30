@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T13:11:30.489Z",
+  "lastUpdated": "2026-12-30T12:24:23.282Z",
   "totalVideos": 68,
   "gurus": {
     "demis-hassabis": [
@@ -138,6 +138,14 @@
         "channelTitle": "Triideb Raaul"
       },
       {
+        "videoId": "n6-SOH6J6-s",
+        "title": "Geoffrey Hinton: We&#39;re probably going to get mass unemployment. Governments will have to tax AI",
+        "description": "Nobel laureate Geoffrey Hinton says the big AI companies are betting on AI replacing people for lots of work. If AI does the work, ......",
+        "thumbnail": "https://i.ytimg.com/vi/n6-SOH6J6-s/mqdefault.jpg",
+        "publishedAt": "2026-12-26T11:30:29Z",
+        "channelTitle": "Futurelab Studios"
+      },
+      {
         "videoId": "wMbt5ju-hrk",
         "title": "AI Godfather WARNS: The Job Crisis Has Already Started",
         "description": "The Godfather of AI, Geoffrey Hinton, warned that artificial intelligence could transform the future of human employment. But what ......",
@@ -160,14 +168,6 @@
         "thumbnail": "https://i.ytimg.com/vi/bRP2ulpWOHQ/mqdefault.jpg",
         "publishedAt": "2026-12-17T22:33:21Z",
         "channelTitle": "Sahil Decodes"
-      },
-      {
-        "videoId": "KVVSQTiJVCo",
-        "title": "Godfather of AI Hinton: Train to Be a Plumber, AI Will Replace Mundane Office Work?! #Shorts",
-        "description": "WARNING: the Godfather of AI says your office job could go before a plumber's. In this video: ⬛ Geoffrey Hinton's advice: \"Train to ......",
-        "thumbnail": "https://i.ytimg.com/vi/KVVSQTiJVCo/mqdefault.jpg",
-        "publishedAt": "2026-12-16T08:51:19Z",
-        "channelTitle": "Dr Rami B H"
       }
     ],
     "gary-marcus": [
@@ -222,20 +222,20 @@
         "channelTitle": "Hanan Labs"
       },
       {
+        "videoId": "Lu9BDYBUQrk",
+        "title": "2027 Will Be Brutal. You Need To Be Ready!",
+        "description": "Join AI Masterclass: https://academy.dhruvrathee.com/aimasterclass?utm_content=ai2027 December class is sold out now!...",
+        "thumbnail": "https://i.ytimg.com/vi/Lu9BDYBUQrk/mqdefault.jpg",
+        "publishedAt": "2026-12-25T17:34:22Z",
+        "channelTitle": "Dhruv Rathee"
+      },
+      {
         "videoId": "gAB7aYL80Xk",
         "title": "Ghar mat kharidna, agle ek saal tak! AI is Real | Jobs, Housing &amp; UBI",
         "description": "Ghar kharidne ka soch rahe ho? Pehle yeh video dekho. If you work in a corporate job in one of India's top 6 cities, this is my ......",
         "thumbnail": "https://i.ytimg.com/vi/gAB7aYL80Xk/mqdefault.jpg",
         "publishedAt": "2026-12-24T16:45:08Z",
         "channelTitle": "ASD"
-      },
-      {
-        "videoId": "I1v--0Z6F44",
-        "title": "The Singularity Has Started. Here&#39;s Your Life Until 2045",
-        "description": "The AI singularity, year by year: your job in 2027, your money in 2028, your home in 2030, your family in 2035, and the blank page ......",
-        "thumbnail": "https://i.ytimg.com/vi/I1v--0Z6F44/mqdefault.jpg",
-        "publishedAt": "2026-12-23T15:13:39Z",
-        "channelTitle": "Future Unfolding"
       }
     ],
     "ilya-sutskever": [
@@ -348,20 +348,20 @@
         "channelTitle": "Democracy Now!"
       },
       {
-        "videoId": "lX2tjqVAMLg",
-        "title": "The pope&#39;s recent statements on AI align with concerns raised by tech writers like Karen Hao",
-        "description": "The pope's recent statements on AI align with concerns raised by tech writers like Karen Hao, author of “Empire of AI....",
-        "thumbnail": "https://i.ytimg.com/vi/lX2tjqVAMLg/mqdefault.jpg",
-        "publishedAt": "2026-06-27T13:00:16Z",
-        "channelTitle": "NPR"
-      },
-      {
         "videoId": "FQVV0LTUy7w",
         "title": "Has AI Been Overhyped? | 30 with Guyon Espiner S5 Ep5 | RNZ",
         "description": "Artificial intelligence has been hailed as the biggest technological revolution in decades. But has it been oversold?...",
         "thumbnail": "https://i.ytimg.com/vi/FQVV0LTUy7w/mqdefault.jpg",
         "publishedAt": "2026-06-23T17:00:12Z",
         "channelTitle": "RNZ"
+      },
+      {
+        "videoId": "E4Zd9ZXjkao",
+        "title": "Karen Hao: AI creating a DESPERATE BASE OF WORKERS with no full-time employment",
+        "description": "Artificial intelligence is often sold as inevitable - a force that will transform our lives for the better. But Karen Hao believes that story ......",
+        "thumbnail": "https://i.ytimg.com/vi/E4Zd9ZXjkao/mqdefault.jpg",
+        "publishedAt": "2026-05-22T13:27:07Z",
+        "channelTitle": "Channel 4 News"
       }
     ],
     "mustafa-suleyman": [
@@ -534,20 +534,28 @@
     ],
     "andrej-karpathy": [
       {
+        "videoId": "ZQSr2SbdDOg",
+        "title": "Vibe Coding vs Agentic Coding: Who Finds the Bug? | 44% Security Risks",
+        "description": "Welcome to Tech & Code Report with Aymal! Two barbers—Sam and David—build the exact same booking page using the exact ......",
+        "thumbnail": "https://i.ytimg.com/vi/ZQSr2SbdDOg/mqdefault.jpg",
+        "publishedAt": "2026-12-29T13:45:58Z",
+        "channelTitle": "Tech N Code Report with Aymal"
+      },
+      {
+        "videoId": "GTCSLuVOTxs",
+        "title": "Karpathy&#39;s four AI coding failure modes, and a step for each",
+        "description": "4 ways your AI coding agent fails, and the fix for each. Andrej Karpathy's AI coding rules name four failure modes. gstack turns ......",
+        "thumbnail": "https://i.ytimg.com/vi/GTCSLuVOTxs/mqdefault.jpg",
+        "publishedAt": "2026-12-29T01:47:37Z",
+        "channelTitle": "Applied AI Lab"
+      },
+      {
         "videoId": "X_sDl-91ImM",
         "title": "How to Use Andrej Karpathy Skills for Claude #Shorts",
         "description": "How to Use Andrej Karpathy Skills for Claude #Shorts Learn how to use andrej karpathy skills step-by-step with ......",
         "thumbnail": "https://i.ytimg.com/vi/X_sDl-91ImM/mqdefault.jpg",
         "publishedAt": "2026-12-27T12:34:38Z",
         "channelTitle": "SixtySecFlow"
-      },
-      {
-        "videoId": "C55CenANza4",
-        "title": "​150+ Free AI GitHub Repos That Feel Illegal to Know (2026)",
-        "description": "Stop paying for expensive AI subscriptions! In this video, we break down some of the best free, open-source AI GitHub repositories ......",
-        "thumbnail": "https://i.ytimg.com/vi/C55CenANza4/mqdefault.jpg",
-        "publishedAt": "2026-12-27T09:41:22Z",
-        "channelTitle": "BeyondNeuro"
       },
       {
         "videoId": "qenfWBU2GbA",
@@ -564,14 +572,6 @@
         "thumbnail": "https://i.ytimg.com/vi/ulAgx8xPBiY/mqdefault.jpg",
         "publishedAt": "2026-12-26T06:31:24Z",
         "channelTitle": "The Coding Gopher"
-      },
-      {
-        "videoId": "GvUunKxb5OI",
-        "title": "Andrej Karpathy: From Vibe Coding to Agentic Engineering, Explained (Software 3.0)",
-        "description": "Andrej Karpathy's talk \"From Vibe Coding to Agentic Engineering\", explained: what agentic engineering is, what Software 3.0 ......",
-        "thumbnail": "https://i.ytimg.com/vi/GvUunKxb5OI/mqdefault.jpg",
-        "publishedAt": "2026-12-25T11:40:13Z",
-        "channelTitle": "The AI Toolbox"
       }
     ]
   }

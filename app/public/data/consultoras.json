@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T13:11:56.305Z",
+  "lastUpdated": "2026-12-30T12:24:49.237Z",
   "totalArticles": 20,
   "consultoras": [
     {
@@ -26,15 +26,6 @@
   ],
   "articles": [
     {
-      "title": "Agents need master data management, and it needs them",
-      "link": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/agents-need-master-data-management-and-it-needs-them",
-      "description": "AI agents are both dependents and orchestrators of master data. They need organized data to operate but can also do the work of keeping it organized, accessible, and trustworthy....",
-      "pubDate": "Wed, 16 Dec 2026",
-      "source": "McKinsey & Company",
-      "sourceId": "mckinsey",
-      "score": 7
-    },
-    {
       "title": "Five ecommerce trends in 2027: How agentic AI will reshape the way we shop",
       "link": "https://www.mckinsey.com/cn/our-insights/our-insights/five-ecommerce-trends-in-2027-how-agentic-ai-will-reshape-the-way-we-shop",
       "description": "In 2027, the way we shop will begin to look fundamentally different from how we shop today....",
@@ -44,10 +35,10 @@
       "score": 5
     },
     {
-      "title": "2026: The year in charts—UK edition",
-      "link": "https://www.mckinsey.com/uk/our-insights/2026-the-year-in-charts-uk-edition",
-      "description": "Nine charts paint a picture of the UK economy—including how it compares with other G7 countries on innovation and technology and where AI could create value....",
-      "pubDate": "Wed, 23 Dec 2026",
+      "title": "Agents need master data management, and it needs them",
+      "link": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/agents-need-master-data-management-and-it-needs-them",
+      "description": "AI agents are both dependents and orchestrators of master data. They need organized data to operate but can also do the work of keeping it organized, accessible, and trustworthy....",
+      "pubDate": "Wed, 16 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
@@ -60,6 +51,15 @@
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 5
+    },
+    {
+      "title": "2026: The year in charts—UK edition",
+      "link": "https://www.mckinsey.com/uk/our-insights/2026-the-year-in-charts-uk-edition",
+      "description": "Nine charts paint a picture of the UK economy—including how it compares with other G7 countries on innovation and technology and where AI could create value....",
+      "pubDate": "Wed, 23 Dec 2026",
+      "source": "McKinsey & Company",
+      "sourceId": "mckinsey",
+      "score": 3
     },
     {
       "title": "China’s Rising Fashion Stars: From Domestic Champions to Global Challengers",
@@ -113,7 +113,7 @@
       "pubDate": "Wed, 16 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 3
+      "score": 1
     },
     {
       "title": "AI in the Australian for-purpose sector: How to pilot safely",

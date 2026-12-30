@@ -147,6 +147,10 @@ def scene(k):
  if k=='r74':return shadow()+P('M110 191Q170 188 230 124T352 65M230 124Q271 174 363 192','none','L',3)+arrow(314,73,353,65,'H')+arrow(326,188,363,192,'A')+C(170,168,18,'G','L')+P('M170 168v-10m0 10 9 4','none','H',1.8)
  if k=='r75':return shadow()+G(162,92,chip(0,0,106,76),1)+lens(291,118,34)+''.join(line(120+i*12,194,120+i*12,203+(i%3)*4,'H',1.5,.8) for i in range(15))
  if k=='t067':return graph(95,45,280,170)+P('M142 189L195 88 247 189ZM247 189l45 -83 47 83Z','none','H',2)+line(195,88,292,106,'L',1,.7)+C(195,88,5,'W')
+ if k=='r77':
+  globe=ball(197,134,74,'G')+''.join(E(197,134,r,72,'none','L',.65) for r in (22,45,64))+''.join(E(197,y,70*math.sqrt(1-((y-134)/74)**2),12,'none','L',.6) for y in (90,111,134,157,178))+P('M197 61V207','none','H',2.2)
+  clock=C(299,124,48,'M','H')+C(299,124,41,'G','L')+''.join(line(299+34*math.sin(i*math.tau/12),124-34*math.cos(i*math.tau/12),299+39*math.sin(i*math.tau/12),124-39*math.cos(i*math.tau/12),'H',1.8) for i in range(12))+P('M299 124V94M299 124l22 10','none','H',3)+C(299,124,3,'W','L')
+  return shadow(253,222,115,10)+globe+clock+P('M111 199Q214 221 357 179','none','H',1.8,.85)+arrow(333,190,357,179,'H')
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

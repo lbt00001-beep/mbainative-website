@@ -1,0 +1,38 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>La longitud que se encuentra con un reloj</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1120px;background:#061928;color:#f7efda;font:18px/1.55 system-ui}h1,h2,strong{font:normal clamp(36px,6vw,74px)/1.05 Georgia;color:#ffcf85;margin:.38em 0}h2,strong{font-size:32px}a,b,small,output{color:#7ee2dc}article,section{background:#0e3040;border-radius:18px;padding:clamp(16px,3vw,34px);margin:16px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}button,input{font:inherit;accent-color:#ffc274;cursor:pointer}button{color:#ffdfae;background:#0d3444;border:1px solid #71969e;padding:10px 14px;border-radius:24px;margin:4px}button:hover,button:focus{background:#215765}input{display:block;width:100%;height:36px}output{float:right}label{display:block;margin-top:18px}svg{width:100%}p{max-width:76ch}summary{cursor:pointer;color:#ffcf85}small{letter-spacing:2px} @media(max-width:760px){main{display:block}body{font-size:16px}article{margin:10px 0}label{margin-top:8px}}
+</style>
+<small>CUADERNO DE MAR · 01</small><h1>La longitud que se<br>encuentra con un reloj</h1>
+<p>Dos relojes en el mismo instante. El barco marca las doce y en Greenwich ya son las dos de la tarde. ¿Hacia dónde has navegado? Prueba a cambiar la hora de referencia sin mover la del barco.</p>
+<div id="pres"></div>
+<main><article><h2>Dos meridianos</h2><div id="ctrl"></div><p>Ambas lecturas son horas solares medias. El reloj de referencia se considera exacto en esta primera comparación.</p></article>
+<article aria-live="polite"><strong id="res"></strong>
+<svg viewBox="0 0 400 245" role="img" aria-label="Vista desde el polo norte, Greenwich arriba y este en sentido antihorario"><g transform="translate(200 120)" stroke="#568893" fill="none"><circle r="96"/><circle r="65"/><circle r="32"/><g id="grid"></g><path d="M0 0V-96" stroke="#ffcf85" stroke-width="5"/><g id="needle" stroke="#74efdd" stroke-width="4"><path d="M0 0V-96"/><path d="M0 -106L-9 -84H9Z" fill="#74efdd"/></g></g><g text-anchor="middle" fill="#fff0cf" font-size="15"><text x="200" y="14">Greenwich</text><text x="56" y="125">90° E</text><text x="344" y="125">90° O</text><text x="200" y="239">±180°</text></g></svg>
+<div id="calc"></div></article></main>
+<section><h2>Cuando el reloj se equivoca</h2><div id="err"></div><p id="distance" aria-live="polite"></p>
+<p>Un grado equivale a 240 segundos de tiempo. En una Tierra esférica de radio supuesto 6371 km, la separación a lo largo del paralelo es π × 6371 × cos(latitud) × |error en segundos| / (180 × 240). En el polo los meridianos convergen y la longitud queda indeterminada.</p></section>
+<section><h2>El mediodía que se ve</h2><p>Al pasar el Sol por el meridiano superior son las 12 aparentes. La inclinación del eje terrestre y la órbita elíptica hacen que ese instante se desplace respecto a un reloj uniforme. Llamamos E a la hora solar aparente menos la media.</p><div id="sun"></div><p id="app"></p><button id="apply">Usar esa hora media en el barco</button><p>Experimento independiente con E ilustrativa. El botón solo cambia la lectura local. Para comparar dos horas que ya son medias, no vuelvas a corregirlas.</p></section>
+<section><h2>Cómo leer el resultado</h2>
+<p>360° / 24 h = 15° por hora solar media. Restamos referencia a local y dividimos los minutos por cuatro. Si la diferencia sale de ±720 minutos, sumamos o restamos un día para elegir el arco corto. La fecha mostrada se deduce de esa convención, sin husos políticos ni horario de verano.</p>
+<p>Con 00:20 a bordo y 23:40 en Greenwich, la resta da −1400 minutos. Sumamos 1440 y obtenemos +40 minutos, o 10° E del día siguiente. En el antimeridiano, +180° y −180° son la misma dirección. Elegir uno u otro cambia un día la etiqueta de fecha. La línea internacional de cambio de fecha real tiene desvíos.</p>
+<details><summary>Pruebas numéricas del modelo</summary><div id="tests"></div></details>
+<p><b>Solo para aprendizaje. No usar para navegación real.</b> No mide el tránsito solar, la deriva del instrumento ni la latitud. El reloj de la película es una recreación libre. El H4 de John Harrison se terminó en 1759.</p>
+<p>Fuentes en línea · Royal Museums Greenwich, <a href="https://www.rmg.co.uk/stories/time/what-longitude">longitud y tiempo</a> y <a href="https://www.rmg.co.uk/collections/objects/rmgc-object-79142">ficha del H4</a>. NOAA, <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">ecuaciones solares</a>, con longitud positiva hacia el este. Todo el laboratorio funciona sin conexión.</p></section>
+<script>
+const el=id=>document.getElementById(id),num=id=>Number(el(id).value),fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:3}),clock=m=>[Math.floor(m/60),m%60].map(x=>String(x).padStart(2,'0')).join(':'),wrap=x=>x>720?x-1440:x< -720?x+1440:x,km=(s,l)=>Math.abs(s)*Math.PI*6371*Math.cos(l*Math.PI/180)/43200
+const fields=[['ctrl','loc','Barco',0,1439,720],['ctrl','ref','Greenwich',0,1439,840],['err','sec','Error de referencia (s)',-300,300,60],['err','lat','Latitud (°)',-90,90,0],['sun','eq','E (minutos)',-16,17,10]]
+for(let [p,id,name,min,max,v] of fields)el(p).insertAdjacentHTML('beforeend','<label>'+name+' <output id="v'+id+'"></output><input aria-label="'+name+'" id="'+id+'" type=range min="'+min+'" max="'+max+'" value="'+v+'"></label>')
+for(let [n,a,b] of [['Oeste',720,840],['Este',720,600],['Medianoche',20,1420],['Antimeridiano',720,0],['Mismo lugar',720,720]]){let btn=document.createElement('button');btn.textContent=n;btn.onclick=()=>{el('loc').value=a;el('ref').value=b;show()};el('pres').append(btn)}
+for(let j=0;j<24;j++)el('grid').innerHTML+='<path d="M0 0V-96" transform="rotate('+j*15+')"/>'
+function show(){
+let a=num('loc'),b=num('ref'),m=wrap(a-b),s=num('sec'),l=num('lat'),e=num('eq')
+for(let [p,id] of fields){let v=['loc','ref'].includes(id)?clock(num(id)):num(id);el('v'+id).textContent=v;el(id).setAttribute('aria-valuetext',v)}
+el('needle').setAttribute('transform','rotate('+(-m/4)+')')
+el('res').textContent=Math.abs(m)==720?'180° E u O':fmt(Math.abs(m/4))+'° '+(m>0?'este':m<0?'oeste':'· Greenwich')
+el('calc').innerHTML='<b>'+clock(a)+' − '+clock(b)+'</b> → '+m+' min tras ajustar la fecha. Dividimos por 4.<p>'+ (Math.abs(m)==720?'Dos fechas posibles según el signo elegido.':(m>a-b?'Día siguiente':m<a-b?'Día anterior':'Mismo día')+' a bordo respecto a Greenwich.')+'</p>Vista polar norte · turquesa indica el barco.'
+el('distance').textContent=Math.abs(l)==90?'En el polo, separación cero y longitud indefinida.':'Sesgo angular de '+fmt(-s/240)+'° (este positivo). Separación de '+fmt(km(s,l))+' km sobre el paralelo.'
+el('app').textContent='12:00 aparentes equivalen a las '+clock(720-e)+' medias. Ignorar la corrección desplazaría la longitud en '+fmt(e/4)+'° (este positivo).'
+}
+document.oninput=show;el('apply').onclick=()=>{el('loc').value=720-num('eq');show();el('loc').focus()};show()
+for(let [n,x,y] of [['Oeste',wrap(-120)/4,-30],['Medianoche',wrap(-1400)/4,10],['Día anterior',wrap(1400)/4,-10],['Antimeridiano',wrap(720)/4,180],['60 s · ecuador',km(60,0),27.79873],['60 s · 60°',km(60,60),13.89937]])el('tests').innerHTML+='<p>'+n+' · esperado '+y+' · '+(Math.abs(x-y)<.00001?'correcto':'revisar')+'</p>'
+</script></html>

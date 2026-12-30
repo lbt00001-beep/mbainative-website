@@ -8,7 +8,7 @@ import styles from './taller.module.css';
 
 const normalize = (s:string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const topics = Object.entries(categories) as [Category,string][];
-const featured = catalog.find(x=>x.slug==='arco-al-alba')!;
+const featured = catalog.filter(x=>x.kind==='video' && x.poster).reduce((a,b)=>b.date>=a.date?b:a);
 function Card({item}:{item:TallerItem}) {
   return <Link className={styles.card} href={'/taller/'+item.slug} prefetch={false}>
     <div className={styles.cover}>
@@ -36,7 +36,7 @@ export default function Gallery() {
       (!q||normalize(x.title+' '+x.description+' '+categories[x.category]).includes(q)));
     if(sort==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'es'));
     else if(sort==='date')list.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'es'));
-    else list.sort((a,b)=>Number(b.kind==='video')-Number(a.kind==='video'));
+    else list.sort((a,b)=>b.date.localeCompare(a.date)||Number(b.kind==='video')-Number(a.kind==='video')||catalog.indexOf(b)-catalog.indexOf(a));
     return list;
   },[topic,kind,query,sort]);
   const reset=()=>{setTopic('all');setKind('all');setQuery('');setLimit(12);};
@@ -50,7 +50,7 @@ export default function Gallery() {
         <p>Películas, laboratorios y estudios para mirar de cerca, experimentar y sacar tus propias conclusiones.</p>
         <div className={styles.heroLinks}>
           <a className={styles.primary} href="#catalogo">Explorar el catálogo <span aria-hidden="true">↓</span></a>
-          <Link className={styles.secondary} href="/taller/arco-al-alba">▶ &nbsp; Ver Arco al alba</Link>
+          <Link className={styles.secondary} href={'/taller/'+featured.slug}>▶ &nbsp; Ver vídeo destacado</Link>
         </div>
       </div>
     </section>

@@ -818,5 +818,26 @@
     "driveId": "1KreSVb9wIcRccuQTfZOOMpdVuvIOli6H",
     "poster": "/taller-media/alcantara-dos-mil-anos-video.jpg",
     "durationSec": 93
+  },
+  {
+    "slug": "la-longitud-que-se-encuentra-con-un-reloj-r77",
+    "title": "La longitud que se encuentra con un reloj",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Descubre cómo una diferencia entre dos horas revela la longitud de un barco. Experimenta con el error del reloj, la latitud y el tiempo solar.",
+    "resource": "la-longitud-que-se-encuentra-con-un-reloj-r77.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "la-longitud-que-se-encuentra-con-un-reloj-video",
+    "title": "La longitud que se encuentra con un reloj",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Un viaje narrado desde el horizonte hasta el cronómetro marino: compara dos horas y descubre por qué un minuto de error cambia la posición.",
+    "resource": "la-longitud-que-se-encuentra-con-un-reloj-r77.html",
+    "date": "2026-12-30",
+    "driveId": "19Sf_eTy7lVDuQuZU51mtFcwiFWwnQ4wR",
+    "poster": "/taller-media/la-longitud-que-se-encuentra-con-un-reloj-video.jpg",
+    "durationSec": 86
   }
 ]

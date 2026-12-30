@@ -1,0 +1,57 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El efecto rebote de la IA · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{background:#08192b;color:#eef5f8;max-width:1160px;margin:auto;padding:4vw;font:17px/1.55 system-ui}h1{font-size:clamp(38px,6vw,77px);line-height:1.02;letter-spacing:-.04em;margin:.4em 0}h2{line-height:1.2}small,b,a,summary,output{color:#60f5d8}small{letter-spacing:3px}p{max-width:78ch}button{padding:12px;background:#132f46;border:1px solid #6790a4;color:white;border-radius:8px;font:inherit;cursor:pointer;margin:4px 0}button:hover,button:focus{background:#24516c}main{display:grid;grid-template-columns:2fr 3fr;gap:14px;margin:20px 0}article,section{border-radius:16px;background:#102b40;padding:clamp(14px,2vw,28px)}section{margin:16px 0}input{width:100%;height:36px;accent-color:#60f5d8}output{float:right}label{display:block;margin-top:16px}svg{width:100%;display:block}td,th{padding:8px 3px;text-align:right;border-bottom:1px solid #456179}td:first-child,th:first-child{text-align:left}table{width:100%;font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:bold;padding:8px 0}strong{color:#ffbf62}#result{font-size:22px;color:#ffbbce} @media(max-width:790px){main{display:block}article{margin-bottom:12px}body{font-size:16px}table{font-size:14px}}
+</style>
+<small>ECONOMÍA · ENERGÍA · IA</small>
+<h1>¿Ahorrar cómputo hace que gastemos más?</h1>
+<p>Una empresa revisa 100 documentos al día. Paga 1 € por revisión y cada una requiere 10 Wh. Elige qué pasa cuando se abarata el servicio. Todos los valores del experimento son ficticios. Conservamos la calidad y el tipo de tarea.</p>
+<nav aria-label="Experimentos"><button>Sin respuesta</button> <button>Incluir anexos</button> <button>Incluir borradores</button> <button>Solo eficiencia</button> <button>Solo precio</button></nav>
+<main><article><small>01 / HIPÓTESIS</small>
+<label>Precio por tarea <output id="pv"></output><input id="p" type="range" min="25" max="100" value="50"></label>
+<label>Energía por tarea <output id="ev"></output><input id="e" type="range" min="1" max="10" step=".1" value="4"></label>
+<label>Elasticidad ε <output id="av"></output><input id="a" type="range" min="0" max="3" step=".01" value="1"></label>
+<p>ε indica la sensibilidad de la demanda al precio, expresada en positivo. Si el precio se divide por dos, con ε = 1 se duplica el volumen y con ε = 2 se cuadruplica.</p>
+<p id="limit"></p></article>
+<article aria-live="polite"><small>02 / UN DÍA DE ACTIVIDAD</small><h2 id="result"></h2>
+<table><thead><tr><th>Magnitud</th><th>Antes</th><th>Ahora</th><th>Cambio</th></tr></thead><tbody id="vals"></tbody></table>
+<p id="balance"></p><p id="rebound"></p></article></main>
+<section><small>03 / SENSIBILIDAD</small><h2>¿Cuándo se agota el ahorro?</h2>
+<p>La curva rosa muestra el consumo al variar ε con el precio y la energía unitaria elegidos. La línea discontinua marca el consumo inicial. El punto señala tu escenario. La escala vertical se adapta.</p>
+<svg role="img" id="chart" aria-label="Energía diaria respecto de la inicial según elasticidad" viewBox="0 0 570 260"></svg>
+<details open><summary>Reproducir el cálculo</summary><p>p = precio nuevo / inicial. e = Wh nuevos / iniciales por tarea. D = p<sup>−ε</sup> es la demanda relativa. El gasto del cliente se multiplica por p × D y el consumo eléctrico por e × D. La empresa paga el servicio, por lo que su factura no equivale a la factura eléctrica del proveedor.</p><p id="math"></p>
+<p>Para p &lt; 1, la elasticidad que anula el ahorro es ln(1/e) / ln(1/p). Si e &lt; 1, la fracción del ahorro técnico absorbida por el uso adicional es (eD − e) / (1 − e). Un 100 % elimina el ahorro y superar el 100 % invierte el resultado. Si la bajada de precio obedece a una subvención o a competencia, el cálculo sigue siendo contable, pero atribuirlo a la eficiencia exigiría probar la relación causal.</p></details>
+<details><summary>Comprobaciones automáticas del modelo</summary><div id="checks"></div></details></section>
+<section><small>04 / DECISIÓN</small><h2>¿Apagamos servidores?</h2><p>Con anexos se procesan 200 tareas y se consumen 800 Wh. Con borradores son 400 y 1600 Wh. Incluso en el primer caso, una media diaria menor no indica cuántos equipos se pueden apagar. Faltan los picos horarios, la capacidad de reserva y el consumo en reposo.</p><p>Prueba «Solo precio». ¿Por qué cambia la energía total aunque el equipo siga igual? Después prueba «Solo eficiencia». ¿Qué canal de respuesta desaparece?</p>
+<p>Para contrastarlo en una empresa, compara tareas equivalentes y terminadas, precios efectivamente pagados y energía medida con el mismo perímetro. Registra reintentos, longitud de las entradas, refrigeración y calidad. Un despliegue escalonado con grupos comparables ayudaría a separar la reacción al precio del crecimiento previo. Este modelo continuo permite tareas fraccionarias como medias esperadas. Omite saturación, cargas fijas, entrenamiento, fabricación y usos del dinero ahorrado.</p></section>
+<h2>Evidencias y límites</h2>
+<p><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development">Stanford · AI Index 2025</a> · De 20 USD por millón de tokens en noviembre de 2022 a 0,07 en octubre de 2024 para una puntuación equivalente a GPT-3.5 en MMLU (64,8). El cociente es ≈ 286. Cambian los modelos. La comparación no mide Wh por documento ni garantiza igual calidad en cada tarea.</p>
+<p><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">AIE · Key Questions on Energy and AI, 2026</a> · La agencia estima 485 TWh en 2025 y proyecta unos 950 TWh en 2030 para todos los centros de datos del mundo. No es una medición aislada de IA ni una estimación del rebote.</p>
+<p><a href="https://www.energy.gov/sites/default/files/2023-03/PH_FR_TSD_2023-03-31.pdf">Departamento de Energía de EE. UU. · 2023, apéndice 10E.1</a> · Define cómo un menor coste de uso derivado de una mejora de eficiencia puede aumentar la demanda y reducir el ahorro potencial. Aplicamos el concepto a un ejemplo propio, sin trasladar elasticidades de otros productos.</p>
+<p><a href="https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD">Voz del documental · Piper Sharvard</a> · Voz sintética es_ES, locutora 1. La ficha atribuye el corpus Sharvard a su fuente en Edimburgo y declara CC BY 3.0 para esos datos. La ficha actual del modelo señala ajuste desde Hi-Fi TTS, voz de Cori Samuel, del <a href="https://openslr.org/109">conjunto Hi-Fi TTS</a> (Bakhturina, Lavrukhin, Ginsburg y Zhang; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Guion y gráficos originales. Sin música.</p>
+<a href="https://datashare.ed.ac.uk/handle/10283/574">Corpus Sharvard, consorcio LISTA</a> · <a href="https://creativecommons.org/licenses/by/3.0/">Licencia del corpus</a>. El laboratorio funciona sin red. Los enlaces requieren conexión.
+<script>
+const $=id=>document.getElementById(id),f=x=>x.toLocaleString('es-ES',{maximumFractionDigits:3}),calc=(p,e,a)=>{let d=p**(-a);return [d,p*d,e*d]}
+function show(){
+let p=$('p').value/100,e=$('e').value/10,a=+$('a').value,[d,c,y]=calc(p,e,a),t=p<1?Math.log(1/e)/Math.log(1/p):null
+for(let [k,v] of [['p',f(p)+' €'],['e',f(e*10)+' Wh'],['a',f(a)]]){$(k+'v').value=v;$(k).setAttribute('aria-valuetext',v)}
+$('limit').textContent='Equilibrio energético con '+f(100/e)+' tareas diarias. '+(t===null?'Sin cambio de precio, ε no afecta al volumen.':'Umbral ε ≈ '+f(t)+(t>3?' (fuera del gráfico).':'.'))
+$('vals').innerHTML=[d,c,y].map((v,j)=>{let n=j==2?1000:100;return '<tr><td>'+['Tareas','Gasto €','Energía Wh'][j]+'</td><td>'+n+'</td><td>'+f(n*v)+'</td><td>'+f(100*(v-1))+' %</td></tr>'}).join('')
+$('result').textContent=Math.abs(y-1)<1e-10?'Mismo consumo':f(100*Math.abs(y-1))+' % '+(y>1?'más':'menos')+' de energía'
+$('balance').textContent='A volumen fijo se consumirían '+f(e*1000)+' Wh. El uso adicional suma '+f(1000*(y-e))+' Wh.'
+$('rebound').textContent=e===1?'Sin ahorro técnico, la fracción de rebote no está definida.':'Ahorro potencial absorbido por la demanda adicional: '+f(100*(y-e)/(1-e))+' %.'
+$('math').textContent='p = '+f(p)+' · e = '+f(e)+' · D ≈ '+f(d)+' · gasto relativo ≈ '+f(c)+' · energía relativa ≈ '+f(y)
+let max=Math.max(1.4,1.1*e/p**3),X=x=>75+153*x,Y=v=>207-171*v/max
+let s='<g fill="#e3f2ff" font-size="19"><text x="8" y="21">Consumo × inicial</text>'
+for(let v of [0,1,max])s+='<path stroke="#7196a8" stroke-dasharray="5 4" d="M75 '+Y(v)+'H534"/><text text-anchor="end" x="69" y="'+(Y(v)+5)+'">'+f(v)+'</text>'
+if(max>6)s=s.replace('y="212">0','y="228">0')
+for(let j=0;j<4;j++)s+='<text x="'+X(j)+'" y="245">'+j+'</text>'
+s+='<text x="205" y="222">Elasticidad ε</text></g><polyline stroke="#ff7099" fill="none" stroke-width="4" points="'+Array.from({length:151},(_,j)=>X(j/50)+','+Y(e/p**(j/50))).join(' ')+'"/><circle r="7" fill="#60f5d8" cx="'+X(a)+'" cy="'+Y(y)+'"/>'
+$('chart').innerHTML=s
+}
+document.oninput=show
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{let v=[[50,4,0],[50,4,1],[50,4,2],[100,4,1],[50,10,1]][i];['p','e','a'].forEach((k,j)=>$(k).value=v[j]);show()})
+for(let [p,e,a,d,c,y] of [[.5,.4,0,1,.5,.4],[.5,.4,1,2,1,.8],[.5,.4,2,4,2,1.6],[1,.4,3,1,1,.4],[.25,1,3,64,16,64],[.5,.4,Math.log2(2.5),2.5,1.25,1]]){
+let ok=calc(p,e,a).every((v,j)=>Math.abs(v-[d,c,y][j])<1e-10)
+$('checks').innerHTML+='<p>p, e, ε = '+[p,e,a].map(f).join(' · ')+' → tareas, gasto y energía relativos = '+[d,c,y].map(f).join(' · ')+(ok?' ✓':' ERROR')+'</p>'}
+show()
+</script></html>

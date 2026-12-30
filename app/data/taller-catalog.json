@@ -860,5 +860,26 @@
     "driveId": "114FkZK86LMaW3b_KvsIJkJB1SnhfPGlc",
     "poster": "/taller-media/la-cupula-que-desafio-al-vacio-video.jpg",
     "durationSec": 115
+  },
+  {
+    "slug": "el-efecto-rebote-de-la-ia-r79",
+    "title": "¿Ahorrar cómputo hace que gastemos más? El efecto rebote de la IA",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Cambia el precio, la energía por tarea y la elasticidad. Comprueba cuándo el aumento de uso absorbe el ahorro energético.",
+    "resource": "el-efecto-rebote-de-la-ia-r79.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "el-efecto-rebote-de-la-ia-video",
+    "title": "El efecto rebote de la IA",
+    "category": "industria",
+    "kind": "video",
+    "description": "Una empresa abarata sus revisiones con IA. Descubre cómo el volumen de trabajo puede reducir o invertir el ahorro de energía.",
+    "resource": "el-efecto-rebote-de-la-ia-r79.html",
+    "date": "2026-12-30",
+    "driveId": "1ehddK7cpa6I3eY7mztumLbqExzuHotmV",
+    "poster": "/taller-media/el-efecto-rebote-de-la-ia-video.jpg",
+    "durationSec": 119
   }
 ]

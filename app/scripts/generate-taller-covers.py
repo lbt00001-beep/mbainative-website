@@ -159,6 +159,11 @@ def scene(k):
   drum=poly([(124,174),(148,163),(330,163),(354,174),(334,185),(145,185)],'G','L')+R(129,178,220,31,'M','L',2)+R(125,175,228,6,'W','H',1)+R(125,207,228,5,'M','H',1)
   drum+=''.join(P(f'M{x} 203v-10q5 -9 10 0v10Z','G','L',.9) for x in range(139,337,20))
   return shadow(240,219,127,11)+dome+lantern+drum
+ if k=='r79':
+  bars=''.join(cube(223+i*30,184-i*19,18,24+i*19,9,'A' if i%2 else 'W') for i in range(5))
+  trend=P('M218 165Q292 154 362 64','none','H',2.4)+arrow(345,83,362,64,'H')
+  chipart=G(116,118,chip(0,0,92,65),.9,-12)+P('M171 104l-11 20h15l-9 20 26 -28h-17l8 -13Z','W','H',1)
+  return shadow(242,218,139,12)+graph(207,53,164,151)+bars+trend+chipart
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

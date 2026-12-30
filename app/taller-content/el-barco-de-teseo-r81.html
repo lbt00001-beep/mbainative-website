@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El barco de Teseo · Laboratorio de identidad</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1100px;background:#faf0d9;color:#112f40;font:18px/1.5 system-ui}h1,h2,h3{font:normal clamp(42px,8vw,94px)/1 Georgia;margin:.32em 0}h2{font-size:clamp(26px,4vw,41px);font-style:italic}h3{font-size:29px}small,a,summary{color:#853919;font-weight:bold}small{letter-spacing:2px}p{max-width:74ch}article{margin:26px 0;padding:clamp(12px,3vw,32px);background:#102e40;color:#fff0d5;border-radius:16px}button{font:inherit;padding:11px 14px;background:#164b5f;color:white;border:1px solid #78bac6;border-radius:10px;cursor:pointer;margin:4px 0}button:hover,button[aria-pressed=true]{background:#ffc471;color:#102e40}button:disabled{background:#234252;color:#afc2c7;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #ec7957;outline-offset:2px}label,summary{cursor:pointer;display:block;padding:9px 0}input{width:21px;height:21px;vertical-align:middle}svg{width:100%;display:block}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hull{text-align:center}.hull b{color:#ffce81}#rack{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0}#rack span{text-align:center;color:#fff;border:1px solid #6e868d;border-radius:4px}#rack .full{background:#f3ac52;color:#092635}#rack .used{background:#266073}#status,#answer{padding:13px;border-left:4px solid #efa756;background:#1a4053}details,footer{padding:15px 0;border-top:1px solid #baad96}footer{font-size:16px}strong{color:#8ae2ff}@media(max-width:600px){body{font-size:16px}.duo{gap:4px}.hull{font-size:14px}#rack{grid-template-columns:repeat(6,1fr)}button{font-size:16px;padding:10px}article{margin-inline:-5px}}
+</style>
+<small>FILOSOFÍA  /  EXPERIMENTO 01</small><h1>El barco de Teseo</h1><h2>¿Cuándo deja un barco de ser el mismo?</h2>
+<p>Te han confiado una nave. Tienes que devolverla dentro de doce años y cada año sustituyes una tabla. Antes de tocar la primera, decide qué prometiste guardar. ¿La madera, la nave que seguía navegando o una combinación de ambas?</p>
+<article>
+<label><input id="save" type="checkbox" checked> Conservar las tablas antiguas para reconstruir B</label>
+<div class="duo"><div class="hull"><b>A · En servicio</b><svg viewBox="0 0 360 237" id="A" role="img" aria-label="Casco en servicio"></svg><div id="ca"></div></div>
+<div class="hull"><b>B · En el astillero</b><svg viewBox="0 0 360 237" id="B" role="img" aria-label="Casco en reconstrucción"></svg><div id="cb"></div></div></div>
+<p>Miel · originales &nbsp; / &nbsp; <strong>Azul · recambios</strong><br>Almacén de originales por número de pieza</p>
+<div id="rack"></div>
+<button id="one">Cambiar una</button> <button id="all">Cambiar las restantes</button> <button id="put">Recuperar una</button> <button id="finish">Completar B</button> <button id="undo">Deshacer</button> <button id="reset">Reiniciar</button>
+<p id="status" aria-live="polite"></p>
+<details><summary style="color:#ffc471">Cómo seguir cada pieza</summary>En cada banda, la mitad izquierda y la derecha representan dos tablas. El número identifica su lugar. Una tabla nueva conserva el número de la posición y cambia de color. En el almacén, el número indica una pieza disponible, la marca ✓ una ya montada y el punto una ausente. Solo se permite reconstruir B tras acabar la reparación. La opción de guardar se fija al empezar y se libera al reiniciar. Se cuenta únicamente el casco. Velas, aparejos y cubierta son accesorios gráficos.</details>
+</article>
+<small>02 / LA PROMESA</small><h2>¿Qué devolverías?</h2>
+<p>Llamemos O a la nave inicial. Que dos ejemplares estén hechos según el mismo plano es una semejanza. La identidad numérica exige algo más fuerte. Si A es O, son dos maneras de señalar un solo individuo a través del tiempo.</p>
+<article><h3>Elige una tesis</h3><div id="choices"></div><p aria-live="polite" id="answer"></p><p id="case"></p></article>
+<h2>La dificultad de decir «ambas»</h2>
+<p>Si A = O y O = B, la transitividad exige A = B. Pero A puede estar en el mar mientras B sigue en el astillero en el mismo instante. Tienen propiedades incompatibles y por eso son dos individuos. La contradicción descarta esas dos igualdades simultáneas en el sentido clásico. No elige por sí sola cuál retirar.</p>
+<details open><summary>Trayectoria · el argumento más fuerte para A</summary>Una reparación corriente conserva la organización de la nave mientras se sustituyen piezas. Si cada paso mantiene al mismo individuo, encadenarlos conduce a A. La dificultad consiste en defender cada paso sin presuponer la conclusión. ¿Seguiría valiendo con las doce sustituciones de golpe?</details>
+<details><summary>Materia · el argumento más fuerte para B</summary>Las piezas concretas, con su procedencia y sus posiciones recuperadas, permiten distinguir B de una copia perfecta recién fabricada. Pero esta respuesta exige explicar cómo un barco sobrevive como conjunto de piezas separadas. Puede que persista la madera y haya empezado a existir otro barco.</details>
+<details><summary>Una tercera vía · ninguno o indeterminación</summary>Exigir a la vez continuidad de organización y conservación íntegra de materia excluye a ambos. El precio podría ser perder una nave con la primera reparación. Otra tesis sostiene que el uso ordinario de «mismo barco» no resuelve esta bifurcación. No fijar una respuesta es distinto de afirmar que ambos han dejado de ser O.</details>
+<p><b>Prueba de contraste.</b> Termina los dos barcos, elige una tesis y reinicia sin guardar las piezas. ¿Debería lo que suceda mañana en otro astillero decidir quién es hoy A? Distingue los criterios para reconocer el barco de las condiciones para que siga existiendo.</p>
+<footer><h3>Qué procede de los textos</h3>
+<p><a href="https://www.gutenberg.org/files/14033/old/14033-h/14033-h.htm">Plutarco, Vida de Teseo, XXIII</a> relata el mantenimiento ateniense de la nave de treinta remos y la discusión sobre su permanencia. <a href="https://rintintin.colorado.edu/~vancecd/phil1020/Hobbes.pdf">Thomas Hobbes, De corpore, II, XI, §7 (1655)</a> introduce la recomposición ordenada con piezas retiradas y señala la dificultad de la doble identidad. Son paráfrasis. Los doce años, el número de tablas, los colores y las alternativas de debate pertenecen al ejercicio.</p>
+<p>Película con guion y animación originales. Maqueta conceptual sin pretensión arqueológica. Voz sintética <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">Piper Sharvard es_ES, locutora 1</a>. <a href="https://datashare.ed.ac.uk/handle/10283/574">Corpus Sharvard, consorcio LISTA</a> bajo <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. La ficha actual señala ajuste desde Hi-Fi TTS, voz de Cori Samuel, del <a href="https://openslr.org/109">conjunto Hi-Fi TTS</a> (Bakhturina, Lavrukhin, Ginsburg y Zhang; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Sin música. El laboratorio no guarda respuestas y funciona sin conexión. Los enlaces externos requieren internet.</p></footer>
+<script>
+const $=id=>document.getElementById(id)
+let n=0,b=0,pick=-1,historySteps=[]
+function ship(id){
+let html='<path d="M0 218Q45 207 90 218T180 218T270 218T360 218" fill="none" stroke="#70c9dc" stroke-width="3"/>'
+if(id==='A'||b===12)html+='<path d="M178 114V8" stroke="#f8d7a3" stroke-width="5"/><path d="M171 17Q133 63 83 90L171 99ZM186 21L186 99L267 88Z" fill="#fff1d6"/>'
+for(let j=0;j<12;j++){
+ let y=100+Math.floor(j/2)*19,x=7+Math.floor(j/2)**2*2.6,r=j%2,fill=id==='A'?(j<n?'#67cef4':'#ffbc64'):(j<b?'#ffbc64':'#2c4656')
+ html+='<g transform="'+(r?'translate(360 0) scale(-1 1)':'translate(0 0)')+'"><path fill="'+fill+'" d="M'+x+' '+(y-11)+' Q88 '+y+' 179 '+y+'v17Q88 '+(y+17)+' '+(x+4+5*Math.floor(j/2))+' '+(y+7)+'Z"/></g><text x="'+(r?232:128)+'" y="'+(y+13)+'" font-size="16" font-weight="bold" text-anchor="middle" fill="'+(fill==='#2c4656'?'#b7cbd8':'#102e40')+'">'+(j+1)+'</text>'
+}
+$(id).innerHTML=html
+}
+const replies=['Das prioridad a la historia continua. ¿Qué paso de la reparación justificaría romper esa continuidad?','Das prioridad a las piezas originales. ¿Qué conserva la identidad del todo mientras están separadas?','Si «ambas» significa herederas de una historia, es coherente. Si significa identidad numérica con O, la transitividad obliga a confundir dos barcos distintos.','Exiges más de lo que conserva cada barco. Indica qué condición perdió cada uno y cuándo.','Dejas abierta la decisión. ¿Falta un dato sobre el pasado o falta una regla para aplicar la palabra «barco»?']
+;['A','B','Ambas','Ninguna','Indeterminado'].forEach((s,j)=>{let e=document.createElement('button');e.textContent=s;e.onclick=()=>{pick=j;draw()};$('choices').append(e,document.createTextNode(' '))})
+function draw(){
+let save=$('save').checked,r=save?n-b:0
+$('save').disabled=n>0
+ship('A');ship('B')
+$('ca').textContent=(12-n)+' originales · '+n+' nuevas'
+$('cb').textContent=b+' de 12 montadas'
+$('rack').innerHTML=Array.from({length:12},(_,i)=>i<b?'<span class="used">✓</span>':i<n&&save?'<span class="full">'+(i+1)+'</span>':'<span>·</span>').join('')
+$('one').disabled=$('all').disabled=n===12
+$('put').disabled=$('finish').disabled=n!==12||!save||b===12
+$('undo').disabled=!historySteps.length
+$('status').textContent='Originales en A: '+(12-n)+' · guardadas: '+r+' · en B: '+b+' · descartadas: '+(save?0:n)+'. '+(!n?'Haz una predicción antes de empezar.':n===11?'¿Qué cambiará al retirar la última?':n<12?'¿Ha cambiado la nave o solo una parte?':!save?'B ya no puede reconstruirse. ¿Cambia tu juicio sobre A?':b===12?'Dos barcos completos. ¿Una sola identidad?':'Recupera las tablas en el astillero.')
+$('case').textContent=b===12?'Ahora puedes juzgar los dos barcos.':!save?'En esta ruta no habrá un segundo barco. La tesis sobre B solo se puede plantear como hipótesis.':'B aún no está completo. Tu elección anticipa el final del experimento.'
+$('answer').textContent=pick<0?'Selecciona una respuesta para ver la dificultad que plantea.':replies[pick]
+document.querySelectorAll('#choices button').forEach((e,i)=>e.setAttribute('aria-pressed',pick===i))
+}
+for(let id of ['one','all','put','finish'])$(id).onclick=()=>{historySteps.push([n,b]);if(id==='one')n++;if(id==='all')n=12;if(id==='put')b++;if(id==='finish')b=12;draw()}
+$('undo').onclick=()=>{[n,b]=historySteps.pop();draw()}
+$('reset').onclick=()=>{n=b=0;historySteps=[];pick=-1;draw()}
+$('save').onchange=draw;draw()
+</script></html>

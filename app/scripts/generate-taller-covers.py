@@ -169,6 +169,14 @@ def scene(k):
   aim=P('M182 136Q246 115 320 86','none','H',1.8,.85)+P('M182 136L287 160','none','L',1.3,.7)
   pencil=G(111,194,P('M0 0L53 -38L61 -27L8 10Z','W','H',1.2)+P('M0 0L-8 15L8 10Z','M','L',1)+P('M-8 15l4 -6 3 3Z','D','L',.8)+P('M48 -35l8 11','none','L',2),1)
   return stars(35,80)+orbits+aim+ball(182,136,18,'W')+ball(287,160,11,'A')+ball(320,86,24,'G')+P('M300 83q20 -8 42 -1M301 94q20 -7 38 -2','none','L',1.4,.7)+pencil
+ if k=='r81':
+  sea=wave(90,208,290,5,4,'L',.7)+wave(105,220,260,3,4,'H',.45)
+  def vessel(x,y,scale,shade):
+   hull=P('M-63 2Q-53 34 -35 40Q9 48 53 24L66 -1Q8 10 -63 2Z',shade,'L',1.8)
+   hull+=P('M-55 13Q0 24 61 8M-49 23Q0 35 56 18M-38 34Q4 44 43 29','none','H',1.3,.8)
+   sail=P('M-3 -64L-3 -1H-57Q-23 -29 -3 -64Z','W','H',1.4)+P('M4 -61Q39 -40 52 -6H4Z','M','L',1.3)+line(0,-71,0,10,'H',2)+P('M0 -70l21 6 -21 5Z','A','L',1)
+   return G(x,y,hull+sail,scale)
+  return sea+vessel(176,143,.95,'M')+vessel(308,151,.9,'A')+P('M231 88Q246 69 264 86','none','H',1.6)+arrow(254,79,264,86,'H')
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

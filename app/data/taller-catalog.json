@@ -902,5 +902,26 @@
     "driveId": "13HVXPIYAZ2zjbHvOEUQogPKmN5lVK-p_",
     "poster": "/taller-media/neptuno-el-planeta-que-encontro-un-lapiz-video.jpg",
     "durationSec": 116
+  },
+  {
+    "slug": "el-barco-de-teseo-r81",
+    "title": "El barco de Teseo",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Sustituye doce tablas, reconstruye la segunda nave y compara cinco respuestas al problema de la identidad.",
+    "resource": "el-barco-de-teseo-r81.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "el-barco-de-teseo-video",
+    "title": "El barco de Teseo",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Una nave reparada tabla a tabla y otra hecha con la madera retirada plantean una pregunta sobre la identidad.",
+    "resource": "el-barco-de-teseo-r81.html",
+    "date": "2026-12-30",
+    "driveId": "15iToGDrxXMqxtiFVprGH2RK8pwdL9Bas",
+    "poster": "/taller-media/el-barco-de-teseo-video.jpg",
+    "durationSec": 116
   }
 ]

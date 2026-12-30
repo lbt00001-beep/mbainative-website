@@ -164,6 +164,11 @@ def scene(k):
   trend=P('M218 165Q292 154 362 64','none','H',2.4)+arrow(345,83,362,64,'H')
   chipart=G(116,118,chip(0,0,92,65),.9,-12)+P('M171 104l-11 20h15l-9 20 26 -28h-17l8 -13Z','W','H',1)
   return shadow(242,218,139,12)+graph(207,53,164,151)+bars+trend+chipart
+ if k=='r80':
+  orbits=G(239,135,E(0,0,133,61,'none','L',.65)+E(0,0,94,42,'none','H',.75)+E(0,0,63,27,'none','L',.5),1,-16)
+  aim=P('M182 136Q246 115 320 86','none','H',1.8,.85)+P('M182 136L287 160','none','L',1.3,.7)
+  pencil=G(111,194,P('M0 0L53 -38L61 -27L8 10Z','W','H',1.2)+P('M0 0L-8 15L8 10Z','M','L',1)+P('M-8 15l4 -6 3 3Z','D','L',.8)+P('M48 -35l8 11','none','L',2),1)
+  return stars(35,80)+orbits+aim+ball(182,136,18,'W')+ball(287,160,11,'A')+ball(320,86,24,'G')+P('M300 83q20 -8 42 -1M301 94q20 -7 38 -2','none','L',1.4,.7)+pencil
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

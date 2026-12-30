@@ -881,5 +881,26 @@
     "driveId": "1ehddK7cpa6I3eY7mztumLbqExzuHotmV",
     "poster": "/taller-media/el-efecto-rebote-de-la-ia-video.jpg",
     "durationSec": 119
+  },
+  {
+    "slug": "neptuno-el-planeta-que-encontro-un-lapiz-r80",
+    "title": "Neptuno: el planeta que encontró un lápiz",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Experimenta con el tirón gravitatorio de Neptuno y descubre por qué hay que restar la aceleración del Sol.",
+    "resource": "neptuno-el-planeta-que-encontro-un-lapiz-r80.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "neptuno-el-planeta-que-encontro-un-lapiz-video",
+    "title": "Neptuno: el planeta que encontró un lápiz",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "De las desviaciones de Urano a la búsqueda telescópica de 1846: una animación sobre el planeta previsto mediante cálculos.",
+    "resource": "neptuno-el-planeta-que-encontro-un-lapiz-r80.html",
+    "date": "2026-12-30",
+    "driveId": "13HVXPIYAZ2zjbHvOEUQogPKmN5lVK-p_",
+    "poster": "/taller-media/neptuno-el-planeta-que-encontro-un-lapiz-video.jpg",
+    "durationSec": 116
   }
 ]

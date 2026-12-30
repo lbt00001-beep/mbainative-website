@@ -839,5 +839,26 @@
     "driveId": "19Sf_eTy7lVDuQuZU51mtFcwiFWwnQ4wR",
     "poster": "/taller-media/la-longitud-que-se-encuentra-con-un-reloj-video.jpg",
     "durationSec": 86
+  },
+  {
+    "slug": "la-cupula-que-desafio-al-vacio-r78",
+    "title": "La cúpula que desafió al vacío",
+    "category": "historia",
+    "kind": "interactivo",
+    "description": "Abre la cúpula de Brunelleschi en sección, separa sus dos hojas y prueba el aparejo de ladrillos en espina de pez.",
+    "resource": "la-cupula-que-desafio-al-vacio-r78.html",
+    "date": "2026-12-30"
+  },
+  {
+    "slug": "la-cupula-que-desafio-al-vacio-video",
+    "title": "La cúpula que desafió al vacío",
+    "category": "historia",
+    "kind": "video",
+    "description": "Viaja a la Florencia del siglo XV. Una maqueta tridimensional revela la doble hoja y el oficio detrás de la cúpula de Brunelleschi.",
+    "resource": "la-cupula-que-desafio-al-vacio-r78.html",
+    "date": "2026-12-30",
+    "driveId": "114FkZK86LMaW3b_KvsIJkJB1SnhfPGlc",
+    "poster": "/taller-media/la-cupula-que-desafio-al-vacio-video.jpg",
+    "durationSec": 115
   }
 ]

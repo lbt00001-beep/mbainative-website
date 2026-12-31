@@ -1,0 +1,66 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>El hotel que nunca se llena</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;background:#0a1122;color:#fff2d6;padding:4vw;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+h1,h2{font:normal clamp(30px,4vw,46px)/1.08 Georgia}h1{font-size:clamp(46px,8vw,83px);margin:.4em 0}small{letter-spacing:.15em}a,b,small,summary{color:#73f3df}strong{color:#ffc072}section,footer{border-top:1px solid #44516a;margin-top:30px;padding-top:20px}article{background:#142339;border-radius:18px;padding:4%}label{display:grid;gap:5px;min-width:0}select,input,button{font:inherit;min-height:46px;padding:9px;border-radius:7px;border:1px solid #687a90;background:#0a1728;color:inherit;max-width:100%;min-width:0}button,summary{cursor:pointer}button:hover,#go{color:#081422;background:#ffb868}button:disabled{opacity:.5}form,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}form label{flex:1 1 210px}#doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;padding:20px 0;border-block:4px solid #ac8052}#doors button{position:relative;min-width:0;overflow-wrap:anywhere;min-height:146px;background:linear-gradient(110deg,#832e24,#501b1c);border:3px double #f1b779;color:white;padding:7px 3px;font-size:16px;box-shadow:inset 0 5px #58f2d2}#doors button.new{box-shadow:inset 0 5px #ffa342}#doors button.sel{outline:3px solid white;outline-offset:1px}#doors span{display:block;background:#0a1327;color:#fff0bc;padding:4px;font:bold 19px monospace;margin-bottom:20px}#doors button:focus-visible,:focus-visible{outline:4px solid #69cdff;outline-offset:2px}details{padding:12px 0}footer{font-size:15px}#result{font-size:20px} @media(max-width:690px){#doors{grid-template-columns:repeat(3,minmax(0,1fr))}#doors button{min-height:112px}}
+</style>
+<small>RECEPCIÓN　/　MATEMÁTICAS</small><h1>El hotel que nunca<br>se llena</h1>
+<p>Las seis habitaciones están ocupadas. Para recibir a una persona más, propones que todos pasen a la puerta siguiente. ¿Quién se queda con una llave que no abre nada?</p>
+<article>
+<label>Escenario<select id=mode><option>Seis habitaciones · un viajero</option><option>Sin última puerta · un viajero</option><option>Sin última puerta · dos grupos</option></select></label>
+<form id=form><label>Buscar por<select id=who><option>Huésped original</option><option>Recién llegado</option><option>Habitación final</option></select></label><label>Número positivo<input id=num inputmode=numeric value=6 autocomplete=off></label><button id=go>Localizar</button></form>
+<div class=row><button id=prev>− 1</button><button id=next>+ 1</button><button id=ex>Ejemplo del escenario</button></div>
+<div role=status id=result></div>
+<p id=rule></p>
+<h2>Reparto propuesto</h2>
+<p>Selecciona una puerta para averiguar quién la recibe. <b>H = huésped original</b> · <strong>V = viajero nuevo</strong>.</p>
+<div id=doors></div>
+<div class=row><button id=first>Inicio</button><button id=left>← Seis antes</button><button id=right>Seis más →</button><button id=find>Ver destino</button></div>
+<div id=edge aria-live=polite></div>
+</article>
+<section><small>LA DEMOSTRACIÓN</small><h2>¿Qué ocurre más allá de la sexta puerta?</h2>
+<p>En el hotel finito, H6 necesita la puerta 7. La pantalla puede mostrar seis llaves asignadas y seguir faltando una cama. Cambiar el orden tampoco sirve. Siete personas y seis habitaciones obligan a compartir alguna si todos se quedan.</p>
+<p>En el hotel de Hilbert cada habitación tiene como etiqueta un entero positivo. Para cualquier n existe n + 1. Si dos destinos n + 1 y m + 1 coinciden, al restar uno resulta n = m. Nadie comparte llave. Además, para cada puerta d mayor que 1 existe un ocupante, H(d − 1). La puerta 1 queda para V1.</p>
+<p>En el tercer escenario volvemos a empezar con el hotel lleno. Se llama <b>numerable</b> a este grupo infinito porque se puede dar a sus miembros los números 1, 2, 3… sin repeticiones ni omisiones. Hn recibe 2n y Vk recibe 2k − 1. Todo entero positivo es par o impar, nunca ambas cosas. Cada puerta par d identifica a H(d/2) y cada impar a V((d + 1)/2). Hay exactamente un ocupante por habitación. Una correspondencia así se llama <b>biyección</b>.</p>
+<p>El corredor dibujado termina en el borde de la pantalla. La prueba funciona para cualquier número porque usa las reglas y sus inversas. No supone un edificio físico ni la ejecución de infinitos traslados en un plazo. La consulta admite hasta 24 cifras por comodidad de lectura. Usa enteros exactos, incluso cuando el resultado supera ese límite.</p>
+<details><summary>¿Qué falla si todos pasan a la habitación 2n y solo llega un viajero?</summary>Podemos alojarlo en la 1, pero quedan libres 3, 5, 7… Hay sitio para todos aunque la asignación no llena el hotel.</details>
+<details><summary>¿La habitación 101 corresponde al viajero 50?</summary>En el tercer escenario V50 recibe 99. Al sumar uno a 101 y dividir entre dos aparece V51. Compruébalo buscando la habitación final.</details>
+<details><summary>¿Se puede alojar cualquier infinito?</summary>No. Imagina una persona por cada secuencia infinita de ceros y unos. Si hubiera un reparto sin compartir, anotaríamos en la fila n la secuencia de la habitación n, usando ceros en habitaciones vacías. Construye una secuencia cuyo dígito n sea el opuesto al dígito n de la fila n. Difiere de cada fila en al menos una posición. La persona correspondiente no figura en la lista. El argumento de Cantor vale para toda lista propuesta.</details>
+</section>
+<footer><h2>Lecturas y créditos</h2>
+<p><a href="https://math.dartmouth.edu/~doyle/docs/three/three.pdf">Doyle y Conway, Division by three</a>, modelo hotelero junto a la figura 13. MIT, <a href="https://math.mit.edu/~djk/calculus_beginners/chapter01/section04.html">Countable Sets, §1.4</a> y <a href="https://math.mit.edu/classes/18.353J/Lectures/LecturesMatt/Lectures_21_22_pre.pdf">apuntes 18.353J, clases 21–22</a>, correspondencias y numerabilidad. En el documental los puntos de luz representan asignaciones. Las galerías superiores son decorativas.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),m=()=>$('mode').selectedIndex
+let start=1n,dest=null
+function owner(d,j=m()){return j===2?(d%2n?'V'+((d+1n)/2n):'H'+(d/2n)):d===1n?'V1':'H'+(d-1n)}
+function target(n,w,j=m()){return w===2?n:w===1?2n*n-1n:j===2?2n*n:n+1n}
+function page(){
+let a=$('doors');a.replaceChildren()
+for(let i=start;i<start+6n;i++){
+let o=owner(i),b=document.createElement('button')
+b.innerHTML='<span>'+i+'</span>'+o;b.className=(o[0]=='V'?'new ':'')+(i===dest?'sel':'')
+b.setAttribute('aria-label','Habitación '+i+', '+o)
+b.onclick=()=>{if(String(i).length>24){$('result').textContent='Puerta '+i+' → '+o;dest=i;page();return}$('who').selectedIndex=2;$('num').value=i;solve();a.children[Number(i-start)].focus()}
+a.append(b)}
+$('left').disabled=$('first').disabled=start===1n;$('right').disabled=!m()
+$('find').disabled=!dest||(!m()&&dest>6n)
+$('edge').textContent=!m()?'Fin del edificio. H6 queda fuera al intentar alojar a V1.':'Ventana '+start+'–'+(start+5n)+'. La puerta '+(start+6n)+' también existe.'+(dest&&(dest<start||dest>=start+6n)?' El destino seleccionado está fuera de la vista.':'') }
+function solve(){
+let s=$('num').value,w=$('who').selectedIndex,j=m(),n=/^[1-9][0-9]{0,23}$/.test(s)?BigInt(s):0n
+let max=w===1&&j!==2?1n:!j?6n:10n**24n-1n
+$('prev').disabled=n<=1n||n>max;$('next').disabled=n>=max||!n
+$('rule').textContent=['Intento · Hn → n + 1, V1 → 1. No existe puerta 7.','Hn → n + 1. V1 → 1.','Hn → 2n. Vk → 2k − 1.'][j]
+dest=null
+if(n<1n||n>max)$('result').textContent='Introduce un entero entre 1 y '+max+' sin ceros iniciales.'
+else{
+dest=target(n,w)
+$('result').textContent=w===2?'Puerta '+dest+' → '+owner(dest): (w?'V'+n+' · llegada':'H'+n+' · origen '+n)+' → '+(!j&&dest>6n?'7 · sin habitación':'puerta '+dest)
+start=j?((dest-1n)/6n)*6n+1n:1n}
+page()}
+function example(){$('who').selectedIndex=m()===2?1:0;$('num').value=m()===2?5:6;start=1n;solve()}
+$('mode').onchange=$('ex').onclick=example;$('form').onsubmit=e=>{e.preventDefault();solve()}
+$('who').onchange=()=>{if($('who').selectedIndex===1&&m()!=2)$('num').value=1;solve()}
+$('num').oninput=$('find').onclick=solve
+for(let [id,k] of [['prev',-1n],['next',1n]])$(id).onclick=()=>{$('num').value=BigInt($('num').value)+k;solve()}
+$('first').onclick=()=>{start=1n;page()};$('left').onclick=()=>{start-=6n;page()};$('right').onclick=()=>{start+=6n;page()};example()
+</script></html>

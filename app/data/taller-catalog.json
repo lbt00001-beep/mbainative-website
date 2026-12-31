@@ -1070,5 +1070,26 @@
     "driveId": "1sv8yAvqmDNtHqk4_B3YibQPXx7ero-_i",
     "poster": "/taller-media/el-tren-y-los-dos-destellos-video.jpg",
     "durationSec": 124
+  },
+  {
+    "slug": "el-hotel-que-nunca-se-llena-r89",
+    "title": "El hotel que nunca se llena",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Reasigna huéspedes y habitaciones: compara el hotel finito con dos reglas para un infinito numerable.",
+    "resource": "el-hotel-que-nunca-se-llena-r89.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-hotel-que-nunca-se-llena-video",
+    "title": "El hotel que nunca se llena",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Un corredor 3D ilustra cómo una regla de correspondencia permite alojar más huéspedes sin última habitación.",
+    "resource": "el-hotel-que-nunca-se-llena-r89.html",
+    "date": "2026-12-31",
+    "driveId": "10UaQgbJDy-BQWdSCMkpJA4IMLTAfZvHK",
+    "poster": "/taller-media/el-hotel-que-nunca-se-llena-video.jpg",
+    "durationSec": 124
   }
 ]

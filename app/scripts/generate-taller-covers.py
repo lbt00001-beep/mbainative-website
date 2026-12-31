@@ -275,6 +275,26 @@ def scene(k):
   for x,y,a in [(118,82,30),(369,147,-35)]:
    clocks+=C(x,y,21,'D','H')+C(x,y,17,'G','L')+line(x,y,x+12*math.cos(math.radians(a)),y+12*math.sin(math.radians(a)),'H',2)+line(x,y,x,y-9,'L',2)
   return grid+rays+events+carriage+clocks
+ if k=='r89':
+  # Original impossible corridor, nested perspective doors and vanishing point.
+  vp=(240,125)
+  out=poly([(24,20),vp,(24,250)],'D','H',1.2,.95)+poly([(456,20),vp,(456,250)],'D','H',1.2,.95)
+  out+=poly([(24,250),vp,(456,250)],'G','L',1.1,.8)+poly([(24,20),vp,(456,20)],'M','L',1,.6)
+  def side(x,sign):
+   def at(y,t):return (x+(240-x)*t,y+(125-y)*t)
+   a=''
+   for j in reversed(range(10)):
+    t0=1-.72**j;t1=1-.72**(j+1)
+    u=t0+(t1-t0)*.16;v=t0+(t1-t0)*.79
+    pts=[at(49,u),at(49,v),at(219,v),at(219,u)]
+    a+=poly(pts,'M','H',1.2,.95)
+    pts2=[at(58,u+(v-u)*.13),at(58,v-(v-u)*.13),at(210,v-(v-u)*.13),at(210,u+(v-u)*.13)]
+    a+=poly(pts2,'G','L',.85,.85)
+    xx,yy=at(147,v-(v-u)*.19);a+=C(xx,yy,max(.8,2.4*(1-t0)),'W','L')
+    xx,yy=at(55,(u+v)/2);a+=C(xx,yy,max(.7,3*(1-t0)),'A','H')
+    a+=P('M'+'L'.join(f'{u:.1f} {v:.1f}' for u,v in [at(232,t0),at(232,t1)]),'none','L',.9,.55)
+   return a
+  return out+side(24,1)+side(456,-1)+C(240,125,5,'W','L')+P('M203 235Q240 195 277 235M173 253Q240 212 307 253','none','H',1.5,.75)
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

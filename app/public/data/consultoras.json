@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T12:24:49.237Z",
+  "lastUpdated": "2026-12-31T12:47:28.491Z",
   "totalArticles": 20,
   "consultoras": [
     {
@@ -77,7 +77,7 @@
       "pubDate": "Thu, 17 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 3
+      "score": 1
     },
     {
       "title": "Out-invent, don’t out-execute: Noubar Afeyan on turning ideas into companies",
@@ -86,7 +86,7 @@
       "pubDate": "Thu, 17 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 3
+      "score": 1
     },
     {
       "title": "Beyond backup: The new economics of battery storage at AI data centers",
@@ -95,7 +95,7 @@
       "pubDate": "Thu, 17 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 3
+      "score": 1
     },
     {
       "title": "From muscle to momentum: The velocity premium in synergy realization",
@@ -104,7 +104,7 @@
       "pubDate": "Thu, 17 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 3
+      "score": 1
     },
     {
       "title": "Competing in an escalation era: Six strategies for tech, media, and telecom",
@@ -152,18 +152,18 @@
       "score": 1
     },
     {
-      "title": "A new way to forecast and shape the future",
-      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-new-way-to-forecast-and-shape-the-future",
-      "description": "Grounding forecasts in business decisions and using AI to reveal underlying assumptions can improve outcomes....",
+      "title": "How Visma is building a software business for the AI era",
+      "link": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/how-visma-is-building-a-software-business-for-the-ai-era",
+      "description": "What does it take to scale a software business in the AI age? Visma’s CEO Merete Hverven shares lessons on acquisitions, innovation, and building an organization ready for change....",
       "pubDate": "Mon, 14 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 1
     },
     {
-      "title": "How Visma is building a software business for the AI era",
-      "link": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/how-visma-is-building-a-software-business-for-the-ai-era",
-      "description": "What does it take to scale a software business in the AI age? Visma’s CEO Merete Hverven shares lessons on acquisitions, innovation, and building an organization ready for change....",
+      "title": "A new way to forecast and shape the future",
+      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-new-way-to-forecast-and-shape-the-future",
+      "description": "Grounding forecasts in business decisions and using AI to reveal underlying assumptions can improve outcomes....",
       "pubDate": "Mon, 14 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",

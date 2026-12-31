@@ -986,5 +986,26 @@
     "driveId": "1s0fD2MLatWUmQPBTr2TWtvYtLUsYenix",
     "poster": "/taller-media/el-reloj-del-cielo-de-anticitera-video.jpg",
     "durationSec": 132
+  },
+  {
+    "slug": "la-cinta-de-turing-r85",
+    "title": "La cinta de Turing",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Ejecuta una suma binaria paso a paso y observa un bucle en la tabla de transiciones.",
+    "resource": "la-cinta-de-turing-r85.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "la-cinta-de-turing-video",
+    "title": "La cinta de Turing",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Una maqueta 3D del lector y la cinta muestra cómo estado y símbolo determinan cada movimiento.",
+    "resource": "la-cinta-de-turing-r85.html",
+    "date": "2026-12-31",
+    "driveId": "1mozxAdEdbruZqDWJ--l55REf-1a3uD0d",
+    "poster": "/taller-media/la-cinta-de-turing-video.jpg",
+    "durationSec": 126
   }
 ]

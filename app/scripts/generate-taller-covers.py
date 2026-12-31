@@ -225,6 +225,17 @@ def scene(k):
   spokes=''.join(line(194+21*math.cos(a),145+21*math.sin(a),194+50*math.cos(a),145+50*math.sin(a),'H',3,.8) for a in [math.tau*j/6 for j in range(6)])
   phase=moon(354,172,26,1)+P('M327 194Q355 206 381 184','none','L',1.2,.7)
   return back+gears+spokes+C(194,145,11,'W','L')+phase+stars(14,84)
+ if k=='r85':
+  rail=poly([(47,192),(289,232),(424,149),(178,115)],'D','H',1.8,.85)
+  cells=''
+  for j in range(7):
+   x=66+j*42;y=177+j*5.2
+   cells+=G(x,y,cube(0,0,33,24,12,'A' if j==3 else 'M'))
+   cells+=G(x+10,y+6,P('M0 0h8v12h-8Z','G','L',1) if j%3 else P('M4 0v12','none','L',2.4))
+  head=cube(193,71,55,50,24,'M')+R(201,80,40,32,'G','H',4)
+  head+=P('M211 121v27l10 12 10 -12v-27','M','L',1.8)+C(221,145,5,'W','L')
+  state=ring(351,76,23,4)+C(351,76,5,'A','L')+arrow(309,98,335,83,'H')
+  return rail+cells+head+state+P('M106 217Q178 240 246 230','none','H',1.2,.7)+arrow(228,232,248,230,'H')
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

@@ -1,0 +1,49 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>La cinta de Turing · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1100px;background:#071722;color:#fff1d3;font:17px/1.55 system-ui}h1,h2{font:normal 2rem Georgia;margin:.5em 0}h1{font-size:clamp(42px,7vw,84px)}a,summary,b,small{color:#74e4dd}small{letter-spacing:.15em}button,input,select{font:inherit;padding:9px;border:1px solid #58717b;border-radius:7px;background:#102c3a;color:inherit;max-width:100%;min-height:46px}button,summary{cursor:pointer}button:hover,#step{background:#ffc173;color:#071722}button:disabled{opacity:.55}section,footer{border-top:1px solid #44616b;margin-top:28px;padding-top:18px}form,.bar{display:flex;gap:9px;align-items:end;flex-wrap:wrap}label{display:grid;gap:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:4%}table{border-collapse:collapse;width:100%;text-align:center;font-size:.93rem}td,th{padding:6px 2px;border-bottom:1px solid #365161}tr.on{background:#ffc173;color:#081825}#tape{display:flex;overflow:auto;background:#102c3a;padding:28px 0;margin:18px 0;border-radius:10px}#tape span{background:#ffe7bc;color:#142535;flex:0 0 54px;border:1px solid #aa885b;text-align:center;font: bold 36px/1.5 monospace}i{display:block;font:14px/1.6 monospace}#tape .head{background:#ffb854;outline:4px solid #ffb854;position:relative}#tape .head:before{content:'▼';position:absolute;top:-28px;left:16px;font-size:20px;color:#ffb854}#trace{height:265px;overflow:auto;font:15px/2 monospace;white-space:pre;background:#102c3a;padding:10px}#out{overflow-wrap:anywhere;color:#ffcf90}details{padding:12px 0}footer{font-size:.92rem} :focus-visible{outline:3px solid cyan}
+</style>
+<small>LABORATORIO　/　LÓGICA</small><h1>La cinta de Turing</h1>
+<p>¿Cómo sumar uno si solo puedes ver una cifra? Empieza por la izquierda. Sigue el cabezal hasta el primer blanco y vuelve sobre tus pasos. La casilla naranja es la que vas a leer.</p>
+<form id=f><label>Programa<select id=prog><option>Sumar uno</option><option>Ida y vuelta</option></select></label><label>Binario · 1 a 32 cifras<input size=14 value=1011 id=bits autocomplete=off></label><button>Cargar / reiniciar</button></form>
+<p class=bar><button id=a>Probar 1011</button><button id=b>Probar 111</button><button id=c>Bucle con 10</button></p>
+<div id=tape tabindex=0 aria-label="Cinta desplazable"></div>
+<div class=bar><button id=step>Un paso</button><button id=play>Reproducir</button><label>Ventana de cinta<input type=range min=2 max=36 value=5 id=zoom></label></div>
+<p id=out role=status></p>
+<div class=grid><div><h2>Próxima regla</h2><table><thead><tr><th>Estado<th>Lee<th>Escribe<th>Mueve<th>Pasa a</thead><tbody id=rules></tbody></table><p>□ indica blanco. Las flechas describen el movimiento del cabezal respecto a la cinta. El índice 0 marca el inicio original.</p></div>
+<div><h2>Pasos ejecutados</h2>Estado e índice antes de escribir → después<div id=trace tabindex=0></div></div></div>
+<section><h2>¿Dónde se guarda el uno que llevas?</h2>
+<p>En el estado C. En R buscamos el final sin tocar las cifras. Al volver en C, cada uno se convierte en cero y el acarreo sigue vivo. Un cero o un blanco lo absorbe y termina el cálculo en H. La cinta ideal siempre ofrece más blancos. El límite de entrada pertenece a esta interfaz.</p>
+<details><summary>Predice qué cambia entre 1011 y 111</summary>El once acaba en dos unos. Se borran esos unos escribiendo ceros y cambia el cero anterior. Queda 1100, doce. El siete solo tiene unos. Tras escribir tres ceros se necesita la posición −1 para llegar a 1000, ocho. Ambos tardan ocho pasos contando la lectura del blanco derecho.</details>
+<details><summary>¿Basta volver a leer el mismo símbolo para probar un bucle?</summary>En 111 leemos varias veces un uno en R y aun así terminamos. En «Ida y vuelta», P avanza y Q retrocede sin alterar nada. Tras dos pasos coinciden estado, posición y toda la cinta. Como las reglas son deterministas, el futuro se repite. El visor se pausa para mostrarlo.</details>
+<details><summary>¿Y si nunca se repite una configuración?</summary>Una regla que siempre avanza a la derecha puede seguir indefinidamente sin repetir posición. Buscar repeticiones certifica algunos bucles. No resuelve la parada general, para la que no existe un algoritmo que decida correctamente todos los pares programa y entrada.</details></section>
+<footer><h2>Del papel a la maqueta</h2>Una máquina universal interpreta descripciones de otras máquinas. Aquí ejecutamos dos tablas fijas de elaboración propia. La mecánica del documental es una metáfora visual de un modelo abstracto.
+<p>A. M. Turing, <a href="https://cs.stanford.edu/people/trevisan/cs172-07/turing36.pdf">On Computable Numbers, with an Application to the Entscheidungsproblem</a>, §§ 1–2, 6–8. Presentado en 1936, <a href="https://doi.org/10.1112/plms/s2-42.1.230">Proceedings of the London Mathematical Society</a>, serie 2, 42 (1937), 230–265. La formulación moderna de la parada se distingue del problema de las máquinas circulares tratado allí.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),B='□',sym=['0','1',B],tables=[['R00→R','R11→R','R□□←C','C10←C','C01·H','C□1·H'],sym.map(x=>'P'+x+x+'→Q').concat(sym.map(x=>'Q'+x+x+'←P'))]
+let m,s,h,n,t,seen,repeat,timer
+function key(){return JSON.stringify([s,h,t])}
+function next(){return tables[m].find(r=>r[0]==s&&r[1]==(t[h]||B))}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function draw(){
+let w=+$('zoom').value,d=$('tape');d.innerHTML=''
+for(let j=h-w;j<=h+w;j++)d.innerHTML+='<span class="'+(j==h?'head':'')+'">'+(t[j]||B)+'<i>'+j+'</i></span>'
+d.scrollLeft=(d.scrollWidth-d.clientWidth)/2
+$('rules').innerHTML=tables[m].map(r=>'<tr class="'+(r===next()?'on':'')+'">'+[...r].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+let str=Object.keys(t).sort((a,b)=>a-b).map(k=>t[k]).join('')
+$('out').textContent='Paso '+n+' · '+s+' en '+h+' · lee '+(t[h]||B)+' · '+str+' ('+parseInt(str,2)+')'+(repeat?' · Bucle probado desde el paso '+seen.get(key()):s=='H'?' · Parada':'')
+$('step').disabled=$('play').disabled=repeat||s=='H'
+if($('step').disabled)pause()
+}
+function load(){
+pause();$('trace').textContent='';let x=$('bits').value
+if(!/^[01]{1,32}$/.test(x)){t=null;$('step').disabled=$('play').disabled=true;$('tape').innerHTML=$('rules').innerHTML='';$('out').textContent='Introduce de 1 a 32 cifras, solo 0 y 1.';return}
+m=$('prog').selectedIndex;t={...x};h=n=0;s=m?'P':'R';repeat=false;seen=new Map([[key(),0]]);draw()}
+function run(){let r=next();if(!r||repeat)return
+let l=++n+'  '+s+'['+h+'] '+r.slice(1,2)+'/'+r[2]+r[3]
+if(r[2]!=B)t[h]=r[2];h+=r[3]=='→'?1:r[3]=='←'?-1:0;s=r[4];repeat=seen.has(key());if(!repeat)seen.set(key(),n)
+let v=$('trace');v.textContent+=l+' → '+s+'['+h+']\n';v.scrollTop=v.scrollHeight;draw()}
+$('f').onsubmit=e=>{e.preventDefault();load()};$('prog').onchange=$('bits').oninput=load;$('zoom').oninput=()=>t&&draw()
+$('step').onclick=()=>{pause();run()};$('play').onclick=()=>{if(timer)return pause();$('play').textContent='Pausa';timer=setInterval(run,680)}
+;['a','b','c'].forEach((id,i)=>$(id).onclick=()=>{$('bits').value=['1011','111','10'][i];$('prog').selectedIndex=+(i==2);load()});load()
+</script></html>

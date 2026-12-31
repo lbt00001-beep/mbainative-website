@@ -1,0 +1,73 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>El jurado de las nueve IA · Laboratorio de dirección</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:4vw;color:#faf0dc;background:#081524;font:17px/1.55 system-ui}h1,h2{font:normal clamp(30px,4vw,48px)/1.1 Georgia;margin:.5em 0}h1{font-size:clamp(44px,7vw,84px)}small,b,a,summary{color:#68e8cf}small{letter-spacing:.12em}strong,output{color:#ffba73}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:24px;align-items:center}article{background:#132942;border-radius:14px;padding:5%}section,footer{border-top:1px solid #3e5367;margin-top:28px;padding-top:22px}label{display:grid}input[type=range]{width:100%;height:38px;accent-color:#ffb866}button,input[type=number]{background:#122338;border:1px solid #7691a7;color:inherit;padding:10px;font:inherit;border-radius:7px;min-height:46px;margin:4px 0}button,summary{cursor:pointer}button:hover{background:#ffe2af;color:#101726}button:disabled{opacity:.5}.track{background:#24394d;height:15px;margin:7px 0 16px}.track div{height:100%;background:#68e8cf}#votes{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}#votes span{background:#69e6cd;color:#081524;padding:8px;border-radius:6px;text-align:center;font-weight:bold}#votes .no{background:#ffad90}details{padding:12px 0}footer{font-size:15px}:focus-visible{outline:3px solid cyan}#gain{font-size:22px}
+</style>
+<small>DECISIONES DE EMPRESA　/　LABORATORIO</small>
+<h1>El jurado de las nueve IA</h1><h2>Cuando ponerse de acuerdo no basta</h2>
+<p>El albarán dice seis cajas. Nueve modelos aprueban el pago. Un recuento en el muelle encuentra cinco. En este caso ficticio, ¿qué habría aportado una décima lectura del mismo documento?</p>
+<section><small>01　/　EXPERIMENTO SINTÉTICO</small>
+<p>Cada caso tiene una respuesta correcta entre dos posibles. En unos casos el jurado comparte una sola decisión, acertada o equivocada. En los demás cada juez decide de forma independiente. Ningún modelo real interviene.</p>
+<div class=grid><article>
+<label>Miembros del jurado <output></output><input id=n type=range min=3 max=21 step=2 value=9></label>
+<label>p · Acierto de cada juez <output></output><input id=p type=range min=0 max=100 value=70></label>
+<label>q · Casos con decisión común <output></output><input id=q type=range min=0 max=100 value=50></label>
+<button id=ind>Independientes</button> <button id=same>Todos juntos</button> <button id=reset>Ejemplo inicial</button></article>
+<div><h2>¿Cuánto gana la mayoría?</h2><div id=bars></div><div id=gain aria-live=polite></div><p id=diff></p></div></div>
+<p id=pair></p>
+</section>
+<section><small>02　/　ABRIR UN EXPEDIENTE</small><h2>¿Cómo votaron?</h2>
+La referencia ficticia alterna entre retener y aprobar. Los colores indican el resultado frente a esa etiqueta. Puedes encontrar unanimidad incluso en casos independientes.
+<p><label>Expediente · 1 a 20.000<input type=number min=1 max=20000 value=1 id=case></label>
+<button id=prev>Anterior</button> <button id=next>Siguiente</button> <button id=bad>Buscar unanimidad errónea</button></p>
+<div id=caseinfo role=status></div><div id=votes></div><div id=note></div>
+</section>
+<section><small>03　/　CÓMO SE CALCULA</small>
+<h2>La ventaja depende de quién falla a la vez</h2>
+<p>Para ganar con nueve votos hacen falta cinco aciertos o más. Con independencia, sumamos las probabilidades de obtener exactamente cinco, seis, siete, ocho y nueve. En un caso compartido basta conocer una decisión. Ponderamos ambos resultados por la frecuencia de cada situación.</p>
+<article>B(n,p) = Σ C(n,k) pᵏ (1 − p)ⁿ⁻ᵏ<br>Desde k = (n+1)/2 hasta n.<p>P(mayoría correcta) = qp + (1−q) B(n,p).</p>C(n,k) cuenta las formas de situar k aciertos entre n jueces. Las barras muestran porcentajes entre 0 y 100. La mejora se expresa en puntos porcentuales.</article>
+<details><summary>¿Por qué q coincide aquí con la correlación?</summary><p>Sean X e Y dos indicadores de acierto. La probabilidad de que ambos acierten es qp + (1−q)p². Restar p² da la covarianza qp(1−p). Al dividir por p(1−p) queda q, siempre que 0 &lt; p &lt; 1. En los extremos la varianza es cero y la correlación no está definida.</p>q es un supuesto del experimento. También pueden aparecer dependencias por dificultad, contexto o patrones de entrenamiento. Una misma correlación por pares no determina en general la distribución conjunta de nueve votos.</details>
+<details><summary>¿Cómo se reproduce la simulación?</summary>Para cada ajuste se reinicia xorshift32 con semilla 2025 y desplazamientos 13, 17 y 5. Cada uno de los 20.000 casos consume 23 números uniformes seudoaleatorios entre 0 incluido y 1 excluido. El primero selecciona el régimen, el segundo la respuesta compartida y los 21 restantes proporcionan aciertos independientes usando los n primeros. Así se mantienen los mismos sorteos al mover los controles. El resultado simulado fluctúa respecto de la probabilidad exacta y no constituye una validación empírica.</details>
+<details><summary>Reto · ¿Añadir votos siempre ayuda?</summary>Prueba p = 40 % y q = 0. La mayoría amplifica una inclinación al error. Con p = 50 % no aporta ventaja en este modelo simétrico de jurado impar. Con q = 100 % da igual el tamaño del comité. Unanimidad por sí sola no identifica la causa.</details>
+</section>
+<section><small>04　/　EVIDENCIA Y DECISIÓN</small><h2>Tres preguntas distintas</h2>
+<p>¿Fallan ambos? ¿Eligen la misma respuesta cuando fallan? ¿Sus aciertos están correlacionados? Si la respuesta correcta es A, elegir B y C supone dos errores diferentes. Elegir B y B añade coincidencia. En nuestro juego binario solo hay una respuesta falsa, así que dos fallos siempre coinciden si ocurren.</p>
+<p><a href="https://proceedings.mlr.press/v267/kim25e.html">Kim, Garg, Peng y Garg, ICML 2025</a> estudiaron más de 350 modelos en conjunto, en varios análisis. En un conjunto de una clasificación, dos modelos coincidían en la respuesta incorrecta el 60 % de las veces en que ambos fallaban. Ese porcentaje no permite fijar q ni la tasa de error conjunto. El trabajo documenta errores correlacionados incluso entre arquitecturas y proveedores distintos.</p>
+<p><a href="https://arxiv.org/abs/2605.29800v2">Kohli, preprint, versión 2, 29 de diciembre de 2026</a>. En tres conjuntos de inferencia en lenguaje natural, el autor estima que nueve jueces de siete familias aportaron aproximadamente la información de dos votos independientes según su medida. Es un resultado de esos paneles y tareas, presentado en una versión preliminar. No es una equivalencia universal ni una calibración del simulador.</p>
+<h2>Antes de autorizar un pago</h2>
+<ol><li>Reserva expedientes con recuentos independientes y etiquetas verificadas. Separa entregas parciales, devoluciones y pedidos ordinarios.</li><li>Registra votos sobre los mismos casos. Divide los fallos simultáneos de cada pareja por el total de casos. Aparte, mide coincidencias incorrectas entre esos fallos. Si no hay fallos conjuntos, deja esta última tasa sin definir.</li><li>Compara el jurado y cada alternativa individual sobre la muestra reservada. Distingue pagos indebidos de retenciones innecesarias y considera sus costes.</li><li>Si albarán y recuento discrepan, detén el pago automático y pide conciliación a recepción. Revisa las tasas al cambiar el modelo o los documentos.</li></ol></section>
+<footer><h2>Créditos del documental</h2>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>(Math.abs(x)<1e-9?0:x).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),pc=x=>fmt(x*100)+' %',N=20000
+let rows=[],n
+function exact(n,p,q){let c=1,b=0;for(let k=0;k<=n;k++){if(2*k>n)b+=c*p**k*(1-p)**(n-k);c*= (n-k)/(k+1)}return q*p+(1-q)*b}
+function calc(){
+n=+$('n').value;let p=$('p').value/100,q=$('q').value/100,x=2025,w=0,both=0
+function rand(){x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}
+rows=[]
+for(let i=0;i<N;i++){
+let common=rand()<q,shared=rand()<p,mask=0,count=0
+for(let j=0;j<21;j++){let ok=rand()<p;if(j<n&&(common?shared:ok)){mask|=1<<j;count++}}
+rows.push({common,mask,count});w+=+(count*2>n);both+=+((mask&3)==0)
+}
+document.querySelectorAll('output').forEach((o,i)=>o.value=[n,pc(p),pc(q)][i])
+let e=exact(n,p,q)
+$('bars').innerHTML=[p,exact(n,p,0),e,w/N].map((r,i)=>['Una IA','Mayoría si q = 0','Mayoría exacta','Simulación · 20.000 casos'][i]+' · '+pc(r)+'<div class=track><div style="width:'+(r*100)+'%;background:'+['#adbdd3','#71b2fc','#68e8cf','#ffba73'][i]+'"></div></div>').join('')
+$('gain').textContent='Mayoría frente a una IA · '+fmt((e-p)*100)+' puntos'
+$('diff').textContent='Simulación menos cálculo exacto · '+fmt(100*(w/N-e))+' puntos'
+$('pair').textContent='Fallos conjuntos de los jueces 1 y 2 sobre todos los casos · teoría q(1−p) + (1−q)(1−p)² = '+pc(q*(1-p)+(1-q)*(1-p)**2)+' · simulación '+pc(both/N)+'. Correlación teórica de aciertos · '+(p>0&&p<1?fmt(q):'indefinida')+'.'
+inspect();return w
+}
+function inspect(){
+let i=+$('case').value-1,r=rows[i];$('note').textContent='';$('votes').replaceChildren()
+$('prev').disabled=!r||i<=0;$('next').disabled=!r||i>=N-1
+if(!r){$('caseinfo').textContent='Introduce un entero de 1 a 20.000.';return}
+const label=ok=>(ok===Boolean(i%2))?'Aprobar':'Retener'
+$('caseinfo').textContent=(r.common?'Decisión compartida':'Votos independientes')+' · Referencia: '+label(true)+' · Mayoría: '+label(2*r.count>n)+' · '+r.count+' de '+n+' aciertan.'
+for(let j=0;j<n;j++){let ok=!!(r.mask&(1<<j)),a=document.createElement('span');a.className=ok?'':'no';a.innerHTML=(j+1)+' · '+label(ok)+'<br>'+(ok?'Acierto':'Error');$('votes').append(a)}
+}
+$('bad').onclick=()=>{let i=rows.findIndex(r=>!r.mask);if(i<0){$('note').textContent='No aparece ese caso en esta muestra.';return}$('case').value=i+1;inspect()}
+$('next').onclick=()=>{$('case').stepUp();inspect()};$('prev').onclick=()=>{$('case').stepDown();inspect()}
+$('case').oninput=inspect;for(let id of ['n','p','q'])$(id).oninput=calc
+$('ind').onclick=()=>{$('q').value=0;calc()};$('same').onclick=()=>{$('q').value=100;calc()};$('reset').onclick=()=>{$('n').value=9;$('p').value=70;$('q').value=50;$('case').value=1;calc()};calc()
+</script></html>

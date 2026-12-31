@@ -1091,5 +1091,25 @@
     "driveId": "10UaQgbJDy-BQWdSCMkpJA4IMLTAfZvHK",
     "poster": "/taller-media/el-hotel-que-nunca-se-llena-video.jpg",
     "durationSec": 124
+  },
+  {
+    "slug": "el-jurado-de-las-nueve-ia-r90",
+    "title": "El jurado de las nueve IA",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Cambia el tamaño y la dependencia de los votos para descubrir cuándo un jurado de IA deja de aportar evidencia independiente.",
+    "resource": "el-jurado-de-las-nueve-ia-r90.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-jurado-de-las-nueve-ia-video",
+    "title": "El jurado de las nueve IA",
+    "category": "empresa",
+    "kind": "video",
+    "description": "Una factura y un recuento en el muelle muestran por qué nueve modelos pueden equivocarse a la vez.",
+    "resource": "el-jurado-de-las-nueve-ia-r90.html",
+    "driveId": "1rBtqtMsFaU472GE6Qb1u9-AcAg1wlm3M",
+    "poster": "/taller-media/el-jurado-de-las-nueve-ia-video.jpg",
+    "durationSec": 129
   }
 ]

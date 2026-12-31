@@ -295,6 +295,18 @@ def scene(k):
     a+=P('M'+'L'.join(f'{u:.1f} {v:.1f}' for u,v in [at(232,t0),at(232,t1)]),'none','L',.9,.55)
    return a
   return out+side(24,1)+side(456,-1)+C(240,125,5,'W','L')+P('M203 235Q240 195 277 235M173 253Q240 212 307 253','none','H',1.5,.75)
+ if k=='r90':
+  out=shadow(253,232,174,16)+P('M49 190 Q240 261 431 190 L422 211 Q240 273 58 211Z','M','L',1.3)+P('M48 190 Q240 122 432 190 Q240 254 48 190Z','G','H',1.4)
+  for i in range(9):
+   t=(i-4)/4
+   x=240+t*163;y=102+abs(t)**1.5*39
+   a=R(-18,-28,36,50,'M','L',4)+R(-13,-22,26,34,'G','H',2)
+   a+=P('M-8 -4l5 6 11 -14' if i%3 else 'M-8 -12l16 16M8 -12l-16 16','none','W' if i%3==0 else 'L',2.4)
+   a+=C(0,17,1.8,'H')+P('M-5 22v13h10V22','D','H',1)
+   out+=G(x,y,a,.92+(.08*(1-abs(t))))
+  out+=P('M79 203 Q240 241 403 203','none','H',1.6,.7)
+  out+=G(255,199,paper(-22,-19,44,37),.85,-8)+G(281,197,lens(0,0,14),1,-30)
+  return out
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

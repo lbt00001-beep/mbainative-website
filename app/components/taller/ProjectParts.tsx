@@ -11,7 +11,7 @@ export function ProjectCover({project}:{project:TallerProject}) {
     : <Cover category={project.category} id={project.coverId}/>;
 }
 export function formatAction(item:TallerItem) {
-  return item.kind === 'video' ? 'Ver vídeo' : item.kind === 'ficha' ? 'Leer ficha' : 'Explorar interactivo';
+  return item.formatLabel ?? (item.kind === 'video' ? 'Ver vídeo' : item.kind === 'ficha' ? 'Leer ficha' : 'Explorar interactivo');
 }
 export function ProjectActions({items, exclude}:{items:TallerItem[];exclude?:string}) {
   const visible = items.filter(item => item.slug !== exclude);

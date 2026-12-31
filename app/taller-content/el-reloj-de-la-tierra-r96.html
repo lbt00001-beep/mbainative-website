@@ -1,0 +1,59 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El reloj de la Tierra</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4%;max-width:1060px;background:#061324;color:#edf6ff;font:17px/1.6 system-ui}h1,h2,strong{font:normal clamp(34px,5.6vw,62px)/1.1 Georgia;margin:.45em 0}h2,strong{font-size:29px;color:#ffca7d}strong{display:block}section,aside{padding:16px;background:#102941;margin:15px 0;border-radius:14px}aside{border-left:4px solid #ffc272}a,b,output{color:#87e4ce}output{float:right}button,select,summary{background:#204665;color:white;border:0;font:inherit;padding:10px;margin:4px;border-radius:8px;cursor:pointer}input,svg{width:100%;display:block}input{height:34px;margin:0;accent-color:#83eed9}label{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:15px}article{max-width:780px;margin:auto}footer{font-size:15px;border-top:1px solid #53748d}small{letter-spacing:2px;color:#ffc272}td,th{padding:5px;text-align:right}table{width:100%;font-size:15px}</style>
+<small>GEOCRONOLOGÍA　/　LABORATORIO DE PLOMO</small><h1>El reloj de la Tierra</h1>
+¿Cómo fechar un planeta que ha reciclado sus primeras rocas? Compara dos relojes atómicos y mira qué cambia al romper el aislamiento de una muestra.
+<aside><b>Todos los puntos son sintéticos.</b> Esta experiencia explica el principio de una isócrona de plomo. Los valores históricos se presentan aparte. Un Ma equivale a un millón de años.</aside>
+<section>
+<label>Tiempo desde el cierre · Ma <output id=age></output><input id=t type=range min=0 max=5000 value=4540></label>
+<button id=zero>Inicio</button><button id=fast>704 Ma</button><button id=slow>4 470 Ma</button><button id=reset>4 540 Ma · sin pérdida</button>
+<div id=bars></div>
+<p>El color muestra el porcentaje de cada población inicial de uranio que sobrevive. Las longitudes iniciales iguales representan porcentajes, aunque las cantidades originales de ambos isótopos son distintas.</p>
+</section>
+<h2>Cinco muestras, dos cocientes</h2>
+<section>
+<label>Plomo perdido por D a mitad del intervalo <output id=pl></output><input type=range id=loss min=0 max=60 value=0></label>
+<svg id=g role=img aria-label="Cocientes de plomo 207 y 206 respecto a 204. Valores accesibles en la tabla."></svg>
+<div id=read aria-live=polite></div>
+<table><thead><tr><th>Muestra</th><th>U inicial¹</th><th>206/204</th><th>207/204</th></tr></thead><tbody id=rows></tbody></table>
+¹ Átomos iniciales de U-238 por cada Pb-204 inicial. La línea se calcula con A y E, que permanecen cerradas. El punto hueco indica dónde estaría D sin pérdida. La escala se adapta a los valores.</section>
+<article><h2>Por qué aparece una recta</h2>
+<p>El uranio tiene 92 protones. Los núcleos con 146 o 143 neutrones suman 238 y 235 nucleones respectivamente. Tras varias transformaciones terminan en Pb-206 y Pb-207. El Pb-204 es estable y ninguna cadena lo produce. Al tomarlo como denominador comparamos proporciones incluso cuando los fragmentos tienen tamaños distintos.</p>
+<p>Si todas las muestras parten del mismo plomo, la que casi no contiene uranio conserva aproximadamente la mezcla original. En las demás, el plomo añadido por las dos cadenas aumenta en proporción a la cantidad de uranio inicial. El cociente entre esos dos aumentos determina la pendiente. Para convertirla en edad se necesita además la relación isotópica del uranio.</p>
+<details><summary>Reproducir el cálculo</summary>
+<p>Usamos semividas redondeadas H₈ = 4 470 Ma y H₅ = 704 Ma. La fracción de uranio que queda es Sᵢ(t) = 2<sup>−t/Hᵢ</sup>. Para tiempos geológicos aproximamos cada núcleo transformado por un átomo final de plomo, ignorando el retraso de los intermediarios. Esta simplificación falla en escalas muy cortas.</p>
+<p>Inventamos una mezcla inicial x₀ = 9 e y₀ = 10. Elegimos R₀ = 137,8 × 2<sup>−4540(1/704−1/4470)</sup> ≈ 3,189 como U-238/U-235 inicial. Así la razón R(t) = R₀ S₈/S₅ vale 137,8 a 4 540 Ma por construcción. No se está midiendo una edad terrestre independiente.</p>
+<p>Para U inicial μ de la tabla, x = 9 + μ(1−S₈) e y = 10 + μ(1−S₅)/R₀. La pendiente equivale a (2<sup>t/H₅</sup>−1)/[R(t)(2<sup>t/H₈</sup>−1)]. En una datación se fija R medido y se busca el tiempo compatible. Aquí mantenemos fija la composición inicial y avanzamos en el tiempo, por lo que R(t) cambia. En el origen todos los puntos coinciden y no hay pendiente medible.</p>
+<p>D pierde una fracción p de todos los isótopos de plomo presentes en t/2, incluido el de referencia, y conserva todo el uranio. Para cada cadena sustituimos 1−S(t) por 1−S(t)+p[S(t/2)−S(t)]/(1−p). El plomo posterior se divide por menos Pb-204. Por eso ambos cocientes pueden aumentar aunque se haya perdido plomo. Al mover el tiempo se redefine también el momento de pérdida.</p></details>
+<details><summary>Reto 1 · ¿Queda la mitad de ambos a los 704 Ma?</summary>Solo del U-235. Del U-238 sobrevive casi el 90 %. Tras dos semividas propias, cualquiera de ellos conserva la cuarta parte.</details>
+<details><summary>Reto 2 · ¿Una recta demuestra que nada se ha alterado?</summary>Prueba un 55 % de pérdida a 4 540 Ma. D se desvía. Si todas perdiesen el mismo porcentaje en el mismo instante, las dos coordenadas seguirían siendo lineales en μ y la pendiente podría quedar sesgada. Mezclas de dos componentes también pueden dibujar rectas. Hace falta examinar la historia mineralógica.</details>
+<h2>Tres preguntas de edad</h2>
+<p><b>¿Cuándo aparecen los primeros sólidos?</b> NASA sitúa en unos 4 567 Ma inclusiones ricas en calcio y aluminio de meteoritos. Son una referencia convencional para el comienzo del sistema solar.</p>
+<p><b>¿Cuándo se formó la Tierra?</b> Patterson obtuvo 4 550 ± 70 Ma en 1956 con el método Pb–Pb meteórico y argumentó que el plomo terrestre era compatible con la misma historia inicial. El USGS resume la estimación terrestre en unos 4 540 Ma. La comparación se apoya en plomo primitivo conservado en fases de meteoritos de hierro pobres en uranio y en la evolución del plomo de reservorios terrestres. El ensamblaje planetario duró un intervalo. Restar esos dos valores de referencia no da una duración exacta.</p>
+<p><b>¿Y la roca más antigua?</b> Incluso la más antigua conservada solo fija una edad mínima del planeta si se fecha su formación. Sus minerales pueden conservar edades de cristalización anteriores a la roca que los contiene o registrar un recalentamiento posterior. La caída de un meteorito a la Tierra tampoco pone necesariamente a cero el reloj.</p>
+<footer><p>Fuentes · <a href="https://www.sciencedirect.com/science/article/abs/pii/0016703756900369">Patterson, Age of meteorites and the earth</a>, 1956, 10(4), 230–237, resumen. <a href="https://pubs.usgs.gov/gip/geotime/age.html">USGS, Age of the Earth</a> · <a href="https://pubs.usgs.gov/publication/70010919">USGS, composición de la troilita de Canyon Diablo</a> · <a href="https://astrobiology.nasa.gov/news/using-isotopes-to-probe-the-earliest-history-of-the-solar-nebula/">NASA Astrobiology, inclusiones primitivas</a> · <a href="https://topex.ucsd.edu/es10/lectures/lecture10/lecture10.html">UC San Diego, semividas</a>.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+</article><script>
+const $=id=>document.getElementById(id),fmt=(x,d=3)=>x.toFixed(d).replace('.',','),R=137.8*2**(-4540*(1/704-1/4470))
+function points(t,p){
+function q(h,l){let a=2**(-t/h);return 1-a+l/(1-l)*(Math.sqrt(a)-a)}
+return [0,4,8,12,16].map((m,j)=>[9+m*q(4470,j==3?p:0),10+m/R*q(704,j==3?p:0)])}
+function run(){
+let t=+$('t').value,p=$('loss').value/100,v=points(t,p),z=points(t,0)[3]
+$('age').textContent=t;$('pl').textContent=fmt(100*p,0)+' %'
+$('bars').innerHTML=[4470,704].map((h,i)=>{let x=100*2**(-t/h);return '<p>'+['U-238','U-235'][i]+' → '+['Pb-206','Pb-207'][i]+'　·　queda '+fmt(x,2)+' %</p><div style="background:#364559"><div style="height:15px;background:'+['#7deada','#ffbe79'][i]+';width:'+x+'%"></div></div>'}).join('')
+let w=$('g').clientWidth,X=x=>40+(x-9)*(w-72)/Math.max(1,...v.map(a=>a[0]-9)),Y=y=>250-(y-10)*192/Math.max(1,v[4][1]-10,v[3][1]-10)
+let s='<g fill="white" font-size="13"><text x="10" y="20">Pb-207 / Pb-204</text><text x="'+(w-130)+'" y="303">Pb-206 / Pb-204</text>'
+for(let j=0;j<=4;j++){
+let x=40+j*(w-72)/4,y=250-j*48
+s+='<path d="M40 '+y+'H'+(w-18)+' M'+x+' 40V250" stroke="#426179"/><text x="'+x+'" y="273" text-anchor="middle">'+fmt(9+j*(w-72)/4/(X(10)-40),1)+'</text><text x="2" y="'+(y+4)+'">'+fmt(10+j*48/(250-Y(11)),1)+'</text>'}
+s+='<path d="M40 250L'+X(v[4][0])+' '+Y(v[4][1])+'" stroke="#80efde" stroke-width="2"/><circle cx="'+X(z[0])+'" cy="'+Y(z[1])+'" r="8" stroke="white" fill="none"/>'
+v.forEach(([x,y],j)=>s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" fill="'+(j===3?'#ff927e':'#ffc477')+'"/><text x="'+X(x)+'" y="'+(Y(y)+(j===3?21:-10))+'" text-anchor="middle">'+(t<100&&t?'':t?'ABCDE'[j]:j?'':'A–E')+'</text>')
+$('g').setAttribute('viewBox','0 0 '+w+' 320');$('g').innerHTML=s+'</g>'
+let m=t?(v[4][1]-10)/(v[4][0]-9):0
+$('read').textContent=t?'Pendiente A–E '+fmt(m,5)+' · desviación vertical de D '+fmt(v[3][1]-10-m*(v[3][0]-9),5)+' · U-238/U-235 actual '+fmt(R*2**(t*(1/704-1/4470)),2):'Cinco puntos coincidentes. Sin pendiente medible.'
+$('rows').innerHTML=v.map(([x,y],j)=>'<tr><td>'+'ABCDE'[j]+'</td><td>'+4*j+'</td><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td></tr>').join('')
+return m}
+for(let [id,x] of [['zero',0],['fast',704],['slow',4470],['reset',4540]])$(id).onclick=()=>{if(id==='reset')$('loss').value=0;$('t').value=x;run()}
+onresize=oninput=run;run()
+</script></html>

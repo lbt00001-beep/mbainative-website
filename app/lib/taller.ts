@@ -11,7 +11,7 @@ export const categories = {
 export type Category = keyof typeof categories;
 export type TallerItem = {
   slug: string; title: string; category: Category; kind: 'interactivo' | 'ficha' | 'video';
-  description: string; date: string; resource?: string; media?: string; poster?: string; driveId?: string; durationSec?: number;
+  description: string; date: string; resource?: string; media?: string; poster?: string; driveId?: string; durationSec?: number; projectId?: string; formatLabel?: string;
 };
 export const catalog = data as TallerItem[];
 export const findItem = (slug: string) => catalog.find(item => item.slug === slug);

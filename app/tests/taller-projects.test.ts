@@ -31,3 +31,13 @@ test('la sección ordena todas las obras y encuentra tildes y formatos',()=>{
   assert.equal(matchesTallerProject(bank,'','ficha',categories.economia),false);
   assert.ok(projects.length<catalog.length);
 });
+
+test('agrupa recursos distintos de una misma obra solo con identidad explícita',()=>{
+  const escalera=projectForItem(projects,'la-escalera-rota-r101')!;
+  assert.deepEqual(escalera.items.map(x=>x.kind),['interactivo','ficha']);
+  assert.equal(projectForItem(projects,'la-escalera-rota-r102'),escalera);
+  const brujula=projectForItem(projects,'el-consejo-de-brujula-r103')!;
+  assert.equal(projectForItem(projects,'el-consejo-de-brujula-r104'),brujula);
+  assert.notEqual(brujula,escalera);
+  assert.deepEqual(brujula.items.map(x=>x.formatLabel),['Abrir laboratorio','Guía del alumno']);
+});

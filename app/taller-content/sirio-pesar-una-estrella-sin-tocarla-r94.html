@@ -1,0 +1,61 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sirio · Pesar una estrella sin tocarla</title><style>
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:3%;background:#070e1e;color:#edf5ff;font:17px/1.6 system-ui}h1,h2,strong{font:normal clamp(33px,5vw,58px)/1.1 Georgia;margin:.5em 0}h2,strong{font-size:28px;color:#ffcd85}strong{display:block}b,a,output{color:#81eddb}small{letter-spacing:2px;color:#ffcd85}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:15px}section,aside{background:#11233a;padding:16px;border-radius:16px;margin:10px 0}aside{border-left:4px solid #ffcd85}svg,input{width:100%;display:block}label{display:block}input{height:32px;margin:0;accent-color:#7cdfee}output{float:right}button,summary{cursor:pointer;padding:12px;border-radius:9px;font:inherit;background:#19415a;color:white;border:0;margin:4px}article{max-width:790px;margin:auto}footer{font-size:15px;border-top:1px solid #485f74}svg{background:radial-gradient(#122d49,#071225);border-radius:10px}p{margin:.8em 0}
+</style><small>OBSERVATORIO　/　BINARIAS VISUALES</small><h1>Sirio · Pesar una estrella sin tocarla</h1>
+La cruz señala el baricentro. Sigue a la estrella azul A y a la enana blanca B en ámbar. Ambas giran en el mismo tiempo. ¿Por qué una recorre menos camino?
+<div class=grid><section><b>Plano orbital · vista perpendicular</b><svg id=flat viewBox="-185 -185 370 370" role=img aria-label="Órbitas vistas de frente"></svg>Se ha eliminado la inclinación. La línea discontinua une ambas estrellas.</section>
+<section><b>Cielo · norte arriba, este a la izquierda</b><svg id=sky viewBox="-185 -185 370 370" role=img aria-label="Proyección en el cielo"></svg><span id=pos></span></section></div>
+<button id=play>Animar</button><button id=reset>Restaurar Sirio</button><button id=edge>Ver de canto</button><button id=plus>Paralaje +1 %</button>
+<section class=grid id=controls></section>
+<div id=result aria-live=polite></div>
+<article><h2>La observación y el dibujo</h2>
+Los dos dibujos comparten escala angular, con un círculo de referencia de 5″. Los discos y colores son símbolos. La órbita relativa describe B respecto a A. Su semieje angular α corresponde a la elipse reconstruida en su plano. Al inclinarla, el eje largo aparente puede cambiar de dirección y longitud. Prueba la vista de canto. Aunque la imagen se reduzca a una línea, las estrellas siguen describiendo elipses.
+<p>La inclinación de Sirio supera 90°, de ahí que el ángulo de posición disminuya con el tiempo. Para comparar, mantenemos fijos el nodo y la orientación del periastro al cambiar la inclinación. El periodo modifica el avance para una fecha dada. La paralaje cambia las distancias físicas sin mover los puntos angulares.</p>
+<h2>Tres noches con el Hubble</h2>
+Medidas de B respecto a A de la tabla 2 de Bond y colaboradores, método de ajuste de espículas de difracción. Pulsa una fecha para situar las estrellas. Los residuos son observación menos cálculo con los parámetros activos. El ángulo se mide desde el norte hacia el este.
+<div id=obs></div>
+Las fechas son años besselianos y los ángulos se refieren a J2000. Se comparan cifras impresas con elementos redondeados, sin rehacer las pequeñas correcciones de la sección 5.1. Estas medidas contribuyeron al ajuste y no constituyen una validación independiente. Las fechas alejadas de los datos solo ilustran la dinámica.
+<h2>Una regla de tres y una potencia</h2>
+<p>La paralaje anual ϖ es el ángulo bajo el que se vería una unidad astronómica perpendicular a la línea de visión. Una UA equivale aproximadamente a la distancia media de la Tierra al Sol. Por geometría de ángulos pequeños, <b>a = α/ϖ</b> en UA con ambos ángulos en segundos de arco. La distancia en pársecs es 1/ϖ.</p>
+<p>La gravedad de ambas estrellas determina el movimiento relativo. Para dos cuerpos aislados, M = 4π²a³/(GP²). Con años, UA y masas solares queda <b>M ≈ a³/P²</b>. Como M<sub>A</sub>a<sub>A</sub> = M<sub>B</sub>a<sub>B</sub> y a = a<sub>A</sub> + a<sub>B</sub>, la fracción de masa de B es a<sub>A</sub>/a. La órbita relativa sola no basta. Hace falta el movimiento individual de A respecto al baricentro.</p>
+<aside>El laboratorio mantiene fija la fracción 2,4761/7,4957 al variar α. Cada cambio plantea otro sistema hipotético. No reajusta las observaciones. Con los parámetros publicados, A tiene 2,063 ± 0,023 masas solares y B tiene 1,018 ± 0,011.</aside>
+<h2>¿Qué medición importa más?</h2>
+Para pequeñas variaciones, ΔM/M ≈ 3Δα/α − 3Δϖ/ϖ − 2ΔP/P. En la solución publicada, las incertidumbres de α (0,0025″), ϖ (0,0014″) y P (0,0043 años) aportan por separado aproximadamente 0,10 %, 1,11 % y 0,017 % a la masa total. Domina la distancia. El semieje individual de A tiene además una incertidumbre de 0,0045″. Las dos masas comparten errores y sumar sus incertidumbres en cuadratura sin conocer la covarianza no está justificado.
+<details><summary>Experimento · ¿qué ocurre si la paralaje crece un 1 %?</summary>Al pulsar el botón se recupera Sirio con ese único cambio. La distancia se divide por 1,01 y la masa por 1,01³. La masa baja un 2,94 % aproximadamente. El tamaño aparente se conserva.</details>
+<details><summary>Experimento · ¿y si tarda el doble?</summary>Restaura y lleva el periodo a 100,2568 años. A igual semieje, la masa se divide por cuatro. Las fases ya no coinciden con las tres observaciones.</details>
+<details><summary>Método para reproducir las posiciones</summary>Resolvemos E − e sen E = 2π(t − T₀)/P por Newton. En unidades de α, (x,y) = (cos E − e, √(1−e²) sen E). Giramos por ω, multiplicamos la segunda coordenada por cos i y giramos por Ω para obtener norte y este. Multiplicamos el vector relativo por −a<sub>A</sub>/a para A y por 1−a<sub>A</sub>/a para B. Se usan e = 0,59142, Ω = 45,400°, ω = 149,161°, T₀ = 1994,5715. Los puntos omiten el movimiento común del sistema.</details>
+<footer><p>H. E. Bond et al., <a href="https://doi.org/10.3847/1538-4357/aa6af8">The Sirius System and Its Astrophysical Puzzles</a>, ApJ 840, 70 (2017). <a href="https://arxiv.org/pdf/1703.10625">Texto consultado</a>, tablas 2 y 4–7. <a href="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/840/70">Referencia de catálogo CDS</a>. Datos transcritos del artículo.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+</article><script>
+const $=id=>document.getElementById(id),fmt=(x,d=3)=>x.toFixed(d).replace('.',','),D=Math.PI/180,e=.59142,f=2.4761/7.4957,T=1994.5715
+const specs=[['Fecha · año',2010,1990,2100,.0001],['Paralaje (″)',.3789,.25,.55,.000001],['Periodo (años)',50.1284,30,100.2568,.0001],['Semieje α (″)',7.4957,5,9,.0001],['Inclinación (°)',136.336,0,180,.001]]
+const fields=specs.map(([s,v,l,h,d],j)=>{$('controls').insertAdjacentHTML('beforeend','<label for="i'+j+'"><output id="o'+j+'"></output>'+s+'<input id=i'+j+' type=range min='+l+' max='+h+' step='+d+' value='+v+'></label>');return $('i'+j)})
+function rot(x,y,a){return [x*Math.cos(a*D)-y*Math.sin(a*D),x*Math.sin(a*D)+y*Math.cos(a*D)]}
+function point(m,i,a){
+let E=m;for(let j=0;j<10;j++)E-=(E-e*Math.sin(E)-m)/(1-e*Math.cos(E))
+let [u,v]=rot(a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E),149.161)
+return rot(u,v*Math.cos(i*D),45.4)}
+let data=[[1997.2137,3.6811,.004,191.864,.065],[2001.8209,5.1909,.0042,132.600,.049],[2016.6361,10.696,.004,74.630,.022]]
+data.forEach(([y,r,s,h,k],j)=>{$('obs').insertAdjacentHTML('beforeend','<section><button id=b'+j+'>'+fmt(y,4)+'</button> '+fmt(r,4)+' ± '+fmt(s,4)+'″ · '+fmt(h)+' ± '+fmt(k)+'°<br><span id=d'+j+'></span></section>');$('b'+j).onclick=()=>{stopper();fields[0].value=y;render()}})
+function render(){
+let [t,p,P,a,i]=fields.map((x,j)=>{let v=+x.value;$('o'+j).textContent=String(v).replace('.',',');return v}),L=a/p,M=L**3/P**2,m=y=>2*Math.PI*(y-T)/P
+function measure(y){let [n,h]=point(m(y),i,a);return [Math.hypot(n,h),(Math.atan2(h,n)/D+360)%360]}
+for(let [id,inc] of [['flat',0],['sky',i]]){
+let xy=(z,k)=>{let [n,h]=point(z,inc,a);return [-16*h*k,-16*n*k]},s='<circle r="80" fill="none" stroke="#52708c" stroke-dasharray="3 6"/><path d="M-175 0H175M0 -175V175" stroke="#223e58"/>'
+let A=xy(m(t),-f),B=xy(m(t),1-f)
+s+='<path d="M'+A+'L'+B+'" stroke="white" stroke-dasharray="4 4"/>'
+for(let [k,c,l] of [[-f,'#89dcff','A'],[1-f,'#ffbf67','B']]){
+let [x,y]=xy(m(t),k)
+s+='<polygon points="'+Array.from({length:180},(_,j)=>xy(j*2*D,k).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+(k<0?9:5)+'" fill="'+c+'"/><text x="'+(x+10)+'" y="'+(y+(k<0?-12:19))+'" fill="'+c+'">'+l+'</text>'}
+$(id).innerHTML=s+'<path d="M-6 0H6M0 -6V6" stroke="#7fffe2" stroke-width="2"/>'}
+let [r,h]=measure(t)
+$('pos').textContent='Separación '+fmt(r)+'″ · '+(r<1e-7?'ángulo indefinido':fmt(h,2)+'°')
+$('result').innerHTML='<aside>'+ (fields.every((x,j)=>!j||+x.value===specs[j][1])?'Sirio · elementos publicados':'Experimento hipotético')+'<strong>'+fmt(L)+' UA　·　'+fmt(M)+' masas solares</strong>A = '+fmt(M*(1-f))+'　 B = '+fmt(M*f)+'　 Distancia = '+fmt(1/p)+' pc</aside>'
+data.forEach(([y,r,s,h],j)=>{let [x,w]=measure(y);$('d'+j).textContent='Modelo '+fmt(x,4)+'″ · '+fmt(w)+'°. Residuos '+fmt(r-x,4)+'″ y '+fmt((h-w+540)%360-180)+'°.'})
+return [M,...data.map(row=>measure(row[0]))]}
+let timer
+function stopper(){clearInterval(timer);timer=null;$('play').textContent='Animar'}
+$('play').onclick=()=>{if(timer)return stopper();$('play').textContent='Pausa';timer=setInterval(()=>{let y=+fields[0].value+.1;fields[0].value=y>2100?1990:y;render()},40)}
+function reset(){stopper();fields.forEach((x,j)=>x.value=specs[j][1]);render()}
+$('reset').onclick=reset;$('plus').onclick=()=>{reset();fields[1].value=.382689;render()};$('edge').onclick=()=>{fields[4].value=90;render()}
+$('controls').oninput=()=>{stopper();render()};reset()
+</script></html>

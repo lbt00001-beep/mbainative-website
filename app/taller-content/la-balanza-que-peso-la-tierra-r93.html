@@ -1,0 +1,58 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La balanza que pesó la Tierra</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:4%;background:#091722;color:#e8eff2;font:17px/1.6 system-ui}h1,h2{font:normal clamp(34px,6vw,66px)/1.06 Georgia;margin:.42em 0;color:#ffdfa6}h2{font-size:32px}header,footer,article{padding:22px 0;border-top:1px solid #41606e}small,b,a,output{color:#7eebd2}small{letter-spacing:2px}main,section{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}section{grid-template-columns:1fr 1fr;margin:20px 0}aside,figure,section div{margin:0;padding:18px;background:#102838;border-radius:16px;min-width:0}figure{background:radial-gradient(#204357,#0b1b2b);align-self:start}svg{width:100%;display:block}input{width:100%;accent-color:#ffc678;height:30px}output{float:right;font-variant-numeric:tabular-nums}label{display:block;margin-bottom:8px}button,summary{font:inherit;cursor:pointer;color:#ffda93;padding:10px;border:1px solid #927d59;border-radius:9px;background:#142230;margin:4px}footer,figcaption{font-size:15px;color:#bcd0d8}strong{display:block;font:26px Georgia;color:#ffda93}#bar{transition:transform .6s} @media(max-width:730px){main,section{grid-template-columns:1fr}figure{padding:8px}body{font-size:16px}}@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+<header><small>FÍSICA EXPERIMENTAL　/　1798</small><h1>La balanza que pesó la Tierra</h1>¿Cuánto se mueve la punta de una barra cuando acercamos dos masas? Duplica la distancia entre centros y comprueba si el giro se reduce a la mitad.</header>
+<main><figure><svg viewBox="0 0 560 420" role="img" aria-label="Vista superior de la barra con un hilo central y dos fuerzas tangenciales opuestas"><defs>
+<radialGradient id=s cx=".32" cy=".23" r=".78"><stop stop-color="#fff"/><stop offset=".46" stop-color="#8baec9"/><stop offset="1" stop-color="#30455e"/></radialGradient><marker id=a markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#82f5df"/></marker></defs>
+<g fill="none" stroke="#537184"><circle cx="280" cy="210" r="180"/><circle cx="280" cy="210" r="100"/><path stroke-dasharray="6 7" d="M10 210H550M280 10V410"/></g>
+<g id=weights fill="url(#s)"><circle r="35"/><circle r="35"/></g>
+<g id=bar><path stroke="#da954f" stroke-width="10"/><circle r="15" fill="#ffcd75"/><circle r="15" fill="#ffcd75"/><circle cx="280" cy="210" r="7" fill="white"/></g>
+<path id=f1 stroke="#82f5df" stroke-width="4" marker-end="url(#a)"/><path id=f2 stroke="#82f5df" stroke-width="4" marker-end="url(#a)"/>
+<text x="278" y="180" text-anchor="middle" font-size="22" fill="white">Hilo</text></svg>
+<figcaption id=desc></figcaption> <figcaption>Vista superior. Plata indica M y ámbar indica m. Flechas de dirección al inicio. Giro ×20 y tamaños simbólicos. El cambio de posición compara equilibrios.</figcaption>
+<button id=rev>Invertir las masas</button><button id=reset>Restablecer</button></figure>
+<aside id=sliders><small>AJUSTES DEL INSTRUMENTO</small></aside></main>
+<section aria-live=polite id=metrics></section>
+<article><h2>01　Dos tirones, un giro</h2>
+Cada esfera pequeña siente una fuerza <b>F = GMm/r²</b> debida a su vecina. Las dos fuerzas se compensan en traslación. Al aplicarse en extremos opuestos producen momentos del mismo signo. L es la distancia del hilo a cada extremo. El sentido antihorario cuenta positivo.
+<p>Al girar, el hilo responde con un par −κθ. En equilibrio <b>κθ ≈ ±2LF</b>. La punta recorre un arco s = Lθ con θ en radianes. Si intercambiamos los lados, el recorrido entre lecturas es <b id=delta></b>. Compararlas ayuda a cancelar un desplazamiento fijo del cero.</p>
+<details><summary>¿Cómo conocer la rigidez y deducir G?</summary>En oscilaciones libres pequeñas sin rozamiento, T = 2π√(I/κ). Con el momento de inercia I del conjunto móvil y su periodo T se obtiene κ = 4π²I/T². Una medida independiente del ángulo daría G ≈ κ|θ|r²/(2LMm). Aquí partimos del G conocido, así que invertir la fórmula solo comprueba la aritmética.</details>
+<p>Modelo lineal de pares próximos. Tomamos fuerzas perpendiculares en la posición inicial e ignoramos la atracción cruzada, la masa de la barra como fuente de atracción, las corrientes de aire y el cambio de r durante el giro. El recorrido de la punta equivale al <b id=ratio></b> de r. Cuanto mayor sea esa fracción, peor será la aproximación. Las esferas se representan como masas puntuales.</p></article>
+<article><h2>02　Del hilo al planeta</h2>En 1798 Henry Cavendish publicó un experimento concebido por John Michell para determinar la <b>densidad media terrestre</b>. Una barra de madera de seis pies estaba suspendida de un hilo de cuarenta pulgadas dentro de una caja que limitaba el movimiento del aire. Las masas y longitudes de los controles son ejemplos modernos.
+<p>La lectura actual combina la ley de gravitación con una Tierra esférica, sin rotación. Para g ≈ 9,81 m/s² y R ≈ 6 371 000 m, valores redondeados, la masa estimada es</p>
+<strong>M terrestre ≈ gR²/G ≈ 5,97 × 10²⁴ kg</strong>
+<p>Al dividir por el volumen 4πR³/3 obtenemos unos 5 510 kg/m³. Es una media de todo el planeta, desde la corteza hasta el núcleo. Cambiar el brazo modifica el giro del instrumento y deja intacta la masa terrestre.</p></article>
+<article><h2>03　Prueba a predecir</h2>
+<details><summary>¿Qué pasa al pasar de 10 a 20 cm?</summary>El cuadrado de la distancia se multiplica por cuatro. Con los demás ajustes iniciales, F pasa de 3,337 a 0,834 nN. Tanto el par como el giro quedan en una cuarta parte.</details>
+<details><summary>¿Y si duplicas solo el brazo?</summary>F se conserva. El par y el giro se duplican. La punta recorre cuatro veces más arco porque s contiene también el factor L. Prueba con 25 y 50 cm.</details>
+<details><summary>¿Puede una fuerza mayor dar menos giro?</summary>Sí. Desde los valores iniciales, sube M a 15 kg y κ a 3 µN·m/rad. La fuerza crece un 50 % y el ángulo se reduce a la mitad.</details></article>
+<footer><small>FUENTES Y CRÉDITOS</small><p>Henry Cavendish, <a href="https://doi.org/10.1098/rstl.1798.0022">Experiments to determine the density of the earth</a>, Philosophical Transactions 88 (1798), 469–526. Descripción histórica contrastada con el <a href="https://api.crossref.org/works/10.1098/rstl.1798.0022">resumen editorial registrado en Crossref</a>. Maqueta interpretativa sin escala.</p>
+<p><a href="https://physics.nist.gov/cuu/Constants/">NIST, CODATA 2022</a> · <a href="https://physics.nist.gov/cgi-bin/cuu/Value?bg">G = 6,67430(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²</a>. El paréntesis expresa la incertidumbre estándar en las últimas cifras. Calculamos con el valor central. Un nN es una milmillonésima de newton y un mrad una milésima de radián.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('es-ES',{maximumSignificantDigits:5});
+let sign=1
+const inputs=[['M grande','kg',1,15,10],['m pequeña','g',10,60,50],['Separación r','cm',10,25,10],['Brazo L','cm',25,50,25],['Rigidez κ','µN·m/rad',1,8,1]].map(([title,u,min,max,v],i)=>{
+$('sliders').insertAdjacentHTML('beforeend','<label for="s'+i+'"><output id="o'+i+'"></output>'+title+'<input type=range id="s'+i+'" min='+min+' max='+max+' value='+v+'></label>')
+let el=$('s'+i);el.oninput=update;return [el,u,v]})
+function update(){
+let [M,m,r,L,k]=inputs.map(([el,u],i)=>{ $('o'+i).textContent=el.value+' '+u;return +el.value})
+m/=1000;r/=100;L/=100;k/=1e6
+let F=6.6743e-11*M*m/r**2,t=sign*2*L*F,h=t/k,s=L*h
+$('metrics').innerHTML=[['Fuerza por pareja',F*1e9,'nN'],['Par gravitatorio',t*1e9,'nN·m'],['Giro de equilibrio',h*1000,'mrad'],['Arco con signo',s*1000,'mm']].map(([a,b,c])=>'<div>'+a+'<strong>'+fmt(b)+' '+c+'</strong></div>').join('')
+$('ratio').textContent=fmt(Math.abs(s/r)*100)+' %';$('delta').textContent=fmt(Math.abs(s)*2000)+' mm'
+$('desc').textContent=sign>0?'Giro antihorario.':'Giro horario.'
+let x=L*440,y=sign*r*650,B=$('bar')
+B.setAttribute('transform','rotate('+(-h*20*180/Math.PI)+' 280 210)')
+B.children[0].setAttribute('d','M'+(280-x)+' 210h'+2*x)
+for(let i=0;i<2;i++){
+let d=i?1:-1,X=280+d*x
+B.children[i+1].setAttribute('cx',X);B.children[i+1].setAttribute('cy',210)
+$('weights').children[i].setAttribute('cx',X);$('weights').children[i].setAttribute('cy',210-d*y)
+$('f'+(i+1)).setAttribute('d','M'+X+' 210v'+(-d*(y-sign*34)))}
+return [F,t,h,s]}
+$('rev').onclick=()=>{sign*=-1;update()}
+$('reset').onclick=()=>{sign=1;inputs.forEach(([el,u,v])=>el.value=v);update()}
+update()
+</script></html>

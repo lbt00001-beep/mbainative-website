@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>El consejo de Brújula</title><style>
+*{box-sizing:border-box}body{margin:auto;padding:3%;max-width:1100px;background:#f5f2eb;color:#192a38;font:17px/1.55 system-ui}header{background:#152b40;color:white;padding:4%;border-radius:14px}svg{float:right;width:19%;max-width:135px}h1,h2,strong{font:normal  clamp(33px,5vw,62px)/1.1 Georgia;margin:.5em 0}strong,h2{font-size:29px}strong{display:block}small{letter-spacing:2px;color:#ffd27d}article{max-width:790px;margin:auto}section,aside{border-radius:12px;padding:16px;background:white;margin:14px 0;break-inside:avoid}aside{background:#ffebc8;border-left:6px solid #c96b28}b,output{color:#00695b}output{float:right;font-weight:bold}button,select{background:#144459;color:white;padding:11px;font:inherit;border:0;border-radius:7px;max-width:100%;margin:4px}button,summary{cursor:pointer}input,textarea{width:100%;margin:0;accent-color:#097761;height:34px}textarea{height:100px;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}summary{padding:9px;font-weight:bold}label{display:block}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px 2px;text-align:right;border-bottom:1px solid #dce2e3}td:first-child,th:first-child{text-align:left}hr{border:0;border-bottom:1px solid #ccd} @media(max-width:550px){body{font-size:16px}section{padding:11px}td,th{font-size:13px}}@media print{body{background:white;font-size:11pt}header,small{color:black}button{display:none}h2{break-after:avoid}}
+</style><header><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53" stroke="#81cebf" fill="none"/><path fill="#ffcc74" d="M94 15L72 71 48 49Z"/><path fill="#83d2be" d="M26 105L72 71 48 49Z"/><circle cx="60" cy="60" r="6" fill="white"/></svg><small>MBA NATIVE　/　CONSEJO 01</small><h1>El consejo de Brújula</h1>Editorial educativa ficticia · Todas las cifras son sintéticas</header>
+<h2>Simulador del consejo</h2>¿Firmarías un contrato para mil unidades? Compara tres formas de trabajar. Clásico conserva la edición individual. Simple usa plantillas y elimina duplicidades. IA añade borradores asistidos con fuentes autorizadas y verificación editorial. Para una empresa nueva, clásico significa construir desde cero el proceso convencional.
+<details><summary>Ver contrato, parámetros fijos y límites</summary>
+<h2>El contrato y sus reglas</h2>
+Una red escolar paga 320 € por unidad didáctica entregada. Cada unidad incluye texto, actividad y solución. Se cobra todo en el ejercicio y se corrigen los errores a cargo de Brújula. El año operativo comienza tras la preparación. El cliente admite hasta 12 semanas previas. La inversión inicial se paga entera y se recupera solo si el negocio genera caja suficiente.
+<section><table><tr><th>Por plan</th><th>Clásico</th><th>Simple</th><th>IA</th></tr>
+<tr><td>Horas por unidad¹</td><td>7</td><td>5</td><td>3</td></tr>
+<tr><td>Formación anual (h)</td><td>100</td><td>200</td><td>400</td></tr>
+<tr><td>Pago por unidad (€)</td><td>0</td><td>2</td><td>12</td></tr>
+<tr><td>Error residual²</td><td>1 %</td><td>1,2 %</td><td>2 %*</td></tr>
+<tr><td>Inversión existente (k€)</td><td>0</td><td>15</td><td>55</td></tr>
+<tr><td>Semanas existente</td><td>0</td><td>5</td><td>12</td></tr>
+<tr><td>Inversión nueva (k€)</td><td>30</td><td>35</td><td>45</td></tr>
+<tr><td>Semanas nueva</td><td>8</td><td>7</td><td>9</td></tr></table>
+¹ Incluyen elaboración y comprobación editorial ordinaria. El 25 % sensible requiere además dos horas de firma humana por unidad. ² Fracción esperada de unidades con una incidencia ordinaria tras la revisión. * Valor inicial editable. El coste por incidencia incluye reparación externa y compensación.</section>
+<p>Los planes comparten 160 000 € fijos, incluidas 4 000 horas internas, y acceso a otras 8 000 horas cualificadas a 40 €/h. El exceso sobre 12 000 h invalida el plan completo. Para comparar, se muestra también su coste teórico al mismo precio, sin autorizar su ejecución. Las funciones de firma son intercambiables solo entre profesionales acreditados. Formación y firma consumen capacidad. El presupuesto limita la inversión inicial. Se supone financiado el circulante.</p>
+<p>El consejo exige error ordinario esperado ≤ 2,5 % y firma humana previa en toda decisión sensible sobre derechos, menores o evaluación. El director editorial puede vetar una entrega. Una omisión de firma obliga a parar la ruta afectada, aislar el lote, revisar el registro y exigir autorización humana para reiniciar. Es una regla interna del caso. Los daños graves quedan fuera del promedio monetario.</p>
+</details>
+<section><label>Origen <select id=origin><option>Editorial existente</option><option>Nueva empresa</option></select></label><p>Situaciones de partida · reinician los supuestos y el cierre</p>
+<div id=presets></div><hr><div class=grid id=controls></div>
+<label>Incidente en el piloto <select id=incident><option>Firmas completas</option><option>Falta firma en IA</option></select></label></section>
+<h2>01　Caja del primer ejercicio</h2>Las barras muestran la magnitud desde cero en escala común. Las pérdidas llevan signo negativo. Un plan bloqueado solo sirve para diagnóstico.
+<div class=grid id=cards></div>
+<h2>02　Elige y negocia</h2>
+<label>Propuesta al consejo <select id=choice><option>Clásico</option><option>Simple</option><option selected>IA</option></select></label>
+<aside id=bridge aria-live=polite></aside>
+<p>Antes de calcular el incremento se retienen 10 000 € de colchón y se protege cualquier resultado positivo del clásico. Fondo = máximo(0, caja − 10 000 − referencia protegida). Si el clásico es inviable usamos cero como referencia y declaramos que es un reparto de excedente absoluto. Convención de gestión antes de impuestos, sin dividendos legales ni compromisos automáticos.</p>
+<section><div class=grid id=split></div>
+<label>Estado de las cuentas <select id=closed><option>Previsión</option><option>Cierre ficticio cobrado y pagado</option></select></label>
+<div id=settle hidden><p>Al cierre sustituye las incidencias previstas del plan elegido por el recuento ficticio. Los demás flujos se dan por realizados. El clásico alternativo sigue siendo una referencia presupuestada.</p><label>Unidades con error <output id=count></output><input type=range id=actual min=0></label></div>
+<div id=fund aria-live=polite></div></section>
+<details><summary>Cómo auditar la cuenta</summary>
+Horas = unidades × (horas base + 0,5) + formación. Compra externa = 40 × máximo(0, horas − 4 000). Incidencias esperadas = unidades × tasa. Caja = 320 × unidades − 160 000 − compra externa − tarifa por unidad × unidades − incidencias × coste − inversión. Rentabilidad sobre desembolsos = caja / pagos totales. Umbral de calidad al cierre sobre unidades entregadas, sin tasa si no hay producción. El tiempo interno sobrante no devuelve nómina. El modelo supone lotes múltiplos de cuatro y no calcula colas, impuestos, amortización contable, riesgo de impago ni valor futuro del catálogo. La prueba de cierre vuelve a previsión cuando cambias el plan o sus condiciones.</details>
+<h2>03　Acta para la defensa</h2><label>¿Quién responde, qué condición cambia tu voto y qué impacto queda sin precio?<textarea id=note maxlength=2400></textarea></label><button id=export>Descargar acta en texto</button> Sin envío ni guardado automático. Revisa tu argumento si cambias los parámetros.
+<script>
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2}),eur=x=>num(x)+' €',idx=id=>$(id).selectedIndex
+const specs=[['Unidades',1000,1800,20],['Presupuesto inicial (€)',60000,90000,1000],['Coste por error (€)',500,5000,100],['Error IA (%)',2,10,.1],['Equipo (%)',30,100,1],['Aprendizaje (%)',25,100,1],['Centros (%)',15,100,1]]
+specs.forEach(([s,v,m,d],i)=>$(i<4?'controls':'split').insertAdjacentHTML('beforeend','<label for="x'+i+'"><output id="y'+i+'"></output>'+s+'<input type=range min=0 max='+m+' step='+d+' value='+v+' id=x'+i+'></label>'))
+const presets=[['Base',1000,60000,500,2],['Pedido corto',700,60000,500,2],['Sin inversión',1000,0,500,2],['Errores caros',1000,60000,2400,2],['Sobrecarga',1800,60000,500,4]]
+presets.forEach(([title,...v])=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>{specs.forEach((r,i)=>$('x'+i).value=v[i]??r[1]);$('incident').selectedIndex=0;update(true)};$('presets').append(b)})
+function calc(n,b,c,r,o,f){
+return ['Clásico','Simple','IA'].map((name,i)=>{
+let cap=[[0,15000,55000],[30000,35000,45000]][o][i],weeks=[[0,5,12],[8,7,9]][o][i],h=n*(7.5-i*2)+[100,200,400][i],ext=40*Math.max(0,h-4000),fee=n*[0,2,12][i],rate=[1,1.2,r][i],errors=n*rate/100,loss=c*errors,cash=320*n-160000-ext-fee-loss-cap,why=[]
+if(cap>b)why.push('presupuesto')
+if(h>12000)why.push('capacidad')
+if(rate>2.5&&n)why.push('calidad')
+if(i===2&&f)why.push('firma omitida')
+return {name,cap,weeks,h,ext,fee,rate,errors,loss,cash,why}})}
+function update(reset=false){
+if(reset)$('closed').selectedIndex=0
+let n,b,c,r,u,v,w
+;[n,b,c,r,u,v,w]=specs.map((_,i)=>{let x=+$('x'+i).value;$('y'+i).textContent=String(x).replace('.',',');return x})
+let plans=calc(n,b,c,r,idx('origin'),idx('incident')),a=plans[0],q=plans[idx('choice')],max=Math.max(1,...plans.map(p=>Math.abs(p.cash)))
+$('cards').innerHTML=plans.map(p=>'<section><b>'+p.name+' · '+p.weeks+' semanas</b><strong>'+eur(p.cash)+'</strong><div style="height:9px;background:'+(p.cash<0?'#a23a25':'#007963')+';width:'+100*Math.abs(p.cash)/max+'%"></div><p>'+(p.why.length?'BLOQUEO · '+p.why.join(', '):p.cash<0?'Admisible con pérdida':'Admisible')+'</p>'+num(p.h)+' h · '+num(Math.max(0,4000-p.h))+' h internas libres<br>'+num(p.errors)+' errores previstos '+(n?'('+num(p.rate)+' %)':'')+'<hr>Ingresos '+eur(n*320)+'<br>Fijos '+eur(160000)+'<br>Externos '+eur(p.ext)+'<br>Herramientas '+eur(p.fee)+'<br>Incidencias '+eur(p.loss)+'<br>Inversión '+eur(p.cap)+'<hr>Retorno sobre pagos '+num(100*p.cash/(320*n-p.cash))+' %</section>').join('')
+$('bridge').textContent=q.name+' frente al clásico'+(a.why.length?' (referencia inviable)':'')+' · Reducción de horas '+num(a.h-q.h)+' h. Ahorro en facturas externas '+eur(a.ext-q.ext)+'. Tras herramientas, errores e inversión, cambio de caja '+eur(q.cash-a.cash)+'. '+(q.why.length?'Detener y revisar.':'')
+let close=idx('closed');$('settle').hidden=!close;$('actual').max=n;if(!close)$('actual').value=Math.round(q.errors)
+let e=+$('actual').value;$('count').textContent=e
+let cash=close?q.cash+q.loss-e*c:q.cash,blocked=q.why.length||close&&e*40>n,ref=a.why.length?0:Math.max(0,a.cash),pool=blocked?0:Math.max(0,cash-10000-ref),rem=100-u-v-w
+$('fund').innerHTML='<strong>'+(close?'Fondo al cierre ficticio':'Fondo previsto')+' · '+eur(pool)+'</strong>Caja '+eur(cash)+' · referencia protegida '+eur(ref)+'<p>'+(blocked?'Reparto congelado por incumplimiento.':close?'Liquidación simulada.':'Disponible hoy para reparto 0 €. Falta cerrar el ejercicio.')+'</p>'+(rem<0?'Propuesta inválida. Reduce '+(-rem)+' puntos porcentuales.':[['Equipo',u],['Aprendizaje futuro',v],['Crédito a centros',w],['Retención empresarial',rem]].map(([s,x])=>s+' · '+x+' % · '+eur(pool*x/100)).join('<br>'))
+return [pool,cash,rem]}
+document.oninput=e=>{if(e.target.id!=='note')update(!['actual','closed','x4','x5','x6'].includes(e.target.id))}
+$('export').onclick=()=>{let a=document.createElement('a');a.download='Acta-Brujula.txt';a.href=URL.createObjectURL(new Blob([['Brújula · simulación',...Array.from(document.querySelectorAll('select'),s=>s.selectedOptions[0].text),...specs.map(([s],i)=>s+' '+$('x'+i).value),$('cards').innerText,$('bridge').innerText,idx('closed')?'Incidencias '+$('actual').value:'Previsión',$('fund').innerText,$('note').value].join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+update()
+</script></html>

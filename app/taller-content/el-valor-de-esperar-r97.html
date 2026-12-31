@@ -1,0 +1,78 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El valor de esperar</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4%;max-width:1060px;background:#061324;color:#edf6ff;font:17px/1.6 system-ui}h1,h2,strong{font:normal clamp(34px,5.6vw,62px)/1.1 Georgia;margin:.45em 0}h2,strong{font-size:29px;color:#ffca7d}strong{display:block}section,aside{padding:16px;background:#102941;margin:15px 0;border-radius:14px}aside{border-left:4px solid #ffc272}a,b,output{color:#88ebd9}output{float:right}button,select,summary{background:#204665;color:white;border:0;font:inherit;padding:10px;margin:4px;border-radius:8px;cursor:pointer}input,svg{width:100%;display:block}input{height:34px;margin:0;accent-color:#83eed9}label{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:15px}article{max-width:780px;margin:auto}footer{font-size:15px;border-top:1px solid #53748d}small{letter-spacing:2px;color:#ffc272}td,th{padding:5px;text-align:right}table{width:100%;font-size:15px}td,th{padding:5px 2px}button:focus-visible{outline:3px solid orange}section{min-width:0} @media(max-width:520px){table{font-size:13px}section{padding:10px}}</style>
+<small>CONSEJO DE INVERSIÓN　/　OPCIONES REALES</small><h1>El valor de esperar</h1>
+¿Por qué dejar vacío un solar si construir un centro de datos ya tiene valor positivo? Un cliente decidirá en un año si contrata capacidad. El terreno se puede reservar, pero la fecha de fin de la concesión es inamovible.
+<aside>Todos los importes son ficticios, en millones de euros (M€). La rentabilidad se mide por el valor actual neto esperado, o VAN. El caso enseña a comparar decisiones, sin valorar un activo real ni recomendar inversiones.</aside>
+<h2>01　Tu voto antes de conocer la demanda</h2>
+Elige una estrategia. Una vez construido el centro, el capital es irrecuperable. Si reservas, pagas hoy y puedes decidir en un año. Si renuncias hoy, el proyecto termina.
+<p id=vote></p><div id=scenarios></div>
+<section class=grid id=params></section>
+<div id=score aria-live=polite></div>
+<h2>02　Recorre las ramas</h2>
+<p id=tree></p><div class=grid id=branches></div>
+<section><b>Del año 1 al presente</b><div id=calc></div></section>
+<h2>03　¿A qué precio cambia tu voto?</h2>
+<div id=limit></div>
+<section><b>VAN hoy según probabilidad de demanda alta</b><svg id=chart role=img aria-label="Comparación de estrategias para distintas probabilidades. Valores en tabla."></svg>
+<span style="color:#ffc276">Continuo · construir</span>　<b>Discontinuo · esperar</b>　Gris · renunciar (0). La vertical indica tu probabilidad.
+<details><summary>Valores de la gráfica en M€</summary><table id=sens></table></details></section>
+<h2>04　Audita los cobros y pagos</h2>
+<section><label>Demanda efectiva <select id=state><option>Alta</option><option>Baja</option></select></label><label>Señal recibida si reservas <select id=signal><option>Favorable</option><option>Desfavorable</option></select></label>
+<p id=path></p><table id=cash></table>Columnas en M€. Las dos últimas descuentan los pagos y cobros al inicio. Una rama imposible se muestra solo como contrafactual.</section>
+<article><h2>Por qué se calcula hacia atrás</h2>
+<p>El VAN suma los flujos netos de caja a valor de hoy. Si el coste de oportunidad es el 10 %, 11 dentro de un año equivalen a 10 hoy. Para dos años dividimos dos veces por 1,1. La tasa es común, constante y supuesta. En la práctica el riesgo puede cambiar entre ramas. Este criterio lineal con probabilidades hipotéticas no determina un precio de mercado de la opción.</p>
+<p>La demanda alta o baja persiste hasta T. F es caja anual tras gastos de operación. No hay impuestos, financiación, valor terminal, ampliación ni reventa. El coste C compra la reserva al inicio y se pierde incluso si desistimos. En el año 1 ya es un coste hundido. La obra tardía cuesta I₁ en ese momento. Si la competencia erosiona un porcentaje h del flujo tardío, queda F(1−h). Un retraso de d años elimina los primeros d cobros sin aplazar la inversión ni prolongar el contrato.</p>
+<section>Para cada estado s, con r en tanto por uno y D = 1+r<br>
+<b>Hoy</b>　Hₛ = −I + Σ Fₛ/Dᵗ, desde t = 1 hasta T.<br>
+<b>Construcción tardía</b>　Vₛ = −I₁ + Σ Fₛ(1−h)/Dᵗ⁻¹, desde t = 2+d hasta T. Una suma vacía vale cero.<br>
+<b>Con información perfecta</b>　W = −C + [p max(0,Vₐ) + (1−p) max(0,Vᵦ)]/D.<br>
+Se compara W con pHₐ + (1−p)Hᵦ y con cero. El valor adicional de poder esperar es max(0,W−max(0,VAN hoy)).</section>
+<details><summary>Si el cliente solo da una pista</summary>La fiabilidad s es la probabilidad de acertar en cada estado. La señal favorable aparece con probabilidad q = ps + (1−p)(1−s). Después de observarla, la probabilidad de demanda alta es ps/q. En la señal desfavorable es p(1−s)/(1−q). Para cada señal calculamos el VAN tardío medio con esas probabilidades y construimos solo si es positivo. Si la señal es imposible, se omite. Con s = 50 % no se aprende nada. Con s = 100 % se recupera el caso perfecto. No damos por conocida la demanda real al decidir con una pista imperfecta.</details>
+<h2>Defensa ante el consejo</h2>
+<details><summary>¿Vale 17,38 M€ el mero hecho de retrasar la obra?</summary>En el caso base, obligarse hoy a construir en un año vale −13,66 M€. Poder descartar la rama mala mejora esa obligación en 31,05 M€. Frente a la mejor alternativa inmediata, el beneficio adicional es 13,14 M€ con cifras sin redondear. Si se conserva la decisión tardía pero desaparece la información, se desiste siempre y se pierden 2 M€ de reserva.</details>
+<details><summary>¿Cuánto puede cobrar el dueño del terreno?</summary>En el caso base el derecho antes de pagar vale 19,38 M€. Hay que dejar al menos 4,25 M€ para igualar el proyecto inmediato. El máximo es 15,14 M€ con los importes sin redondear. Repite con un competidor. El coste del tiempo incluye el contrato que otro puede llevarse.</details>
+<details><summary>¿Qué exigirías antes de votar?</summary>Pide una oferta de conexión con fecha, un presupuesto firme de obra y evidencia de que en un año habrá una decisión contractual verificable. Compara el coste de la reserva con el valor de esa información. Prueba además una señal al 50 %. Si la demanda sigue incierta, ¿puede construirse por módulos? Esa cuarta vía requeriría otros flujos.</details>
+<footer><p>Robert L. McDonald y Daniel Siegel, <a href="https://www.nber.org/papers/w1019">The Value of Waiting to Invest</a>, NBER 1019, noviembre de 1982. Su resumen explica el valor de la espera ante una inversión irreversible en tiempo continuo. Este árbol discreto es una adaptación docente original.</p><p>IEA, <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-aI">Energy and AI, Energy demand from AI</a> (2025). El informe documenta incertidumbre en la demanda eléctrica de los centros de datos y emplea escenarios. No proporciona los parámetros financieros del caso.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+</article><script>
+const $=id=>document.getElementById(id),fmt=x=>(Math.abs(x)<1e-9?0:x).toFixed(2).replace('.',','),pct=x=>fmt(100*x)+' %'
+const specs=[['Inversión hoy',100,0,180],['Inversión año 1',100,0,180],['Reserva hoy',2,0,30,.5],['Flujo alto anual',45,25,70],['Flujo bajo anual',10,0,25],['Probabilidad alta (%)',50,0,100],['Descuento anual (%)',10,0,25],['Fin de concesión (año)',5,2,10],['Erosión al esperar (%)',0,0,100],['Años extra de retraso',0,0,4],['Fiabilidad de señal (%)',100,50,100]]
+specs.forEach(([s,x,l,h,k],j)=>$('params').insertAdjacentHTML('beforeend','<label for="i'+j+'"><output id="v'+j+'"></output>'+s+'<input type=range id=i'+j+' min='+l+' max='+h+' value='+x+' step='+(k||1)+'></label>'))
+let vote=-1
+function button(id,text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;$(id).append(b)}
+let names=['Construir','Reservar','Renunciar']
+names.forEach((n,j)=>button('vote',n,()=>{vote=j;run()}))
+for(let [title,index,value] of [['Caso base'],['Competidor',8,25],['Retraso',9,1],['Sin información',10,50],['Reserva cara',2,25],['Demanda débil',5,5]])button('scenarios',title,()=>{specs.forEach((s,j)=>$('i'+j).value=j===index?value:s[1]);run()})
+function solve([I,J,C,H,L,p,r,T,h,d,s]){
+p/=100;s/=100;h/=100;let D=1+r/100
+let F=[H,L],annual=(k,n)=>Array.from({length:T},(_,j)=>j+1>=k?D**(n-j-1):0).reduce((x,y)=>x+y,0)
+let A=F.map(x=>x*annual(1,0)-I),V=F.map(x=>x*(1-h)*annual(2+d,1)-J)
+function decide(p){
+ let mix=v=>v[0]*p+v[1]*(1-p)
+ let nodes=[s,1-s].map(l=>{let a=p*l,b=(1-p)*(1-l),q=a+b,g=a*V[0]+b*V[1];return {q,w:q?a/q:0,z:q?g/q:0,g:Math.max(0,g),go:g>1e-10}})
+ let W=-C+(nodes[0].g+nodes[1].g)/D
+ return {nodes,values:[mix(A),W,0],forced:-C+mix(V)/D}}
+return {A,V,decide,...decide(p)}}
+function run(){
+let args=specs.map((s,j)=>{let x=+$('i'+j).value;$('v'+j).textContent=String(x).replace('.',',');return x})
+let [I,J,C,H,L,p,r,T,h,d,s]=args,{A,V,nodes,values,forced,decide}=solve(args),[N,W]=values,best=Math.max(...values),limit=W+C-Math.max(0,N)
+$('score').innerHTML='<div class=grid>'+values.map((x,j)=>'<section>'+names[j]+'<strong>'+fmt(x)+' M€</strong>'+(best-x<1e-9?'Mayor VAN esperado':'Diferencia '+fmt(x-best))+'</section>').join('')+'</div>'+(vote<0?'Elige un voto para compararlo.':'Tu voto · '+names[vote]+'. Diferencia con el máximo '+fmt(best-values[vote])+' M€.')
+$('tree').textContent='Construir hoy → alta ('+p+' %) '+fmt(A[0])+' M€ o baja ('+(100-p)+' %) '+fmt(A[1])+' M€. Reservar → pagar '+fmt(C)+' M€ hoy. En el año 1 construir valdría '+fmt(V[0])+' M€ con demanda alta y '+fmt(V[1])+' M€ con baja. Primero observa la señal.'
+$('branches').innerHTML=nodes.map(({q,w,z,go},i)=>'<section>↳ Señal '+(i?'desfavorable':'favorable')+' · '+pct(q)+(q?'<p>Probabilidad de alta tras la señal '+pct(w)+'</p>Construir en t = 1 · '+fmt(z)+' M€<strong>'+(go?'Construir':'Desistir')+'</strong>Valor elegido '+fmt(Math.max(z,0))+' M€':'<p>Rama imposible</p>')+'</section>').join('')
+$('calc').textContent='−'+fmt(C)+' + ('+fmt(nodes[0].g)+' + '+fmt(nodes[1].g)+') / '+fmt(1+r/100)+' = '+fmt(W)+' M€. Cada término del paréntesis ya incluye la probabilidad de su señal. Sin derecho a desistir el aplazamiento valdría '+fmt(forced)+' M€. Diferencia '+fmt(W-forced)+' M€. Redondeo solo en pantalla.'
+$('limit').textContent=limit< -1e-9?'Ni una reserva gratuita iguala la mejor alternativa inmediata.':'Precio máximo de reserva para igualar la mejor alternativa inmediata · '+fmt(limit)+' M€. Ventaja actual de reservar frente a esa alternativa · '+fmt(W-Math.max(0,N))+' M€.'
+let v=Array.from({length:101},(_,i)=>decide(i/100).values),lo=Math.floor(Math.min(...v.flat())-1),hi=Math.ceil(Math.max(...v.flat())+1),width=$('chart').clientWidth,X=i=>55+(width-80)*i/100,Y=x=>20+187*(hi-x)/(hi-lo)
+let g='<g fill="white" font-size="13"><path stroke="#8798aa" d="M55 '+Y(0)+'H'+X(100)+' M'+X(p)+' 20V207"/>'
+for(let j=0;j<=4;j++)g+='<text x="'+X(j*25)+'" y="230" text-anchor="middle">'+j*25+'%</text><text x="1" y="'+(24+187*j/4)+'">'+Math.round(hi-(hi-lo)*j/4)+'</text>'
+for(let j of [0,1])g+='<polyline stroke="'+(j?'#88ebd9':'#ffc276')+'" fill="none" stroke-width="3" stroke-dasharray="'+(j?'6 4':'none')+'" points="'+v.map((x,i)=>X(i)+','+Y(x[j])).join(' ')+'"/>'
+$('chart').setAttribute('viewBox','0 0 '+width+' 245');$('chart').innerHTML=g+'</g>'
+$('sens').innerHTML='<tr><th>p</th><th>Hoy</th><th>Esperar</th></tr>'+v.map(([x,y],i)=>i%10?'':'<tr><td>'+i+'%</td><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td></tr>').join('')
+let a=$('state').selectedIndex,b=$('signal').selectedIndex,F=a?L:H,prob=(a?1-p/100:p/100)*(a===b?s/100:1-s/100),go=nodes[b].go
+$('path').textContent=(prob<1e-12?'Combinación imposible. Si la señal nunca ocurre se muestra desistimiento por convenio.':'Probabilidad conjunta '+pct(prob)+'.')+' Tras la señal se decide '+(go?'construir.':'desistir.')
+let sums=[0,0,0,0],row=(j,x)=>'<tr><td>'+j+'</td>'+x.map(k=>'<td>'+fmt(k)+'</td>').join('')+'</tr>'
+let html='<tr><th>Año</th><th>Hoy</th><th>Espera</th><th>VA hoy</th><th>VA espera</th></tr>'
+for(let j=0;j<=T;j++){let x=j?F:-I,y=!j?-C:!go?0:j===1?-J:j>=2+d?F*(1-h/100):0,k=(1+r/100)**-j,z=[x,y,k*x,k*y];html+=row(j,z);z.forEach((x,j)=>sums[j]+=x)}
+$('cash').innerHTML=html+row('Σ',sums);return sums}
+oninput=onresize=run;run()
+</script></html>

@@ -1,0 +1,65 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El pulso invisible de la electricidad</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4%;max-width:1060px;background:#061324;color:#edf6ff;font:17px/1.6 system-ui}h1,h2,strong{font:normal clamp(34px,5.6vw,62px)/1.1 Georgia;margin:.45em 0}h2,strong{font-size:29px;color:#ffca7d}strong{display:block}section,aside{padding:16px;background:#102941;margin:15px 0;border-radius:14px}aside{border-left:4px solid #ffc272}a,b,output{color:#88ebd9}output{float:right}button,select,summary{background:#204665;color:white;border:0;font:inherit;padding:10px;margin:4px;border-radius:8px;cursor:pointer}input,svg{width:100%;display:block}input{height:34px;margin:0;accent-color:#83eed9}label{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:15px}article{max-width:780px;margin:auto}footer{font-size:15px;border-top:1px solid #53748d}small{letter-spacing:2px;color:#ffc272}td,th{padding:5px;text-align:right}table{width:100%;font-size:15px}</style>
+<small>LABORATORIO DE ENERGÍA　/　50 Hz</small><h1>El pulso invisible de la electricidad</h1>
+¿Por qué la red gira a 50 Hz? Lo que se repite cincuenta veces por segundo es el ciclo de tensión. La red peninsular española comparte esa referencia con el área síncrona continental europea. Es una convención técnica. Una red distinta puede elegir 60 Hz.
+<h2>01　¿Cuántas vueltas da el rotor?</h2>
+<section><label>Pares de polos <select id=poles><option>1</option><option>2</option><option>3</option><option>10</option></select></label><p id=rpm></p>En un alternador síncrono ideal, cada pareja norte-sur produce un ciclo por vuelta. El flujo magnético enlazado con la bobina varía y la tensión inducida depende de su rapidez de cambio. La animación del documental usa cámara lenta.</section>
+<h2>02　Cuando falta potencia</h2>
+La red ficticia pierde generación en el segundo cero. Elige cuánta pierde y cuánta energía cinética queda conectada. La curva continua muestra tu elección. La discontinua conserva el mismo apoyo y duplica la energía cinética inicial.
+<section><div class=grid>
+<label>Pérdida ΔP · MW <output id=loss></output><input type=range id=p min=0 max=1500 step=50 value=1000></label>
+<label>Energía inicial · MJ <output id=kin></output><input type=range id=e min=75000 max=300000 step=5000 value=100000></label></div>
+<button id=none>Sin apoyo · 2 s</button><button id=hold>Solo compensar</button><button id=restore>Recuperar</button><button id=reset>Ejemplo del vídeo</button>
+<div id=summary aria-live=polite></div><svg id=chart role=img aria-label="Frecuencia en hercios frente a segundos, con energía elegida y doble. Lecturas en tabla."></svg>
+<label>Instante · segundos <output id=sec></output><input type=range id=t min=0 max=10 step=.01 value=2.5></label>
+<div id=read></div></section>
+<details><summary>Tabla de control</summary><table id=table></table></details>
+<article><h2>03　Comprueba la pendiente</h2>
+Si desaparecen 1 000 MW, faltan 1 000 MJ cada segundo. Justo después del cambio, el giro aporta esa potencia. Para una máquina síncrona la velocidad angular ω es proporcional a la frecuencia f. Su energía cinética es Jω²/2, donde J mide la resistencia a cambiar el giro. Si todas las máquinas restantes varían al mismo ritmo relativo, su energía conjunta vale E₀(f/f₀)².
+<aside>Al derivar en el instante inicial, dE/dt = (2E₀/f₀) df/dt = −ΔP. Así, <b>df/dt ≈ −f₀ ΔP/(2E₀)</b>. Con 50 Hz y 100 000 MJ obtenemos −0,25 Hz/s. El signo negativo indica pérdida de energía. La frecuencia no salta de golpe.</aside>
+<p id=test></p>
+<h2>04　Cómo se ha calculado cada curva</h2>
+Se mantiene el coeficiente inicial durante la ventana breve. Sea u la potencia de apoyo dividida por la pérdida cuando esta es positiva. El área A bajo 1−u, en segundos, mide el déficit acumulado en segundos equivalentes a plena pérdida. Usamos <b>f(t) ≈ 50 − 25 ΔP A(t)/E₀</b>. Si ΔP es cero, el apoyo también lo es.</p>
+<ul><li>Sin apoyo, A = t. Se corta a los dos segundos para evitar una extrapolación prolongada.</li><li>En los otros modos no hay apoyo hasta 0,5 s. Después u sube linealmente de cero a uno durante dos segundos. Hasta 2,5 s, A = t − máximo(0, t−0,5)²/4. Queda un déficit de 1,5 ΔP en MJ si ΔP se expresa en MW.</li><li>Solo compensar mantiene u = 1. Para recuperar se impone u = 1,25 desde 2,5 s hasta justo antes de 8,5 s. El excedente devuelve el área perdida y se vuelve a u = 1. Los saltos son ideales. Esa última potencia debe mantenerse o sustituirse.</li></ul>
+Es una consigna programada que conoce el déficit, sin saturación dentro de los controles. No reproduce la regulación real por frecuencia, las diferencias locales, las protecciones, las pérdidas variables ni la respuesta de las cargas. Las curvas de diez segundos y su escala vertical automática sirven para comparar pendientes y áreas. No determinan umbrales de seguridad ni explican apagones.
+<h2>05　¿Basta con tener una batería?</h2>
+<p>La inercia síncrona responde físicamente al desequilibrio. Solo se puede aprovechar una parte de su energía sin alejarse demasiado de la frecuencia nominal. Bajar de 50 a 49,5 Hz libera 1−0,99² = 1,99 % de la energía inicial en el modelo cuadrático. Es una ilustración matemática.</p>
+<p>Un convertidor puede regular potencia casi de inmediato si dispone de energía, margen de corriente y control adecuado. Uno que sigue la red toma una referencia existente. Uno formador puede establecer una referencia de tensión y frecuencia. Ninguno garantiza energía sostenida. Una respuesta que imita la inercia y una entrega programada de potencia rápida pueden tener formas distintas. Al recargar también hay que equilibrar la demanda.</p>
+<section><label>Potencia entregada · MW <output id=power></output><input type=range id=m min=0 max=50 value=10></label><label>Duración · minutos <output id=mins></output><input type=range id=d min=1 max=60 value=1></label><strong id=energy></strong>Energía entregada = MW × minutos / 60. La batería necesita más energía inicial si hay pérdidas o reserva mínima.</section>
+<p>En 2014 Red Eléctrica describió un volante en Mácher, Lanzarote, capaz de absorber o inyectar hasta 1,65 MW durante unos 12 s. La nota indica unos 18 MW·s, es decir, 18 MJ. La expresión verbal «por segundo» de la nota es dimensionalmente incorrecta para energía. Multiplicar el máximo por doce segundos da 19,8 MJ si se sostiene constante. Sin la curva de entrega no hay que imponer esa equivalencia.</p>
+<details><summary>Reto · ¿más inercia arregla una pérdida permanente?</summary>Selecciona «Sin apoyo» y duplica E₀. La pendiente se reduce a la mitad. Mientras falte potencia se sigue perdiendo energía.</details>
+<details><summary>Reto · ¿por qué queda en 49,625 Hz?</summary>Con el ejemplo inicial, el área sin cubrir es 0,5 s más un triángulo de base 2 s y altura 1. Multiplicar 1,5 por 0,25 da una caída de 0,375 Hz. Compensar detiene la caída. Recuperar requiere 250 MW adicionales durante seis segundos.</details>
+<footer><p>Fuentes consultadas · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-24019">BOE, Real Decreto 1955/2000, frecuencia nominal</a> · <a href="https://www.iea.org/reports/power-systems-in-transition/electricity-security-matters-more-than-ever">IEA, Power Systems in Transition, sección sobre inercia y respuesta rápida</a> · <a href="https://www.ree.es/es/sala-de-prensa/notas-de-prensa/2014/10/red-electrica-pone-en-servicio-en-lanzarote-un-volante-de-inercia">Red Eléctrica, Mácher, 24/10/2014</a>. Derivación y escenarios originales.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+</article><script>
+const $=x=>document.getElementById(x),num=(x,n=3)=>x.toFixed(n).replace('.',','),val=x=>+$(x).value
+let mode=2
+function A(t){if(!mode||t<=.5)return t;if(t<=2.5)return t-(t-.5)**2/4;return mode===1?1.5:Math.max(0,1.5-(t-2.5)/4)}
+function support(t){return !mode?0:t<2.5?Math.max(0,(t-.5)/2):mode===2&&t<8.5?1.25:1}
+function run(){
+let L=val('p'),E=val('e'),k=25*L/E,end=mode?10:2
+$('t').max=end
+let t=val('t'),F=(s,c=1)=>50-k*A(s)/c
+$('rpm').textContent=3000/val('poles')+' rpm × '+val('poles')+' / 60 = 50 Hz'
+$('loss').textContent=L;$('kin').textContent=E;$('sec').textContent=num(t,2)
+$('power').textContent=val('m');$('mins').textContent=val('d');$('energy').textContent=num(val('m')*val('d')/60,4)+' MWh'
+$('summary').innerHTML='<strong>'+['Sin apoyo','Solo compensar','Recuperar'][mode]+'</strong>Pendiente inicial '+num(-k,5)+' Hz/s · con el doble de energía '+num(-k/2,5)+' Hz/s.'
+$('test').textContent='Tus ajustes dan [f(0,01) − f(0)] / 0,01 = '+num((F(.01)-50)/.01,6)+' Hz/s. Es una comprobación interna de la pendiente programada.'
+$('read').innerHTML='<b>'+num(F(t),5)+' Hz</b> · doble de energía '+num(F(t,2),5)+' Hz<br>Apoyo '+num(L*support(t),1)+' MW · energía pendiente de devolver '+num(L*A(t),2)+' MJ'
+let W=$('chart').clientWidth||500,X=x=>70+(W-86)*x/end,Y=y=>34+185*(50-y)/Math.max(.05,k*(mode?1.5:2)),svg='<g fill="#e3f2fe" font-size="13"><text x="3" y="17">Hz</text>'
+for(let j=0;j<=4;j++){
+ let y=34+j*185/4,sec=end*j/4
+ svg+='<path stroke="#34536a" d="M66 '+y+'H'+(W-16)+'"/><text x="0" y="'+(y+4)+'">'+num(50-j*Math.max(.05,k*(mode?1.5:2))/4,4)+'</text><text text-anchor="middle" x="'+X(sec)+'" y="243">'+num(sec,1)+'</text>'
+}
+svg+='<text x="3" y="243">s</text><path stroke="white" d="M'+X(t)+' 25V219"/>'
+for(let c of [2,1]){
+let color=c===1?'#83efdd':'#ffbf77'
+svg+='<polyline fill="none" stroke-width="3" stroke="'+color+'" stroke-dasharray="'+(c==1?'none':'6 5')+'" points="'+Array.from({length:201},(_,j)=>X(j*end/200)+','+Y(F(j*end/200,c))).join(' ')+'"/><circle fill="'+color+'" cx="'+X(t)+'" cy="'+Y(F(t,c))+'" r="5"/>'}
+$('chart').setAttribute('viewBox','0 0 '+W+' 255');$('chart').innerHTML=svg+'</g>'
+$('table').innerHTML='<tr><th>s</th><th>MW apoyo</th><th>Hz</th><th>Hz · 2E₀</th></tr>'+(mode?[0,.5,1.5,2.5,5,8.5,10]:[0,.5,1,1.5,2]).map(x=>'<tr><td>'+num(x,1)+'</td><td>'+num(support(x)*L,1)+'</td><td>'+num(F(x),4)+'</td><td>'+num(F(x,2),4)+'</td></tr>').join('')
+return [F(t),F(t,2)]}
+;['none','hold','restore'].forEach((id,j)=>$(id).onclick=()=>{mode=j;run()})
+$('reset').onclick=()=>{mode=2;$('t').max=10;document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);$('poles').selectedIndex=0;run()}
+oninput=onresize=run;run()
+</script></html>

@@ -1,0 +1,66 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Los mensajeros invisibles del Sol</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4%;max-width:1060px;background:#061324;color:#edf6ff;font:17px/1.6 system-ui}h1,h2,strong{font:normal clamp(34px,5.6vw,62px)/1.1 Georgia;margin:.45em 0}h2,strong{font-size:29px;color:#ffca7d}strong{display:block}section,aside{padding:16px;background:#102941;margin:15px 0;border-radius:14px}aside{border-left:4px solid #ffc272}a,b,output{color:#88ebd9}output{float:right}button,select,summary{background:#204665;color:white;border:0;font:inherit;padding:10px;margin:4px;border-radius:8px;cursor:pointer}input,svg{width:100%;display:block}input{height:34px;margin:0;accent-color:#83eed9}label{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:15px}article{max-width:780px;margin:auto}footer{font-size:15px;border-top:1px solid #53748d}small{letter-spacing:2px;color:#ffc272}td,th{padding:5px;text-align:right}table{width:100%;font-size:15px}.track{background:#35506b;border-radius:8px;margin:8px 0 16px}.track div{height:14px;border-radius:8px}svg{max-height:360px}section{min-width:0}
+</style><small>ASTROFÍSICA　/　DE LA FUSIÓN AL DETECTOR</small>
+<h1>Los mensajeros invisibles del Sol</h1>
+Una pregunta para esta noche. Si la Tierra se interpone entre el Sol y el detector, ¿por qué sigue llegando la señal? La mayoría de los neutrinos solares cruzan el planeta sin interaccionar. La materia puede modificar, sin embargo, la probabilidad de detectar cada sabor.
+<h2>01　Dos viajes desde el núcleo</h2>
+<section>
+<svg viewBox="0 0 600 290" role="img" aria-label="Corte solar con trayectoria recta del neutrino, difusión radiativa y convección. La distancia exterior se comprime.">
+<defs><radialGradient id=s><stop stop-color="#fff7ad"/><stop offset="1" stop-color="#de521e"/></radialGradient></defs>
+<circle cx="146" cy="137" r="123" fill="url(#s)"/><circle cx="146" cy="137" r="87" fill="#f8a838"/><circle cx="146" cy="137" r="31" fill="#fff0a4"/>
+<g fill="none" stroke="white" stroke-width="2"><path d="M146 137l13 14 -7 9 19 9 -1 -17 22 21 5 -13 12 21 6 -10 7 7"/><ellipse cx="236" cy="193" rx="16" ry="22" transform="rotate(31 236 193)"/></g>
+<circle cx="554" cy="137" r="25" fill="#487ec8"/><path d="M146 137H529" stroke="#10253a" stroke-width="6"/><path d="M146 137H529" stroke="#6fffe4" stroke-width="3"/><path d="M269 137L529 157" stroke="#ffc272" stroke-width="2" stroke-dasharray="6 4"/><circle id=nu r="8" cy="137" fill="#68ffde" stroke="#10253a" stroke-width="2"/>
+<g font-size="20" fill="white"><text x="338" y="108">Neutrino</text><text x="338" y="184">Luz visible</text><text x="504" y="77">Tierra</text><text x="283" y="258">Sin escala</text></g></svg>
+<label>Distancia al centro solar · UA <output id=au></output><input type=range id=d min=50 max=200 value=100></label>
+<label>Vuelo del neutrino · % <output id=progress></output><input type=range id=x min=0 max=10000 value=5000></label>
+<button id=start>Centro</button><button id=surface>Superficie</button><button id=end>Llegada</button><button id=home>1 UA</button>
+<p id=where aria-live=polite></p><div id=trip></div>
+</section>
+<article>Para aislar el tiempo de vuelo, situamos la emisión en el centro y al observador en un punto a distancia D. Aproximamos la velocidad de los neutrinos por c = 299 792,458 km/s. La unidad astronómica (UA) equivale a 149 597 870,7 km. Adoptamos R = 696 000 km. El botón de superficie fija la posición exacta en el modelo aunque el deslizador redondee. Cambiar D explora observadores hipotéticos.
+<p><b>La energía tiene otra historia.</b> En la zona radiativa hay absorciones, emisiones y dispersiones. Después predomina la convección. NASA da una escala de unos 170 000 años para la lenta difusión interior. Depende del modelo y de las capas consideradas. El trazo quebrado simboliza transporte de energía. No identifica un fotón original que permanezca intacto hasta salir. Desde la fotosfera el tiempo de vuelo de la luz ya es (D−R)/c.</p>
+<h2>02　El origen de la señal</h2>
+<section><b>Rama pp I · balance de núcleos</b>
+<p>Dos veces　p + p → deuterio + e⁺ + νₑ</p>
+<p>Dos veces　deuterio + p → helio-3 + γ</p>
+<p>Una vez　helio-3 + helio-3 → helio-4 + 2 p</p>
+Al cancelar los pasos intermedios se consumen cuatro protones. Se producen un núcleo de helio-4, dos positrones y dos neutrinos electrónicos, con energía en radiación y movimiento. Los positrones se aniquilan con electrones del medio. Los símbolos p y γ designan protón y fotón gamma.</section>
+El ciclo tiene ramificaciones. En la pp III se forma boro-8, cuya desintegración produce neutrinos de mayor energía. Este pequeño componente fue el que estudió Sudbury en el análisis siguiente. No generalices su fracción electrónica a todos los neutrinos del Sol.
+<h2>03　¿Qué faltaba en Sudbury?</h2>
+<p><b>Observación.</b> Los sensores de Super-Kamiokande, en Japón, registran luz de Cherenkov en agua. La dirección de los electrones de retroceso conserva información sobre la procedencia de los neutrinos. Al acumular sucesos aparece un exceso en la dirección solar. Un destello aislado no identifica con certeza su origen.</p>
+<p><b>Inferencia.</b> En el agua pesada de SNO, en Canadá, la corriente cargada (CC) sobre deuterio produce dos protones y un electrón para los neutrinos solares electrónicos. La corriente neutra (NC) separa el deuterio en protón y neutrón, dejando un neutrino saliente. La captura posterior del neutrón permite detectar el proceso. Los tres sabores activos contribuyen por igual a NC, a igual energía.</p>
+<section><small>SNO　/　PUBLICADO EN 2002</small><p>Flujos de boro-8 inferidos en millones por cm² y segundo, bajo la hipótesis del espectro estándar.</p>
+CC　1,76　(+0,06/−0,05 estadístico, ±0,09 sistemático)
+<div class=track><div style="width:29.3333%;background:#ffc272"></div></div>
+NC　5,09　(+0,44/−0,43 estadístico, +0,46/−0,43 sistemático)
+<div class=track><div style="width:84.8333%;background:#88ebd9"></div></div>
+Escala 0–6. El análisis seleccionó sucesos con energía cinética efectiva desde 5 MeV. Estos flujos ya incorporan la respuesta de cada canal. Dividir dos recuentos brutos no daría la misma fracción.</section>
+<section><small>EXPERIMENTO　/　FLUJOS HIPOTÉTICOS</small>
+<label>Flujo activo total · millones/cm²/s <output id=total></output><input type=range id=f min=0 max=800 value=509></label>
+<label>Fracción electrónica (%) <output id=part></output><input type=range id=q min=0 max=1000 value=346></label>
+<button id=all>Sin conversión</button><button id=fit>Valores centrales</button><button id=faint>Sol más débil sin conversión</button>
+<div id=bars aria-live=polite></div>
+<p>Modelo ideal de flujos equivalentes. CC = flujo total × fracción electrónica. NC = flujo total. Se supone idéntica mezcla efectiva en toda la ventana analizada. El botón de valores centrales usa el cociente exacto de los dos números publicados antes de redondear el control. La escala de estas barras va de 0 a 8.</p></section>
+<details><summary>Reto · ¿y si el Sol produjera menos neutrinos?</summary>Prueba «Sol más débil sin conversión». Se reproduce CC = 1,76, pero también se predice NC = 1,76. El otro canal discrimina entre menor producción y cambio de sabor bajo los supuestos del análisis. La significación estadística requiere el ajuste experimental completo con sus correlaciones.</details>
+<details><summary>¿Significa esto que dos de cada tres cambian siempre?</summary>No. El cociente central 1,76/5,09 ≈ 34,6 % resume este análisis de boro-8. La probabilidad depende de la energía y de la materia atravesada. El ajuste conjunto publicado, que incorpora también dispersión elástica, encuentra una componente no electrónica distinta de cero a 5,3 desviaciones estándar. No se obtiene esa cifra restando barras.</details>
+<details><summary>¿Qué explica la teoría de oscilaciones?</summary>Los sabores electrónico, muónico y tauónico se definen por interacciones débiles. Cada estado de sabor combina estados de masa. Las fases de estos componentes evolucionan de forma distinta y el medio modifica la mezcla efectiva. La propagación en materia solar y el promedio sobre energías y trayectos son esenciales. La animación de ondas ilustra fases, sin asignar trayectorias clásicas a los sabores. El control de fracción explora las consecuencias observables, sin resolver la evolución cuántica.</details>
+<footer><p>Fuentes · <a href="https://science.nasa.gov/sun/facts/">NASA, Sun Facts</a> · <a href="https://online.kitp.ucsb.edu/online/nuclear16/shanahan/pdf/Shanahan_Nuclear16_KITP.pdf#page=21">Shanahan, KITP, cadena pp</a> · <a href="https://arxiv.org/pdf/nucl-ex/0204008">Ahmad et al., SNO, 2002, resultados CC, NC y ajuste de sabores</a> · <a href="https://arxiv.org/pdf/1606.07538">Abe et al., Solar Neutrino Measurements in Super-Kamiokande IV, 2016</a>. Ilustraciones propias sin escala.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+</article><script>
+const $=id=>document.getElementById(id),n=(x,k=2)=>x.toFixed(k).replace('.',','),R=696000,c=299792.458
+let exact=true,atSurface=false
+function render(){
+let au=$('d').value/100,D=149597870.7*au,r=atSurface?R:D*$('x').value/10000
+if(atSurface)$('x').value=R/D*10000
+$('au').textContent=n(au);$('progress').textContent=n(r/D*100,3)+' %'
+$('nu').setAttribute('cx',r<=R?146+123*r/R:269+260*(r-R)/(D-R))
+$('where').textContent=(r===R?'Superficie':r<R?'Interior solar':r>=D?'Llegada':'Espacio')+' · Han pasado '+n(r/c)+' s. Faltan '+n((D-r)/c)+' s.'
+$('trip').innerHTML='<b>Neutrino desde el centro ≈ '+n(D/c)+' s</b><br>Salida del Sol ≈ '+n(R/c)+' s<br>Luz desde la superficie ≈ '+n((D-R)/c)+' s'
+let f=$('f').value/100,q=exact?176/509:$('q').value/1000
+$('total').textContent=n(f);$('part').textContent=n(q*100,1)+' %'
+$('bars').innerHTML=[['CC',f*q,'#ffc272'],['NC',f,'#88ebd9']].map(([s,v,color])=>s+' · '+n(v,3)+'<div class=track><div style="background:'+color+';width:'+v*12.5+'%"></div></div>').join('')+(f?'CC / NC = '+n(q*100,2)+' %':'Flujo nulo. La razón 0/0 no está definida.')
+return [D/c,r/c,(D-R)/c,f*q,f]}
+for(let [id,v] of [['start',0],['surface',0],['end',10000],['home',0]])$(id).onclick=()=>{atSurface=id==='surface';if(id==='home')$('d').value=100;$('x').value=v;render()}
+for(let id of ['fit','all','faint'])$(id).onclick=()=>{exact=id==='fit';$('q').value=exact?346:1000;$('f').value=id==='faint'?176:509;render()}
+oninput=e=>{if(e.target.id==='q')exact=false;if(e.target.id==='x')atSurface=false;render()};render()
+</script></html>

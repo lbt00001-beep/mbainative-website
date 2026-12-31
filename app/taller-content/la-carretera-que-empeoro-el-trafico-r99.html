@@ -1,0 +1,89 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La paradoja de Braess</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4%;max-width:1060px;background:#061324;color:#edf6ff;font:17px/1.6 system-ui}h1,h2,strong{font:normal clamp(34px,5.6vw,62px)/1.1 Georgia;margin:.45em 0}h2,strong{font-size:29px;color:#ffca7d}strong{display:block}section,aside{padding:16px;background:#102941;margin:15px 0;border-radius:14px}aside{border-left:4px solid #ffc272}a,b,output{color:#88ebd9}output{float:right}button,select,summary{background:#204665;color:white;border:0;font:inherit;padding:10px;margin:4px;border-radius:8px;cursor:pointer}input,svg{width:100%;display:block}input{height:34px;margin:0;accent-color:#83eed9}label{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:15px}article{max-width:780px;margin:auto}footer{font-size:15px;border-top:1px solid #53748d}small{letter-spacing:2px;color:#ffc272}td,th{padding:5px;text-align:right}table{width:100%;font-size:15px}
+body{background:#081923}section{min-width:0}button[aria-pressed=true]{background:#9af3da;color:#082937}svg{max-height:425px}table{font-variant-numeric:tabular-nums}td,th{padding:6px 3px;border-bottom:1px solid #335064}td:first-child,th:first-child{text-align:left}input[type=checkbox]{display:inline;width:24px;height:24px;vertical-align:middle}label{margin:10px 0}strong{font-size:25px}button:focus-visible{outline:3px solid orange}@media(max-width:550px){table{font-size:13px}section{padding:10px}}</style>
+<small>CIUDAD EXPERIMENTAL　/　MOVILIDAD</small>
+<h1>La carretera que empeoró el tráfico</h1>
+Tu navegador encuentra un atajo de 36 minutos. Ibas a tardar 58. ¿Seguirá siendo una buena idea cuando los demás vean la misma pantalla?
+<aside><b>Antes de abrir el enlace</b>, mira el tiempo de cada ruta. Después abre A → B y compara el equilibrio con el óptimo. Todas las cifras son ficticias. El mapa representa flujos constantes, con tiempos en minutos.</aside>
+<div class=grid><section>
+<label>Demanda · viajes/h <output id=number></output><input id=q type=range min=0 max=10000 step=100 value=3600></label>
+<button id=few>1 000</button><button id=base>3 600</button><button id=many>8 000</button>
+<label><input type=checkbox id=link> Abrir enlace A → B</label>
+<button id=eq>Equilibrio</button><button id=opt>Óptimo</button><button id=hand>Mi reparto</button>
+<div id=manual hidden>
+<label>Viajes/h por el enlace <output id=zz></output><input id=z type=range min=0 step=10 value=0></label>
+<label>Viajes/h por arriba <output id=aa></output><input id=a type=range min=0 step=10 value=1800></label>
+El resto va por abajo. Al cambiar la demanda se conservan las cantidades manuales hasta donde quepan.</div>
+<p id=hint></p></section>
+<section><svg viewBox="0 0 420 310" id=map role=img aria-label="Red dirigida desde O a D por A o B. La tabla recoge los recorridos y sus tiempos."></svg>
+Verde · minutos = flujo del tramo / 100. Azul · 40 minutos. Ámbar · conexión instantánea ideal. El grosor representa tráfico en cada tramo, también el que comparten dos rutas.</section></div>
+<section aria-live=polite><div id=current></div><table><thead><tr><th>Ruta</th><th>Viajes/h</th><th>Minutos</th><th>Marginal¹</th></tr></thead><tbody id=routes></tbody></table><p id=explain></p>¹ Minutos que suma al conjunto una unidad adicional de flujo en esa ruta, en el límite. El tiempo de una ruta vacía es el que encontraría un usuario de tamaño despreciable.</section>
+<h2>¿Qué cambia al abrir?</h2>
+<section><table><thead><tr><th>Media · min</th><th>Cerrado</th><th>Abierto</th><th>Cambio</th></tr></thead><tbody id=compare></tbody></table>
+<p id=total></p>
+<svg id=chart role=img aria-label="Tiempo medio frente a demanda. La curva naranja de equilibrio abierto supera a la gris entre 2 666,67 y 8 000 viajes por hora."></svg>
+<span style="color:#ffbd75">Naranja · equilibrio abierto</span>　<b>Verde discontinuo · óptimo abierto</b>　Blanco · ambos con enlace cerrado. La vertical señala la demanda seleccionada. Las curvas parten de los límites cuando la demanda tiende a cero.</section>
+<article><h2>Por qué cada conductor elige el atajo</h2>
+Con 3 600 viajes por hora y sin conexión, una mitad usa O → A → D y la otra O → B → D. Todos tardan 18 + 40 = 58 minutos. Al abrir, con ese reparto aún intacto, el primer usuario del enlace tarda 18 + 0 + 18 = 36. Cada persona que cambia de ruta añade tráfico al tramo verde que antes evitaba.
+<p>Incluso con todos en el atajo, cada tramo verde tarda 36 minutos. Sustituir uno por un tramo azul de 40 empeora el viaje. Se alcanza así el <b>equilibrio de Wardrop</b>. Ningún conductor puede mejorar por sí solo. Los 72 minutos superan en 14 la media inicial. Para los viajes de una hora de demanda, eso supone 840 horas-vehículo adicionales. No se está diciendo que todos lleguen en esa misma hora.</p>
+<h2>La cuenta que el navegador omite</h2>
+En un tramo verde con flujo x, el tiempo de cada vehículo es x/100. El total por hora de demanda es x²/100 minutos-vehículo. Su derivada es 2x/100. Una mitad corresponde al usuario adicional y otra a la demora agregada que impone al resto. En un tramo fijo el coste marginal sigue en 40.
+<p>Al dejar 400 viajes por hora en el enlace y repartir los otros 3 200 por mitades, ambos tramos verdes soportan 2 000 cada uno. Su coste marginal es 40. Las tres rutas suman 80 de coste marginal, aunque sus tiempos privados son 60, 60 y 40. Este reparto minimiza el tiempo total. La media es 57,78 minutos. El óptimo ahorra unas 13,33 horas-vehículo frente al cierre, pero los usuarios de los caminos largos tienen incentivos para romperlo.</p>
+<details><summary>Derivación y casos límite</summary>
+Llama Q a la demanda y z al flujo central. Para cualquier z, repartir el resto por mitades minimiza la suma de cuadrados de los flujos verdes. También iguala los tiempos de las dos rutas exteriores. Cada verde lleva x = (Q+z)/2. En equilibrio interior, dos verdes cuestan lo mismo que uno verde y otro azul. Por tanto x = 4 000. En el óptimo interior igualamos costes marginales, lo que da x = 2 000. En ambos casos hay que respetar 0 ≤ z ≤ Q.
+<p><b>Equilibrio abierto</b> · z = máx(0, mín(Q, 8 000 − Q)).<br><b>Óptimo abierto</b> · z = máx(0, mín(Q, 4 000 − Q)).<br>Con cierre z = 0. Para Q = 0, el tiempo total es cero y no existe tiempo medio observado.</p>
+La media de equilibrio sin enlace es 40 + Q/200. Abierto, vale Q/50 hasta 4 000, luego 80 hasta 8 000 y a partir de ahí vuelve al valor sin enlace. Igualando Q/50 y 40 + Q/200 se obtiene 8 000/3. La paradoja ocurre estrictamente entre ese punto y 8 000. El óptimo nunca empeora al abrir porque siempre puede mantener el reparto anterior.</details>
+<details><summary>Prueba · ¿cómo mantener el óptimo?</summary>Con 3 600 y enlace abierto, selecciona «Mi reparto». Pon 400 en el enlace y 1 600 arriba. Un coste adicional percibido equivalente a 20 minutos solo en la conexión igualaría los costes privados de las tres rutas. No se ha sumado ese coste a los tiempos de la tabla. Un peaje real plantea además quién paga y qué se hace con lo recaudado.</details>
+<details><summary>Prueba · ¿siempre conviene cerrar?</summary>Con 1 000, pasar de 45 a 20 minutos beneficia a todos. Con 8 000 las tres rutas abiertas cuestan 80 aun cuando nadie use el enlace. Aumenta la demanda a 10 000 y comprueba por qué el atajo ya no compensa.</details>
+<h2>Qué demuestra el experimento</h2>
+El modelo supone demanda fija, usuarios idénticos e infinitesimales con información completa, un origen y un destino, tiempos estáticos, recorridos dirigidos y sin restricciones adicionales. La animación ilustra redistribuciones posibles y no predice la dinámica de aprendizaje. No modelamos colas que bloquean cruces, demanda inducida, cambios de horario, transporte público, seguridad o emisiones. Una decisión urbana exigiría medir esos efectos y contrastar tiempos reales.
+<footer><p>Dietrich Braess, <a href="https://supernet.isenberg.umass.edu/braess/paradox-original.pdf">Über ein Paradoxon aus der Verkehrsplanung</a> (1968), ejemplo con flujo 6 y tiempos 83 y 92. <a href="https://doi.org/10.1287/trsc.1050.0127">Traducción publicada en Transportation Science</a> (2005). J. G. Wardrop, <a href="https://doi.org/10.1680/ipeds.1952.11259">Some Theoretical Aspects of Road Traffic Research</a> (1952). Red didáctica con parámetros distintos de los originales.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+</article><script>
+const $=id=>document.getElementById(id),num=x=>x==null?'—':x.toLocaleString('es-ES',{maximumFractionDigits:2}),modes=['eq','opt','hand']
+let mode=0
+function model(q,on,k,z=0,a=0){
+ z=on?(k===2?Math.min(q,z):Math.max(0,Math.min(q,(k?4000:8000)-q))):0
+ a=k===2?Math.min(q-z,a):(q-z)/2
+ let b=q-z-a,l=(a+z)/100,r=(b+z)/100,F=[a,b,z],T=[40+l,40+r,l+r],M=[40+2*l,40+2*r,2*(l+r)],total=a*T[0]+b*T[1]+z*T[2]
+ return {F,T,M,total,avg:q?total/q:null,l,r}}
+function draw(q,on,v){
+ let pts=[[34,155],[210,35],[210,275],[386,155]],s='<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="7" orient="auto"><path d="M0 0L14 7L0 14Z" fill="white"/></marker></defs>'
+ let [a,b,z]=v.F
+ for(const [j,k,f,color,x,y,n] of [[0,1,a+z,'#81ecdc',79,69,v.l],[1,3,a,'#83bffa',337,69,40],[0,2,b,'#83bffa',79,250,40],[2,3,b+z,'#81ecdc',337,250,v.r],[1,2,z,'#ffc276',249,159,0]]){
+ if(!on&&j===1&&k===2)continue
+ let [X,Y]=pts[j],[U,V]=pts[k]
+ s+='<path d="M'+X+' '+Y+'L'+(X+U)/2+' '+(Y+V)/2+'L'+U+' '+V+'" stroke="'+color+'" stroke-width="'+(3+15*f/10000)+'" marker-mid="url(#arrow)"/><text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="middle" font-size="20">'+num(n)+'</text>'}
+ pts.forEach(([x,y],i)=>s+='<circle cx="'+x+'" cy="'+y+'" r="19" fill="#081923" stroke="white"/><text fill="white" text-anchor="middle" font-size="20" x="'+x+'" y="'+(y+7)+'">'+'OABD'[i]+'</text>')
+ $('map').innerHTML=s
+ let W=$('chart').clientWidth,X=q=>37+(W-57)*q/10000,Y=v=>217-2*v
+ s='<g font-size="13" fill="white">'
+ for(let i=0;i<=5;i++)s+='<path stroke="#345368" d="M37 '+Y(20*i)+'H'+X(10000)+'"/><text x="4" y="'+(Y(20*i)+4)+'">'+20*i+'</text>'
+ for(let i of [0,4000,8000,10000])s+='<text x="'+X(i)+'" y="238" text-anchor="middle">'+i+'</text>'
+ for(let j=0;j<3;j++)s+='<polyline fill="none" stroke="'+['white','#ffbd75','#87e4ce'][j]+'" stroke-width="'+(4-j)+'" stroke-dasharray="'+(j===2?'5 4':'none')+'" points="'+Array.from({length:101},(_,i)=>X(i*100)+','+Y(i?model(i*100,j>0,+ (j===2)).avg:j?0:40)).join(' ')+'"/>'
+ $('chart').setAttribute('viewBox','0 0 '+W+' 272');$('chart').innerHTML=s+'<path stroke="#ff9e99" d="M'+X(q)+' 17V217"/><text x="37" y="263">Demanda · viajes/h</text></g>'}
+function run(){
+ let q=+$('q').value,on=$('link').checked
+ $('number').textContent=num(q);$('manual').hidden=mode!==2
+ modes.forEach((s,i)=>$(s).setAttribute('aria-pressed',String(mode===i)))
+ $('z').disabled=!on;$('z').max=on?q:0;$('a').max=q-Number($('z').value)
+ let v=model(q,on,mode,+$('z').value,+$('a').value)
+ $('aa').textContent=v.F[0];$('zz').textContent=v.F[2]
+ $('hint').textContent=['Cada usuario elige el menor tiempo disponible.','Se minimiza la suma de minutos de todos los viajes.','Ajusta el flujo y busca una distribución estable.'][mode]
+ draw(q,on,v)
+ $('current').innerHTML=q?'<strong>'+num(v.avg)+' min de media</strong>'+num(v.total/60)+' horas-vehículo por hora de demanda.':'Sin demanda. Tiempo total cero y media indefinida.'
+ let names=['O–A–D','O–B–D','O–A–B–D'].slice(0,on?3:2)
+ $('routes').innerHTML=names.map((n,i)=>'<tr><td>'+n+'</td><td>'+num(v.F[i])+'</td><td>'+num(v.T[i])+'</td><td>'+num(v.M[i])+'</td></tr>').join('')
+ function gap(cost){let c=cost.slice(0,names.length);return Math.max(...c.map((x,i)=>v.F[i]?x:0))-Math.min(...c)}
+ let g=gap(v.T)
+ $('explain').textContent=q?((g>1e-8?'Un usuario de la ruta utilizada más lenta podría ahorrar '+num(g)+' min al cambiar.':'Nadie puede ahorrar tiempo cambiando a solas.')+(gap(v.M)>1e-8?' La coordinación aún puede mejorar el total.':' El reparto minimiza también el tiempo total.')):'Los tiempos de la tabla son hipotéticos.'
+ let h=model(q,false,0),e=model(q,true,0),o=model(q,true,1)
+ $('compare').innerHTML=[e,o].map((x,i)=>'<tr><td>'+['Equilibrio','Óptimo'][i]+'</td><td>'+num(h.avg)+'</td><td>'+num(x.avg)+'</td><td>'+num(q?x.avg-h.avg:null)+'</td></tr>').join('')
+ let delta=(e.total-h.total)/60
+ $('total').textContent=q?(delta>0?'Abrir añade ':delta<0?'Abrir ahorra ':'Abrir no cambia el tiempo total. ')+(delta?num(Math.abs(delta))+' horas-vehículo en equilibrio por hora de demanda.':''):'Sin viajes que comparar.'
+ return v}
+modes.forEach((id,i)=>$(id).onclick=()=>{if(i===2&&mode!==2){let v=run();$('z').value=v.F[2];$('a').max=+$('q').value-v.F[2];$('a').value=v.F[0]}mode=i;run()})
+for(let [id,q] of [['few',1000],['base',3600],['many',8000]])$(id).onclick=()=>{$('q').value=q;run()}
+oninput=onresize=run;run()
+</script></html>

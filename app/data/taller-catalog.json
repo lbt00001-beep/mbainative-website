@@ -1154,5 +1154,217 @@
     "poster": "/taller-media/la-celula-por-dentro-video.jpg",
     "durationSec": 1046,
     "date": "2026-12-31"
+  },
+  {
+    "slug": "la-balanza-que-peso-la-tierra-r93",
+    "title": "La balanza que pesó la Tierra",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Cambia las masas y la distancia para explorar la ley de gravitación.",
+    "resource": "la-balanza-que-peso-la-tierra-r93.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "la-balanza-que-peso-la-tierra-video",
+    "title": "La balanza que pesó la Tierra",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Una balanza de torsión permite medir una fuerza diminuta y calcular la densidad de la Tierra.",
+    "resource": "la-balanza-que-peso-la-tierra-r93.html",
+    "date": "2026-12-31",
+    "driveId": "14_dmJjIQR3mEvB0Row5368ypxR6vPEBv",
+    "poster": "/taller-media/la-balanza-que-peso-la-tierra-video.jpg",
+    "durationSec": 169
+  },
+  {
+    "slug": "sirio-pesar-una-estrella-sin-tocarla-r94",
+    "title": "Sirio: pesar una estrella sin tocarla",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Inclina la órbita y contrasta las masas con medidas del sistema Sirio.",
+    "resource": "sirio-pesar-una-estrella-sin-tocarla-r94.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "sirio-pesar-una-estrella-sin-tocarla-video",
+    "title": "Sirio: pesar una estrella sin tocarla",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "La órbita de dos estrellas revela sus masas sin necesidad de tocarlas.",
+    "resource": "sirio-pesar-una-estrella-sin-tocarla-r94.html",
+    "date": "2026-12-31",
+    "driveId": "1Yf32_YhXvtETY8cDb-FZlgQVKYe7PyVe",
+    "poster": "/taller-media/sirio-pesar-una-estrella-sin-tocarla-video.jpg",
+    "durationSec": 157
+  },
+  {
+    "slug": "el-pulso-invisible-de-la-electricidad-r95",
+    "title": "El pulso invisible de la electricidad",
+    "category": "industria",
+    "kind": "interactivo",
+    "description": "Ajusta generación, inercia y respuesta para observar la frecuencia.",
+    "resource": "el-pulso-invisible-de-la-electricidad-r95.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-pulso-invisible-de-la-electricidad-video",
+    "title": "El pulso invisible de la electricidad",
+    "category": "industria",
+    "kind": "video",
+    "description": "Una red eléctrica busca mantener el ritmo de 50 Hz cuando cambia la demanda.",
+    "resource": "el-pulso-invisible-de-la-electricidad-r95.html",
+    "date": "2026-12-31",
+    "driveId": "1o7DIX7h3BQLiwP876uT9HkmEBjhrcbC1",
+    "poster": "/taller-media/el-pulso-invisible-de-la-electricidad-video.jpg",
+    "durationSec": 243
+  },
+  {
+    "slug": "el-reloj-de-la-tierra-r96",
+    "title": "El reloj de la Tierra",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Experimenta con semividas y una isócrona de plomo.",
+    "resource": "el-reloj-de-la-tierra-r96.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-reloj-de-la-tierra-video",
+    "title": "El reloj de la Tierra",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Los isótopos de los meteoritos ayudan a situar la edad de la Tierra.",
+    "resource": "el-reloj-de-la-tierra-r96.html",
+    "date": "2026-12-31",
+    "driveId": "1vtnMVDJaW6ATqw0s5Hh_me4JEVCAEjk0",
+    "poster": "/taller-media/el-reloj-de-la-tierra-video.jpg",
+    "durationSec": 250
+  },
+  {
+    "slug": "el-valor-de-esperar-r97",
+    "title": "El valor de esperar",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Compara inversión inmediata, espera y abandono bajo incertidumbre.",
+    "resource": "el-valor-de-esperar-r97.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-valor-de-esperar-video",
+    "title": "El valor de esperar",
+    "category": "empresa",
+    "kind": "video",
+    "description": "Un centro de datos ficticio muestra cuándo la flexibilidad vale más que construir hoy.",
+    "resource": "el-valor-de-esperar-r97.html",
+    "date": "2026-12-31",
+    "driveId": "1jv7XHH_oDlKVnq_DOgbKQ3QG62ftVXTw",
+    "poster": "/taller-media/el-valor-de-esperar-video.jpg",
+    "durationSec": 232
+  },
+  {
+    "slug": "los-mensajeros-invisibles-del-sol-r98",
+    "title": "Los mensajeros invisibles del Sol",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Compara señales de Sudbury y explora el viaje desde el Sol.",
+    "resource": "los-mensajeros-invisibles-del-sol-r98.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "los-mensajeros-invisibles-del-sol-video",
+    "title": "Los mensajeros invisibles del Sol",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Los neutrinos permiten estudiar la fusión en el núcleo solar y sus cambios de tipo.",
+    "resource": "los-mensajeros-invisibles-del-sol-r98.html",
+    "date": "2026-12-31",
+    "driveId": "16UDCQiw8hS_xchOSD7kUaeelWMlr3k1w",
+    "poster": "/taller-media/los-mensajeros-invisibles-del-sol-video.jpg",
+    "durationSec": 245
+  },
+  {
+    "slug": "la-carretera-que-empeoro-el-trafico-r99",
+    "title": "La carretera que empeoró el tráfico",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Abre o cierra el enlace y compara el equilibrio individual con el óptimo colectivo.",
+    "resource": "la-carretera-que-empeoro-el-trafico-r99.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "la-carretera-que-empeoro-el-trafico-video",
+    "title": "La carretera que empeoró el tráfico",
+    "category": "economia",
+    "kind": "video",
+    "description": "Una nueva conexión puede empeorar el tráfico cuando cada conductor elige por su cuenta.",
+    "resource": "la-carretera-que-empeoro-el-trafico-r99.html",
+    "date": "2026-12-31",
+    "driveId": "1CQn0Plt_AEYZ9AhllBg2XqrqA_Gxo7XJ",
+    "poster": "/taller-media/la-carretera-que-empeoro-el-trafico-video.jpg",
+    "durationSec": 250
+  },
+  {
+    "slug": "el-problema-de-molyneux-r100",
+    "title": "El problema de Molyneux",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Explora el emparejamiento entre tacto y visión y los resultados de Held y colaboradores.",
+    "resource": "el-problema-de-molyneux-r100.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-problema-de-molyneux-video",
+    "title": "El problema de Molyneux",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Una pregunta de Locke y Molyneux une filosofía y experimentos sobre la percepción.",
+    "resource": "el-problema-de-molyneux-r100.html",
+    "date": "2026-12-31",
+    "driveId": "1mdMKmWiKBs-Es1NmLn4g-OOYyadxtJV1",
+    "poster": "/taller-media/el-problema-de-molyneux-video.jpg",
+    "durationSec": 242
+  },
+  {
+    "slug": "la-escalera-rota-r101",
+    "title": "La escalera rota",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Explora cómo las cohortes de aprendices sostienen la formación de expertos.",
+    "resource": "la-escalera-rota-r101.html",
+    "date": "2026-12-31",
+    "projectId": "la-escalera-rota",
+    "formatLabel": "Abrir laboratorio"
+  },
+  {
+    "slug": "la-escalera-rota-r102",
+    "title": "La escalera rota",
+    "category": "empresa",
+    "kind": "ficha",
+    "description": "Informe sobre formación de expertos y automatización, con fuentes y supuestos.",
+    "resource": "la-escalera-rota-r102.html",
+    "date": "2026-12-31",
+    "projectId": "la-escalera-rota",
+    "formatLabel": "Leer el informe"
+  },
+  {
+    "slug": "el-consejo-de-brujula-r103",
+    "title": "El consejo de Brújula",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Simula las decisiones económicas y el reparto de beneficios de una editorial ficticia.",
+    "resource": "el-consejo-de-brujula-r103.html",
+    "date": "2026-12-31",
+    "projectId": "el-consejo-de-brujula",
+    "formatLabel": "Abrir laboratorio"
+  },
+  {
+    "slug": "el-consejo-de-brujula-r104",
+    "title": "El consejo de Brújula",
+    "category": "empresa",
+    "kind": "ficha",
+    "description": "Guía del alumno con el caso, las reglas y la rúbrica de la sesión.",
+    "resource": "el-consejo-de-brujula-r104.html",
+    "date": "2026-12-31",
+    "projectId": "el-consejo-de-brujula",
+    "formatLabel": "Guía del alumno"
   }
 ]

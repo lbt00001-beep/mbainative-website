@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La escalera rota · Economía del aprendizaje</title><style>
+*{box-sizing:border-box}body{margin:auto;background:#f8f6ee;color:#132e39;max-width:1040px;padding:4%;font:18px/1.58 system-ui}header{background:#112e39;color:white;padding:5%;border-radius:15px;position:relative}header:after{content:"";position:absolute;right:6%;top:14%;width:10%;height:35%;background:#ffb465;clip-path:polygon(0 80%,25% 80%,25% 60%,50% 60%,50% 100%,0 100%,0 80%,75% 20%,75% 0,100% 0,100% 100%,75% 100%,75% 20%)}h1,h2,strong{font:normal clamp(32px,6vw,66px)/1.12 Georgia;margin:.42em 0}h2{font-size:32px;margin-top:1.2em}strong{font-size:26px;display:block}small{color:#ffc27a;letter-spacing:2px;font: bold 13px system-ui}article{max-width:780px;margin:auto}aside,section{padding:20px;background:white;border-radius:12px;margin:20px 0}aside{border-left:5px solid #d78331;background:#fcead2}a,b,output{color:#006257}table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:9px 6px;text-align:right;border-bottom:1px solid #c7d5d3;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}button{background:#143c48;color:white;border:0;font:inherit;cursor:pointer;padding:10px 14px;margin:4px;border-radius:7px}label{display:block;font-size:16px}output{float:right;font-weight:bold}input,svg{width:100%;accent-color:#087565}input{height:32px;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.scroll{overflow:auto}footer{font-size:15px;border-top:1px solid;padding-top:15px;margin-top:26px}summary{cursor:pointer;font-weight:bold;padding:10px}@media(max-width:540px){body{font-size:16px}section{padding:10px}td,th{font-size:13px;padding:7px 3px}}@media print{body{background:white;font-size:11pt}header{color:black}h2{break-after:avoid}section,aside,table{break-inside:avoid}button{display:none}}
+</style><header><small>TALLER　 /　 TRABAJO E IA　　 EDICIÓN 31.12.2026</small><h1>La escalera rota</h1>¿Quién formará a los expertos si la IA reduce la contratación júnior?</header>
+<h2>Laboratorio de cohortes</h2>Una cohorte reúne a quienes empiezan juntos. Cada plan admite un grupo al principio de cada año. Prueba a reducir las bajas o a aumentar el abandono. ¿Sigue siendo suficiente la tutoría?
+<aside>Empresa ficticia · Año 0 con 100 expertos y 100 necesarios. Todos los parámetros son supuestos. El 19 % relativo del estudio de Stanford compara empleo juvenil entre ocupaciones estadounidenses. No determina ningún control.</aside>
+<button id=base>Ejemplo inicial</button><button id=low>Retención alta</button><button id=exitJ>Abandono del 5 %</button><button id=weak>Tutoría sin mejora</button>
+<section class=grid id=controls></section>
+<h2>Expertos al cierre de cada año</h2>
+<section><div id=legend></div><svg id=plot role=img aria-label="Trayectorias de los tres planes y demanda. Cifras en la tabla anual."></svg>
+<label>Año de lectura <output id=year></output><input type=range id=read min=0 max=12 value=12></label>
+<div id=summary aria-live=polite></div></section>
+<h2>La cuenta de cada cohorte nueva</h2>
+<div class=grid id=cards></div>
+<aside id=limit></aside>
+<details open><summary>Cómo reproducir los resultados</summary>
+<p>Si entran H personas y abandona cada año una fracción a de quienes siguen, tras L años quedan H(1−a)ᴸ. La fracción p de quienes quedan supera una evaluación común. El resto sale de la vía de promoción. Promociones esperadas P = H(1−a)ᴸp. El CSV vincula los costes a la cohorte que entra ese año, aunque sus aptos lleguen más tarde. El coste completo c se compromete al entrar, también para quien abandona. Por experto cuesta Hc/P si P es positivo.</p>
+<p>Los primeros L−1 cierres reciben diez promociones cada uno de grupos previos ya comprometidos. Después se aplica P. Cada cierre Eₜ = Eₜ₋₁(1−b) + promociones, donde b es la fracción de bajas expertas. Demanda Dₜ = 100(1+g)ᵗ. Faltan max(0,Dₜ−Eₜ). No se despide el excedente. Para mantener cobertura exacta de un año al siguiente partiendo justo de Dₜ₋₁ hacen falta max(0,b+g) × Dₜ₋₁ incorporaciones.</p>
+<p>Son valores esperados, sin redondeos intermedios. El plazo es común y los cambios solo afectan a nuevas cohortes, salvo las bajas expertas y el cambio de demanda que rigen desde el primer cierre. Variar el plazo cambia cuántas cohortes antiguas quedan. No hay contrataciones externas, límite de mentores ni efecto automático de la IA. El coste cubre formación, herramientas y supervisión, sin salarios ordinarios ni valor del trabajo hecho. La brecha mide capacidad interna, no vacantes observadas.</p></details>
+<details><summary>Tabla anual · personas esperadas</summary><div id=annual class=scroll></div></details>
+<button id=save>Descargar escenario CSV</button>
+<script>
+const el=x=>document.getElementById(x),fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2,minimumFractionDigits:2})
+const specs=[['Años hasta promoción',1,7,3],['Bajas expertas (%)',0,30,10],['Abandono anual (%)',0,40,0],['Variación demanda (%)',-10,10,0],['Altas · mantener',0,40,20],['Altas · recorte ≤ base',0,20,10],['Altas · tutoría IA',0,40,15],['Aptos sin tutoría IA (%)',0,100,50],['Aptos con tutoría IA (%)',0,100,70],['Coste base por alta (€)',0,15000,6000,500],['Extra tutoría por alta (€)',0,8000,2000,500]]
+el('controls').innerHTML=specs.map(([s,l,h,v,d],i)=>'<label for="i'+i+'"><output id="o'+i+'"></output>'+s+'<input id="i'+i+'" type=range min="'+l+'" max="'+h+'" step="'+(d||1)+'" value="'+v+'"></label>').join('')
+const names=['Mantener','Recortar','Tutoría IA','Demanda'],colors=['#00665d','#ac3714','#6845ac','#142738'],dash=['','9 4','2 3','14 5 3 5']
+let rows
+function run(){
+el('i5').max=Math.min(20,+el('i4').value)
+let raw=specs.map((_,i)=>+el('i'+i).value)
+raw.forEach((x,i)=>el('o'+i).textContent=x)
+let [L,b,a,g,H,C,A,p,z,c,d]=raw
+let D=Array.from({length:13},(_,t)=>100*(1+g/100)**t),k=+el('read').value
+let survival=(1-a/100)**L
+rows=[['plan','cierre','expertos','demanda','faltan','promociones_cierre','coste_cohorte_eur','eur_por_apto',...specs.map(s=>s[0])]]
+let list=[H,C,A].map((h,i)=>{
+let P=h*survival*(i===2?z:p)/100,B=h*(c+(i===2?d:0)),E=[100]
+for(let t=0;t<=12;t++){
+let f=t===0?0:t<L?10:P
+if(t)E.push(E[t-1]*(1-b/100)+f)
+rows.push([names[i],t,E[t],D[t],Math.max(0,D[t]-E[t]),f,t?B:'',t&&P?B/P:'',...raw])}
+return {E,P,B,first:E.findIndex((x,t)=>x<D[t]-1e-9)}})
+let all=[...list.map(x=>x.E),D],max=Math.ceil(Math.max(...all.flat())/20)*20
+let W=el('plot').clientWidth||640,Y=v=>224-200*v/max,X=t=>44+t*(W-58)/12
+el('plot').setAttribute('viewBox','0 0 '+W+' 260')
+let s=''
+for(let i=0;i<=4;i++){let v=i*max/4;s+='<path stroke="#d6dcda" d="M42 '+Y(v)+'H'+W+'"/><text y="'+(Y(v)+5)+'" x="0">'+v+'</text>'}
+for(let t=0;t<=12;t+=2)s+='<text x="'+X(t)+'" y="248" text-anchor="middle">'+t+'</text>'
+s+='<path stroke="#987357" d="M'+X(k)+' 12V225"/>'
+let line=i=>'stroke="'+colors[i]+'" stroke-width="'+(i===3?2:3)+'" stroke-dasharray="'+dash[i]+'"'
+el('legend').innerHTML=names.map((n,i)=>'<span style="display:inline-block;margin-right:12px"><svg style="width:32px;height:16px"><path d="M0 10H32" '+line(i)+'/></svg> '+n+'</span>').join('')
+all.forEach((v,i)=>s+='<polyline fill="none" '+line(i)+' points="'+v.map((y,t)=>X(t)+','+Y(y)).join(' ')+'"/>')
+el('plot').innerHTML=s
+el('year').textContent=k
+el('summary').innerHTML='<p>Demanda del año '+k+' · <b>'+fmt(D[k])+'</b> expertos</p><table><tr><th>Plan</th><th>Expertos</th><th>Faltan</th><th>Primer déficit¹</th></tr>'+list.map(({E,first},i)=>'<tr><td>'+names[i]+'</td><td>'+fmt(E[k])+'</td><td>'+fmt(Math.max(0,D[k]-E[k]))+'</td><td>'+(first<0?'Ninguno':'Año '+first)+'</td></tr>').join('')+'</table>¹ En los doce años, incluso después del cursor. Las curvas coincidentes pueden ocultarse.'
+el('cards').innerHTML=list.map(({P,B},i)=>'<section style="border-top:4px solid '+colors[i]+'">'+names[i]+'<strong>'+fmt(P)+' aptos</strong>'+fmt(B)+' € por grupo<br><b>'+(P?fmt(B/P)+' € por experto':'Sin coste unitario definido')+'</b></section>').join('')
+let need=Math.max(0,D[L]-100*(1-b/100)**L-10*Array.from({length:L-1},(_,j)=>(1-b/100)**(j+1)).reduce((x,y)=>x+y,0))
+el('limit').textContent='En el año '+L+' la primera promoción nueva debe aportar '+fmt(need)+' expertos para cubrir la demanda de ese cierre. '+(need<1e-9?'Las cohortes anteriores y los expertos que siguen bastan.':need>A*survival+1e-9?'Ni con un 100 % de aptos bastarían las plazas de tutoría.':'La tutoría necesita al menos un '+fmt(100*need/(A*survival))+' % de aptos entre quienes permanecen (umbral redondeado).')
+el('annual').innerHTML='<table><tr><th>Año</th>'+names.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+D.map((_,t)=>'<tr><td>'+t+'</td>'+all.map(q=>'<td>'+fmt(q[t])+'</td>').join('')+'</tr>').join('')+'</table>'
+return all}
+for(let [id,j,v] of [['base'],['low',1,5],['exitJ',2,5],['weak',8,50]])el(id).onclick=()=>{el('i5').max=20;specs.forEach((r,i)=>el('i'+i).value=i===j?v:r[3]);el('read').value=12;run()}
+function csv(){return '\ufeff'+rows.map(r=>r.map(x=>typeof x==='number'?String(+x.toFixed(9)).replace('.',','):x).join(';')).join('\r\n')}
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='Escalera-escenario.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+onresize=oninput=run;run()
+</script>
+<footer>Fuentes primarias · Consulta del 31 de diciembre de 2026. Solo los enlaces requieren conexión.
+<p>1 · Brynjolfsson, Chandar y Chen, <a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/">Canaries in the Coal Mine?</a>, Stanford Digital Economy Lab, revisión del 12 de agosto de 2026. <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Documento de trabajo</a>, resumen, muestra ADP y figura 3, pp. 10–11.</p>
+<p>2 · Institute of Student Employers, <a href="https://ise.org.uk/knowledge/insights/615/graduate_jobs_stabilise_but_ai_use_disrupts_recruitment">Student Recruitment Report 2026, resultados públicos</a>, 14 de octubre de 2026. Ciclo 2025/26.</p>
+<p>3 · Office for National Statistics, <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/jobsandvacanciesintheuk/december2026">Vacancies and jobs in the UK</a>, 15 de diciembre de 2026, resultados principales y variabilidad muestral.</p></footer></html>

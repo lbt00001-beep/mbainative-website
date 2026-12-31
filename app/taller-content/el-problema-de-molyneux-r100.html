@@ -1,0 +1,79 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El problema de Molyneux</title>
+<style>
+*{box-sizing:border-box}body{background:#161523;color:#f7f0e4;margin:auto;max-width:940px;padding:4%;font:18px/1.55 system-ui}header{background:linear-gradient(110deg,#363249,#182e3a);padding:5%;border-radius:18px}h1,h2,strong{font:normal clamp(32px,6vw,60px)/1.09 Georgia;margin:.45em 0}h2,strong{font-size:31px;color:#ffcf91}h2{margin-top:1.4em}small{letter-spacing:2px;color:#ffdba0}a,b,output{color:#8df0dc}section,aside{border-radius:15px;background:#25283b;padding:17px;margin:17px 0}aside{border-left:4px solid #ffbd79}button,select,summary{font:inherit;color:white;border:1px solid #7690a3;padding:11px;background:#283d50;border-radius:10px;margin:5px;cursor:pointer}button:hover,button:focus-visible,summary:focus-visible{outline:3px solid #ffce88}button:disabled{opacity:.65;cursor:default}svg{display:block;width:100%}header svg{max-height:160px}#choices{display:grid;grid-template-columns:1fr 1fr}#choices button{font-size:16px}#choices svg{height:105px}footer{font-size:15px;border-top:1px solid #52606f;padding-top:14px}input{width:100%;height:30px;accent-color:#ffce88}.track{background:#111727;position:relative;border-radius:7px;margin-bottom:18px}.track:after{content:'';position:absolute;left:50%;top:-5px;height:30px;border-left:2px dashed white}.track div{height:20px;border-radius:7px}#prompt{font:normal 34px Georgia;text-align:center;color:#ffdc9c} @media(max-width:500px){section{padding:10px}body{font-size:16px}button{padding:9px}}
+</style>
+<header><small>FILOSOFÍA EXPERIMENTAL　/　PERCEPCIÓN</small><h1>El problema de Molyneux</h1>
+<svg viewBox="0 0 560 170" role=img aria-label="Esfera y cubo del mismo material, ilustración"><defs><radialGradient id=g cx=".32" cy=".23" r=".77"><stop stop-color="#fffcf2"/><stop offset=".7" stop-color="#aaa697"/><stop offset="1" stop-color="#4c4948"/></radialGradient></defs><circle cx="145" cy="85" r="71" fill="url(#g)"/><path fill="#efe7d8" d="M337 37L412 9 482 40 406 73Z"/><path fill="#aba797" d="M337 37L406 73 406 163 337 122Z"/><path fill="#625d5a" d="M406 73L482 40 482 129 406 163Z"/></svg>
+¿Podríamos reconocer con la vista lo que antes solo tocábamos?</header>
+<h2>1　Toma partido antes de mirar los datos</h2>
+Un adulto ciego de nacimiento distingue al tacto un cubo y una esfera del mismo metal y tamaño parecido. Imagina que empieza a ver. Antes de tocar de nuevo las piezas, ¿podría identificar cuál es cuál con certeza?
+<section id=vote><button>Sí, por la geometría</button><button>No de inmediato</button><button>Depende de qué pueda ver</button><p aria-live=polite id=reason>Elige una respuesta provisional. Podrás cambiarla.</p></section>
+El planteamiento procede de una carta de William Molyneux recogida por John Locke en el libro II, capítulo IX, § 8 de su ensayo. Ambos dudan de que se pueda identificar con certeza cada objeto a primera vista. La presión desigual de un ángulo sobre la mano no enseña por sí misma qué patrón de luz corresponde a ese ángulo. El pasaje aparece en una discusión sobre cuánto añade el juicio habitual a lo que vemos. Esta es una paráfrasis.
+<p><b>La réplica más fuerte.</b> Una arista es una discontinuidad en la orientación de una superficie. Tal vez esa relación espacial sea accesible a varios sentidos. Si quien mira ya sabe extraerla de sombras y contornos, podría reconocerla sin haber asociado una imagen concreta a una sensación táctil. La condición «si ya sabe extraerla» es precisamente lo que cuesta poner a prueba.</p>
+<h2>2　Un juego con dos códigos</h2>
+<aside>Ejercicio inventado. Todo se presenta a la vista. Explora la diferencia entre discriminar, aprender una regla y transferirla. No simula la ceguera, el tacto ni la experiencia de quienes participaron en el estudio.</aside>
+Una máquina etiqueta figuras con dos sílabas. Cada parte de la etiqueta corresponde a un rasgo. En cuatro ensayos elige sin pistas. Después recibirás cuatro ejemplos corregidos. Por último intenta descifrar dos combinaciones que no aparecieron como etiquetas en las fases anteriores.
+<section><label>Clave de la partida <select id=key><option>Ámbar</option><option>Índigo</option><option>Jade</option></select></label><button id=again>Reiniciar</button>
+<p id=phase></p><div id=prompt></div><div id=choices></div>
+<p id=feedback role=status></p><button id=next hidden>Continuar</button>
+<div id=memory></div></section>
+<details><summary>Qué pone a prueba este juego</summary>La clave es arbitraria y se mantiene fija al reiniciar. Cambia de clave para explorar otra correspondencia. Una relación entre sentidos podría apoyarse en estructura espacial compartida, algo que la arbitrariedad de las sílabas deja fuera. Los ejemplos corregidos aquí son deliberados. En el estudio no hubo ese entrenamiento específico entre sesiones. Diez respuestas de una sola persona no proporcionan una medición psicológica fiable.</details>
+<h2>3　Lo que hicieron Held y sus colaboradores</h2>
+En 2011, el equipo de Project Prakash publicó resultados de cinco participantes de 8, 12, 14, 16 y 17 años. Cuatro presentaban cataratas congénitas bilaterales densas y uno opacidad corneal congénita bilateral. Podían distinguir luz y oscuridad antes del tratamiento y dos localizaban una luz intensa. Ninguno discriminaba formas. Las pruebas iniciales se realizaron en las primeras 48 horas tras el tratamiento.
+<p>Usaron 20 pares de formas tridimensionales sencillas. Había que encontrar entre dos piezas la que coincidía con una muestra. Esta tarea evita tener que conocer los nombres de las formas. No reproduce literalmente el cubo y la esfera ni exige una respuesta verbal sobre ellos.</p>
+<section><small>FIGURA 2A　/　MEDIAS PUBLICADAS　/　5 PARTICIPANTES</small>
+<p>Tacto → tacto　<b>98 %</b></p><div class=track><div style="width:98%;background:#83dcca"></div></div>
+<p>Vista → vista　<b>92 %</b></p><div class=track><div style="width:92%;background:#83dcca"></div></div>
+<p>Tacto → vista　<b>58 %</b></p><div class=track><div style="width:58%;background:#ffbe79"></div></div>
+Escala 0–100 %. La línea señala el 50 % esperado al elegir a ciegas entre dos alternativas equiprobables. Las barras representan medias de aciertos por participante. El 58 % no es un porcentaje de personas.
+<p><label>Compara la prueba cruzada con <select id=ref><option value=50>Azar</option><option value=98>Tacto</option><option value=92>Vista</option></select></label></p><output id=diff></output></section>
+Los controles dentro de un sentido indican que los jóvenes podían discriminar las piezas de esa tarea. En cada sesión inicial cruzada, el contraste binomial bilateral publicado dio p &gt; 0,25 frente al azar. No permite concluir que cada persona estuviera adivinando ni que su capacidad fuese exactamente nula.
+<section><small>EXPERIMENTO MATEMÁTICO INDEPENDIENTE</small><p>¿Con qué frecuencia se igualaría o superaría una puntuación por suerte? Supón elecciones independientes con probabilidad ½. Son ensayos hipotéticos, sin reconstruir respuestas individuales del artículo.</p>
+<label>Número de ensayos <output id=n1></output><input id=n type=range min=2 max=60 value=20></label>
+<label>Aciertos mínimos <output id=k1></output><input id=k type=range min=0 max=20 value=12></label>
+<strong id=prob></strong>Probabilidad unilateral de conseguir al menos esa puntuación. Sumamos las combinaciones de n elementos tomados de j en j para j desde el mínimo hasta n y dividimos por 2ⁿ. No es el contraste bilateral del artículo.</section>
+<h2>4　Una pista que llega después</h2>
+Volvieron tres participantes. La figura 2b permite calcular los intervalos entre pruebas, de 5, 7 y 140 días. El 12 y el 17 de enero de 2007 se evaluó al participante con el intervalo más breve. Los investigadores observaron mejoras con objetos nuevos similares y sin entrenamiento específico intermedio. La vida cotidiana ofrecía oportunidades de ver y tocar. El estudio no aisló por sorteo qué experiencias causaron el cambio.
+<aside><b>Un resultado, dos lecturas.</b> La respuesta inmediata débil y la mejora posterior encajan con aprender correspondencias. También cabe que ya hubiera alguna estructura común y que al principio costara reconstruir volúmenes a partir de la imagen. Dos piezas visibles pueden distinguirse mediante una pista plana sin reconstruir sus caras ocultas.</aside>
+<details><summary>¿Qué observación ayudaría a separar esas explicaciones?</summary>Imagina una tarea solo visual que obligue a reconocer una pieza desde ángulos distintos, sin repetir contorno. Si esa capacidad fuese buena y el emparejamiento cruzado siguiera bajo, perdería fuerza la explicación basada exclusivamente en dificultades visuales tridimensionales. Aun así quedarían la memoria de la muestra y la traducción entre formatos. Es una propuesta conceptual.</details>
+<p>El experimento pone en dificultades una transferencia espontánea robusta para estos objetos y estas personas. Deja abierta la cuestión más amplia de qué estructura espacial compartimos de partida. ¿Cambiaría tu primera respuesta si se permitiera observar los objetos al girar?</p>
+<footer><b>Fuentes y créditos</b>
+<p><a href="https://www.gutenberg.org/cache/epub/10615/pg10615.txt">Locke, An Essay Concerning Humane Understanding, vol. I</a>, II, IX, § 8, edición pública de Project Gutenberg 10615. Busca «Molineux», grafía de esta edición.</p>
+<p>R. Held et al., <a href="https://www.nature.com/articles/nn.2795">The newly sighted fail to match seen with felt</a>, Nature Neuroscience 14, 551–553 (2011). <a href="https://web.stanford.edu/~paulsko/papers/Molyneux_NatureNeuro2011.pdf">Texto y figuras 1 y 2</a>. <a href="https://www.nature.com/articles/nn0911-1217d">Corrección editorial</a> del nombre de Beatrice de Gelder. Gráficos propios.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id)
+document.querySelectorAll('#vote button').forEach((b,i)=>b.onclick=()=>$('reason').textContent=['¿Cómo sabrías que una línea de sombra corresponde a la arista que tocaste?','¿Qué experiencia mínima bastaría para tender el puente entre sentidos?','¿Qué control mostraría que distingue las piezas sin necesidad de tocarlas?'][i])
+let j,s,score,targets=[0,3,4,1,3,1,0,4,2,5]
+const nameOf=x=>['círculo','triángulo','cuadrado'][x>>1]+(x%2?' dorado':' verde')
+const code=x=>['LU','MA','TE'][((x>>1)+s)%3]+' · '+['PO','RI'][(x+s)%2]
+function reset(){j=0;s=$('key').selectedIndex;score=[0,0,0];$('memory').textContent='';show()}
+function show(){
+let a=targets[j],h=Math.min(2,j>>2),other=j%2?a^1:(a+2)%6
+$('next').hidden=true;$('choices').replaceChildren();$('feedback').textContent=''
+if(j===10){
+$('phase').textContent='Antes '+score[0]+'/4 · Con corrección '+score[1]+'/4 · Transferencia '+score[2]+'/2'
+$('prompt').textContent='La regla'
+$('feedback').textContent='La primera sílaba indica forma y la segunda color. Dos intentos permiten acertar por suerte. Explica la regla sin mirar y prueba otra clave.'
+$('memory').innerHTML=[0,1,2,3,4,5].map(x=>code(x)+' → '+nameOf(x)).join('<br>');return}
+$('phase').textContent=(j+1)+'/10 · '+['Sin pistas','Aprendizaje','Combinaciones nuevas'][h]
+$('prompt').textContent=code(a)
+let pair=[a,other];if('1001100101'[(j+3*s)%10]==1)pair.reverse()
+for(let x of pair){
+let b=document.createElement('button')
+b.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><g fill="'+(x%2?'#ffc678':'#75edc8')+'">'+['<circle cx="50" cy="50" r="38"/>','<path d="M50 7L94 85H6Z"/>','<rect x="15" y="15" width="70" height="70"/>'][x>>1]+'</g></svg>'+nameOf(x)
+b.onclick=()=>{score[h]+=Number(x===a);for(let el of $('choices').children)el.disabled=true
+$('feedback').textContent=h===1?(x===a?'Exacto. ':'Fíjate en la pareja. '):'Elección anotada.'
+if(h===1)$('memory').innerHTML+=code(a)+' → '+nameOf(a)+'<br>'
+$('next').hidden=false;$('next').textContent=j===9?'Ver resultados':'Continuar';$('next').focus()}
+$('choices').append(b)}
+}
+$('next').onclick=()=>{j++;show();$('choices').firstChild?.focus()}
+$('key').onchange=$('again').onclick=reset;reset()
+function calc(){
+$('diff').textContent=(58-$('ref').value)+' puntos porcentuales respecto a la referencia.'
+let n=+$('n').value;$('k').max=n;let k=+$('k').value;$('n1').value=n;$('k1').value=k
+let c=1,p=0;for(let i=0;i<=n;i++){if(i>=k)p+=c;c=c*(n-i)/(i+1)}
+p/=2**n;$('prob').textContent=(p>0.999999&&k?'≈ 100':(100*p).toLocaleString('es-ES',{maximumSignificantDigits:5}))+' % · ';return p}
+for(let id of ['n','k','ref'])$(id).oninput=calc;calc()
+</script></html>

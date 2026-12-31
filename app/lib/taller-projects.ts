@@ -20,7 +20,7 @@ export const normalizeTallerText = (text: string) => text.normalize('NFD').repla
 export function groupTallerProjects(items: TallerItem[]): TallerProject[] {
   const groups = new Map<string, {items: TallerItem[]; order: number}>();
   items.forEach((item, order) => {
-    const key = item.category + ':' + (item.resource || item.slug);
+    const key = item.category + ':' + (item.projectId ? 'project:' + item.projectId : (item.resource || item.slug));
     const group = groups.get(key);
     if (group) group.items.push(item);
     else groups.set(key, {items: [item], order});

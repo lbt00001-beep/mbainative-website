@@ -13,6 +13,8 @@ test('el catálogo del taller tiene identificadores únicos y categorías conoci
     assert.ok(categories.has(item.category));
     assert.ok(['interactivo','ficha','video'].includes(item.kind));
     assert.ok(item.title && item.description);
+    assert.match(item.date??'',/^\d{4}-\d{2}-\d{2}$/,item.slug);
+    assert.equal(new Date(item.date).toISOString().slice(0,10),item.date,item.slug);
   }
 });
 test('cada recurso publicado existe y los vídeos tienen reproductor',()=>{

@@ -1110,7 +1110,8 @@
     "resource": "el-jurado-de-las-nueve-ia-r90.html",
     "driveId": "1rBtqtMsFaU472GE6Qb1u9-AcAg1wlm3M",
     "poster": "/taller-media/el-jurado-de-las-nueve-ia-video.jpg",
-    "durationSec": 129
+    "durationSec": 129,
+    "date": "2026-12-31"
   },
   {
     "slug": "el-banco-que-se-quedo-sin-efectivo-r91",
@@ -1130,6 +1131,7 @@
     "resource": "el-banco-que-se-quedo-sin-efectivo-r91.html",
     "driveId": "1lHLNGRBFpczYX_N-5aV4TQTUqEmv5gBG",
     "poster": "/taller-media/el-banco-que-se-quedo-sin-efectivo-video.jpg",
-    "durationSec": 133
+    "durationSec": 133,
+    "date": "2026-12-31"
   }
 ]

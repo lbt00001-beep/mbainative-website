@@ -1133,5 +1133,26 @@
     "poster": "/taller-media/el-banco-que-se-quedo-sin-efectivo-video.jpg",
     "durationSec": 133,
     "date": "2026-12-31"
+  },
+  {
+    "slug": "la-celula-por-dentro-r92",
+    "title": "Atlas de la célula por dentro",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Sigue 39 mecanismos celulares con esquemas, transcripción, balances de energía y preguntas razonadas.",
+    "resource": "la-celula-por-dentro-r92.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "la-celula-por-dentro-video",
+    "title": "La célula por dentro",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Un viaje de 13 capítulos por las máquinas moleculares de una célula animal, desde la membrana hasta la división.",
+    "resource": "la-celula-por-dentro-r92.html",
+    "driveId": "1U9SGXUp-Nh3eaZgbAjht2goIS-LsHbwM",
+    "poster": "/taller-media/la-celula-por-dentro-video.jpg",
+    "durationSec": 1046,
+    "date": "2026-12-31"
   }
 ]

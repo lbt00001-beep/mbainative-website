@@ -1049,5 +1049,26 @@
     "driveId": "113KIoy4YuLg-umTBoLzYfao4hCyxlHpX",
     "poster": "/taller-media/sevilla-cuando-el-dinero-perdio-valor-video.jpg",
     "durationSec": 127
+  },
+  {
+    "slug": "el-tren-y-los-dos-destellos-r88",
+    "title": "El tren y los dos destellos",
+    "category": "ciencia",
+    "kind": "interactivo",
+    "description": "Cambia de sistema de referencia y compara dos sucesos mediante un diagrama espacio-tiempo.",
+    "resource": "el-tren-y-los-dos-destellos-r88.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-tren-y-los-dos-destellos-video",
+    "title": "El tren y los dos destellos",
+    "category": "ciencia",
+    "kind": "video",
+    "description": "Un tren ideal y dos destellos revelan por qué la simultaneidad depende del sistema de referencia.",
+    "resource": "el-tren-y-los-dos-destellos-r88.html",
+    "date": "2026-12-31",
+    "driveId": "1sv8yAvqmDNtHqk4_B3YibQPXx7ero-_i",
+    "poster": "/taller-media/el-tren-y-los-dos-destellos-video.jpg",
+    "durationSec": 124
   }
 ]

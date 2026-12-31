@@ -265,6 +265,16 @@ def scene(k):
     yy=77-a*9+j*10;xx=x+13+5*math.sin(j/4*math.pi)
     grain+=G(xx-4,yy,E(0,0,4,8,'W','H'),1,-30)+G(xx+5,yy+3,E(0,0,4,8,'W','H'),1,35)
   return base+stacks+grain+coinface+P('M89 142L115 130 133 138 161 105 185 115','none','L',1.4,.65)+arrow(164,104,188,112,'L')
+ if k=='r88':
+  # Original editorial spacetime diagram and rail carriage.
+  grid=graph(92,36,293,191)+line(236,30,236,230,'L',1,.4)+line(89,137,383,137,'L',1,.4)
+  rays=P('M109 222L356 40M109 40L356 222','none','H',1.8,.65)+P('M145 202L324 64','none','L',2.2,.9)
+  events=C(145,202,7,'W','L')+C(324,64,7,'A','H')
+  carriage=G(149,161,poly([(0,14),(17,-1),(119,-1),(102,14)],'W','H')+poly([(102,14),(119,-1),(119,26),(102,41)],'D','H')+R(0,14,102,27,'M','L',3)+''.join(R(7+j*19,19,14,13,'G','H',2) for j in range(5))+C(17,44,6,'D','L')+C(85,44,6,'D','L'),1,-8)
+  clocks=''
+  for x,y,a in [(118,82,30),(369,147,-35)]:
+   clocks+=C(x,y,21,'D','H')+C(x,y,17,'G','L')+line(x,y,x+12*math.cos(math.radians(a)),y+12*math.sin(math.radians(a)),'H',2)+line(x,y,x,y-9,'L',2)
+  return grid+rays+events+carriage+clocks
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

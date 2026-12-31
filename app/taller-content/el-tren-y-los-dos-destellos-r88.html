@@ -1,0 +1,58 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>El tren y los dos destellos</title>
+<style>
+*{box-sizing:border-box}body{max-width:1090px;padding:4vw;margin:auto;background:#061423;color:#f9efdb;font:17px/1.55 system-ui}small,b,a,summary{color:#5de5f6}small{letter-spacing:.14em}h1,h2{font:normal clamp(32px,4vw,46px)/1.1 Georgia}h1{font-size:clamp(43px,7vw,80px);margin:.4em 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:center}section,footer{border-top:1px solid #405368;margin-top:30px;padding-top:20px}article{background:#10273a;border-radius:16px;padding:5%}label{display:grid}input{width:100%;height:40px;accent-color:#ffb85d}button,select{background:#15354a;color:inherit;font:inherit;border:1px solid #59859f;border-radius:8px;padding:10px;max-width:100%;margin:4px 0;min-height:46px}button,summary{cursor:pointer}button[aria-pressed=true]{background:#ffb85d;color:#081625}output,strong{color:#ffbc69}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #41627a;padding:9px 1px}svg{width:100%;display:block}details{padding:14px 0}footer{font-size:15px}:focus-visible{outline:3px solid cyan}
+</style>
+<small>FÍSICA　 /　 RELATIVIDAD ESPECIAL</small>
+<h1>El tren y los dos destellos</h1>
+<p>Dos lámparas se encienden a la vez según los relojes del andén. ¿Qué hora marca el reloj del tren que pasa junto a cada una? Cambia de sistema y observa la altura de los dos puntos.</p>
+<div class=grid><article>
+<label>Velocidad del tren respecto al andén<output></output><input id=v type=range min=-80 max=80 step=1 value=60></label>
+<label>Distancia entre las lámparas en el andén<output></output><input id=l type=range min=1 max=10 step=.5 value=4></label>
+<label>Sucesos en el andén<select id=kind><option>Simultáneos</option><option>Una señal de luz de A a B</option><option>Un mensajero de A a B a 0,5 c</option></select></label>
+<button id=reset>Película</button> <button id=stop>En reposo</button> <button id=rev>Invertir v</button>
+<p id=out aria-live=polite></p></article>
+<div><button id=ground>Andén</button> <button id=rail>Tren</button>
+<svg viewBox="0 0 380 380" role=img aria-label="Diagrama espacio-tiempo con coordenadas en la tabla" id=plot></svg>
+<strong>A · izquierda</strong>　<b>B · derecha</b><br>Las diagonales discontinuas son rayos de luz que parten de A. El trazo entre A y B compara posiciones y tiempos. Solo representa un viaje en los dos últimos casos.</div></div>
+<section><h2>Fechar dos sucesos</h2>
+<p>Espacio x en segundos luz, tiempo t en segundos. Un segundo luz es la distancia que recorre la luz en el vacío en un segundo. El origen común es el cruce de los centros. En los tres ejercicios situamos el punto medio de los dos sucesos en ese origen.</p>
+<table><thead><tr><th>Suceso<th>x<th>t<th>x′<th>t′</thead><tbody id=tab></tbody></table>
+<p id=inv></p>
+<p>La prima indica coordenadas del tren. Restamos A de B. Si Δt′ es negativo, B sucede antes en el tren. Que dos relojes estén sincronizados depende del sistema. Cada red puede sincronizar los suyos enviando luz de ida y vuelta y asignando al instante de reflexión la media de los tiempos de salida y regreso.</p>
+<details open><summary>Transformaciones de Lorentz</summary>
+<p>γ = 1/√(1 − β²), con β = v/c.<br>Δt′ = γ(Δt − vΔx/c²)<br>Δx′ = γ(Δx − vΔt)</p>
+Usando segundos luz y segundos, c vale numéricamente 1. Así, para obtener los números de la tabla aplicamos t′ = γ(t − βx) y x′ = γ(x − βt) a cada suceso. Las diferencias de posición son separaciones entre eventos. Si ocurren en instantes distintos, no miden la longitud de una regla en ese sistema.</details>
+</section>
+<section><h2>¿Y cuándo llega la luz?</h2>
+<div id=arrival></div>
+<p>En la película las lámparas, los detectores y los relojes se separan en altura para poder verlos. Los cálculos son unidimensionales. Las agujas ilustran el paso del tiempo y el cero local. Las cifras del diagrama indican tiempos de coordenadas. El tren ideal sigue a velocidad constante en cada ensayo. Invertir el signo plantea otro ensayo independiente.</p>
+<details><summary>¿Cómo puede recibir B primero si ambas lámparas se encienden a la vez en el andén?</summary>En el andén, el centro del tren avanza hacia B. En el tren, las dos emisiones de la película quedan a igual distancia de su centro, pero B ocurre antes. Ambos marcos coinciden sobre qué señal alcanza primero ese detector. Corregir el tiempo de vuelo dentro de cada marco no hace coincidir sus criterios de simultaneidad.</details>
+<details><summary>¿Podría una respuesta preceder a su pregunta?</summary>Solo la separación de tipo espacio permite invertir el orden cambiando de marco inercial. En ese caso ninguna señal a velocidad igual o inferior a c puede conectar los sucesos. Para una señal de luz hacia la derecha, Δt′ = γΔt(1 − β) sigue siendo positivo. Prueba también el mensajero. El intervalo de tipo tiempo conserva el orden para cualquier velocidad sublumínica.</details>
+</section>
+<footer><h2>Lecturas y créditos</h2>
+<a href="https://sites.pitt.edu/~jdnorton/teaching/Einstein_graduate/pdfs/Einstein_STR_1905_English_reset.pdf">A. Einstein (1905), On the Electrodynamics of Moving Bodies</a>, §§ 1–3, sincronización y transformación de coordenadas. <a href="https://www.einstein-online.info/en/relativity_space_time/">Einstein Online, The relativity of space and time</a>, Instituto Max Planck de Física Gravitacional. Ejemplo numérico propio.</footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p>
+<script>
+const $=s=>document.getElementById(s),f=x=>(Math.abs(x)<1e-8?0:x).toLocaleString('es-ES',{maximumFractionDigits:3})
+let train=true
+function draw(){
+let b=$('v').value/100,L=+$('l').value,k=$('kind').selectedIndex,T=k*L,g=1/Math.sqrt(1-b*b),X=g*(L-b*T),Y=g*(T-b*L)
+document.querySelectorAll('output').forEach((o,i)=>o.value=i?f(L)+' s luz':'β = '+f(b)+' · γ = '+f(g))
+$('out').innerHTML='Andén · Δt = '+f(T)+' s<br>Tren · Δt′ = '+f(Y)+' s<br><strong>'+(Y<0?'B antes que A':Y>0?'A antes que B':'Simultáneos')+' en el tren</strong>'
+$('tab').innerHTML=[-.5,.5,1].map((r,i)=>'<tr><th>'+['A','B','B − A'][i]+[L,T,X,Y].map(x=>'<td>'+f(x*r)).join('')).join('')
+$('inv').textContent='Intervalo Δt² − (Δx/c)² = '+f(T*T-L*L)+' s² en ambos sistemas · tipo '+['espacio','luz','tiempo'][k]+'.'
+$('arrival').innerHTML=k?'Selecciona «Simultáneos» para reproducir la recepción del documental. En este ensayo comparamos la salida de A y la llegada a B.':'En el andén, su detector central recibe ambas señales a los '+f(L/2)+' s. El detector del tren recibe A en t = '+f(L/2/(1-b))+' s y B en t = '+f(L/2/(1+b))+' s, según el andén.<p>Su propio reloj indica <b>'+f(L/2/(1-b)/g)+' s para A y '+f(L/2/(1+b)/g)+' s para B</b>. En el andén resolvemos la intersección entre x = βt y cada rayo x = ±(L/2 − t). Dividimos por γ para pasar al tiempo propio del detector móvil.</p>'
+$('rail').setAttribute('aria-pressed',train);$('ground').setAttribute('aria-pressed',!train)
+let x=train?X:L,y=train?Y:T,z=260/Math.max(Math.abs(x),Math.abs(y)),a=190-z*x/2,h=190+z*y/2
+let line=(x,y,u,v,c,d='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+d+'"/>',txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="white" font-size="17" text-anchor="middle">'+s+'</text>'
+let q=line(190,30,190,350,'#7292a6')+line(25,190,356,190,'#7292a6')+txt(190,19,train?'t′ ↑ (s)':'t ↑ (s)')+txt(324,215,train?'x′ → (s luz)':'x → (s luz)')
+for(let j of [-1,1]){let m=Math.min(h-32,j<0?a-24:356-a);q+=line(a,h,a+j*m,h-m,'#abb0b9','5 6')}
+q+=line(a,h,380-a,380-h,'#ffe2b2')
+for(let [u,v,n,c] of [[a,h,'A','#ffb349'],[380-a,380-h,'B','#58edff']])q+=line(u,v,190,v,c,'2 4')+'<circle cx="'+u+'" cy="'+v+'" r="7" fill="'+c+'"/>'+txt(u+(u>190?16:-16),v-9,n)
+$('plot').innerHTML=q+txt(190,373,'Semieje ≈ '+f(190/z)+' s o s luz')
+return [X,Y]}
+for(let e of ['v','l','kind'])$(e).oninput=draw
+$('reset').onclick=()=>{$('l').value=4;$('v').value=60;$('kind').selectedIndex=0;train=true;draw()}
+$('rev').onclick=()=>{$('v').value=-$('v').value;draw()};$('stop').onclick=()=>{$('v').value=0;draw()}
+$('rail').onclick=()=>{train=true;draw()};$('ground').onclick=()=>{train=false;draw()};draw()
+</script></html>

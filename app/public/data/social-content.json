@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-31T12:54:34.222Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2026-12-31T18:20:36.049Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 6,
     "title": "Decisiones con autonomía configurable",
     "icon": "🎚️"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "🎚️ Principio #6: Decisiones con autonomía configurable\n\n🧠 Andrew Ng (Landing AI)\n\n\"AI Agent بيدوّر في الفيديوهات بدالك: مثال Andrew Ng #shorts\"\n\n▶️ youtube.com/watch?v=gSL9jZIrRU8",
+    "type": "recent_video",
+    "content": "🎚️ Principio #6: Decisiones con autonomía configurable\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Use Karpathy Skills for Claude Search Logic #Shorts\"\n\n▶️ youtube.com/watch?v=2z9CySkknh0",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "andrewng"
+      "UltimaHora",
+      "andrejkarpathy"
     ],
-    "url": "https://youtube.com/watch?v=gSL9jZIrRU8",
-    "imageUrl": "https://i.ytimg.com/vi/gSL9jZIrRU8/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=2z9CySkknh0",
+    "imageUrl": "https://i.ytimg.com/vi/2z9CySkknh0/mqdefault.jpg"
   }
 }

@@ -944,5 +944,26 @@
     "driveId": "1HZjkyz1hsYKYYNeEqKcEqdWdtSNgUUi-",
     "poster": "/taller-media/el-puente-que-bailaba-con-el-viento-video.jpg",
     "durationSec": 127
+  },
+  {
+    "slug": "la-cola-que-devora-la-velocidad-r83",
+    "title": "La cola que devora la velocidad",
+    "category": "empresa",
+    "kind": "interactivo",
+    "description": "Ajusta llegadas y capacidad para comparar la espera teórica con una simulación reproducible.",
+    "resource": "la-cola-que-devora-la-velocidad-r83.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "la-cola-que-devora-la-velocidad-video",
+    "title": "La cola que devora la velocidad",
+    "category": "empresa",
+    "kind": "video",
+    "description": "Una estación 3D muestra por qué la espera crece de forma no lineal cuando aumenta la carga de un servicio de IA.",
+    "resource": "la-cola-que-devora-la-velocidad-r83.html",
+    "date": "2026-12-31",
+    "driveId": "1H4PDL5LuXS7iLQLcN1lFQ9_Y-uYT9Mmt",
+    "poster": "/taller-media/la-cola-que-devora-la-velocidad-video.jpg",
+    "durationSec": 131
   }
 ]

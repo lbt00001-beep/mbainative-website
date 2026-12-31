@@ -201,6 +201,19 @@ def scene(k):
   deck+=''.join(line(*a,*b,'H',1,.75) for a,b in zip(top[::2],bottom[::2]))
   wind=''.join(arrow(x,y,x+29,y-5,'H') for x,y in [(62,82),(83,96),(55,111),(249,52),(271,63)])
   return water+towers+cables+deck+wind
+ if k=='r83':
+  # Requests wait in a queue before a single processor.
+  base=poly([(51,217),(264,240),(424,162),(217,149)],'D','H',1.3,.65)
+  machine=cube(296,80,74,112,25,'M')+R(306,91,54,86,'G','L',4)
+  machine+=''.join(R(315,101+i*15,37,8,'D','H',2)+C(345,105+i*15,2,'A') for i in range(5))
+  queue=''
+  for j in range(5):
+   x=81+j*36;y=191-j*8
+   queue+=G(x,y,cube(0,0,20,19,9,'A'),.95)
+  flow=arrow(69,166,260,124,'H')
+  curve=P('M65 107V48M65 107H244','none','L',1.2,.8)+P('M70 101Q170 99 201 85Q221 72 237 44','none','H',2.4)
+  curve+=C(236,44,3,'H','L')+line(225,45,225,107,'L',.7,.45)
+  return base+machine+queue+flow+curve
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

@@ -1,0 +1,90 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La cola que devora la velocidad · M/M/1</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1160px;background:#071526;color:#ecf4fc;font:17px/1.55 system-ui}h1,h2,h3{line-height:1.07;margin:.4em 0}h1{font-size:clamp(40px,6.6vw,78px);letter-spacing:-.04em}h2{font-size:30px}b,small,output,a,summary{color:#67efdc}strong{color:#ffbe5c}small{letter-spacing:2px}p{max-width:78ch}article,section{background:#122b42;border-radius:15px;padding:clamp(14px,2vw,26px);margin:14px 0}main{display:grid;grid-template-columns:2fr 3fr;gap:14px}button,input,select,summary{cursor:pointer;font:inherit}button,select,input[type=number]{padding:10px;background:#143950;border:1px solid #6395a8;border-radius:8px;color:white;max-width:100%}button{margin:3px}button:hover,button:focus{background:#ffcb79;color:#0b2235}label{display:block;margin:8px 0}output{float:right}input[type=range]{width:100%;height:34px;accent-color:#ffb74e}svg{width:100%;display:block}table{width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #41718b;text-align:right;padding:6px 2px}td:first-child,th:first-child{text-align:left}.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.controls label{margin:0}summary{padding:10px 0}footer{font-size:15px}#track{display:flex;height:16px;border-radius:5px;overflow:hidden}#track span{background:#ffbe5c}#track i{background:#67efdc;flex:1}@media(max-width:760px){main{display:block}body{font-size:16px}table{font-size:14px}.controls label{width:100%}}
+</style>
+<small>LABORATORIO DE OPERACIONES / M/M/1</small><h1>La cola que devora<br>la velocidad</h1>
+<p>Una petición tarda de media 0,6 segundos en procesarse. ¿Puede tardar un minuto en obtener respuesta? Prueba las cuatro cargas y observa qué parte del tiempo pasa esperando. Los escenarios son ficticios.</p>
+<nav aria-label="Escenarios"></nav>
+<main><article><small>01 / LA ESTACIÓN</small>
+<label>Llegadas λ <output id="lv"></output><input id="l" type="range" min="1" max="200" value="95"></label>
+<label>Capacidad μ <output id="mv"></output><input id="m" type="range" min="20" max="200" value="100"></label>
+<p>Solicitudes por minuto. μ es el ritmo medio de servicio cuando la estación está ocupada.</p>
+<div aria-live="polite"><h2 id="load"></h2><p id="theory"></p><div id="track"><span></span><i></i></div><p id="parts"></p></div></article>
+<article><small>02 / TIEMPO TOTAL MEDIO</small>
+<svg id="curve" viewBox="0 0 510 274" role="img" aria-label="Tiempo total medio en segundos según la carga, en escala logarítmica"></svg>
+<p>El eje vertical es logarítmico. Cada salto de una línea horizontal a la siguiente multiplica el tiempo por diez. La curva termina antes del 100 %. Mueve μ para cambiar la capacidad de la misma estación.</p></article></main>
+<section><small>03 / UNA HISTORIA POSIBLE</small><h2>Ensayo por eventos discretos</h2>
+<div class="controls">
+<label>Semilla<br><input type="number" min="1" max="999999" step="1" value="1846" id="seed"></label>
+<label>Llegadas iniciales excluidas<br><select id="warm"><option value="0">0</option><option selected value="10000">10 000</option><option value="100000">100 000</option></select></label>
+<label>Solicitudes medidas<br><select id="size"><option>2000</option><option selected>20000</option><option>100000</option></select></label>
+<button id="go">Repetir</button><button id="next">Otra semilla</button></div>
+<p id="warning" role="status"></p>
+<table><thead><tr><th>Segundos</th><th>Teoría</th><th>Ensayo finito</th></tr></thead><tbody id="stats"></tbody></table>
+<h3>¿Cuántas peticiones están esperando?</h3>
+<svg id="path" viewBox="0 0 510 220" role="img" aria-label="Número de peticiones en cola justo antes de cada llegada, sin contar la que está en servicio"></svg>
+<p id="trace"></p>
+<label>Inspeccionar petición medida <output id="iv"></output><input id="idx" type="range" min="1" max="20000" value="250"></label><p id="item"></p>
+<details><summary>Cómo reproducir el ensayo</summary>
+<p>Llegadas de Poisson homogéneas. Intervalos y servicios exponenciales independientes. Un servidor por orden de llegada, cola ilimitada, sin abandonos ni interrupciones. Usamos segundos, generador Mulberry32 y dos uniformes por petición. Para una tasa r por minuto, cada duración vale −60 ln(1−U)/r. Reutilizar la semilla conserva las mismas extracciones al cambiar las tasas.</p>
+<p>Empezamos vacíos. El servicio comienza al máximo entre la llegada y la salida anterior. La salida suma el tiempo de servicio a ese inicio. Las primeras solicitudes se excluyen del promedio pero su trabajo pendiente se conserva. Medimos todas las solicitudes de la ventana incluso si terminan después de la última llegada. La gráfica recoge como máximo 400 muestras equiespaciadas por índice, no por tiempo. Puede omitir picos.</p>
+<p>El calentamiento reduce el efecto de empezar con la cola vacía en el régimen estable. No garantiza convergencia. Cerca del 100 % se forman rachas largas y observaciones correlacionadas. Cambia la semilla y amplía la ventana. Una sola realización no proporciona un intervalo de confianza.</p></details></section>
+<h2>Por qué importa el margen</h2>
+<p>La carga ofrecida es ρ = λ/μ. Solo cuando λ &lt; μ coincide con la fracción media de tiempo ocupado en equilibrio. Entonces la probabilidad estacionaria de tener n solicitudes en el sistema es (1−ρ)ρⁿ. Su media es L = ρ/(1−ρ). Por la ley de Little, L = λW si W se mide en minutos.</p>
+<p><b>Tiempo total</b> W = 60/(μ−λ) segundos. <strong>Espera</strong> Wq = W − 60/μ = 60λ/[μ(μ−λ)] segundos. Con μ fija, reducir el margen a la mitad duplica el tiempo total. El servicio medio 60/μ no cambia. La serie geométrica deja de normalizarse al alcanzar ρ = 1.</p>
+<section><small>04 / DECIDIR CAPACIDAD</small>
+<details><summary>¿Qué capacidad exige una media de dos segundos con 95 llegadas por minuto?</summary>Para W ≤ 2 hace falta μ − 95 ≥ 30. Prueba μ = 125. La carga es del 76 % y la espera media 1,52 s. Esta condición sobre la media no garantiza que cada petición termine en dos segundos.</details>
+<details><summary>¿Es igual acelerar la máquina que reducir las llegadas?</summary>Compara 95/105 y 90/100. Ambos casos dejan un margen de 10 por minuto y dan 6 s totales. El servicio dura unos 0,571 s en el primero y 0,6 s en el segundo. Reducir llegadas puede implicar renunciar a atender demanda. Este modelo no valora esa decisión.</details>
+<details><summary>¿Por qué al 100 % el ensayo aún muestra números finitos?</summary>La simulación se detiene tras un número finito de llegadas. En igualdad de tasas el azar puede incluso vaciar la cola en algunos intervalos. Eso no produce una distribución estacionaria normalizable. Por encima de la capacidad existe además una deriva media positiva del trabajo pendiente.</details>
+<details><summary>¿Serviría para dimensionar GPU reales?</summary>Habría que medir ráfagas, longitudes de contexto y salida, procesamiento por lotes, concurrencia, prioridades y tiempos hasta el primer token. Dos servidores no equivalen en general a uno de capacidad doble. La película usa fichas simbólicas y un reloj ilustrativo. Sus rótulos numéricos son medias teóricas.</details>
+</section>
+<footer><h2>Fuentes y créditos</h2>
+<p><a href="https://live.ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf">MIT OpenCourseWare · 2.854, otoño de 2016, M/M/1 Queue. Derivación de W y Wq.</a></p>
+<p><a href="https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf">MIT OpenCourseWare · 15.763J, primavera de 2005, After The Race. Notación y supuestos de las colas.</a></p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),v=s=>+$ (s).value,F=x=>x.toLocaleString('es-ES',{maximumFractionDigits:3}),mint='#68eddb',gold='#ffbe5c'
+function text(x,y,t,a='middle'){return '<text fill="#ebf6fa" font-size="17" text-anchor="'+a+'" x="'+x+'" y="'+y+'">'+t+'</text>'}
+function line(x,y,X,Y,c='#4b697e'){return '<path stroke="'+c+'" d="M'+x+' '+y+' L'+X+' '+Y+'"/>'}
+function curve(m,r){
+let X=x=>57+428*x,Y=y=>218-48*(Math.log10(y)+1),s=''
+for(let y of [.1,1,10,100,1000])s+=line(57,Y(y),485,Y(y))+text(50,Y(y)+5,F(y),'end')
+for(let x of [0,.25,.5,.75,1])s+=text(X(x),245,x*100+'%')
+s+=text(270,269,'Carga ofrecida')+text(62,16,'s','start')+line(485,24,485,218,gold)
+s+='<polyline fill="none" stroke="'+mint+'" stroke-width="4" points="'+Array.from({length:501},(_,j)=>{let t=10**(-2.5*j/500);return X(1-t)+','+Y(60/m/t)}).join(' ')+'"/>'
+if(r<1)s+='<circle cx="'+X(r)+'" cy="'+Y(60/m/(1-r))+'" r="7" fill="'+gold+'"/>'
+else s+=text(257,62,'Sin punto estacionario')
+$('curve').innerHTML=s}
+function rng(s){return ()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)/4294967296}}
+let rows=[]
+function sim(l,m,seed,w,n){
+let rand=rng(seed),a=0,end=0,j=0,dep=new Float64Array(w+n),out=[]
+for(let i=0;i<w+n;i++){
+ a-=60*Math.log1p(-rand())/l
+ while(j<i&&dep[j]<=a)j++
+ let q=Math.max(0,i-j-1),wait=Math.max(0,end-a),service=-60*Math.log1p(-rand())/m
+ dep[i]=end=a+wait+service
+ if(i>=w)out.push([wait,service,wait+service,q,a,end])
+}return out}
+function inspect(){
+let i=v('idx'),[w,s,t,q,a,d]=rows[i-1]
+$('iv').value=i;$('item').textContent='Llegada en t = '+F(a)+' s. '+q+' en cola antes de entrar. Espera '+F(w)+' s, servicio '+F(s)+' s y salida en t = '+F(d)+' s. Tiempo total '+F(t)+' s.'}
+function show(){
+if(!$('seed').reportValidity())return
+let l=v('l'),m=v('m'),r=l/m,n=v('size'),w=v('warm'),stable=l<m,total=stable?60/(m-l):null
+$('lv').value=l+' / min';$('mv').value=m+' / min';$('load').textContent=F(100*r)+' % de carga'
+$('theory').textContent=stable?'Tiempo total medio · '+F(total)+' s':'Sin media estacionaria finita. La carga ofrecida no equivale a ocupación efectiva.'
+$('track').style.display=stable?'flex':'none';$('track').firstChild.style.width=r*100+'%'
+$('parts').innerHTML=(stable?'<strong>Espera '+F(total-60/m)+' s</strong> + ':'')+'<b>Servicio '+F(60/m)+' s</b>'
+curve(m,r);rows=sim(l,m,v('seed'),w,n)
+$('warning').textContent=!stable?'Sistema sin equilibrio. Excluir llegadas iniciales solo desplaza la ventana. Las medias observadas dependen del horizonte.':r>=.95?'Carga elevada. Incluso un ensayo largo puede alejarse de la teoría. Contrasta varias semillas.':'La teoría describe el largo plazo. Cada ensayo es una realización aleatoria.'
+$('stats').innerHTML=['Espera','Servicio','Total'].map((k,i)=>'<tr><td>'+k+'</td><td>'+(!stable&&i!==1?'—':F([total-60/m,60/m,total][i]))+'</td><td>'+F(rows.reduce((a,b)=>a+b[i],0)/n)+'</td></tr>').join('')
+let top=rows.reduce((a,b)=>Math.max(a,b[3]),1)
+$('path').innerHTML=text(8,21,top+' en cola','start')+line(12,34,497,34)+line(12,181,497,181)+text(12,207,'1','start')+text(497,207,n,'end')+text(252,207,'Llegada medida')+'<polyline fill="none" stroke="'+gold+'" stroke-width="2" points="'+Array.from({length:400},(_,i)=>{let j=Math.round(i*(n-1)/399);return (12+485*i/399)+','+(181-147*rows[j][3]/top)}).join(' ')+'"/>'
+$('trace').textContent='Cola previa a la primera llegada medida: '+rows[0][3]+'. Antes de la última: '+rows[n-1][3]+'. Máximo observado: '+rows.reduce((a,b)=>Math.max(a,b[3]),0)+'.'
+$('idx').max=n;inspect()}
+for(let l of [50,80,95,99,100,110]){let b=document.createElement('button');b.textContent=l+' %';b.onclick=()=>{$('l').value=l;$('m').value=100;show()};document.querySelector('nav').append(b)}
+$('seed').required=true;$('go').onclick=show;$('next').onclick=()=>{$('seed').value=(Math.floor(v('seed'))%999999)+1;show()}
+for(let k of ['l','m','warm','size'])$(k).oninput=show
+$('seed').onchange=show;$('idx').oninput=inspect;show()
+</script></html>

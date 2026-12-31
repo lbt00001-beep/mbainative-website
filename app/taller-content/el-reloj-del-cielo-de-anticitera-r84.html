@@ -1,0 +1,83 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El reloj del cielo de Anticitera</title>
+<style>
+*{box-sizing:border-box}body{max-width:1150px;margin:auto;padding:4vw;background:#061b23;color:#e2f3ef;font:18px/1.55 system-ui}h1,h2,h3{font:normal clamp(40px,7vw,87px)/1.02 Georgia;color:#ffe5b2;margin:.4em 0}h2{font-size:34px}h3{font-size:25px}p{max-width:78ch}small,a,b,summary,output{color:#80e2ce}small{letter-spacing:2px}strong{color:#ffbd6c}section,article{padding:clamp(14px,2vw,24px);background:#0e3039;border-radius:14px;margin:16px 0}main{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;text-align:center}button,summary,input{font:inherit;cursor:pointer}button{padding:10px 14px;color:#fff1ca;border-radius:24px;background:#12414b;border:1px solid #648f8a;margin:4px 0}button:hover,button:focus-visible,button[aria-pressed=true]{background:#ffc57d;color:#102531}input{width:100%;height:35px;accent-color:#f9ba70}output{float:right}svg{display:block;width:100%;max-width:335px;margin:auto}summary{padding:10px 0}footer{font-size:16px;border-top:1px solid #43656b}#message{border-left:3px solid #ffc57d;padding-left:13px} @media(max-width:760px){body{font-size:16px}main{display:block}article{margin:10px 0}svg{max-width:232px}button{font-size:15px}}
+</style>
+<small>GRECIA ANTIGUA  /  TIEMPO Y BRONCE</small>
+<h1>El reloj del cielo<br>de <i>Anticitera</i></h1>
+<p>Dos agujas parten juntas. Una cuenta meses para ordenar el calendario. Otra señala cuándo pueden volver a darse condiciones parecidas para un eclipse. ¿Llegarán juntas al final de sus espirales?</p>
+<section><small>01 / ELIGE UN INSTANTE</small><h2>Desde una luna nueva imaginaria</h2>
+<nav aria-label="Instantes de comparación"></nav>
+<label>Meses sinódicos <output id="mv"></output><input id="months" type="range" min="0" max="470" step="0.001"></label>
+<label>Años tropicales <output id="yv"></output><input id="years" type="range" min="0" max="38" step="0.001"></label>
+<div id="steps"></div><p id="message" aria-live="polite"></p></section>
+<main>
+<article><h3>La Luna</h3><svg viewBox="-125 -125 250 250" role="img" aria-label="Fase geométrica con iluminación creciente por la derecha"><circle r="110" fill="#061723" stroke="#7ea79f" stroke-width="2"/><path id="lit" fill="#ffe9bd"/></svg><div id="moon"></div></article>
+<article><h3>Metónico · 5 vueltas</h3><svg id="met" viewBox="-126 -126 252 252" role="img" aria-label="Espiral del calendario con 235 divisiones"></svg><div id="mt"></div></article>
+<article><h3>Saros · 4 vueltas</h3><svg id="sar" viewBox="-126 -126 252 252" role="img" aria-label="Espiral de eclipses con 223 divisiones"></svg><div id="st"></div></article>
+</main>
+<p>En el instrumento las espirales estaban una sobre otra en el reverso. Aquí se han redibujado por separado. El marcador naranja recorre la espiral y vuelve al inicio al cerrar cada ciclo. Las agujas muestran avance medio ideal, sin reproducir las piezas internas ni las inscripciones.</p>
+<section><small>02 / DOS ERRORES DE AJUSTE DISTINTOS</small>
+<h2>¿Qué vuelve a coincidir?</h2>
+<p id="dif"></p><p><strong>Calendario.</strong> Doce lunaciones suman 354,367 días. Faltan unos 10,875 días para un año tropical. En 19 años, 19 × 12 + 7 = 235 meses. Esos siete meses adicionales permiten aproximar las estaciones de nuevo. Cada bloque de 235 lunaciones excede en unas 2,08 horas los 19 años tropicales medios.</p>
+<p><strong>Eclipses.</strong> Un nodo es el cruce de la órbita lunar con el plano de la órbita terrestre. El mes dracónico mide el regreso al mismo nodo. El anomalístico mide el regreso al perigeo, la posición más cercana a la Tierra. Combinados con la fase, ayudan a explicar las semejanzas de un saros.</p>
+<p id="resid"></p>
+<p>La fracción de día de un saros corresponde aproximadamente a 116° de rotación terrestre adicional, a menudo redondeados a 120°. En eclipses solares la franja suele desplazarse hacia el oeste. El intervalo se expresa como unos 18 años, 11 días y 8 horas, o un día menos al contar cinco días bisiestos. Las órbitas varían. No hay garantía de eclipse en una luna nueva cualquiera ni de visibilidad desde una ciudad.</p></section>
+<section><small>03 / EL TALLER</small><h2>De los dientes a las agujas</h2>
+<label>Vueltas de entrada <output id="gv"></output><input type="range" id="gear" min="0" max="4" step=".01" value="1"></label>
+<svg viewBox="0 0 320 190" role="img" aria-label="Par de ruedas exteriores con 24 y 48 dientes"><g id="g1"></g><g id="g2"></g></svg><p id="ratio"></p>
+<p>En ruedas exteriores del mismo paso, cada diente que avanza la primera hace avanzar un hueco de la segunda en sentido contrario. Salida = −entrada × 24/48. Los perfiles están simplificados. Este par es un ejemplo propio, independiente de los dos indicadores. Las 235 divisiones del calendario no implican una rueda de 235 dientes.</p></section>
+<h2>¿Qué se conserva?</h2>
+<p><b>Observación.</b> El equipo de 2021 describe 82 fragmentos y 30 ruedas de bronce conservadas. La imagen superficial permite distinguir trazos y la tomografía revela estructuras e inscripciones internas. No observamos una máquina intacta en marcha.</p>
+<p><b>Interpretación.</b> El trabajo de 2008 relaciona los nombres de meses y los glifos de eclipses con los indicadores traseros. El modelo planetario frontal de 2021 intenta conciliar restricciones mecánicas e inscripciones con elementos perdidos. Es una propuesta. Su corrección editorial rectificó, entre otros detalles, la sustitución de ípsilon por psi y fracciones compuestas como superíndices.</p>
+<details><summary>¿Por qué elegir 19 años y luego 235 meses no da exactamente la misma fase?</summary>El año tropical sigue las estaciones. El mes sinódico sigue las fases. El botón «235 meses» avanza unas dos horas más. Al cabo de 19 años falta una fracción diminuta para la luna nueva media. El redondeo del porcentaje iluminado puede ocultarla.</details>
+<details><summary>¿Un saros devuelve el calendario al principio?</summary>Selecciona 223 meses. La espiral inferior ha cerrado su ciclo. A la metónica le faltan doce lunaciones. Tener la misma fase no equivale a coincidir con la misma estación.</details>
+<details><summary>¿Qué pasa si repites tres saros?</summary>Tres veces la fracción de día suman unas 23,14 horas. Se recupera aproximadamente la hora del día. Siguen existiendo diferencias orbitales y no se obtiene una garantía de visibilidad local.</details>
+<details><summary>Constantes, fórmulas y límites</summary>Valores medios redondeados en días, próximos a J2000. Mes sinódico S = 29,530589, año tropical Y = 365,24219, mes dracónico D = 27,212221 y anomalístico A = 27,554550. Para t días, fase f = parte fraccionaria de t/S. Fracción iluminada ideal = (1 − cos(2πf))/2. La vista fija la derecha como lado creciente. Prescinde de inclinación, distancia variable y orientación local. Cada aguja recorre tantas vueltas como tiene su espiral en el plazo correspondiente. Los pequeños residuos dependen del redondeo y de la época. Son comparaciones de periodos medios y no efemérides.</details>
+<footer><h2>Fuentes y créditos</h2>
+<p><a href="https://www.nature.com/articles/nature05357">Freeth y colaboradores, Nature (2006) · imágenes y tomografía</a></p>
+<p><a href="https://www.nature.com/articles/nature07130">Freeth y colaboradores, Nature (2008) · calendarios y espirales</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085/">Freeth y colaboradores, Scientific Reports (2021) · modelo frontal</a></p>
+<p><a href="https://www.nature.com/articles/s41598-021-96382-9">Corrección de los autores, 24 de agosto de 2021 · DOI 10.1038/s41598-021-96382-9</a></p>
+<p><a href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html">NASA / GSFC · saros y geometría</a></p>
+<p><a href="https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html">NASA / GSFC · calendarios y valores medios</a></p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer><script>
+const $=s=>document.getElementById(s),S=29.530589,Y=365.24219,D=27.212221,A=27.55455,tau=2*Math.PI,fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:5}),polar=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)]
+let t=0
+function dial(id,n,k){
+ let svg='',p=[]
+ for(let j=0;j<=n*4;j++){let u=j/(4*n),r=25+85*u,a=tau*k*u;p.push(polar(r,a));if(j%4===0)svg+='<path d="M'+polar(r-5,a)+'L'+polar(r+5,a)+'" stroke="#e4b775"/>'}
+ $(id).innerHTML=svg+'<polyline fill="none" stroke="#b8824c" points="'+p.join(' ')+'"/><path stroke="#fff6ce" stroke-width="2.5" id="'+id+'line"/><circle r="5" fill="#ff9141" id="'+id+'dot"/>'
+}
+dial('met',235,5);dial('sar',223,4)
+function set(x){
+ t=Math.max(0,Math.min(470*S,x))
+ let m=t/S;if(Math.abs(m-Math.round(m))<1e-9)m=Math.round(m)
+ let f=m%1,l=(1-Math.cos(tau*f))/2
+ $('months').value=m;$('years').value=t/Y;$('mv').value=fmt(m);$('yv').value=fmt(t/Y)
+ $('message').textContent=fmt(t)+' días · '+fmt(m)+' lunaciones · '+fmt(t/Y)+' años tropicales'
+ let pts=[]
+ for(let j=-110;j<=110;j++){let a=Math.sqrt(12100-j*j);pts.push([(f<=.5?1:-1)*a,j])}
+ for(let j=110;j>=-110;j--){let a=Math.sqrt(12100-j*j);pts.push([(f<=.5?1:-1)*a*Math.cos(tau*f),j])}
+ $('lit').setAttribute('d','M'+pts.join('L')+'Z')
+ $('moon').textContent=(f===0?'Nueva':f===.5?'Llena':f<.5?'Creciente':'Menguante')+' · '+fmt(100*l)+' % de luz'
+ for(let [id,n,k,o] of [['met',235,5,'mt'],['sar',223,4,'st']]){
+ let u=(m%n)/n,a=tau*k*u,[x,y]=polar(25+85*u,a)
+ $(id+'line').setAttribute('d','M0 0L'+polar(114,a));$(id+'dot').setAttribute('cx',x);$(id+'dot').setAttribute('cy',y)
+ $(o).textContent=Math.floor(m/n)+' ciclos completos · faltan '+fmt(n-m%n)+' meses para el siguiente'
+ }
+ $('dif').textContent='Desde el inicio elegido, faltan '+fmt(235*S-t)+' días para el primer ciclo metónico y '+fmt(223*S-t)+' para el primer saros. Un valor negativo indica días ya transcurridos desde ese hito.'
+}
+$('resid').textContent='223 S = '+fmt(223*S)+' días. Respecto de 242 D, la diferencia es '+fmt(24*(223*S-242*D))+' horas. Respecto de 239 A es '+fmt(24*(223*S-239*A))+' horas. La repetición es aproximada.'
+function button(where,label,cb){let e=document.createElement('button');e.textContent=label;e.onclick=cb;where.append(e,document.createTextNode(' '))}
+for(let [name,x] of [['Inicio',0],['Luna llena',S/2],['12 meses',12*S],['19 años',19*Y],['235 meses',235*S],['223 meses',223*S],['2 saros',446*S]])button(document.querySelector('nav'),name,()=>set(x))
+for(let [name,x] of [['−1 mes',-S],['−1 día',-1],['+1 día',1],['+1 mes',S],['+1 año',Y]])button($('steps'),name,()=>set(t+x))
+$('months').oninput=()=>set($('months').value*S);$('years').oninput=()=>set($('years').value*Y)
+$('years').max=470*S/Y;set(19*Y)
+function gear(id,n,r){
+ let p=[];for(let j=0;j<n;j++)for(let [a,h] of [[-.5,-3],[-.25,-3],[-.15,3],[.15,3],[.25,-3]])p.push(polar(r+h,tau*(j+a)/n))
+ $(id).innerHTML='<polygon points="'+p.join(' ')+'" fill="#dca053"/><circle r="'+(r-9)+'" fill="#081d27"/><path stroke="#ffdf99" stroke-width="5" d="M0 0V-'+(r-6)+'"/><circle r="7" fill="#94e3da"/>'
+}
+gear('g1',24,44);gear('g2',48,88)
+function move(){let v=+$('gear').value;$('gv').value=fmt(v);$('g1').setAttribute('transform','translate(70 95) rotate('+360*v+')');$('g2').setAttribute('transform','translate(202 95) rotate('+(3.75-180*v)+')');$('ratio').textContent='Desplazamiento de salida respecto al inicio · '+fmt(-v/2)+' vueltas ('+fmt(-180*v)+'°).'}
+$('gear').oninput=move;move()
+</script></html>

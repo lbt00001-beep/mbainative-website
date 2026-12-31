@@ -965,5 +965,26 @@
     "driveId": "1H4PDL5LuXS7iLQLcN1lFQ9_Y-uYT9Mmt",
     "poster": "/taller-media/la-cola-que-devora-la-velocidad-video.jpg",
     "durationSec": 131
+  },
+  {
+    "slug": "el-reloj-del-cielo-de-anticitera-r84",
+    "title": "El reloj del cielo de Anticitera",
+    "category": "historia",
+    "kind": "interactivo",
+    "description": "Recorre los ciclos metónico y saros y prueba una transmisión de engranajes didáctica.",
+    "resource": "el-reloj-del-cielo-de-anticitera-r84.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-reloj-del-cielo-de-anticitera-video",
+    "title": "El reloj del cielo de Anticitera",
+    "category": "historia",
+    "kind": "video",
+    "description": "Una maqueta 3D explora cómo el mecanismo griego relacionaba calendarios, fases lunares y eclipses.",
+    "resource": "el-reloj-del-cielo-de-anticitera-r84.html",
+    "date": "2026-12-31",
+    "driveId": "1s0fD2MLatWUmQPBTr2TWtvYtLUsYenix",
+    "poster": "/taller-media/el-reloj-del-cielo-de-anticitera-video.jpg",
+    "durationSec": 132
   }
 ]

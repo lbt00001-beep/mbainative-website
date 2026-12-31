@@ -214,6 +214,17 @@ def scene(k):
   curve=P('M65 107V48M65 107H244','none','L',1.2,.8)+P('M70 101Q170 99 201 85Q221 72 237 44','none','H',2.4)
   curve+=C(236,44,3,'H','L')+line(225,45,225,107,'L',.7,.45)
   return base+machine+queue+flow+curve
+ if k=='r84':
+  # Original editorial diagram, not a reconstruction of the surviving mechanism.
+  back=E(239,149,168,88,'D','H',.82)+E(239,149,157,79,'none','L',.58)
+  back+=E(239,149,145,72,'none','H',.65)
+  for j in range(32):
+   a=math.tau*j/32
+   back+=line(239+148*math.cos(a),149+73*math.sin(a),239+156*math.cos(a),149+78*math.sin(a),'L',1,.65)
+  gears=G(194,145,gear(0,0,72,24),1,-7)+G(297,110,gear(0,0,43,14),1,12)
+  spokes=''.join(line(194+21*math.cos(a),145+21*math.sin(a),194+50*math.cos(a),145+50*math.sin(a),'H',3,.8) for a in [math.tau*j/6 for j in range(6)])
+  phase=moon(354,172,26,1)+P('M327 194Q355 206 381 184','none','L',1.2,.7)
+  return back+gears+spokes+C(194,145,11,'W','L')+phase+stars(14,84)
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

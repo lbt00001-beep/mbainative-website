@@ -236,6 +236,18 @@ def scene(k):
   head+=P('M211 121v27l10 12 10 -12v-27','M','L',1.8)+C(221,145,5,'W','L')
   state=ring(351,76,23,4)+C(351,76,5,'A','L')+arrow(309,98,335,83,'H')
   return rail+cells+head+state+P('M106 217Q178 240 246 230','none','H',1.2,.7)+arrow(228,232,248,230,'H')
+ if k=='r86':
+  # Original editorial cutaway: steamship, descending cable, ocean floor, enlarged layers.
+  water=P('M35 126Q99 119 160 128T290 125T448 128','none','L',2,.8)
+  water+=''.join(P(f'M{48+(i%3)*13} {140+i*9}q32 -7 67 0t69 0t72 0t69 0','none','L',.8,.12+(i%3)*.035) for i in range(10))
+  bed=P('M30 239Q83 223 134 239T232 232T330 238T450 222L450 263H30Z','D','H',1.2,.9)
+  ship=poly([(89,111),(229,111),(214,130),(117,131)],'M','L',1.6)+poly([(89,111),(105,103),(239,103),(229,111)],'W','H',1.1)
+  ship+=R(117,93,76,15,'M','L',2)+R(136,82,40,12,'G','H',2)+R(148,68,10,16,'D','H',2)
+  ship+=P('M151 68q-7 -13 -25 -11t-33 -9','none','L',3,.32)+line(181,104,181,70,'L',2)+line(181,76,207,96,'H',1,.8)
+  ship+=''.join(C(128+i*12,116,2.1,'W','D') for i in range(7))
+  cable=P('M224 110C252 120 249 179 289 204S346 228 412 236','none','D',5)+P('M224 110C252 120 249 179 289 204S346 228 412 236','none','H',2.2)
+  detail=G(349,81, C(0,0,38,'D','H')+C(0,0,32,'M','L')+C(0,0,23,'G','H')+C(0,0,12,'W','L')+''.join(C(28*math.cos(i*math.tau/12),28*math.sin(i*math.tau/12),2.7,'H','D') for i in range(12))+C(0,0,4,'D','H'),1)
+  return water+bed+cable+ship+detail+P('M322 111Q302 137 278 165','none','L',1,.7)+C(278,165,3,'W','L')
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

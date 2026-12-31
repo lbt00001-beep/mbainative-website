@@ -1,0 +1,52 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>El cable que cruzó el Atlántico</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:4vw;background:#041c29;color:#fff0d7;font:18px/1.55 system-ui}h1,h2{font:normal clamp(30px,5vw,56px)/1.05 Georgia}h1{font-size:clamp(45px,8vw,89px);margin:.32em 0}small,a,summary,b{color:#79eadb}small{letter-spacing:.16em}section,footer{border-top:1px solid #426273;margin:32px 0;padding-top:16px}article{background:#103040;padding:4%;border-radius:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:15px}label{display:grid}input{width:100%;height:34px;accent-color:#ffb063}button{font:inherit;color:inherit;background:#0b2331;border:1px solid #83b3bc;border-radius:20px;padding:10px;margin:4px}button,summary{cursor:pointer}canvas{width:100%;height:265px}output,strong{color:#ffbe77}footer{font-size:16px}details{margin:18px 0}:focus-visible{outline:3px solid orange}
+</style>
+<small>ATLÁNTICO NORTE　/　1858–1866</small><h1>El cable que cruzó<br>el Atlántico</h1>
+<p>Envía dos pulsos. ¿Conseguirá el operador de Terranova distinguirlos? Alarga el cable y observa cuánta señal queda justo antes del segundo pulso.</p>
+<article>
+<div class=grid>
+<label>Longitud <output></output><input type=range min=100 max=5000 step=100 value=3000></label>
+<label>Resistencia lineal <output></output><input type=range min=1 max=12 step=.5 value=5></label>
+<label>Capacitancia lineal <output></output><input type=range min=.05 max=.5 step=.01 value=.2></label>
+<label>Ritmo <output></output><input type=range min=.1 max=5 step=.1 value=1></label></div>
+<button id=reset>Inicio</button><button id=short>Mitad de recorrido</button><button id=slow>Más pausa</button>
+<p><strong>━ Envío</strong>　<b>━ Recepción</b><br>Tensión relativa al nivel de envío</p>
+<canvas aria-label="Curvas de dos pulsos y su respuesta RC, con resumen numérico debajo" role=img></canvas>
+<div id=result aria-live=polite></div></article>
+<section><h2>¿Por qué importa tanto la distancia?</h2>
+El cobre ofrece resistencia. La gutapercha separa el conductor del mar y permite almacenar carga. Cuando termina un pulso, esa carga tarda en disiparse. En el ejemplo, doblar la longitud duplica tanto R como C y multiplica por cuatro su producto.
+<p><b>Modelo de un solo condensador.</b> Concentramos toda la resistencia en serie y toda la capacidad a la salida, con lectura de alta impedancia. R = rL en ohmios. C = cL × 10⁻⁶ en faradios para c en µF/km. La constante τ = RC se mide en segundos. En cada intervalo de entrada fija U, la salida vale U + (V inicial − U) exp(−t/τ), con t desde el cambio. Partimos de cero. Cada periodo dura 1/ritmo segundos, mitad encendido y mitad apagado. Tras dos pulsos dejamos descargar.</p>
+<p>Valores ficticios. Un cable real distribuye la carga a lo largo del trayecto. Esta curva omite fugas, inductancia, ruido, receptor y tiempo de propagación. No estima tiempos históricos ni establece un umbral de lectura.</p>
+<details><summary>¿Qué ocurre al pasar de 3.000 a 1.500 km?</summary>Con 5 Ω/km y 0,2 µF/km pasamos de 15.000 Ω y 600 µF a 7.500 Ω y 300 µF. τ cae de 9 a 2,25 s. Compara el porcentaje del primer pico que persiste al empezar el segundo.</details>
+<details><summary>¿Serviría multiplicar por dos la tensión?</summary>En este circuito lineal también se duplicaría la salida. La forma relativa y el tiempo de descarga seguirían iguales. Una tensión excesiva amenaza el aislamiento. Un receptor sensible ayuda a distinguir señales débiles, aunque no elimina el solapamiento.</details>
+<details><summary>¿Por qué usar un espejo?</summary>La corriente desvía un imán diminuto unido a un espejo. Si gira un grado, el rayo reflejado gira dos con incidencia fija. La distancia convierte esa desviación en un desplazamiento visible sin cargar el imán con una aguja larga.</details>
+</section>
+<section><h2>Tres travesías</h2>
+<p><strong>1858.</strong> El Niagara y el Agamemnon parten del encuentro en el Atlántico hacia Terranova e Irlanda. El enlace transmite mensajes y falla en pocas semanas. El riesgo eléctrico no basta para establecer una causa única.</p>
+<p><strong>1865.</strong> El Great Eastern pierde el cable durante el tendido. Detectar una corriente débil y sostener el peso de la línea eran problemas distintos.</p>
+<p><strong>1866.</strong> En julio llega a Terranova un cable nuevo. Más tarde se recupera y completa el de 1865. Ambas líneas conectan las dos orillas.</p>
+</section>
+<footer><h2>Cuaderno de fuentes</h2>
+Smithsonian Libraries, <i>The Underwater Web</i>, <a href="https://www.sil.si.edu/Exhibitions/Underwater-Web/uw-bold-and-cautious-02.htm">primer enlace</a> y <a href="https://www.sil.si.edu/Exhibitions/Underwater-Web/uw-bold-and-cautious-03.htm">historia técnica</a>. National Museum of American History, <a href="https://americanhistory.si.edu/collections/object/nmah_871690">ficha 871690</a> y <a href="https://americanhistory.si.edu/explore/stories/thoughts-provoked-150th-anniversary-trans-atlantic-telegraph-cable">retrospectiva del 150 aniversario</a>.
+<p>Los barcos son tipos esquemáticos. El corte escalonado omite capas auxiliares y simplifica los alambres. El recorrido óptico, la rotura y los pulsos son ilustraciones sin escala, sin pretensión de reconstruir las medidas de los originales.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const inputs=[...document.querySelectorAll('input')],canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:4})
+function draw(){
+const [L,r,c,f]=inputs.map((e,i)=>{e.previousElementSibling.value=fmt(+e.value)+' '+['km','Ω/km','µF/km','pulsos/s'][i];return +e.value})
+let R=L*r,C=L*c,tau=R*C/1e6,h=.5/f,q=Math.exp(-h/tau),peak=1-q
+document.querySelector('#result').innerHTML='<b>τ = '+fmt(tau)+' s</b> · '+fmt(R)+' Ω · '+fmt(C)+' µF<br>Primer pico '+fmt(100*peak)+' % del envío. Tras '+fmt(h)+' s de pausa queda el '+fmt(100*q)+' % de ese pico ('+fmt(100*peak*q)+' % del envío).'
+let w=canvas.clientWidth;canvas.width=w*2;canvas.height=530;g.scale(2,2);g.font='14px system-ui'
+let X=x=>37+(w-64)*x/6,Y=y=>220-192*y
+g.fillStyle='#ffefd0';g.strokeStyle='#45616e'
+for(let y of [0,.5,1]){g.fillText(fmt(y),2,Y(y)+4);g.fillRect(X(0),Y(y),w-64,.5)}
+for(let i=0;i<=6;i+=2){g.textAlign='center';g.fillText(fmt(i*h)+' s',X(i),246)}
+for(let j=0;j<2;j++){g.lineWidth=2.5;g.strokeStyle=j?'#79eadb':'#ffbe77';g.beginPath();g.moveTo(X(0),Y(0));let v=0
+for(let i=0;i<6;i++){let u=+(i==0||i==2),start=v
+for(let k=0;k<=300;k++){v=u+(start-u)*Math.exp(-h*k/300/tau);g.lineTo(X(i+k/300),Y(j?v:u))}}
+g.stroke()}
+return [tau,peak,peak*q]}
+function preset(l,f){[l,5,.2,f].forEach((v,i)=>inputs[i].value=v);draw()}
+inputs.forEach(e=>e.oninput=draw);document.querySelector('#reset').onclick=()=>preset(3000,1);document.querySelector('#short').onclick=()=>preset(1500,1);document.querySelector('#slow').onclick=()=>preset(3000,.1);window.onresize=draw;draw()
+</script></html>

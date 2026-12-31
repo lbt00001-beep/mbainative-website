@@ -1007,5 +1007,26 @@
     "driveId": "1mozxAdEdbruZqDWJ--l55REf-1a3uD0d",
     "poster": "/taller-media/la-cinta-de-turing-video.jpg",
     "durationSec": 126
+  },
+  {
+    "slug": "el-cable-que-cruzo-el-atlantico-r86",
+    "title": "El cable que cruzó el Atlántico",
+    "category": "historia",
+    "kind": "interactivo",
+    "description": "Envía dos pulsos y descubre cómo la longitud, la resistencia y la capacitancia alteran una señal.",
+    "resource": "el-cable-que-cruzo-el-atlantico-r86.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-cable-que-cruzo-el-atlantico-video",
+    "title": "El cable que cruzó el Atlántico",
+    "category": "historia",
+    "kind": "video",
+    "description": "Un documental 3D reconstruye los intentos de 1858 y 1865 y el enlace de 1866, con el galvanómetro de espejo.",
+    "resource": "el-cable-que-cruzo-el-atlantico-r86.html",
+    "date": "2026-12-31",
+    "driveId": "1Qo0_LY8yqiWIVkYR3wSXIRF9tjzbAgMG",
+    "poster": "/taller-media/el-cable-que-cruzo-el-atlantico-video.jpg",
+    "durationSec": 127
   }
 ]

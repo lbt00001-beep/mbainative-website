@@ -1111,5 +1111,25 @@
     "driveId": "1rBtqtMsFaU472GE6Qb1u9-AcAg1wlm3M",
     "poster": "/taller-media/el-jurado-de-las-nueve-ia-video.jpg",
     "durationSec": 129
+  },
+  {
+    "slug": "el-banco-que-se-quedo-sin-efectivo-r91",
+    "title": "El banco que se quedó sin efectivo",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Haz variar las retiradas y las ventas forzosas para distinguir liquidez, solvencia y pérdidas en un banco ficticio.",
+    "resource": "el-banco-que-se-quedo-sin-efectivo-r91.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "el-banco-que-se-quedo-sin-efectivo-video",
+    "title": "El banco que se quedó sin efectivo",
+    "category": "economia",
+    "kind": "video",
+    "description": "Una cola ante la bóveda muestra cómo vender activos con descuento puede convertir el miedo en pérdidas reales.",
+    "resource": "el-banco-que-se-quedo-sin-efectivo-r91.html",
+    "driveId": "1lHLNGRBFpczYX_N-5aV4TQTUqEmv5gBG",
+    "poster": "/taller-media/el-banco-que-se-quedo-sin-efectivo-video.jpg",
+    "durationSec": 133
   }
 ]

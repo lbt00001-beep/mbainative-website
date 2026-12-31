@@ -1,0 +1,61 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>El banco que se quedó sin efectivo</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#071927;color:#fff2d9;font:17px/1.55 system-ui}h1,h2{font:normal clamp(30px,4vw,46px)/1.1 Georgia;margin:.5em 0}h1{font-size:clamp(43px,7vw,82px)}small,b,a,summary{color:#7be7d4}small{letter-spacing:.12em}strong,output{color:#ffc375}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:24px;align-items:center}article{background:#112f40;border-radius:15px;padding:5%}section,footer{border-top:1px solid #486171;margin-top:27px;padding-top:22px}label{display:grid;margin-top:10px}input{width:100%;height:37px;accent-color:#faba6b}button{font:inherit;min-height:46px;background:#133849;color:inherit;border:1px solid #6a989e;border-radius:8px;padding:9px;margin:4px 0}button:hover{background:#ffce88;color:#082334}button,summary{cursor:pointer}:focus-visible{outline:3px solid cyan}#queue{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}#queue i{height:16px;border-radius:3px}#queue i:nth-child(10n+1){border-left:2px solid white}.line{height:15px;background:#071927;margin:5px 0 16px}.line div{height:100%;background:#70e0c6}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #375467;padding:8px 2px}td:last-child{text-align:right;color:#ffcb84}details{padding:14px 0}footer{font-size:15px}#answer{font-size:21px}
+</style>
+<small>ECONOMÍA　/　UN DÍA EN EL BANCO</small>
+<h1>El banco que se quedó sin efectivo</h1>
+<p>¿Puede una entidad entregar el dinero a todos los que esperan en la cola y acabar siendo insolvente? Prueba con 45 retiradas y mira qué queda para mañana.</p>
+<section><small>01　/　BANCO FICTICIO · SIN SEGURO</small>
+<p>Cien personas depositan una unidad cada una. Las reservas están disponibles hoy. El resto se invierte. Cada unidad invertida paga 1,20 al vencimiento o se vende hoy con descuento sobre su coste inicial. Elige una escena para restablecer sus condiciones.</p>
+<button id=a>Calma · 20</button> <button id=b>Tensión · 45</button> <button id=c>Pánico · 80</button>
+<div class=grid><article>
+<label>Solicitudes anticipadas <output></output><input id=k type=range min=0 max=100 value=45></label>
+<label>Reservas iniciales <output></output><input id=r type=range min=0 max=100 value=30></label>
+<label>Descuento al vender <output></output><input id=d type=range min=0 max=100 value=40></label>
+<p id=price></p></article>
+<div><h2>La cola</h2><div id=queue aria-hidden=true></div><div id=legend></div></div></div>
+<p id=answer role=status></p>
+<section class=grid><article><h2>Hoy</h2><div id=bars></div>Escala de 0 a 100 unidades. La venta se expresa en unidades de inversión inicial. El pago se mide en efectivo.</article>
+<div><h2>Al vencimiento</h2><table><tbody id=balance></tbody></table></div></section>
+<p id=check></p>
+<details><summary>Reconstruir las cuentas</summary>
+<p>R son las reservas, L = 100 − R la inversión inicial, k las solicitudes y s = 1 − descuento/100 el precio de venta. Todos los importes están en unidades ficticias.</p>
+<p>Pago hoy P = mín(k, R + sL). Venta V = mín(L, máx(0, k − R)/s). Si s = 0, no hay comprador que pague y conservamos toda la inversión. La caja restante E = máx(0, R − P).</p>
+<p>Al vencer hay A = E + 1,2(L − V). Queda deuda D = 100 − P. Si D es positiva, cada unidad pendiente cobra mín(1, A/D). Si D es cero, no procede calcular el porcentaje. El excedente es máx(0, A − D). El déficit es máx(0, D − A).</p>
+<p>Hoy se atiende por orden de llegada. Admitimos una última retirada parcial. Al vencimiento se reparte a prorrata de los saldos pendientes, incluidas las solicitudes fallidas. Ningún titular recibe en total más de una unidad. Se ignoran intereses de depósitos, costes, fondos propios iniciales, nuevos préstamos y diferencias legales de prioridad.</p>
+<p>Comprobaciones sin redondear. R + sV = P + E y P + A + (1,2 − s)V = R + 1,2L. La última igualdad recupera el valor potencial de esperar sumando lo cobrado, lo disponible y lo sacrificado por vender. No supone que un euro futuro valga hoy lo mismo. El modelo no descuenta el tiempo.</p>
+</details>
+<section><small>02　/　EL MECANISMO</small><h2>Cuando conviene llegar antes</h2>
+<p>Si los demás esperan, hay margen para atender a quienes necesitan efectivo. Si se espera una avalancha y los primeros cobran íntegramente, incluso quien podría esperar tiene motivos para adelantarse. La venta forzada puede convertir ese temor en pérdidas para quienes quedan detrás.</p>
+<p><b>Liquidez</b> es la capacidad de pagar a tiempo. Superar la caja obliga aquí a vender. Solo si quedan solicitudes pendientes tras esas ventas hay impago inmediato. <b>Solvencia</b> se evalúa aquí comparando recursos al vencimiento y obligaciones restantes. En la realidad también importan riesgo, valoración, capital y acceso a financiación.</p>
+<details><summary>¿Por qué 45 solicitudes son suficientes para crear una pérdida?</summary>Faltan 15 en caja. Se venden 25 a 0,60 y se renuncia a cobrar 30 por ellas. La reducción de recursos es 15 y el margen inicial era 14. Con 44 se agota exactamente ese margen. Con 45 queda un déficit de 1.</details>
+<details><summary>¿Por qué con 80 retiradas quedan 28 unidades pendientes?</summary>El máximo inmediato es 30 + 0,60 × 70 = 72. A los ocho que no cobran se suman veinte que no pidieron retirar. El activo se ha vendido por completo. Queda cero para repartir.</details>
+<details><summary>¿Qué ocurre si nadie ofrece dinero por el activo?</summary>Selecciona descuento del 100 %. Con reservas de 30 y 45 solicitudes, faltan 15 hoy. La inversión intacta paga 84 después y cubre las 70 unidades pendientes. El retraso importa aunque el valor final alcance.</details>
+</section>
+<section><small>03　/　INSTITUCIONES</small><h2>¿Qué cambia con una garantía?</h2>
+<p>Una protección creíble puede reducir la ventaja de correr al mostrador. No repone el valor perdido del activo. El simulador mantiene k como decisión del lector y no calcula pagos del seguro ni predice conductas.</p>
+<p>En España, el FGD cubre en general hasta <strong>100.000 € por titular y entidad</strong> para depósitos garantizados. Las cuentas cubiertas de un mismo titular en la misma entidad se consideran conjuntamente. Hay supuestos especiales de cobertura superior. No se garantiza cualquier producto financiero ni se cubren de forma general las pérdidas de mercado. Ejercicio educativo sin asesoramiento financiero.</p></section>
+<footer><h2>Fuentes y créditos</h2>
+<p><a href="https://knowledge.uchicago.edu/records/3sa4m-hvw53">Douglas W. Diamond y Philip H. Dybvig, Bank Runs, Deposit Insurance, and Liquidity</a>, junio de 1983. El artículo estudia la demanda de liquidez y la posibilidad de varios equilibrios, incluida la corrida. Esta contabilidad es una ilustración original de dos fechas. No reproduce su modelo formal ni usa datos bancarios reales.</p>
+<p><a href="https://www.fgd.es/educacion-financiera/video/hasta-que-importe-garantiza-el-fgd/">Fondo de Garantía de Depósitos de Entidades de Crédito, límite de cobertura</a>. El escenario del vídeo es una maqueta. La cola se representa por grupos y los rótulos indican los importes del ejemplo.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),fmt=x=>(Math.abs(x)<1e-9?0:x).toLocaleString('es-ES',{maximumFractionDigits:3})
+function model(k,r,d){
+let s=(100-d)/100,l=100-r,p=Math.min(k,r+s*l),v=s?Math.min(l,Math.max(0,k-r)/s):0,e=Math.max(0,r-p),a=e+1.2*(l-v),b=100-p,loss=(1.2-s)*v
+return {s,l,p,v,e,a,b,loss,pct:b?Math.min(1,a/b)*100:null,gap:Math.max(0,b-a),extra:Math.max(0,a-b)}}
+function draw(){
+let k=+$('k').value,r=+$('r').value,d=+$('d').value,{s,l,p,v,e,a,b,loss,pct,gap,extra}=model(k,r,d)
+document.querySelectorAll('output').forEach((o,i)=>o.value=[k+' personas',r+' unidades',d+' %'][i])
+$('price').textContent='Venta por unidad · '+fmt(s)+' hoy frente a 1,20 al vencer. Si todos esperan, habrá '+fmt(r+1.2*l)+'.'
+$('queue').innerHTML=Array.from({length:100},(_,i)=>'<i style="background:'+(i>=k?'#50647b':'linear-gradient(90deg,#73e9c6 '+Math.max(0,Math.min(1,p-i))*100+'%,#ff995b 0)')+'"></i>').join('')
+$('legend').innerHTML='Una casilla por depósito. <b>Pagado hoy '+fmt(p)+'</b> · <strong>Solicitado sin cobrar '+fmt(k-p)+'</strong> · Sin solicitar '+(100-k)+'.'
+$('answer').textContent=(k-p>1e-8?'Falta liquidez hoy. ':'Se atienden todas las solicitudes. ')+(gap>1e-8?'Déficit al vencimiento de '+fmt(gap)+'.':'Hay recursos suficientes al vencimiento.')
+$('bars').innerHTML=[e,v,s*v,p].map((x,i)=>['Caja restante','Inversión vendida','Efectivo de ventas','Total pagado'][i]+' · '+fmt(x)+'<div class=line><div style="width:'+x+'%"></div></div>').join('')
+$('balance').innerHTML=[['Inversión conservada',l-v],['Cobro de la inversión',1.2*(l-v)],['Recursos con caja',a],['Deuda restante',b],['Reparto total',Math.min(a,b)],['Cobro por saldo pendiente',pct===null?'No procede':fmt(pct)+' %'],['Déficit',gap],['Excedente',extra]].map(([t,x])=>'<tr><td>'+t+'</td><td>'+(typeof x==='string'?x:fmt(x))+'</td></tr>').join('')
+$('check').textContent=(Math.abs(r+s*v-p-e)<1e-8&&Math.abs(p+a+loss-r-1.2*l)<1e-8?'Cuentas conciliadas. ':'Revisar cifras. ')+'Valor potencial sacrificado por vender · '+fmt(loss)+' unidades. Cifras mostradas redondeadas.'
+}
+for(let id of ['k','r','d'])$(id).oninput=draw
+for(let [id,k] of [['a',20],['b',45],['c',80]])$(id).onclick=()=>{$('k').value=k;$('r').value=30;$('d').value=40;draw()}
+draw()
+</script></html>

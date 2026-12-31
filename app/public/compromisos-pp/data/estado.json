@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T11:51:36.405Z",
+ "actualizado": "2026-12-31T02:03:34.558Z",
  "motor": {
   "modo": "IA",
   "modelos": {
@@ -7,20 +7,20 @@
    "dictamen": "anthropic/claude-sonnet-5.5"
   },
   "dictaminados": 40,
-  "costeUSD": 0.0062,
+  "costeUSD": 0.01,
   "ventana": {
-   "desde": "2026-12-26",
-   "hasta": "2026-12-29"
+   "desde": "2026-12-29",
+   "hasta": "2026-12-31"
   },
   "fuentes": {
    "boe": {
-    "dias": 4,
-    "piezas": 85,
+    "dias": 3,
+    "piezas": 30,
     "errores": []
    },
    "medios": {
     "consultas": 26,
-    "piezas": 1536,
+    "piezas": 1550,
     "errores": []
    }
   }
@@ -525,6 +525,25 @@
      "extracto": "",
      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPRmZ3cTZPSzZkSVBaYnZuQTRzLUdKLUlEaTRUUzJyRDJVV2NpMU1PdnZjc2dDSXZjWkdDSzktdmRFWHNuYVNYTWhuVVNIaXpXTHVpUFppcG1LTDBPNnpBU0ZHQW9SeXp2OVlLY0xzM0VlNUJhX3o5NjdXa1d2Y1VBbnRsNGZFTjFvQ19GY0FESzZBZjJTLVlGZEU5dk9JSTlLYUV6eXd5SURRQWNrZ3FVRzNjd2dIRjdMUExETWVTUElBUU9JZ2FEYm4wSkRSRndjSU1aTk5pV1JRYTREUXR4RnlHTUItdzNLMHRJM2d1dWk3dnE3R2dtVFVB?oc=5",
      "fecha": "2026-12-22",
+     "sentido": "mencion"
+    }
+   ]
+  },
+  "T01.001": {
+   "estado": "sin_iniciar",
+   "confianza": 0.95,
+   "justificacion": "Las elecciones fueron el 29-N de 2026 y a 31-12-2026 no hay investidura ni Gobierno constituido. La única evidencia, de El País, trata sobre la reacción del País Vasco, una comunidad autónoma, y no recoge ninguna iniciativa formal del PP. Es solo contexto.",
+   "motivo": null,
+   "actualizado": "2026-12-31T02:03:22.945Z",
+   "modelo": "anthropic/claude-sonnet-5.5",
+   "evidencias": [
+    {
+     "tipo": "medio",
+     "fuente": "EL PAÍS",
+     "titulo": "País Vasco blinda las zonas tensionadas de alquiler pero asume que puede perder los topes de precios si PP y Vox los derogan",
+     "extracto": "",
+     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNd0dNYWliQWJCb2Iyb2N4RjdUVzVwc29raktnVUdBMzdfaGJxQUduRGlTUU1YbnRRRkxxUTVtdTJFenQwNFFJWHN0a2c0eGg5bkZQcUZGNHk2R3BJRGVja2VlWm9OQkUyZ25HNXY5OTkxTkh2SU43ektEWWZselQ4LWJqZjBvQi00cjhYWTNhVU43VVAxa21WbExhR3FDUGtubXc5M054bFlGYy1meUR3WWF5N21CbERsTFR5T3JITWc3TEVpVnJqWGZGRm9mRjhjSXpFYWtwVTlNYlpMQlpnQVJqbU9MZVViV1dleGN1QzNHX3hDR3U2dUswLUxtZzBRT01ld3ZPY1nSAZwCQVVfeXFMTXdlaEp3YzllMGZaLVdnanJ6blB1STZtME5tdDYzMEg1N3FzeGxoWHNYb3NlQlh1Y3dibjZqZ0JDNzBYeHlBTElCZ1FrY1c4c3Q2UjVVV184Nl9manhfbTZOYlpONzI0c01WTFprbktlajc3bmY0Qm9WNGJhVGF0Rm5sSnNhR3RTX3BpN2drNzFZQkR4T0RfUlV5UjhBZTBnQTlLSjZMdTlycUF5VEtJalhDdkpmX2M5ZnhIWkIwM1luMVltZEN5TTRKcXl0ajV2bVc0QWxFRDJYNUQxekNHV29uTkNuRGxkaEJWa0YzS1ZiVEU0cG0taVBvZnozYm5SanNOOERweW8xejlvZHJwYmRVUzFtTG9xQVdITjQ?oc=5",
+     "fecha": "2026-12-29",
      "sentido": "mencion"
     }
    ]

@@ -248,6 +248,23 @@ def scene(k):
   cable=P('M224 110C252 120 249 179 289 204S346 228 412 236','none','D',5)+P('M224 110C252 120 249 179 289 204S346 228 412 236','none','H',2.2)
   detail=G(349,81, C(0,0,38,'D','H')+C(0,0,32,'M','L')+C(0,0,23,'G','H')+C(0,0,12,'W','L')+''.join(C(28*math.cos(i*math.tau/12),28*math.sin(i*math.tau/12),2.7,'H','D') for i in range(12))+C(0,0,4,'D','H'),1)
   return water+bed+cable+ship+detail+P('M322 111Q302 137 278 165','none','L',1,.7)+C(278,165,3,'W','L')
+ if k=='r87':
+  # Original editorial still life: abstract silver coin, wheat and a price comparison.
+  base=shadow(244,224,145,15)+poly([(87,209),(262,240),(401,186),(219,161)],'D','H',1.2,.7)
+  stacks=''
+  for x,y,n in [(145,179,5),(199,189,3),(247,200,2)]:
+   for j in range(n):
+    stacks+=E(x,y-j*7+3,28,10,'D','H')+E(x,y-j*7,28,10,'M','L')
+   stacks+=E(x,y-(n-1)*7,21,6,'none','H',.75)
+  coinface=G(257,102,E(0,0,49,60,'D','H')+E(-4,-2,46,57,'M','L')+E(-4,-2,38,48,'G','H')+''.join(C(-4+34*math.cos(j*math.tau/28),-2+44*math.sin(j*math.tau/28),1.4,'H') for j in range(28))+P('M-16 -23v40M-25 -4h26M-15 17l-12 8M-16 17l12 8','none','L',3),1,-16)
+  grain=''
+  for a in range(3):
+   x=326+a*16; y=218-a*3
+   grain+=P(f'M{x} {y}Q{x+25} 145 {x+12} {69-a*9}','none','H',2)
+   for j in range(5):
+    yy=77-a*9+j*10;xx=x+13+5*math.sin(j/4*math.pi)
+    grain+=G(xx-4,yy,E(0,0,4,8,'W','H'),1,-30)+G(xx+5,yy+3,E(0,0,4,8,'W','H'),1,35)
+  return base+stacks+grain+coinface+P('M89 142L115 130 133 138 161 105 185 115','none','L',1.4,.65)+arrow(164,104,188,112,'L')
  raise ValueError('No scene: '+k)
 def key(x):
  if x['slug'].endswith('-laboratorio'):return 't067lab'

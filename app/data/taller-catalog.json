@@ -1028,5 +1028,26 @@
     "driveId": "1Qo0_LY8yqiWIVkYR3wSXIRF9tjzbAgMG",
     "poster": "/taller-media/el-cable-que-cruzo-el-atlantico-video.jpg",
     "durationSec": 127
+  },
+  {
+    "slug": "sevilla-cuando-el-dinero-perdio-valor-r87",
+    "title": "Sevilla: cuando el dinero perdió valor",
+    "category": "economia",
+    "kind": "interactivo",
+    "description": "Compara tres estimaciones históricas de precios y prueba cómo cambia el poder de compra de un jornal.",
+    "resource": "sevilla-cuando-el-dinero-perdio-valor-r87.html",
+    "date": "2026-12-31"
+  },
+  {
+    "slug": "sevilla-cuando-el-dinero-perdio-valor-video",
+    "title": "Sevilla: cuando el dinero perdió valor",
+    "category": "economia",
+    "kind": "video",
+    "description": "Un documental 3D sigue la plata de Potosí y muestra por qué las monedas no garantizan poder adquisitivo.",
+    "resource": "sevilla-cuando-el-dinero-perdio-valor-r87.html",
+    "date": "2026-12-31",
+    "driveId": "113KIoy4YuLg-umTBoLzYfao4hCyxlHpX",
+    "poster": "/taller-media/sevilla-cuando-el-dinero-perdio-valor-video.jpg",
+    "durationSec": 127
   }
 ]

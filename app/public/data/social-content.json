@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-30T22:41:30.125Z",
-  "scheduleSlot": "evening",
+  "generatedAt": "2026-12-31T12:54:34.222Z",
+  "scheduleSlot": "noon",
   "principle": {
-    "id": 5,
-    "title": "La información fluye horizontalmente",
-    "icon": "↔️"
+    "id": 6,
+    "title": "Decisiones con autonomía configurable",
+    "icon": "🎚️"
   },
   "post": {
-    "type": "recent_video",
-    "content": "↔️ Principio #5: La información fluye horizontalmente\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Vibe Coding vs Agentic Coding: Who Finds the Bug? | 44% Security Risks\"\n\n▶️ youtube.com/watch?v=ZQSr2SbdDOg",
+    "type": "guru_quote",
+    "content": "🎚️ Principio #6: Decisiones con autonomía configurable\n\n🧠 Andrew Ng (Landing AI)\n\n\"AI Agent بيدوّر في الفيديوهات بدالك: مثال Andrew Ng #shorts\"\n\n▶️ youtube.com/watch?v=gSL9jZIrRU8",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "UltimaHora",
-      "andrejkarpathy"
+      "GurusIA",
+      "andrewng"
     ],
-    "url": "https://youtube.com/watch?v=ZQSr2SbdDOg",
-    "imageUrl": "https://i.ytimg.com/vi/ZQSr2SbdDOg/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=gSL9jZIrRU8",
+    "imageUrl": "https://i.ytimg.com/vi/gSL9jZIrRU8/mqdefault.jpg"
   }
 }

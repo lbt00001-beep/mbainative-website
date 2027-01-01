@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T12:47:28.491Z",
+  "lastUpdated": "2027-01-01T13:17:35.037Z",
   "totalArticles": 20,
   "consultoras": [
     {
@@ -68,7 +68,7 @@
       "pubDate": "Fri, 18 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
-      "score": 3
+      "score": 1
     },
     {
       "title": "How agentic modernization can break the tech-debt spiral to enable AI at scale",
@@ -152,18 +152,18 @@
       "score": 1
     },
     {
-      "title": "How Visma is building a software business for the AI era",
-      "link": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/how-visma-is-building-a-software-business-for-the-ai-era",
-      "description": "What does it take to scale a software business in the AI age? Visma’s CEO Merete Hverven shares lessons on acquisitions, innovation, and building an organization ready for change....",
+      "title": "A new way to forecast and shape the future",
+      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-new-way-to-forecast-and-shape-the-future",
+      "description": "Grounding forecasts in business decisions and using AI to reveal underlying assumptions can improve outcomes....",
       "pubDate": "Mon, 14 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",
       "score": 1
     },
     {
-      "title": "A new way to forecast and shape the future",
-      "link": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/a-new-way-to-forecast-and-shape-the-future",
-      "description": "Grounding forecasts in business decisions and using AI to reveal underlying assumptions can improve outcomes....",
+      "title": "How Visma is building a software business for the AI era",
+      "link": "https://www.mckinsey.com/capabilities/m-and-a/our-insights/how-visma-is-building-a-software-business-for-the-ai-era",
+      "description": "What does it take to scale a software business in the AI age? Visma’s CEO Merete Hverven shares lessons on acquisitions, innovation, and building an organization ready for change....",
       "pubDate": "Mon, 14 Dec 2026",
       "source": "McKinsey & Company",
       "sourceId": "mckinsey",

@@ -1,11 +1,18 @@
 {
-  "lastUpdated": "2026-12-31T12:47:28.544Z",
+  "lastUpdated": "2027-01-01T13:17:35.079Z",
   "youtubers": {
     "lex-fridman": {
       "name": "Lex Fridman",
       "description": "Investigador de MIT. Entrevistas profundas sobre IA, ciencia y filosofía.",
       "photo": "/images/gurus/lex-fridman.jpg",
       "videos": [
+        {
+          "videoId": "NljjYWP_4g0",
+          "title": "Will AI Break Encryption, Cryptography, Security & Privacy? | Lex Fridman Podcast #508",
+          "description": "Bruce Schneier is a legendary cryptographer and security expert, and author of many books, including A Hacker's Mind and his classic book, Applied Cryptography. For more than 30 years, he has been stu...",
+          "thumbnail": "https://i.ytimg.com/vi/NljjYWP_4g0/hqdefault.jpg",
+          "publishedAt": "2026-12-31T23:18:28Z"
+        },
         {
           "videoId": "Ghu6Od2nCuA",
           "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming | Lex Fridman Podcast #507",
@@ -68,13 +75,6 @@
           "description": "Khabib Nurmagomedov is one of the greatest fighters of all time, who retired from the UFC undefeated with a perfect 29-0 record. We did this conversation entirely in Russian. It's translated and dubbe...",
           "thumbnail": "https://i.ytimg.com/vi/l6USUAIKJls/hqdefault.jpg",
           "publishedAt": "2026-08-12T12:57:24Z"
-        },
-        {
-          "videoId": "XyXBwO5jYpw",
-          "title": "Gary Gallagher: American Civil War, Slavery, Lincoln, Grant & Lee | Lex Fridman Podcast #499",
-          "description": "Gary Gallagher is a historian of the American Civil War.\nThank you for listening ❤ Check out our sponsors: https://lexfridman.com/sponsors/ep499-sb\nSee below for timestamps, transcript, and to give fe...",
-          "thumbnail": "https://i.ytimg.com/vi/XyXBwO5jYpw/hqdefault.jpg",
-          "publishedAt": "2026-07-28T20:02:11Z"
         }
       ]
     }

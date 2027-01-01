@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-31T22:31:12.781Z",
-  "scheduleSlot": "evening",
+  "generatedAt": "2027-01-01T13:27:23.263Z",
+  "scheduleSlot": "noon",
   "principle": {
-    "id": 6,
-    "title": "Decisiones con autonomía configurable",
-    "icon": "🎚️"
+    "id": 2,
+    "title": "Los empleados de silicio",
+    "icon": "🤖"
   },
   "post": {
-    "type": "recent_video",
-    "content": "🎚️ Principio #6: Decisiones con autonomía configurable\n\n🔥 Recién publicado sobre andrej-karpathy\n\n\"Use Karpathy Skills for Claude Search Logic #Shorts\"\n\n▶️ youtube.com/watch?v=2z9CySkknh0",
+    "type": "guru_quote",
+    "content": "🤖 Principio #2: Los empleados de silicio\n\n🧠 Geoffrey Hinton (Godfather of AI)\n\n\"THE LAST HUMAN ADVANTAGE: Geoffrey Hinton’s Warning About AI\"\n\n▶️ youtube.com/watch?v=m14-1Wsi1iI",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "UltimaHora",
-      "andrejkarpathy"
+      "GurusIA",
+      "geoffreyhinton"
     ],
-    "url": "https://youtube.com/watch?v=2z9CySkknh0",
-    "imageUrl": "https://i.ytimg.com/vi/2z9CySkknh0/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=m14-1Wsi1iI",
+    "imageUrl": "https://i.ytimg.com/vi/m14-1Wsi1iI/mqdefault.jpg"
   }
 }

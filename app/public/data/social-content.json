@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2027-01-01T13:27:23.263Z",
-  "scheduleSlot": "noon",
+  "generatedAt": "2027-01-01T18:40:22.359Z",
+  "scheduleSlot": "evening",
   "principle": {
     "id": 2,
     "title": "Los empleados de silicio",
     "icon": "🤖"
   },
   "post": {
-    "type": "guru_quote",
-    "content": "🤖 Principio #2: Los empleados de silicio\n\n🧠 Geoffrey Hinton (Godfather of AI)\n\n\"THE LAST HUMAN ADVANTAGE: Geoffrey Hinton’s Warning About AI\"\n\n▶️ youtube.com/watch?v=m14-1Wsi1iI",
+    "type": "recent_video",
+    "content": "🤖 Principio #2: Los empleados de silicio\n\n🔥 Recién publicado sobre Sam Altman\n\n\"Com o Avanço da IA, Musk Prevê o Fim do Sistema Operacional\"\n\n▶️ youtube.com/watch?v=EyjmAEdZm9I",
     "hashtags": [
       "IA",
       "InteligenciaArtificial",
       "MBAINative",
-      "GurusIA",
-      "geoffreyhinton"
+      "UltimaHora",
+      "samaltman"
     ],
-    "url": "https://youtube.com/watch?v=m14-1Wsi1iI",
-    "imageUrl": "https://i.ytimg.com/vi/m14-1Wsi1iI/mqdefault.jpg"
+    "url": "https://youtube.com/watch?v=EyjmAEdZm9I",
+    "imageUrl": "https://i.ytimg.com/vi/EyjmAEdZm9I/mqdefault.jpg"
   }
 }

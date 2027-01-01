@@ -1,0 +1,53 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Umbral · La empresa al 100 %</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3eb;color:#122e3d;font:17px/1.5 system-ui;max-width:1150px;padding:4%}header{border-top:6px solid #137165;padding:22px 0}small,summary,a{color:#006459;font-weight:bold}h1,h2{font: bold clamp(29px,5vw,56px)/1.1 Georgia;margin:.4em 0}h2{font-size:26px}section,details{padding:20px;background:white;border-radius:15px;margin:16px 0}#controls,#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}input{display:block;width:100%;accent-color:#006459;height:30px}button{background:#123343;color:white;border:0;padding:13px;font:inherit;border-radius:8px;margin:4px}button,summary{cursor:pointer}:focus-visible{outline:4px solid #c54b13}output{font-weight:bold;color:#006459}article{background:#103246;color:white;padding:19px;border-radius:12px}strong{display:block;font: bold 30px Georgia;color:#ffda96;margin:9px 0}i{display:block;height:9px;background:#75e2cf;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:8px;border-bottom:1px solid #ddd}th:first-child{text-align:left}.scroll{overflow:auto}p{max-width:80ch}summary{padding:6px}footer{font-size:15px}
+</style>
+<header><small>UMBRAL INDUSTRIAL　 /　 MBA DE OPERACIONES</small><h1>La empresa al 100 % que siempre llega tarde</h1>La IA acelera la preparación. Una persona sigue firmando. ¿Qué plan entrega una decisión en 21 minutos de media con hasta 40 €/h de gasto adicional?</header>
+<main><section><h2>01　Ensaya una política</h2><p>Datos ficticios. Los botones de plan cambian capacidad, variabilidad y caja. Conservan la demanda y el valor de esperar para comparar en igualdad de condiciones.</p>
+<button onclick="resetAll()">Caso inicial</button><button onclick="set(0,9)">Antes · 9/h</button><button onclick="set(0,13)">Contrato · 13/h</button>
+<div id=plans></div><div id=controls></div></section>
+<div id=cards aria-live=polite></div>
+<section><h2>02　Defiende la decisión</h2><p>Medias de largo plazo. La barra representa el tiempo total hasta 42 minutos, con marca en 21. Los números conservan el valor completo. La última fila usa tus controles.</p><div id=list></div><p id=answer></p>
+<div class=scroll tabindex=0 role=region aria-label="Desglose del coste y del trabajo pendiente"><table><caption>Firma humana · medias y costes por hora</caption><thead><tr><th>Plan</th><th>Espera min</th><th>Total min</th><th>Lq</th><th>L</th><th>Caja €</th><th>Coste €</th></tr></thead><tbody id=rows></tbody></table></div><p>Un guion indica que falta régimen estable. La caja sigue siendo un compromiso. El coste económico añade a la caja el perjuicio estimado de la espera, sin cobrar el tiempo en servicio.</p></section>
+<section><h2>03　Un turno de ocho horas</h2><p>Simulación desde vacío de tu configuración. Cada columna cuenta pendientes, incluido el caso en firma, al cerrar una hora. Prueba A con 12 llegadas y cambia la semilla.</p>
+<label for=seed>Semilla　<output id=seedout></output></label><input id=seed type=range min=1 max=100 value=17>
+<div id=bars style="display:flex;align-items:end;gap:3px;height:185px"></div><p id=balance aria-live=polite></p>
+<p>Una trayectoria corta puede acabar vacía aun al 100 %. Hay intervalos ociosos que no se pueden guardar para otra hora. Por encima del 100 % la demanda media excede la capacidad. En el límite exacto, la variación de llegadas ya basta para impedir una media estacionaria finita.</p></section>
+<details open><summary>Qué medimos y cómo repetirlo</summary>
+<p>Una sola persona, orden de llegada, sin pérdidas ni abandonos. Llegadas Poisson de tasa λ por hora y servicios independientes de media 1/μ horas. La carga ofrecida ρ = λ/μ puede exceder el 100 %, aunque la ocupación física no pueda. Para λ &lt; μ usamos la fórmula de Pollaczek–Khinchin de M/G/1.</p>
+<p>Wq = ρ(1 + CV²) / [2μ(1 − ρ)] horas. W = Wq + 1/μ. Con CV = 1 usamos servicio exponencial, M/M/1, y W = 1/(μ − λ). Con CV = 0 el servicio es constante, M/D/1, y solo la espera se reduce a la mitad respecto a M/M/1. Con cero entradas mostramos el tiempo de una llegada hipotética.</p>
+<p>Little relaciona promedios sobre la misma frontera. L = λW incluye servicio. Lq = λWq excluye servicio. Aquí λ coincide con el flujo efectivo estable. Coste por hora = caja + Lq × coste por expediente y hora de espera. El objetivo se contrasta antes de redondear.</p>
+<p>Turno sin calentamiento. Dos secuencias pseudoaleatorias separadas para llegadas y servicio. Intervalos exponenciales. CV = 0,5 suma cuatro fases exponenciales de media 1/(4μ). Para los demás CV positivos distintos de 1 usamos tiempos lognormales con varianza logarítmica ln(1 + CV²) y la misma media de servicio. Cada inicio es el máximo entre llegada y salida previa. No inferimos una media de largo plazo del turno.</p></details>
+<details><summary>Preguntas para el consejo</summary>¿Cuánto margen de variabilidad tiene C antes de incumplir? ¿Cambiaría tu voto si importa el percentil 95? El modelo carece de prioridad, curva de aprendizaje, errores y coste de devolución. Contrasta los supuestos con registros de entrada, inicio, salida y calidad antes de comprometer un plazo.</details></main>
+<footer><a href="https://doi.org/10.1287/opre.9.3.383">J. D. C. Little (1961), Operations Research 9, 383–387</a>. La relación entre medias es distinta de la fórmula de espera. <a href="https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf">MIT, After the Race</a> · contexto de colas. Solo las referencias requieren red.<details><summary>Créditos de la apertura audiovisual</summary><p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></details></footer>
+<script>
+const $=id=>document.getElementById(id),F=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),plans=[[12,1,0],[15,1,18],[14,.5,12],[18,1,40]],names=['A · Actual','B · Asistencia','C · Plantillas','D · Soporte','Tu diseño']
+$('plans').innerHTML=plans.map((_,i)=>'<button onclick="plan('+i+')">'+names[i]+'</button>').join('')
+$('controls').innerHTML=[['Llegadas/h',0,24,.5],['Capacidad/h',5,30,.5],['CV del servicio',0,2,.05],['Caja extra · €/h',0,80,1],['Espera · €/caso y hora',0,50,1]].map(([s,a,b,h],i)=>'<label for=x'+i+'>'+s+'　<output id=v'+i+'></output><input id=x'+i+' type=range min='+a+' max='+b+' step='+h+'></label>').join('')
+function plan(i){plans[i].forEach((v,j)=>$('x'+(j+1)).value=v);draw()}
+function set(i,v){$('x'+i).value=v;draw()}
+function resetAll(){$('seed').value=17;$('x0').value=12;$('x4').value=10;plan(0)}
+function calc(a,m,c,b,k){
+if(a>=m)return {b}
+let q=a*(1+c*c)/(2*m*(m-a)),w=q+1/m
+return {b,q,w,l:a*w,n:a*q,cost:b+k*a*q,ok:w<=.35+1e-12&&b<=40}}
+function rng(x){return ()=>((x=(Math.imul(1664525,x)+1013904223)>>>0)+.5)/4294967296}
+function shift(a,m,c,s){
+let u=rng(s),v=rng(s+837),arr=[],dep=[],x=0,y=0,g=Math.sqrt(Math.log1p(c*c))
+while(a&&(x+=-Math.log(u())/a)<=8){
+let r=c===0?1:c===1?-Math.log(v()):c===.5?-Math.log(v()*v()*v()*v())/4:Math.exp(g*Math.sqrt(-2*Math.log(v()))*Math.cos(2*Math.PI*v())-g*g/2)
+arr.push(x);y=Math.max(x,y)+r/m;dep.push(y)}
+return {arr,dep,levels:Array.from({length:8},(_,j)=>arr.filter(x=>x<=j+1).length-dep.filter(y=>y<=j+1).length)}}
+function draw(){
+let [a,m,c,b,k]=[0,1,2,3,4].map(i=>+($('v'+i).value=$('x'+i).value)),all=[...plans,[m,c,b]].map(x=>calc(a,...x,k)),z=all[4]
+$('cards').innerHTML=['Carga ofrecida','Tiempo total medio','Coste económico/h'].map((s,i)=>'<article>'+s+'<strong>'+[F(100*a/m)+' %',z.w?F(60*z.w)+' min':'Sin media estable',z.w?F(z.cost)+' €':'Sin media estable'][i]+'</strong></article>').join('')
+$('rows').innerHTML=all.map((j,i)=>'<tr><th>'+names[i]+'</th>'+[60*j.q,60*j.w,j.n,j.l,j.b,j.cost].map(v=>'<td>'+(Number.isFinite(v)?F(v):'—')+'</td>').join('')+'</tr>').join('')
+$('list').innerHTML=all.map((j,i)=>'<p>'+names[i]+' · '+(!j.w?'Saturación':F(60*j.w)+' min · '+(j.ok?'Cumple':'Fuera de límites'))+'</p><div style="background:#e1e8e6;position:relative"><div style="height:12px;width:'+Math.min(100,(j.w||0)*100/.7)+'%;background:'+(j.ok?'#007367':'#aa4420')+'"></div><div style="position:absolute;top:0;left:50%;border-left:3px solid #112332;height:12px"></div></div>').join('')
+let feasible=all.slice(0,4).filter(j=>j.ok)
+$('answer').textContent=!a?'Sin demanda. Los tiempos corresponden a un caso hipotético.':feasible.length?'Menor coste admisible entre A y D · '+all.slice(0,4).map((j,i)=>j.ok&&j.cost===Math.min(...feasible.map(x=>x.cost))?names[i]:'').filter(Boolean).join(', '):'Ningún plan de A a D cumple ambas restricciones.'
+let s=+($('seedout').value=$('seed').value),{arr,dep,levels}=shift(a,m,c,s)
+$('bars').innerHTML=levels.map((v,i)=>'<div style="flex:1;text-align:center">'+v+'<div style="background:#00695e;height:'+125*v/Math.max(1,...levels)+'px"></div>'+(i+1)+'h</div>').join('')
+$('balance').textContent=arr.length+' entradas = '+dep.filter(y=>y<=8).length+' decisiones + '+levels[7]+' pendientes.'
+}
+document.oninput=draw;resetAll()
+</script></html>

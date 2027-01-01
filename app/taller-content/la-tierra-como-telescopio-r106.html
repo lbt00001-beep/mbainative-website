@@ -1,0 +1,68 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La Tierra como telescopio · M87*</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#122e40,#070d1b 55%);color:#f6f1e9;max-width:1040px;padding:4%;margin:auto;font:18px/1.56 system-ui}h1,h2{font:normal clamp(38px,7vw,76px)/1.07 Georgia;margin:24px 0}h2{font-size:33px}small,b,output{color:#ffc07c}a{color:#84efdf}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}canvas{width:100%;display:block;margin:10px auto;border-radius:14px;background:black}section{padding:20px;background:#172739;border-radius:20px;margin:20px 0}label{display:block;margin:12px 0}input{display:block;width:100%;accent-color:#77e8d3;height:27px}button,summary{font:inherit;background:#244359;color:white;border:1px solid #7595a4;padding:10px;border-radius:12px;cursor:pointer;margin:4px}button:focus-visible,input:focus-visible{outline:3px solid orange}footer{font-size:15px} @media(max-width:650px){.grid{grid-template-columns:1fr 1fr;font-size:14px}.grid div:last-child{grid-column:1/3;width:72%;margin:auto}body{font-size:16px}}
+</style>
+<small>ASTRONOMÍA　 /　 M87*　 /　 EXPERIMENTO SINTÉTICO</small>
+<h1>La Tierra como telescopio</h1>
+¿Qué parte de una imagen se puede recuperar cuando solo conocemos algunas de sus ondulaciones? Guarda dos direcciones y observa dónde aparecen manchas que nunca dibujamos.
+<section>
+<div class=grid><div>Fuente inventada<canvas id=src aria-label="Anillo sintético más brillante abajo"></canvas></div><div>Frecuencias usadas<canvas id=uv aria-label="Malla con muestras en verde"></canvas></div><div>Reconstrucción<canvas id=out aria-label="Suma de componentes seleccionadas"></canvas></div></div>
+<label>Direcciones radiales · <output id=nd></output><input type=range min=1 max=32 value=3 id=d></label>
+<label>Radio máximo en la malla · <output id=nr></output><input type=range min=1 max=20 value=10 id=r></label>
+<button id=few>Dos direcciones</button><button id=many>Añadir cobertura</button><button id=full>Malla completa</button>
+<p role=status id=res></p></section>
+<b>Primera prueba.</b> Fija dos direcciones y aumenta el radio. Añades detalle en dos orientaciones, pero quedan bandas. Ahora añade cobertura. Las zonas oscuras se parecen más a las del original. El porcentaje de error compara el conjunto de píxeles con la fuente conocida. En el cielo real carecemos de ese original.
+<details><summary>¿Qué calcula la máquina?</summary>
+<p>En 41 × 41 píxeles situamos un anillo de radio 9 y perfil exp(−((r−9)/2,5)²) × (0,66 + 0,31 y/9), con y positiva hacia abajo. Calculamos la transformada discreta de Fourier. Cada coeficiente suma los brillos multiplicados por exp[−2πi(ux+vy)/41], con origen en el centro. El centro de la malla mide la suma de brillo.</p>
+Elegimos radios enteros desde cero, redondeamos cada posición al punto más cercano y conservamos su opuesto. La simetría procede de una fuente real y no duplica la información independiente. Conservamos siempre el brillo total como dato auxiliar. Sustituimos los huecos por ceros e invertimos la transformada dividiendo por 41². El error es 100 × √(suma de diferencias al cuadrado / suma de brillos originales al cuadrado). Solo al pintar recortamos intensidades negativas y saturamos el color. La malla completa incluye también las esquinas. No modelamos ruido, atmósfera, pérdida de fase ni posiciones reales de antenas.</details>
+<h2>¿Cómo de pequeño es el anillo?</h2>
+En el plano perpendicular a la dirección del objeto, la separación proyectada B determina el espaciado angular de las franjas. Esta calculadora independiente no asigna kilómetros a los radios de la malla anterior.
+<section>
+<label>Base proyectada · <output id=bn></output><input id=base type=range min=500 max=12500 step=100 value=10000></label>
+<label>Longitud de onda · <output id=ln></output><input id=lambda type=range min=0.5 max=4 step=0.1 value=1.3></label>
+<h2 id=angle aria-live=polite></h2>λ/B en radianes, con ambas magnitudes en metros. Multiplicamos por 180 × 3 600 × 10⁶ / π para obtener microsegundos de arco (µas). Es una escala orientativa en una dirección. La resolución de la imagen depende también de la cobertura y la ponderación.
+</section>
+<b>Segunda prueba.</b> A 1,3 mm, pasa de 5 000 a 10 000 km. Las franjas pasan de 53,63 a 26,81 µas. Una sola pareja, por larga que sea su base, deja sin determinar la estructura en otras direcciones.
+<h2>De las grabaciones a la sombra</h2>
+En abril de 2017 se registraron señales de radio de M87*. Los relojes atómicos proporcionaron referencias locales estables. Tras corregir retrasos, correlacionar las señales y calibrarlas, los investigadores pudieron extraer información sobre la estructura angular. La rotación terrestre cambia las bases proyectadas. Los puntos verdes de arriba representan frecuencias espaciales, no estaciones geográficas.
+<p>El 10 de abril de 2019 se presentó la imagen. Distintos métodos recuperaron un anillo de unos 40 µas de diámetro. La radiación procede del plasma caliente. El centro tenue es compatible con la sombra que producen la captura de luz y la curvatura de las trayectorias. El horizonte es una frontera causal y no se ve como una superficie. El naranja representa intensidad. El esquema del vídeo no mide el tamaño del horizonte.</p>
+<b>Tercera prueba.</b> Elige la malla completa. El error prácticamente nulo verifica la inversión numérica ideal. No prueba que cualquier algoritmo recupere la verdad con datos incompletos. El EHT contrastó reconstrucciones independientes y ensayó sus métodos con imágenes de prueba.
+<h2>Fuentes y créditos</h2>
+<a href="https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole">Comunicado EHT, 10 de abril de 2019</a> · <a href="https://www.nasa.gov/universe/black-hole-image-makes-history-nasa-telescopes-coordinated-observations/">NASA, observaciones complementarias</a> · EHT Collaboration (2019), <a href="https://arxiv.org/abs/1906.11240">III. Procesamiento y calibración</a> y <a href="https://arxiv.org/abs/1906.11241">IV. Reconstrucción</a>. Dibujos y datos sintéticos propios. Sin imágenes del EHT.
+<footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),N=41,A=f=>Array.from({length:N*N},(_,i)=>f(i%N-20,Math.floor(i/N)-20,i)),sky=A((x,y)=>Math.exp(-(((Math.hypot(x,y)-9)/2.5)**2))*(.66+.31*y/9))
+const C=A((x,y)=>Math.cos(2*Math.PI*x*y/N)),S=A((x,y)=>Math.sin(2*Math.PI*x*y/N))
+function ft(a,b,sign){
+for(let j=0;j<2;j++){
+let v=[],w=[]
+for(let x=0;x<N;x++)for(let y=0;y<N;y++){
+let p=0,q=0
+for(let k=0;k<N;k++){
+let c=C[x*N+k],s=sign*S[x*N+k],i=N*y+k
+p+=a[i]*c-b[i]*s;q+=a[i]*s+b[i]*c}
+v.push(p);w.push(q)}
+a=v;b=w}
+return [a,b]}
+let [re,im]=ft(sky,A(()=>0),-1)
+function paint(id,a){let el=$(id);el.width=el.height=N;let c=el.getContext('2d'),p=c.createImageData(N,N)
+a.forEach((z,i)=>{z=Math.max(z,0);p.data.set(id==='uv'?[100*z,245*z,220*z,255]:[520*z,225*z**1.35,120*z**3,255],4*i)})
+c.putImageData(p,0,0)}
+paint('src',sky);$('uv').style.imageRendering='pixelated'
+function render(all=false){
+let d=+$('d').value,r=+$('r').value,m=A(()=>Number(all))
+for(let j=0;j<d;j++)for(let k=-r;k<=r;k++){
+let t=Math.PI*j/d,u=Math.round(k*Math.cos(t)),v=Math.round(k*Math.sin(t));m[840+v*N+u]=m[840-v*N-u]=1}
+$('nd').value=all?'todas':d;$('nr').value=all?'incluidas las esquinas':r
+let z=ft(re.map((x,i)=>x*m[i]),im.map((x,i)=>x*m[i]),1)[0].map(x=>x/N/N)
+paint('out',z);paint('uv',m)
+let sq=a=>a.reduce((s,x)=>s+x*x,0),err=100*Math.sqrt(sq(z.map((x,i)=>x-sky[i]))/sq(sky))
+$('res').textContent=m.reduce((a,b)=>a+b)+' / 1681 puntos · Error relativo '+err.toFixed(3).replace('.',',')+' %';return err}
+function scale(){let b=+$('base').value,l=+$('lambda').value;$('bn').value=b+' km';$('ln').value=l.toLocaleString('es-ES')+' mm';let a=l/b*648000/Math.PI;$('angle').textContent=a.toFixed(2).replace('.',',')+' µas';return a}
+$('few').onclick=()=>{$('d').value=2;$('r').value=14;render()}
+$('many').onclick=()=>{$('d').value=24;render()}
+$('full').onclick=()=>render(true)
+$('d').oninput=$('r').oninput=()=>render()
+$('lambda').oninput=$('base').oninput=scale;render();scale()
+</script></html>

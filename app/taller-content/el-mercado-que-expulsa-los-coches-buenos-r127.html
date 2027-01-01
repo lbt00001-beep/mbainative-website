@@ -1,0 +1,92 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El mercado que expulsa los coches buenos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e5;color:#112e36;font:17px/1.52 system-ui}header{background:#102d36;color:#fff6df;padding:40px 0 60px;border-top:7px solid #f8b74d}header>div,main,footer{max-width:1150px;width:94%;margin:auto}header>div{display:flex;align-items:center;gap:22px}header svg{width:36%;flex-shrink:0}h1,h2,h3{margin:12px 0 16px;font: bold clamp(26px,3vw,38px)/1.08 Georgia}h1{font-size:clamp(40px,5vw,66px);max-width:735px;letter-spacing:-.025em}h3{font-size:24px}small{font-size:14px;letter-spacing:.07em;text-transform:uppercase;font-weight:bold;color:#006354}header small,.night small{color:#80e3c6}main{display:grid;gap:16px;margin-top:-32px}.grid,.tri,.pair{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}.tri{grid-template-columns:repeat(3,1fr)}.pair{grid-template-columns:1fr 1fr}section,article,aside{border-radius:17px;background:#fffdf7;border:1px solid #d8d3bf;padding:clamp(15px,2.4vw,27px);min-width:0}.night{background:#143943;color:#fff6df;border-color:#143943}p{margin:12px 0}label{display:block;font-weight:650;margin-top:16px}input[type=range]{width:100%;margin:2px 0;min-height:36px}input{accent-color:#007362}input[type=checkbox]{width:22px;height:22px;vertical-align:middle}output{float:right;color:#006052}.switch{background:#f1eee3;padding:10px;margin-top:7px;border-radius:8px}button{font:inherit;font-weight:600;font-size:16px;min-height:45px;padding:8px 11px;margin:3px 0;border-radius:10px;border:1px solid #729992;color:#11493f;background:#eaf2ed;cursor:pointer}button:hover,button[aria-pressed=true]{background:#005d51;color:white}button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #8dd6be}*:focus-visible{outline:4px solid #db692d;outline-offset:3px}hr{border:none;border-top:1px solid #bfc3b1;margin:18px 0}a{color:#005949}summary{font-weight:bold;cursor:pointer;padding:10px 0}.lot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.stall{text-align:center;font-weight:bold;color:#bdf6e7;border:1px dashed #82a4a8;border-radius:9px;padding:3px 0}.stall svg{width:95%;display:block;margin:auto}.out svg{opacity:.18}.out{border-color:#729098;color:#d9e1df}.minor{font-size:15px}.amount{font-size:clamp(29px,3vw,42px);font-weight:bold;color:#006451;font-variant-numeric:tabular-nums}.bar{height:16px;background:#e8e7db;border-radius:9px;overflow:hidden;margin:6px 0 15px}.bar div{background:#007463;height:100%}.rule{background:#eef2e9;padding:14px;border-left:4px solid #007462}.night b{color:#ffcc76}.answer{border-radius:10px;background:#28515a;padding:13px;margin-top:14px}.night button{padding:7px 10px}footer{padding:32px 0;font-size:15px;overflow-wrap:anywhere}svg text{font:17px system-ui;fill:#102d36} @media(max-width:860px){header>div{display:block}header svg{width:210px}.grid,.tri,.pair{grid-template-columns:1fr}body{font-size:16px}.lot{grid-template-columns:repeat(3,1fr)}.stall{font-size:14px}header{padding:22px 0 40px}}@media(prefers-reduced-motion:no-preference){.bar div,.stall svg{transition:width .28s,opacity .3s}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="auto" viewBox="0 0 184 85"><ellipse cx="92" cy="73" rx="85" ry="7" fill="#0b2129"/><path fill="currentColor" d="M6 62V42L30 35 55 10Q60 6 69 6H101Q110 6 118 14L141 34 167 38Q180 41 180 61Z"/><path fill="#163c45" d="M40 34L62 12H79V34ZM85 12H106L130 34H85Z"/><path stroke="#fff7dc" stroke-width="3" d="M5 52H180M168 43H178"/><path stroke="#15333c" stroke-width="3" d="M88 41h11"/><g fill="#092530" stroke="#fff2d7" stroke-width="3"><circle cx="40" cy="61" r="14"/><circle cx="141" cy="61" r="14"/></g><path stroke="#829697" stroke-linecap="round" stroke-width="12" d="M40 61h.1M141 61h.1"/></symbol></svg>
+<header><div><div><small>Economía　 /　 La feria de los doce</small><h1>El mercado que expulsa los coches buenos</h1><p>Si los compradores ofrecen lo que vale el coche medio, ¿quién se queda a vender? Abre la feria y observa cómo cambia la respuesta.</p></div><svg viewBox="0 0 215 119" aria-hidden="true"><use href="#auto" x="2" y="0" width="150" height="74" color="#ffca64"/><use href="#auto" x="54" y="38" width="160" height="78" color="#45dfbf"/></svg></div></header>
+<main>
+<div class="grid"><aside><small>01 / Condiciones iniciales</small><h2>Prepara la feria</h2>
+<label for="n">Coches buenos <output id="nv"></output></label><input type="range" min="0" max="12" value="6" id="n">
+<label for="c">Coste del sello <output id="cv"></output></label><input type="range" min="0" max="3000" step="50" value="1000" id="c">
+<label class="switch"><input id="sell" type="checkbox" checked> Hay vendedores</label>
+<label class="switch"><input id="buy" type="checkbox" checked> Hay compradores suficientes</label>
+<label class="switch"><input id="tie" type="checkbox" checked> Se vende si hay indiferencia</label>
+<p class="minor">Desmarca una de las dos primeras casillas para retirar por completo ese lado del mercado. La última decide los empates del vendedor entre vender y conservar.</p>
+<button onclick="preset(6,1000)">Caso del vídeo</button> <button onclick="preset(8,2000)">Doble frontera</button> <button onclick="preset(9,1000)">Nueve buenos</button>
+</aside>
+<section class="night"><small>02 / Cambia la información</small><h2 id="heading">El aparcamiento</h2>
+<div id="stages" role="group" aria-label="Vista de la feria"><button>Candidatos</button> <button>Precio común</button> <button>Calidad visible</button> <button>Dos ventanillas</button></div>
+<div class="lot" id="lot" aria-hidden="true"></div>
+<p class="minor">B = bueno · M = malo. El color revela la calidad al lector. Los atenuados se retiran o se quedan sin comprador.</p>
+<div class="answer" aria-live="polite" id="status"></div>
+</section></div>
+<section><small>03 / Antes de firmar</small><h2>¿Se sostiene el precio común?</h2>
+<div class="pair"><div><p>Un comprador neutral ante el riesgo valora un bueno en <b>12.000 €</b> y un malo en <b>6.000 €</b>. El dueño que conoce su coche exige, respectivamente, <b>10.000 €</b> o <b>4.000 €</b> para renunciar a él.</p><p id="calc" class="rule"></p><p id="reason"></p></div>
+<div><svg id="graph" role="img" viewBox="0 0 460 254" width="100%" aria-label="La oferta máxima inicial sube de 6.000 a 12.000 euros y cruza el mínimo de los buenos cuando hay ocho entre doce."></svg><p class="minor">La recta representa el valor esperado si todos ofrecieran su coche. El punto indica la composición candidata. El precio tras las retiradas puede ser distinto.</p></div></div>
+<details><summary>Por qué elegimos esta regla y qué otras posibilidades deja abiertas</summary>
+<p>Tenemos pequeños vendedores que toman el precio como dado, muchos compradores en competencia, una compra al azar entre quienes aceptan y ninguna señal individual creíble. A igualdad de precio y valoración esperada los compradores aceptan. El precio se lleva hasta su disposición máxima a pagar. En una negociación distinta se puede repartir la ganancia de otra forma.</p>
+<p>Probamos primero la mezcla completa. Si el precio cubre ambas reservas, mantenemos la agrupación. Si los buenos la rechazan, quedan solo malos y recalculamos el precio. No se realiza ninguna transacción en el paso de prueba. Para 0 &lt; q &lt; 1, vender solo malos a 6.000 € también es coherente con compradores que anticipan esa selección. Cuando cabría una oferta mayor que atrajera ambos tipos, la posibilidad de que un comprador la haga importa. Sin fijar las reglas de ofertas y creencias no afirmamos unicidad ni que todos estos resultados sean equilibrios robustos. Aquí elegimos la mezcla viable con más ventas.</p>
+</details></section>
+<section><small>04 / Tres ferias alternativas</small><h2>Ganancia por coche candidato</h2>
+<p>Reabrimos cada feria con los mismos coches iniciales. Dividimos la ganancia social total por todos los candidatos, incluidos los que no se venden. La escala llega a 2.000 €.</p>
+<div id="cards" class="tri" aria-live="polite"></div><p id="verdict" class="rule"></p>
+<details open><summary>Qué se paga en las dos ventanillas</summary>
+<p>Los compradores solo pueden pagar 12.000 € con certificado o 6.000 € sin él. La regla impide negociar una oferta alternativa conjunta. Solo los buenos obtienen el certificado. Su dueño sabe que lo conseguirá y paga el coste real C si elige esa opción. Los malos nunca lo intentan. Los buenos pueden conservar el coche, certificarlo o acudir sin sello. Esta última opción nunca les compensa.</p>
+<p>Vender certificado deja 12.000 − C frente a una reserva de 10.000 €. Con C = 2.000 € la decisión depende del desempate, aunque la ganancia social de esa venta es cero. El protocolo se mantiene incluso cuando todos son buenos. En ese extremo exigir el sello para cobrar el precio alto puede ser una traba innecesaria. Si todos se retiran no hay precio realizado. No se ha calculado un equilibrio libre de señalización.</p></details></section>
+<div class="pair"><section><small>05 / Reparto</small><h2>¿Quién se lleva el margen?</h2><p>Negociación aparte para un coche bueno observable sin coste, si ambas partes participan. Este ejemplo no modifica las tres ferias.</p>
+<label for="neg">Precio acordado <output id="negv"></output></label><input id="neg" type="range" min="10000" max="12000" step="50" value="11000"><div id="split" aria-live="polite"></div>
+<p>La suma es (12.000 − precio) + (precio − 10.000). El pago se cancela. Un coste real de inspección sí se resta, una sola vez.</p></section>
+<section><small>06 / Para discutir</small><h2>¿Qué está oculto?</h2>
+<details><summary>¿Dónde aparece la selección adversa?</summary><p>Antes del contrato, la calidad que conoce el propietario influye en quién acepta. El precio deja a los compradores ante una muestra diferente de la inicial. No requiere engaño.</p></details>
+<details><summary>¿Y si una garantía cambia los cuidados?</summary><p>Si tras contratarla alguien se esfuerza menos en el mantenimiento porque otro asume la avería y su conducta es difícil de observar, hablamos de riesgo moral. La diferencia está entre un tipo oculto y una acción oculta.</p></details>
+<details><summary>¿Cómo lo investigarías en servicios de IA?</summary><p>Imagina dos revisores de contratos con tasas de errores difíciles de comprobar. Compara pruebas independientes, precios, coste de validación y proveedores que abandonan. Una mejora de calidad media entre quienes siguen vendiendo también podría deberse a cambios de clientela. Es una hipótesis para investigar.</p></details></section></div>
+</main>
+<footer><b>Fuentes y límites</b><p>George A. Akerlof (1970), <a href="https://doi.org/10.2307/1879431">The Market for “Lemons”: Quality Uncertainty and the Market Mechanism</a>, The Quarterly Journal of Economics 84(3), 488–500. <a href="https://pims.math.ca/files/Akerlof1970.pdf">Texto del artículo</a>, en especial pp. 489–490 y la discusión de instituciones que contrarrestan la incertidumbre. Para la distinción entre información privada y acciones ocultas, <a href="https://www.nobelprize.org/uploads/2018/06/myerson-slides.pdf#page=5">Roger Myerson, conferencia Nobel, 2007</a>.</p><p>Maqueta económica original con euros ficticios. No reproduce el modelo formal completo de Akerlof ni emplea datos de España. Se omiten financiación, averías posteriores, reputación, errores de inspección y costes de búsqueda.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y atenuado 3 dB para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),money=n=>n.toLocaleString('es-ES',{minimumFractionDigits:0,maximumFractionDigits:2,useGrouping:'always'})+' €',pct=(a,n)=>n?(100*a/n).toLocaleString('es-ES',{maximumFractionDigits:2})+' %':'sin definir'
+function model(n,c,s,b,t){
+ const N=s?12:0,g=s?n:0,m=N-g,active=s&&b,p=N?6000+500*g:null
+ const ok=x=>x>10000||(t&&x===10000)
+ function sale(good,fee){
+  let G=active&&good?g:0,M=active?m:0,V=G+M,C=fee*G,W=2000*V-C
+  return {G,M,V,C,W,w:N?W/N:null}
+ }
+ const pool=sale(ok(p),0),full=sale(true,0),cert=sale(ok(12000-c),c)
+ return {N,g,m,p,active,pool,full,cert,price:pool.V?(pool.G?p:6000):null}
+}
+let stage=1
+function preset(n,c){$('n').value=n;$('c').value=c;for(const id of ['buy','sell','tie'])$(id).checked=true;$('neg').value=11000;stage=1;draw()}
+function draw(){
+ const n=+$('n').value,c=+$('c').value,t=$('tie').checked,s=$('sell').checked,b=$('buy').checked
+ const {N,g,m,p,active,pool,full,cert,price}=model(n,c,s,b,t)
+ $('nv').textContent=n+' / 12';$('cv').textContent=money(c)
+ $('heading').textContent=['Antes de negociar','¿Quién sigue en venta?','El comprador distingue','El vendedor decide'][stage]
+ document.querySelectorAll('#stages button').forEach((el,i)=>el.setAttribute('aria-pressed',stage===i))
+ const r=[{G:g,M:m,V:N},pool,full,cert][stage]
+ let lot=''
+ for(let i=0;i<N;i++){
+  const good=i<g,show=good?r.G:r.M
+  lot+='<div class="stall '+(show?'':'out')+'"><svg viewBox="0 0 184 85"><use href="#auto" color="'+(good?'#45dfbf':'#ffca64')+'"/></svg>'+(good?'B':'M')+' · '+(!stage?'inicio':!show?'fuera':stage===3&&good?'sello':'venta')+'</div>'
+ }
+ $('lot').innerHTML=lot||'<p>Sin coches</p>'
+ const absent=!s?'No hay vendedores. La mezcla efectiva y la media por candidato quedan sin definir.':!b?'Sin compradores no hay ventas ni precio realizado.':''
+ $('status').innerHTML=!stage&&N?'Candidatos · '+g+' buenos y '+m+' malos. La fracción inicial q es <b>'+pct(g,N)+'</b>.':absent||(!r.V?'Nadie vende. No hay precio realizado.':'<b>'+r.V+' ventas</b> · '+r.G+' buenos y '+r.M+' malos. Proporción de buenos entre las ventas · '+pct(r.G,r.V)+'.<br>'+(stage===1?'Precio común · '+money(price):[r.G?'Buenos a 12.000 €':'',r.M?'Malos a 6.000 €':''].filter(Boolean).join(' · '))+(stage===3&&r.G?'. Neto por bueno · '+money(12000-c):''))
+ $('calc').textContent=N?'q = '+g+'/12 = '+pct(g,12)+'. Valor medio inicial = 6.000 € + 6.000 € × '+g+'/12 = '+money(p)+'.':'Sin candidatos no se puede calcular una media inicial.'
+ $('reason').textContent=absent||(!g?'Solo hay malos. Se venden a 6.000 €.':!m?'Solo hay buenos. Los compradores conocen la composición y ofrecen 12.000 €.':pool.G?(p===10000?'En el límite aceptan por el desempate elegido. ':'El precio cubre ambas reservas. ')+'Todos venden a '+money(p)+'. La mezcla inicial se conserva.':(p===10000?'Los buenos declinan el empate. ':'Los buenos exigen más de lo que vale la mezcla. ')+'Al salir, quedan '+m+' malos. El máximo pasa a 6.000 € y cubre su mínimo de 4.000 €.')
+ let svg='<path d="M83 26V201H433" fill="none" stroke="#102d36" stroke-width="2"/>'
+ for(let j of [0,4,8,12]){
+  let x=83+j*28,y=201-14*j
+  svg+='<text x="72" y="'+(y+6)+'" text-anchor="end">'+(6000+j*500)+'</text><text x="'+x+'" y="222" text-anchor="middle">'+j+'</text><path d="M83 '+y+'H427" stroke="#b0bfba"/>'
+ }
+ $('graph').innerHTML=svg+'<text x="23" y="14">€</text><text x="250" y="248" text-anchor="middle">Buenos entre doce</text><path d="M83 89H430" stroke="#a23714" stroke-dasharray="6 5" stroke-width="3"/><text x="93" y="75">Mínimo del bueno</text><path d="M83 201L419 33" stroke="#006454" stroke-width="4"/>'+(N?'<circle cx="'+(83+28*g)+'" cy="'+(201-14*g)+'" r="9" fill="#ffcf62" stroke="#162f39" stroke-width="3"/>':'')
+ $('cards').innerHTML=[pool,cert,full].map((v,i)=>'<article><small>'+['Oculta','Con certificado','Visible gratis'][i]+'</small><div class="amount">'+(N?money(v.w):'—')+'</div><div class="bar"><div style="width:'+v.w/20+'%"></div></div>'+v.V+' ventas · '+v.G+' buenos y '+v.M+' malos<p class="minor">'+money(2000*v.V)+' − '+money(v.C)+' de inspección<br><b>Total · '+money(v.W)+'</b></p></article>').join('')
+ const delta=cert.W-pool.W
+ $('verdict').textContent=absent||(c===2000&&g?'Certificar deja al dueño indiferente. ':'')+'Frente al precio común, las dos ventanillas cambian las ventas en '+(cert.V-pool.V)+' y el excedente total en '+money(delta)+'. '+(delta>0?'El valor de las ventas rescatadas supera el coste de las inspecciones.':delta<0?'Con estas reglas, exigir una prueba para obtener el precio alto reduce el excedente.':'El excedente coincide. Compara también las cantidades vendidas.')
+ const a=+$('neg').value;$('negv').textContent=money(a)
+ $('split').innerHTML='<p>Vendedor · <b>'+money(a-10000)+'</b><br>Comprador · <b>'+money(12000-a)+'</b></p><div class="bar" style="background:#ffc863"><div style="width:'+(a-10000)/20+'%"></div></div><b>Total · 2.000 €</b>'
+ for(let id of ['neg','c','n'])$(id).setAttribute('aria-valuetext',$(id+'v').textContent)
+}
+document.querySelectorAll('#stages button').forEach((el,i)=>el.onclick=()=>{stage=i;draw()})
+document.oninput=draw;draw()
+</script></html>

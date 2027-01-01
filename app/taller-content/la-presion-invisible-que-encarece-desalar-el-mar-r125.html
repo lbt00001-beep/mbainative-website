@@ -1,0 +1,73 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La presión invisible que encarece desalar el mar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f3;color:#102f39;font:17px/1.55 system-ui}main,header>div,footer{width:min(1100px,92%);margin:auto}header,.night{background:#062838;color:white}header{padding:46px 0 52px;background:radial-gradient(ellipse at right bottom,#125267,#042331 75%)}h1,h2{font:normal clamp(31px,4vw,48px)/1.09 Georgia;margin:14px 0}h1{font-size:clamp(39px,6vw,72px);max-width:840px}header p{max-width:680px;color:#cce4ed}small,footer{font-size:15px}b{font-variant-numeric:tabular-nums}small{letter-spacing:.08em;font-weight:bold;color:#00655d}header small,.night small,.night b{color:#74e5d4}section,aside{border-radius:20px;padding:clamp(16px,3vw,32px);background:white;min-width:0}main{display:grid;gap:18px;margin-top:-24px}.grid{display:grid;grid-template-columns:1fr 1.6fr;gap:18px}.half{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:block;font-weight:600;margin-top:16px}output{float:right;color:#036660;font-weight:bold}input{width:100%;accent-color:#007c71;min-height:39px;margin:0}button{background:#e3efef;border:1px solid #78a2a8;border-radius:12px;padding:11px;margin:4px 2px;font:inherit;color:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{background:#075e62;color:white}summary{cursor:pointer;font-weight:bold;padding:8px 0}a{color:#055f78}*:focus-visible{outline:4px solid #d66d13;outline-offset:2px}svg{width:100%;display:block;max-height:370px}p{margin:10px 0 16px}hr{border:0;border-top:1px solid #b9d0d2;margin:24px 0}.line{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #b5cecf;padding:9px 0}.line b{white-space:nowrap}.night .line{border-color:#366276}.night .line b{color:#ffcc80;font-size:22px}footer{padding:25px 0;overflow-wrap:anywhere}.formula{padding:14px;border-left:4px solid #009481;background:#edf6f6;overflow-wrap:anywhere} @media(max-width:800px){.grid,.half{grid-template-columns:1fr}body{font-size:16px}header{padding-top:26px}}
+</style>
+<header><div><small>LABORATORIO DE FÍSICA　/　01　 MAR Y ENERGÍA</small><h1>La presión invisible que encarece desalar el mar</h1><p>Dos metros cúbicos de agua salada. Una membrana ideal. ¿Cuánto trabajo exige separar el agua de la sal y cuánto se podría recuperar a la salida?</p></div></header>
+<main><div class="grid"><aside><small>01　/　EXPERIMENTO</small><h2>En la membrana</h2>
+<label for="r">Agua extraída <output id="rv"></output></label><input type="range" id="r" min="0" max="80" value="50">
+<label for="p">Presión osmótica inicial <output id="pv"></output></label><input type="range" id="p" min="10" max="40" value="27">
+<label for="e">Presión recuperada <output id="ev"></output></label><input type="range" id="e" min="0" max="100" value="100">
+<p>El recuperador transmite una fracción de la presión de la salmuera a igual volumen de entrada. En este esquema equivale a recuperar esa fracción de su trabajo hidráulico.</p>
+<button onclick="set(50,27,100)">Ejemplo del vídeo</button><button onclick="set(50,27,0)">Sin recuperador</button><button onclick="set(75,27,100)">Extraer más</button>
+</aside><section class="night"><small>02　/　BALANCE PARA 2 m³</small><h2>¿Dónde queda la sal?</h2>
+<svg id="tanks" viewBox="0 0 460 225" role="img" aria-label="Depósitos con la concentración representada por puntos dorados"></svg>
+<div id="mass" aria-live="polite"></div><p>Los puntos dorados representan la misma cantidad total de sal en la entrada y en la salmuera. El producto es puro por hipótesis. Las alturas indican volumen.</p></section></div>
+<div class="grid"><section><small>03　/　TRABAJO HIDRÁULICO</small><h2>Por m³ de producto</h2><p>En kWh/m³. Los tres primeros resultados son límites del modelo. El último usa la recuperación energética seleccionada.</p><div id="results" aria-live="polite"></div><p id="message"></p></section>
+<section><small>04　/　EL ÚLTIMO LITRO</small><h2>El precio de concentrar</h2>
+<svg viewBox="0 0 460 284" id="graph" role="img" aria-label="Presión osmótica en bares según la fracción de entrada extraída"></svg>
+<p id="read"></p>El área verde representa el trabajo reversible por volumen de entrada. La franja naranja añade el trabajo extra al usar la presión final desde el inicio con recuperación energética perfecta. Escala vertical automática.</section></div>
+<section><small>05　/　DEL FLUJO AL TRABAJO</small><h2>La misma membrana en tres situaciones</h2>
+<div id="modes"><button>Sin presión aplicada</button><button>Equilibrio</button><button>Ósmosis inversa</button></div>
+<p id="direction" aria-live="polite"></p>
+<details open><summary>Cómo reproducir las cuentas</summary>
+<p>Sea r la fracción del volumen inicial extraída y π₀ la presión osmótica inicial. A temperatura constante suponemos disolución ideal diluida, presión osmótica proporcional a concentración, volúmenes aditivos e incompresibles, rechazo total de sal y presión manométrica nula en el producto. Sin rozamiento ni pérdidas de bomba. A concentraciones altas, esta aproximación se deteriora mucho.</p>
+<div class="formula">π(x) = π₀ / (1 − x)　·　P = π(r)<br>W reversible = ∫₀ʳ π(x) dx / (36 r) = π₀ [−ln(1 − r)] / (36 r)<br>W fijo = P [1 − η (1 − r)] / (36 r)</div>
+<p>Al extraer dx de una alimentación unitaria se hace un trabajo proporcional a π(x) dx. Dividir por r lo expresa por unidad producida. A presión fija se presuriza toda la entrada y se descuenta lo que devuelve la salmuera, de fracción 1 − r. Con η = 1 queda P/36. Un bar multiplicado por un metro cúbico equivale al <b>producto</b> de 100 000 Pa y 1 m³, es decir, 100 000 J o 1/36 kWh.</p>
+<p>A r = 0 no hay producto. Al acercarse a cero, el límite reversible y el fijo con recuperador perfecto tienden a π₀/36. Para η inferior a 1, el fijo por unidad producida diverge. Al acercarse r a 1 la presión del modelo diverge. Los controles quedan acotados a un máximo del 80 % para explorar la curva. No son consignas de operación.</p></details>
+<details><summary>Reto · ¿Siempre compensa extraer más?</summary><p>Compara el 25 % y el 50 % a 27 bar sin recuperador. El gasto específico fijo baja de 4 a 3 kWh/m³ porque repartes el bombeo entre más producto. Activa ahora el recuperador perfecto. Sube de 1 a 1,5 kWh/m³ porque domina la presión final. La barrera reversible crece en ambos casos.</p></details></section>
+<div class="half"><section><small>06　/　OTRO PERÍMETRO</small><h2>Del modelo a la planta</h2>
+<p>Alnajdi y colaboradores citan <b>2,5–4 kWh/m³</b> como intervalo orientativo para sistemas de ósmosis inversa marina. Su estudio modela tecnologías sobre datos detallados de 39 instalaciones. Distingue consumo declarado, mejor equipo disponible, mínimo práctico con tecnologías en desarrollo y mínimo termodinámico sin pérdidas.</p>
+<p>Para pretratamiento, separación y postratamiento se expresa energía por m³ producido. Para captación y gestión del concentrado, por m³ bombeado en cada operación. Antes de sumar hay que llevar cada término al mismo volumen de producto. El total depende de salinidad, temperatura, calidad exigida y emplazamiento. La distribución hasta el usuario puede añadir bombeo.</p>
+<p>La salmuera requiere evaluación local de concentración, mezcla y hábitats. Este balance no predice el impacto de un vertido.</p></section>
+<section><small>07　/　ESCENARIO INDEPENDIENTE</small><h2>La cuenta eléctrica</h2><p>Supuestos ficticios, separados de las barras ideales. Planta sin distribución, producción constante los 365 días.</p>
+<label for="sec">Consumo específico <output id="secv"></output></label><input id="sec" type="range" min="2.5" max="4" step=".1" value="3">
+<label for="vol">Producción diaria <output id="volv"></output></label><input id="vol" type="range" min="0" max="5000" step="100" value="1000">
+<label for="price">Precio eléctrico <output id="pricev"></output></label><input id="price" type="range" min="0" max=".4" step=".01" value=".1">
+<div id="bill" aria-live="polite"></div><p>Energía diaria = consumo específico × producción. Potencia media = energía diaria / 24 h. Gasto anual = energía diaria × 365 × precio. No incluye costes de capital, personal, reposición ni otros conceptos.</p></section></div>
+</main><footer><b>Referencias y créditos</b><p><a href="https://www.sciencedirect.com/science/article/pii/S2542435124003738">Alnajdi et al., Joule (2024), Practical minimum energy use of seawater reverse osmosis</a>. Introducción y apartados Definitions of SEC, Data collection and processing. DOI 10.1016/j.joule.2024.08.005.</p><p><a href="https://pubs.acs.org/doi/10.1021/acs.jchemed.0c01194">Wang, Violet, DuChanois y Elimelech (2020), Journal of Chemical Education 97, 4361–4369</a>. Proceso reversible de presión variable y energía libre de separación. El modelo de 27 bar, los gráficos y los cálculos son ejemplos propios.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y atenuado 3 dB para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),f=(x,d=2)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),row=(s,v)=>'<div class="line"><span>'+s+'</span><b>'+v+'</b></div>'
+function calc(r,p,e){
+ const P=p/(1-r)
+ return {P,rev:r?-p*Math.log1p(-r)/(36*r):p/36,ideal:P/36,gross:r?P/(36*r):null,net:r?P*(1-e*(1-r))/(36*r):null}
+}
+let mode=0
+function set(a,b,c){$('r').value=a;$('p').value=b;$('e').value=c;draw()}
+function draw(){
+ const [a,p,b,s,v,c]=[...document.querySelectorAll('input')].map(x=>+x.value)
+ const r=a/100,e=b/100,{P,rev,ideal,gross,net}=calc(r,p,e)
+ ;[a+' %',p+' bar',b+' %',f(s,1)+' kWh/m³',v+' m³',f(c)+' €/kWh'].forEach((val,i)=>{let x=document.querySelectorAll('input')[i];$(x.id+'v').textContent=val;x.setAttribute('aria-valuetext',val)})
+ let t=''
+ ;[1,r,1-r].forEach((h,i)=>{
+ let x=15+i*155,y=162-h*145
+ t+='<rect x="'+x+'" y="'+y+'" width="120" height="'+h*145+'" fill="'+['#236387','#009685','#1b4f68'][i]+'"/><path d="M'+x+' 10v152h120V10" stroke="#cce4ed" fill="none" stroke-width="2"/>'
+ if(i!==1)for(let j=0;j<24;j++)t+='<circle fill="#ffc469" r="2.6" cx="'+(x+10+j%6*20)+'" cy="'+(y+145*h*(.5+Math.floor(j/6))/4)+'"/>'
+ t+='<text text-anchor="middle" fill="white" x="'+(x+60)+'" y="186">'+['Entrada','Producto','Salmuera'][i]+'</text><text text-anchor="middle" fill="white" x="'+(x+60)+'" y="211">'+f(2*h)+' m³</text>'
+ })
+ $('tanks').innerHTML=t
+ $('mass').innerHTML=row('Entrada = producto + salmuera',f(2*r)+' + '+f(2-2*r)+' m³')+row('Concentración final / inicial','× '+f(1/(1-r)))+row('Presión osmótica final',f(P)+' bar')
+ $('results').innerHTML=r?row('Reversible',f(rev))+row('Fija · recuperación total',f(ideal))+row('Fija · sin recuperar',f(gross))+row('Fija · tu selección',f(net)):'Sin producto. Cuando r tiende a cero, el trabajo reversible por m³ tiende a '+f(rev)+' kWh/m³.'
+ $('message').textContent=r?'El recuperador devuelve '+f(gross-net)+' kWh por m³ producido. La bomba sigue presurizando el equivalente a toda la alimentación en el balance bruto.':'Elige una recuperación de agua positiva para comparar consumos.'
+ let max=Math.ceil(P/10)*10,X=x=>60+x*465,Y=y=>230-y*208/max,path=q=>Array.from({length:101},(_,j)=>X(q*j/100)+','+Y(p/(1-q*j/100))).join(' ')
+ let g='<g font-size="17" fill="#123543"><text x="5" y="13">bar</text>'
+ for(let i=0;i<=4;i++){let x=X(i/5),y=Y(max*i/4);g+='<path stroke="#bdced3" d="M60 '+y+'h372"/><text x="51" y="'+(y+5)+'" text-anchor="end">'+f(max*i/4,i%2?1:0)+'</text><text x="'+x+'" y="256" text-anchor="middle">'+20*i+'%</text>'}
+ $('graph').innerHTML=g+'<text x="247" y="281" text-anchor="middle">Agua extraída</text></g><rect x="60" y="'+Y(P)+'" width="'+(X(r)-60)+'" height="'+(230-Y(P))+'" fill="#ffc082"/><polygon fill="#74dbc4" points="60,230 '+path(r)+' '+X(r)+',230"/><polyline stroke="#06566b" stroke-width="4" fill="none" points="'+path(.8)+'" style="clip-path:inset(7% 0 0 0)"/><circle cx="'+X(r)+'" cy="'+Y(P)+'" r="7" fill="#ab3a09"/>'
+ $('read').textContent='De '+p+' a '+f(P)+' bar al extraer el '+a+' %. La curva se corta si supera la escala visible.'
+ $('direction').textContent=['ΔP = 0 bar. El agua fluye en conjunto desde el lado puro hacia el salado.','ΔP = '+f(P)+' bar al final. Se igualan los potenciales químicos del agua a ambos lados. Hay intercambio molecular y flujo neto cero.','ΔP = '+f(P+5)+' bar. Con cinco bares de margen en el extremo concentrado, el flujo neto va hacia el lado puro. Para conocer el caudal harían falta la permeabilidad y la superficie.'][mode]
+ document.querySelectorAll('#modes button').forEach((x,i)=>x.setAttribute('aria-pressed',mode===i))
+ $('bill').innerHTML=row('Energía diaria',f(s*v,0)+' kWh')+row('Potencia media',f(s*v/24)+' kW')+row('Electricidad al año',f(s*v*365*c)+' €')
+}
+document.querySelectorAll('#modes button').forEach((x,i)=>x.onclick=()=>{mode=i;draw()})
+document.oninput=draw;draw()
+</script></html>

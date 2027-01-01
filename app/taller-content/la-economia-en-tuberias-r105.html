@@ -1,0 +1,51 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MONIAC · La economía en tuberías</title>
+<style>
+*{box-sizing:border-box}body{background:#111625;color:#f6f2ea;margin:auto;max-width:990px;padding:4%;font:18px/1.55 system-ui}h1,h2{font:normal clamp(34px,6vw,62px)/1.1 Georgia;margin:20px 0}h2{font-size:32px}b,a,output{color:#89ebda}small{color:#ffca85;letter-spacing:2px}section,aside{background:#202b40;padding:18px;border-radius:18px;margin:20px 0}button,summary{padding:11px;border-radius:10px;background:#304667;color:white;border:1px solid #7096ad;font:inherit;cursor:pointer;margin:4px}button:hover,:focus-visible{outline:3px solid orange}input{width:100%;accent-color:#81ecdc}#controls,#tanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}#tanks{grid-template-columns:repeat(3,1fr);text-align:center;font-size:16px;gap:6px}.box{height:158px;border:2px solid #b0bacb;border-radius:9px;display:flex;align-items:end;margin-top:6px}.box div{width:100%;transition:height .35s}svg{width:100%}footer{font-size:15px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #4e627a} @media(max-width:600px){#controls{grid-template-columns:1fr}body{font-size:16px}section{padding:12px}}
+</style>
+<small>MONIAC　/　LONDRES · 1949</small><h1>La economía en tuberías</h1>
+¿Qué ocurre si el ahorro se acumula más deprisa de lo que se transforma en inversión? Sigue el dinero durante un mes. Luego cambia una sola válvula.
+<section><div id=controls></div>
+<button onclick="preset(50)">Equilibrio inicial</button><button onclick="preset(25)">Freno inversor</button>
+<p>Los dos ejemplos reinician el mes. Los deslizadores conservan los saldos y cambian los pagos futuros.</p>
+<h2 id=month></h2><div id=tanks></div>
+<p id=flows aria-live=polite></p><button id=step>Avanzar un mes</button><button id=year>Avanzar 12 meses</button>
+<p id=test></p></section>
+<h2>¿Adónde va el dinero?</h2>
+<div id=legend></div><svg id=chart viewBox="0 0 460 245" role=img aria-label="Historia de los tres saldos, en unidades monetarias"></svg>
+<div style="overflow:auto"><table><thead><tr><th>Mes</th><th>Renta</th><th>Estado</th><th>Fondo</th></tr></thead><tbody id=rows></tbody></table></div>
+<p>Últimos 25 saldos iniciales como máximo. El cálculo conserva los decimales aunque la pantalla redondee.</p>
+<aside><b>Reto · Recuperar el gasto</b><p>Elige «Freno inversor» y avanza un mes. Vuelve al 50 % de inversión con el deslizador. ¿Recuperarás exactamente las 100 unidades de renta?</p><details><summary>Comprobar el razonamiento</summary>Las cajas contienen 90, 40 y 50. El consumo será 54, el gasto público 20 y la inversión 25. El siguiente saldo de renta será 99. La misma apertura deja pasar más dinero cuando el depósito está más lleno. Si mantienes el freno, en equilibrio el Estado guarda 0,4 veces la renta y el fondo 0,8 veces. Por tanto la renta tiende a 180/2,2 ≈ 81,82.</details></aside>
+<h2>Las reglas del circuito</h2>
+Todos los saldos están en unidades monetarias ficticias. Los caudales son unidades por mes y cada paso dura un mes. La caja de renta Y contiene el dinero que se repartirá durante ese mes. No representa un saldo de PIB.
+<ul><li>Impuestos T = tY. Ahorro S = s(Y − T). Consumo C = Y − T − S.</li><li>Gasto público G = gE e inversión I = iF. E y F son los saldos al abrir el mes. Los ingresos nuevos se pueden usar desde el mes siguiente.</li><li>Al cierre, Y′ = C + G + I, E′ = E + T − G y F′ = F + S − I. Sumando, cada pago sale de una caja y entra en otra. Incluso al cerrar una salida, el total sigue siendo 180.</li></ul>
+La igualdad es contable dentro del juego. Los pagos de inversión no crean aquí capacidad productiva y el fondo guarda dinero pendiente de gastar. Se omiten préstamos, creación monetaria, sector exterior y precios. La conservación impuesta no es una ley general sobre el dinero de un país.
+<h2>La máquina de Phillips</h2>
+El <a href="https://collection.sciencemuseumgroup.org.uk/objects/co64127/phillips-economic-computer-analog-computer">Science Museum Group, objeto co64127</a> documenta el ordenador analógico de Bill Phillips ideado en la London School of Economics en 1949 y su uso docente. La <a href="https://www.econ.cam.ac.uk/news/2022/trickle-down-economics-phillips-machine-shows-how-macroeconomy-flows">Facultad de Economía de Cambridge</a> explica cómo el agua bombeada cae hacia depósitos, cómo se regulan válvulas y cómo confluyen consumo, gasto público e inversión. Aquí sustituimos ese cálculo físico continuo por tres cajas y reglas mensuales inventadas. Las animaciones indican dirección y movimiento, sin escala hidráulica.
+<footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=x=>document.getElementById(x),names=['Renta','Estado','Fondo'],colors=['#81ecdc','#ffc276','#83bffa'],fmt=x=>x.toFixed(2).replace('.',',')
+let hist
+$('controls').innerHTML=['Impuestos sobre la renta','Ahorro tras impuestos','Gasto del saldo público','Inversión del fondo'].map((x,j)=>'<label>'+x+' · <output></output><input type=range min=0 max=100 step=1></label>').join('')
+const inputs=[...document.querySelectorAll('input')]
+inputs.forEach(x=>x.oninput=draw)
+function preset(v){hist=[[100,40,40]];inputs.forEach((x,j)=>x.value=[20,25,50,v][j]);draw()}
+function calc(){
+let [t,s,g,i]=inputs.map(x=>x.value/100),[y,e,f]=hist.at(-1),T=t*y,S=s*(y-T),C=y-T-S,G=g*e,I=i*f
+return {T,S,C,G,I,next:[C+G+I,e-G+T,f-I+S]}}
+function advance(n){while(n--)hist.push(calc().next);draw()}
+$('step').onclick=()=>advance(1);$('year').onclick=()=>advance(12)
+function draw(){
+inputs.forEach(x=>x.previousElementSibling.value=x.value+' %')
+let a=hist.at(-1),{T,S,C,G,I,next}=calc(),m=hist.length-1
+$('month').textContent='Mes '+m+' · al abrir'
+$('tanks').innerHTML=names.map((x,j)=>x+'<br>'+fmt(a[j])+'<div class=box><div style="background:'+colors[j]+';height:'+a[j]/1.8+'%"></div></div>').map(x=>'<div>'+x+'</div>').join('')
+$('flows').innerHTML='Renta → Estado '+fmt(T)+' · Renta → Fondo '+fmt(S)+'<br>Próxima renta = consumo '+fmt(C)+' + gasto público '+fmt(G)+' + inversión '+fmt(I)+' = <b>'+fmt(next[0])+'</b>'
+let sum=v=>v.reduce((x,y)=>x+y)
+$('test').textContent='Control de caja · '+fmt(sum(a))+' → '+fmt(sum(next))+' u. m. · Desvío frente a 180 = '+Math.abs(sum(next)-180).toExponential(1)
+let r=hist.slice(-25),start=m+1-r.length,X=k=>51+385*k/Math.max(1,r.length-1)
+$('legend').innerHTML=names.map((x,j)=>'<span style="color:'+colors[j]+'">'+x+'</span>').join('　')
+$('chart').innerHTML=[0,60,120,180].map(v=>'<path stroke="#3a5065" d="M50 '+(205-v)+'h390"/><text fill="white" y="'+(210-v)+'" x="5">'+v+'</text>').join('')+colors.map((c,j)=>'<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+r.map((v,k)=>X(k)+','+(205-v[j])).join(' ')+'"/><circle cx="'+X(r.length-1)+'" cy="'+(205-a[j])+'" r="5" fill="'+c+'"/>').join('')+'<text x="50" y="234" fill="white">Mes '+start+'</text>'+(m?'<text x="360" y="234" fill="white">Mes '+m+'</text>':'')
+$('rows').innerHTML=r.map((v,k)=>'<tr><td>'+(start+k)+'</td>'+v.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').reverse().join('')
+}preset(50)
+</script></html>

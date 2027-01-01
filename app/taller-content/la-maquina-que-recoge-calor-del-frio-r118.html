@@ -1,0 +1,42 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La bomba de calor · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{background:#081728;color:#f5f5f1;max-width:1120px;margin:auto;padding:4%;font:17px/1.55 system-ui}h1,h2{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:.4em 0}h2{font-size:29px}p{max-width:78ch}small,a,output,summary{color:#94efdc}button,select{background:#ffcb8a;padding:12px;border:0;border-radius:7px;color:#102438;font:inherit;margin:3px}button,summary{cursor:pointer}section,details,article{padding:18px;border:1px solid #41617a;border-radius:16px;margin:14px 0;background:#102338}#controls,#result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(227px,100%),1fr));gap:12px}input{width:100%;height:36px;accent-color:#ffcb8a}strong{display:block;font:38px Georgia;color:#ffcb8a}i{background:#94efdc;display:block;height:10px;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #41617a}.scroll{overflow:auto}b{color:#ffcb8a}summary{padding:7px;font-weight:bold}:focus-visible{outline:3px solid white;outline-offset:2px}footer{font-size:15px}span{display:inline-block;margin:3px;border:1px solid #8ba5bc;border-radius:30px;padding:5px 11px}.yes{background:#ffcb8a;color:#071626}
+</style>
+<header><small>FÍSICA COTIDIANA　 /　 LABORATORIO DE CALEFACCIÓN</small><h1>La máquina que recoge calor del frío</h1><p>¿De dónde salen tres unidades de calor si solo pagamos una de electricidad? Sigue la energía durante un periodo de calefacción y prueba después un día más frío.</p></header>
+<main><section><h2>01　Elige las condiciones</h2><p>Datos hipotéticos. Los focos son depósitos ideales a temperatura constante. El COP de funcionamiento lo eliges tú. Cambiar la temperatura modifica el techo físico, sin predecir la respuesta de una máquina comercial.</p>
+<button onclick="preset(0)">Escena del vídeo</button><button onclick="preset(1)">Frío y apoyo</button><button onclick="preset(2)">Probar el límite</button>
+<div id=controls></div></section>
+<div id=result aria-live=polite></div>
+<div id=out></div>
+<section><h2>03　Dos periodos, una cuenta</h2><p>Compara el ejemplo del vídeo con otra jornada ficticia que incluye condiciones desfavorables. Usamos COP netos que ya incluyen auxiliares.</p>
+<p>Periodo A　12 kWh útiles / 4 kWh eléctricos = <b>3</b><br>Periodo B　24 kWh útiles / 12 kWh eléctricos = <b>2</b></p>
+<details><summary>¿El resultado conjunto es 2,5?</summary>Se entregan 36 kWh y se consumen 16 kWh. El cociente es <b>2,25</b>. El segundo periodo pesa más porque consume tres veces más electricidad. Para evaluar una temporada completa deben incluirse todos los periodos y mantener el mismo perímetro de medida. Este ejemplo no calcula una etiqueta normalizada.</details></section>
+<section><h2>04　Cuatro pasos en un tubo cerrado</h2>
+<p><b>Evaporador.</b> El aire exterior cede calor al refrigerante más frío. El líquido restante se evapora a baja presión.</p>
+<p><b>Compresor.</b> El motor aporta trabajo al vapor. Suben la presión y la temperatura, lo que permite condensar a una temperatura superior.</p>
+<p><b>Condensador.</b> El vapor se enfría y condensa mientras transmite calor al agua de calefacción, que circula por otro circuito.</p>
+<p><b>Expansión.</b> La válvula reduce la presión. A entalpía específica aproximadamente constante, parte del líquido se evapora y la mezcla sale más fría. La entalpía combina energía interna y el término presión por volumen, aquí por unidad de masa.</p></section>
+<details open><summary>Rehacer las cuentas y entender los límites</summary>
+<p>Con focos constantes y temperaturas absolutas, el ciclo reversible cumple Q caliente / T caliente = Q frío / T frío. Al sustituir W = Q caliente − Q frío se obtiene COP máximo = T caliente / (T caliente − T frío). Suma 273,15 a los grados Celsius para obtener kelvin. En el vídeo, −5 y 40 °C son temperaturas ilustrativas del refrigerante. Los focos de 5 y 35 °C corresponden a un intercambio externo idealizado.</p>
+<p>El modelo separa el calor útil Q en una fracción de apoyo resistivo r y una parte de bomba. Electricidad = Q × [(1 − r) / COP + r]. Calor ambiental neto = Q − electricidad. Contamos la electricidad como trabajo de entrada, sin pérdidas fuera del balance. El COP supuesto de la bomba incluye desescarches y auxiliares asignados a la bomba, excluido el apoyo. Aquí solo se ensayan COP entre 1 y 8 y por debajo del techo. Una instalación real puede quedar fuera del rango.</p>
+<p>La humedad y la formación de hielo, el caudal, los emisores, el aislamiento y los arranques alteran el resultado. El desescarche puede interrumpir la entrega. No modelamos potencia máxima ni garantías de confort. La comparación usa resistencia ideal en el punto de uso y precio constante, sin inversión, mantenimiento ni cargos fijos. No es una estimación de factura.</p></details></main>
+<footer><h2>Fuente y créditos</h2><p><a href="https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works">Agencia Internacional de la Energía, The Future of Heat Pumps (2022), How a heat pump works</a>. Referencia sobre el ciclo, los focos y la distribución de calor. Las cifras del ejercicio son propias.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),F=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),cases=[[5,35,3,12,4,.2,0],[-8,55,2,24,8,.2,25],[-20,70,6,24,8,.2,0]],defs=[['Foco frío · °C',-25,20,1],['Foco caliente · °C',25,75,1],['COP supuesto de la bomba',1,8,.1],['Demanda útil · kWh',0,120,1],['Duración · horas',1,24,1],['Precio · €/kWh',0,1,.01],['Apoyo · % del calor',0,100,1]]
+$('controls').innerHTML=defs.map(([s,a,b,h],i)=>'<label for=x'+i+'>'+s+'　<output id=v'+i+'></output><input type=range id=x'+i+' min='+a+' max='+b+' step='+h+'></label>').join('')
+function calc(f,h,c,q,t,p,r){
+const max=(h+273.15)/(h-f),w=q*((1-r/100)/c+r/100)
+return {max,valid:c<max||r===100||q===0,w,a:q-w,pump:w*p,res:q*p,net:w?q/w:null,power:q/t}}
+function preset(j){cases[j].forEach((v,i)=>$('x'+i).value=v);draw()}
+function draw(){
+const [f,h,c,q,t,p,r]=defs.map((_,i)=>{let v=+$('x'+i).value;$('v'+i).value=F(v);return v}),m=calc(f,h,c,q,t,p,r)
+$('result').innerHTML='<article>Techo de Carnot<strong>'+F(m.max)+'</strong>'+F(h+273.15)+' K / '+(h-f)+' K</article>'+(m.valid?'<article>COP conjunto<strong>'+(m.net?F(m.net):'Sin demanda')+'</strong>Calor útil / electricidad</article><article>Potencia térmica media<strong>'+F(m.power)+' kW</strong>'+q+' kWh en '+t+' h</article>':'<article>El COP elegido alcanza o supera el límite reversible. Baja el COP o reduce el salto térmico para comparar.</article>')
+$('out').innerHTML=m.valid?`<section><h2>02　Balance del periodo</h2><p>Ambiente + electricidad = calor útil</p><b>${F(m.a)} + ${F(m.w)} = ${F(q)} kWh</b>
+<div style="display:flex;margin:20px 0"><div style="background:#94efdc;height:28px;width:${q?100*m.a/q:0}%"></div><div style="background:#ffcb8a;height:28px;width:${q?100*m.w/q:0}%"></div></div>
+<p>Verde · ambiente　 /　 Ámbar · electricidad</p>
+<p>Bomba y apoyo · ${F(m.w)} kWh eléctricos × ${F(p)} €/kWh = <b>${F(m.pump)} €</b><br>Resistencia sola · ${F(q)} kWh eléctricos × ${F(p)} €/kWh = <b>${F(m.res)} €</b></p>
+<p>Diferencia de coste variable · ${F(m.res-m.pump)} €. Cálculo con valores sin redondear. ${!q?'Sin entrega no hay cociente definido.':r===100?'Solo funciona el apoyo. El COP de la bomba no interviene.':''}</p></section>`:''
+}
+document.oninput=draw;preset(0)
+</script></html>

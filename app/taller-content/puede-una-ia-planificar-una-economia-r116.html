@@ -1,0 +1,49 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hayek y el conocimiento disperso · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{background:#081728;color:#f5f5f1;max-width:1120px;margin:auto;padding:4%;font:17px/1.55 system-ui}h1,h2{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:.4em 0}h2{font-size:29px}p{max-width:78ch}small,a,output,summary{color:#94efdc}button,select{background:#ffcb8a;padding:12px;border:0;border-radius:7px;color:#102438;font:inherit;margin:3px}button,summary{cursor:pointer}section,details,article{padding:18px;border:1px solid #41617a;border-radius:16px;margin:14px 0;background:#102338}#controls,#result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(227px,100%),1fr));gap:12px}input{width:100%;height:36px;accent-color:#ffcb8a}strong{display:block;font:38px Georgia;color:#ffcb8a}i{background:#94efdc;display:block;height:10px;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #41617a}.scroll{overflow:auto}b{color:#ffcb8a}summary{padding:7px;font-weight:bold}:focus-visible{outline:3px solid white;outline-offset:2px}footer{font-size:15px}span{display:inline-block;margin:3px;border:1px solid #8ba5bc;border-radius:30px;padding:5px 11px}.yes{background:#ffcb8a;color:#071626}
+</style>
+<header><small>ECONOMÍA　 /　 HAYEK Y EL CONOCIMIENTO DISPERSO</small><h1>¿Puede una IA planificar una economía?</h1><p>Seis bobinas de cobre cada mañana. Dos talleres. Una llamada que cambia el valor de los pedidos del sur desde el día 3. ¿Cuánto importa enterarse a tiempo?</p></header>
+<main><section><h2>01　Cambia las condiciones</h2>Experimento ficticio de seis días. Todas las políticas buscan maximizar los puntos totales producidos.
+<p><button onclick="preset(2)">Caso del vídeo</button><button onclick="preset(0)">Aviso instantáneo</button><button onclick="preset(4)">Aviso tardío</button></p><div id=controls></div></section>
+<div id=result aria-live=polite></div>
+<p id=why></p>
+<section><h2>02　Abre el parte de trabajo</h2><label>Día <select id=day><option>1<option>2<option selected>3<option>4<option>5<option>6</select></label>
+<p id=news></p><div class=scroll tabindex=0 role=region aria-label="Reparto del día"><table><thead><tr><th>Regla</th><th>Norte</th><th>Sur</th><th>Sin usar</th><th>Puntos</th></tr></thead><tbody id=rows></tbody></table></div>
+<p><label>Ver bobinas de <select id=rule><option>Central<option>Ideal<option>Local</select></label></p>
+<div id=pieces></div><p>Cada círculo contiene los puntos de un uso adicional a valor actual. El signo ✓ indica asignación. Solo se muestran los usos que caben en cada taller.</p><p id=order></p></section>
+<section><h2>03　¿En qué día se pierde valor?</h2><div class=scroll tabindex=0 role=region aria-label="Serie de seis jornadas"><table id=series></table></div><p>Prueba el aviso instantáneo. Luego baja ambas capacidades a dos. ¿Puede una mejor información crear máquinas que no existen?</p></section>
+<details open><summary>Reglas exactas y balances</summary>
+<p>Si k empieza en 1, el valor del uso k es 10 − 2(k−1) al norte y 6 + prima − 2(k−1) al sur. Prima cero antes del día 3. Suma los primeros usos de cada taller hasta la cantidad asignada. No hay inventario, transporte costoso ni valor residual. Norte + sur + sobrante = 6 por día. Las capacidades se conocen y permanecen fijas.</p>
+<p><b>Central.</b> Usa la prima del día actual menos el retraso, con prima cero antes del comienzo. Toma el mejor uso positivo disponible hasta agotar cobre o usos rentables. En empates elige norte. Como cada serie decrece, elegir un uso incluye siempre todos los mejores de su taller. Cambiar un uso elegido por otro descartado no puede mejorar el total según esos datos.</p>
+<p><b>Ideal.</b> Mismo algoritmo con datos actuales. Es una cota superior para este objetivo. Las tres políticas se puntúan con valores reales del día, incluso cuando se decidió con datos antiguos.</p>
+<p><b>Local.</b> Cada taller pide los usos que cubren un precio fijo de 4 puntos, incluido el empate. Si la suma no supera seis, se sirve todo lo pedido. Si la supera, la cuota de cada uno es seis por su pedido dividido por la suma. Se entregan las partes enteras y la bobina restante va al mayor resto, con prioridad norte en igualdad. El precio es una transferencia interna. Restarlo del valor conjunto descontaría algo que recibe el almacén. Esta regla con racionamiento no calcula un equilibrio competitivo.</p></details>
+<details><summary>Lo que la comparación deja abierto</summary><p>Hayek explica cómo un cambio en el precio del estaño puede transmitir escasez sin comunicar su causa. Aquí la información viaja por cantidades a precio fijo. La comparación aísla una pérdida de detalle y otra de puntualidad. No prueba una superioridad general del mercado o de la planificación.</p>
+<p>Koopmans pide precisar qué implica el mejor uso de recursos escasos. Aquí sumamos valor neto de otros costes productivos. Suponemos mensajes sinceros y gratuitos. Si los pedidos inflados captan cobre, la regla local genera incentivos estratégicos. Si hay daños ambientales o servicios esenciales, los puntos pueden omitir efectos sobre terceros. Otra prioridad cambiaría el óptimo.</p>
+<p>Una IA podría extraer antes una novedad de un pedido, pero el optimizador es una regla matemática, sin modelo entrenado. En el caso base la información perfecta añade 16 puntos frente a la central retrasada. Si conseguirla cuesta más de 16 puntos en seis días, esa mejora aislada no compensa. No hemos medido dichos costes.</p></details></main>
+<footer><h2>Lecturas originales</h2><p><a href="https://german.yale.edu/sites/default/files/hayek_-_the_use_of_knowledge_in_society.pdf">F. A. Hayek, The Use of Knowledge in Society</a>, American Economic Review 35(4), 1945, pp. 519–530, especialmente III–VI. <a href="https://www.nobelprize.org/uploads/2018/06/koopmans-lecture.pdf">T. C. Koopmans, Concepts of Optimality and Their Uses</a>, conferencia Nobel, 11 de diciembre de 1975, introducción. El ejemplo del cobre es propio.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),params=[['z','Prima por uso · puntos',8,12],['l','Retraso · días',2,4],['a','Capacidad norte',5,5],['b','Capacidad sur',5,5]],names=['Central','Ideal','Local']
+$('controls').innerHTML=params.map(([id,s,v,m])=>'<label for="'+id+'">'+s+'　<output id="v'+id+'"></output><input id='+id+' type=range min=0 max='+m+' value='+v+'></label>').join('')
+function run(z,l,a,b,t){
+let n=k=>10-2*k,s=(k,d)=>6+(d>=3?z:0)-2*k
+function score(x,y){return [x,y,6-x-y,x*(11-x)+y*(s(0,t)+1-y)]}
+function opt(d){let x=0,y=0;while(x+y<6){let u=x<a?n(x):0,v=y<b?s(y,d):0;if(Math.max(u,v)<=0)break;if(u>=v)x++;else y++}return score(x,y)}
+let A=Math.min(a,4),B=Math.min(b,1+Math.floor((s(0,t)-4)/2)),x=A,y=B
+if(A+B>6){x=Math.floor(6*A/(A+B)+.5);y=6-x}
+return {A,B,plans:[opt(t-l),opt(t),score(x,y)]}}
+function preset(l){params.forEach(([id,s,v])=>$(id).value=id=='l'?l:v);$('day').value=3;$('rule').selectedIndex=0;draw()}
+function draw(){
+let [z,l,a,b]=params.map(([id])=>+($("v"+id).value=$(id).value))
+let days=Array.from({length:6},(_,i)=>run(z,l,a,b,i+1)),tot=names.map((_,j)=>days.reduce((v,d)=>v+d.plans[j][3],0))
+$('result').innerHTML=names.map((s,i)=>'<article>'+s+'<strong>'+tot[i]+' pts</strong><i style="width:'+100*tot[i]/Math.max(1,tot[1])+'%"></i>Brecha al ideal · '+(tot[1]-tot[i])+'</article>').join('')
+$('why').textContent=tot[0]==tot[2]?'Empate entre central y local.':(tot[0]>tot[2]?'La central supera a la regla local':'La regla local supera a la central')+' por '+Math.abs(tot[0]-tot[2])+' puntos en seis días.'
+let t=+$('day').value,{A,B,plans}=days[t-1],p=plans[$('rule').selectedIndex],v=t>=3?z:0
+$('news').textContent='Prima efectiva · '+v+' puntos. Prima conocida por la central · '+(t-l>=3?z:0)+' puntos.'
+$('rows').innerHTML=plans.map((r,i)=>'<tr><th>'+names[i]+'</th>'+r.map(q=>'<td>'+q+'</td>').join('')+'</tr>').join('')
+$('pieces').innerHTML=[a,b].map((m,j)=>'<p>'+(j?'Sur':'Norte')+'　'+(m?Array.from({length:m},(_,k)=>'<span class="'+(k<p[j]?'yes':'')+'">'+(k<p[j]?'✓ ':'')+((j?6+v:10)-2*k)+'</span>').join(''):'Sin capacidad')+'</p>').join('')
+$('order').textContent='Pedidos locales · '+A+' norte y '+B+' sur. '+(A+B>6?'Cuotas antes de redondear · '+[A,B].map(q=>(6*q/(A+B)).toLocaleString('es',{maximumFractionDigits:3})).join(' y ')+'.':'Se sirven íntegros.')
+$('series').innerHTML='<tr><th>Puntos</th>'+days.map((_,i)=>'<th>D'+(i+1)+'</th>').join('')+'</tr>'+names.map((s,i)=>'<tr><th>'+s+'</th>'+days.map(d=>'<td>'+d.plans[i][3]+'</td>').join('')+'</tr>').join('')
+}
+document.oninput=draw;draw()
+</script></html>

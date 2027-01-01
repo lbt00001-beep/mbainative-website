@@ -1,0 +1,58 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>El dinero que aparece al prestar</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3eb;color:#122e3d;font:17px/1.5 system-ui;max-width:1150px;padding:4%}header{border-top:6px solid #137165;padding:22px 0}small,summary,a{color:#006459;font-weight:bold}h1,h2{font: bold clamp(29px,5vw,56px)/1.1 Georgia;margin:.4em 0}h2{font-size:26px}section,details{padding:20px;background:white;border-radius:15px;margin:16px 0}#controls,#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}input{display:block;width:100%;accent-color:#006459;height:30px}button{background:#123343;color:white;border:0;padding:13px;font:inherit;border-radius:8px;margin:4px}button,summary{cursor:pointer}:focus-visible{outline:4px solid #c54b13}output{font-weight:bold;color:#006459}article{background:#103246;color:white;padding:19px;border-radius:12px}strong{display:block;font: bold 30px Georgia;color:#ffda96;margin:9px 0}i{display:block;height:9px;background:#75e2cf;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:8px;border-bottom:1px solid #ddd}th:first-child{text-align:left}.scroll{overflow:auto}p{max-width:80ch}summary{padding:6px}footer{font-size:15px}
+</style>
+<style>article{min-width:0}article td,article th{padding:6px 1px;border-color:#476071}strong{font-size:25px}button[aria-pressed=true]{background:#006459;box-shadow:inset 0 -5px #ffce78}button:disabled{opacity:.55}#note{border-left:5px solid #b85b23;padding-left:14px}details{overflow-wrap:anywhere}</style>
+<header><small>LABORATORIO DE BANCA　 /　 DOS ENTIDADES FICTICIAS</small><h1>El dinero que aparece al prestar</h1>Un taller abre una cuenta en Norte sin saldo. Su proveedor y su cliente operan con Sur. Sigue el dinero en euros desde tres puntos de vista.</header>
+<main><section><h2>01　Construye el contrato</h2>Elige importes y límites internos inventados. La compra y el cobro se introducen por separado. Cada ajuste recalcula la secuencia desde cero.
+<p><button onclick="preset(0)">Caso del vídeo</button><button onclick="preset(1)">Falta capital</button><button onclick="preset(2)">Faltan reservas</button><button onclick="preset(3)">Cobro insuficiente</button></p>
+<div id=controls></div></section>
+<h2>02　Avanza por los asientos</h2><div id=steps></div><p><button id=prev onclick="go(step-1)">← Anterior</button><button id=next onclick="go(step+1)">Siguiente →</button></p>
+<div aria-live=polite><p id=note></p><div id=cards></div><p id=total></p></div>
+<section><h2>03　Conciliación</h2><p>El depósito del taller ya forma parte de los depósitos de Norte. Sumarlo otra vez duplicaría el dinero contado.</p>
+<div class=scroll tabindex=0 role=region aria-label="Historial contable en euros"><table><caption>Desde la apertura hasta el paso elegido · €</caption><thead><tr><th>Asiento</th><th>Cuenta taller</th><th>Deuda principal</th><th>Depósitos totales</th><th>Reservas Norte</th></tr></thead><tbody id=rows></tbody></table></div>
+<p id=check></p><p id=limits></p></section>
+<details open><summary>Qué permite y qué bloquea cada regla</summary>
+<p>Primero Norte compara su patrimonio dividido por el activo posterior al préstamo con el mínimo interno. No hay ponderación por riesgo. En cada transferencia el banco que envía debe conservar el suelo de reservas. Las operaciones internas no necesitan transferir reservas. No hay efectivo, compensación, financiación de emergencia ni descubierto.</p>
+<p>El comprador de Sur tiene hasta 300 € disponibles dentro de sus depósitos iniciales. Cada operación se ejecuta entera o se detiene el ejercicio en el último asiento válido. El bloqueo de una compra deja vivo el préstamo. Si falla el pago de intereses después de amortizar, el principal sigue cancelado. Una insuficiencia de saldo no equivale por sí sola a una pérdida definitiva.</p>
+<p>Interés simple de un único periodo = principal × tipo / 100. Se reconoce al cobrarlo, sin devengos intermedios, gastos, impuestos ni dividendos. Un banco real contabiliza además provisiones, costes de financiación y otros resultados. El patrimonio contable de aquí no reproduce el capital regulatorio. Los límites son hipótesis docentes.</p></details>
+<details><summary>Rehacer la contabilidad a mano</summary>
+<p><b>Concesión.</b> Norte carga préstamos en el debe y abona depósitos en el haber. El taller adquiere un activo y una deuda iguales. Su patrimonio no aumenta automáticamente. Para conocerlo más tarde haría falta valorar, entre otras cosas, existencias, ingresos y costes.</p>
+<p><b>Transferencias.</b> En el emisor disminuyen depósitos y reservas. En el receptor aumentan ambos. Las reservas son activos de los bancos comerciales y pasivos del banco central. En este ejemplo los clientes tienen depósitos bancarios. Si proveedor y taller compartieran banco, el pago solo movería saldos entre clientes.</p>
+<p><b>Principal.</b> Norte carga el depósito y abona el crédito. Ambos disminuyen. <b>Interés.</b> Se carga el depósito y se abona un ingreso que queda en el patrimonio. La suma de depósitos puede caer por debajo del inicio. Si el banco gasta parte de su ingreso, puede volver a crear depósitos para los destinatarios.</p></details>
+<details><summary>Tres retos con respuesta</summary>
+<p>1. Con 8 % de mínimo, ¿qué préstamo máximo cabe? 100 / 0,08 − 1.000 = 250 €. Pero con 75 € de suelo solo pueden salir 225 € de reservas en la primera transferencia.</p>
+<p>2. En el caso del vídeo reduce el cobro a 80 €. El taller reúne 100 €, cancela el principal y le faltan 5 € para el interés. El saldo que falta en una cuenta no implica que falte dinero en el sistema.</p>
+<p>3. ¿Puede Norte conceder sin límite si el dinero no sale? No. Una pérdida de crédito merma los recursos propios. Además de financiación y liquidez importan riesgo, regulación, márgenes, política monetaria y demanda solvente. No hay un multiplicador mecánico ni garantía de concesión al cambiar los tipos.</p></details></main>
+<footer><h2>Fuente y créditos</h2><p>Michael McLeay, Amar Radia y Ryland Thomas, <a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy">Money creation in the modern economy</a>, Banco de Inglaterra, Quarterly Bulletin 2014 Q1. <a href="https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2014/money-creation-in-the-modern-economy.pdf">Artículo completo</a>. El caso usa euros por comodidad y no describe normas nacionales ni aconseja operaciones. Todos los datos son inventados.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),F=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}),names=['Inicio','Préstamo','Compra','Cobro','Principal','Interés'],cases=[[100,80,85,5,8,75],[300,80,85,5,8,75],[250,250,260,4,8,75],[100,80,70,5,8,75]]
+let step=0
+$('controls').innerHTML=['Préstamo €','Compra a proveedor €','Cobro de cliente €','Tipo por periodo %','Mínimo patrimonial %','Suelo por banco €'].map((s,i)=>'<label for=x'+i+'>'+s+'　<output id=v'+i+'></output><input id=x'+i+' type=range min=0 max='+[400,400,300,20,10,200][i]+'></label>').join('')
+$('steps').innerHTML=names.map((n,i)=>'<button onclick="go('+i+')">'+i+' · '+n+'</button>').join('')
+function calc(p,x,y,t,h,m,k){
+let hist=[],a=0,b=0,fee=0,err='',note='',j=0
+for(;j<=k;j++){
+if(j===0)note='Los dos bancos empiezan con 1.000 € de activos cada uno. El taller tiene saldo cero.'
+if(j===1){if(10000<h*(1000+p)){err='Norte quedaría con '+F(10000/(1000+p))+' % de patrimonio sobre activos, por debajo del mínimo.';break}a=p;note='Norte suma '+F(p)+' € a préstamos y depósitos. La cuenta crece tanto como la deuda.'}
+if(j===2){if(x>p){err='La cuenta del taller no cubre la compra.';break}if(300-x<m){err='Norte no puede transferir sin romper el suelo de reservas.';break}b=x;note='Norte → Sur. Se trasladan '+F(x)+' € de reservas y cambia la distribución de los depósitos.'}
+if(j===3){if(200+b-y<m){err='Sur no dispone de suficientes reservas sobre el mínimo.';break}b-=y;note='Sur → Norte. El cliente paga '+F(y)+' €. El taller recupera saldo sin pedir otro préstamo.'}
+if(j===4){if(b>0){err='Faltan '+F(b)+' € para devolver todo el principal.';break}a=0;note='Norte cancela '+F(p)+' € de principal contra el depósito del taller.'}
+if(j===5){if(-100*b<p*t){err='Faltan '+F(p*t/100+b)+' € para pagar el interés. El principal ya está cancelado.';break}fee=p*t/100;note='Norte reconoce '+F(fee)+' € como ingreso retenido. Las reservas no cambian.'}
+hist.push({N:[300-b,700+a,900+a-b-fee,100+fee],S:[200+b,800,900+b,100],cash:a-b-fee,debt:a})}
+return {hist,note:err?'Bloqueo en «'+names[j]+'». '+err+' Se mantiene el paso '+(j-1)+'.':note,err}}
+function preset(j){cases[j].forEach((v,i)=>$('x'+i).value=v);go([0,1,2,4][j])}
+function go(i){step=i;draw()}
+function draw(){
+let args=cases[0].map((_,i)=>+($('v'+i).value=$('x'+i).value)),{hist,note}=calc(...args,step),z=hist.at(-1)
+$('prev').disabled=step===0;$('next').disabled=step===5
+document.querySelectorAll('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',j===step))
+$('note').textContent=note
+$('cards').innerHTML=[z.N,z.S].map((a,i)=>'<article><strong>Banco '+(i?'Sur':'Norte')+'</strong><table>'+['Reservas','Préstamos','Activo','Depósitos','Patrimonio','Pasivo + PN'].map((s,j)=>'<tr><th>'+s+'</th><td>'+F([a[0],a[1],a[0]+a[1],a[2],a[3],a[2]+a[3]][j])+'</td></tr>').join('')+'</table><p>Patrimonio / activo · '+F(100*a[3]/(a[0]+a[1]))+' %</p></article>').join('')
+$('total').textContent='Taller · saldo '+F(z.cash)+' € y principal pendiente '+F(z.debt)+' €. Depósitos conjuntos '+F(z.N[2]+z.S[2])+' €. Reservas conjuntas '+F(z.N[0]+z.S[0])+' €.'
+$('rows').innerHTML=hist.map((r,j)=>'<tr><th>'+names[j]+'</th>'+[r.cash,r.debt,r.N[2]+r.S[2],r.N[0]].map(x=>'<td>'+F(x)+'</td>').join('')+'</tr>').join('')
+$('check').textContent='Diferencia activo − pasivo − patrimonio · '+[z.N,z.S].map((a,i)=>(i?'Sur ':'Norte ')+F(a[0]+a[1]-a[2]-a[3])+' €').join(' / ')
+$('limits').textContent='Interés contractual si se concede · '+F(args[0]*args[3]/100)+' €. Margen de reservas de Norte sobre el suelo · '+F(z.N[0]-args[5])+' €.'}
+document.oninput=draw;preset(0)
+</script></html>

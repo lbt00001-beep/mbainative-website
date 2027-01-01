@@ -1,0 +1,63 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La galaxia que gira demasiado deprisa · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{background:#081728;color:#f5f5f1;max-width:1120px;margin:auto;padding:4%;font:17px/1.55 system-ui}h1,h2{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:.4em 0}h2{font-size:29px}p{max-width:78ch}small,a,output,summary{color:#94efdc}button,select{background:#ffcb8a;padding:12px;border:0;border-radius:7px;color:#102438;font:inherit;margin:3px}button,summary{cursor:pointer}section,details,article{padding:18px;border:1px solid #41617a;border-radius:16px;margin:14px 0;background:#102338}#controls,#result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(227px,100%),1fr));gap:12px}input{width:100%;height:36px;accent-color:#ffcb8a}strong{display:block;font:38px Georgia;color:#ffcb8a}i{background:#94efdc;display:block;height:10px;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #41617a}.scroll{overflow:auto}b{color:#ffcb8a}summary{padding:7px;font-weight:bold}:focus-visible{outline:3px solid white;outline-offset:2px}footer{font-size:15px}span{display:inline-block;margin:3px;border:1px solid #8ba5bc;border-radius:30px;padding:5px 11px}.yes{background:#ffcb8a;color:#071626}
+</style>
+<header><small>ASTRONOMÍA　 /　 DINÁMICA GALÁCTICA</small><h1>La galaxia que gira demasiado deprisa</h1><p>La frase esconde una pregunta. ¿Demasiado deprisa para qué distribución de masa? Sigue dos órbitas y cambia la gravedad que esperas encontrar.</p></header>
+<main><section><h2>01　Un experimento con dos estrellas</h2><b>Todos los valores de esta simulación son sintéticos.</b> Fijamos el radio de referencia en 10 kpc. Cambia la velocidad circular allí, el radio de la segunda estrella y el crecimiento de la masa encerrada.
+<p><button onclick="preset(40,200,0)">Masa central</button><button onclick="preset(40,200,1)">Curva plana</button><button onclick="preset(20,200,3)">Densidad uniforme</button></p><div id=controls></div>
+<svg viewBox="0 0 480 255" width="100%" role=img aria-label="Vista de frente. Estrella interior de referencia y estrella exterior del modelo seleccionado."><g id=orbits></g></svg>
+<button id=play>Iniciar órbitas</button> <button id=zero>Volver al origen</button><p id=clock></p>Escala acelerada. Las órbitas se ajustan al marco. El punto blanco indica el centro y la estrella turquesa sirve de referencia.</section>
+<div id=result aria-live=polite></div><p id=desc></p>
+<section><h2>02　Del movimiento a la masa</h2>
+<label>Magnitud <select id=mode><option>Velocidad circular</option><option>Masa equivalente</option></select></label>
+<svg viewBox="0 0 520 310" width="100%" role=img aria-labelledby="alt"><title id=alt>Comparación teórica de perfiles entre 10 y 40 kilopársecs</title><g id=plot></g></svg>
+<p>Turquesa discontinua · curva plana. Azul punteada · Kepler. Naranja · selección. Las líneas coinciden si eliges uno de los perfiles de referencia.</p>
+<div class=scroll role=region aria-label="Comparación numérica" tabindex=0><table><caption id=cap></caption><thead><tr><th>Perfil</th><th>km/s</th><th>Miles de millones de masas solares</th></tr></thead><tbody id=rows></tbody></table></div></section>
+<section><h2>03　Pesa una órbita a mano</h2><p>Introduce aquí la rapidez circular que quieras al radio seleccionado arriba. Esta calculadora es independiente del perfil.</p>
+<label for=speed>Rapidez · km/s　<output id=v></output></label><input type=range min=0 max=1000 value=200 id=speed><p id=manual aria-live=polite></p>
+<details><summary>Reto 1 · ¿Cómo conservar la masa?</summary>Elige 10 kpc y 200 km/s. Pasa a 40 kpc y 100 km/s. El cuadrado de la rapidez cae a la cuarta parte y compensa el radio cuatro veces mayor. En ambos casos resultan unos 93.000 millones de masas solares.</details>
+<details><summary>Reto 2 · ¿Qué significa plana?</summary>Elige curva plana y radio de 20 kpc. La estrella exterior recorre el doble de circunferencia a igual velocidad. Tarda el doble en volver. En una esfera, M proporcional a r implica densidad proporcional a 1/r² en ese intervalo, porque cada capa tiene área 4πr².</details>
+<details><summary>Reto 3 · ¿Cuándo giran juntas?</summary>Elige densidad uniforme. M crece como r³, la velocidad como r y el periodo no cambia. Las estrellas conservan su alineación. Es un modelo límite, no una descripción del halo a grandes distancias.</details></section>
+<section><h2>04　Lo que sí se observó</h2><p>En 1970, Rubin y Ford comunicaron espectros de 67 regiones H II de Andrómeda entre 3 y 24 kpc. Dos registros de la región 55 de Arp en su tabla A1 ilustran qué se anota en el telescopio.</p>
+<table><caption>M31 · Datos históricos, independientes de las curvas</caption><tr><th>Fecha UT</th><th>Placa</th><th>km/s</th></tr><tr><th>08/10/1967</th><td>1373</td><td>−248</td></tr><tr><th>21/09/1968</th><td>1376</td><td>−235</td></tr></table>
+<p>Las velocidades radiales difieren en 13 km/s. Dos medidas no determinan por sí solas una incertidumbre estadística ni demuestran una aceleración. Los autores indican una precisión de alrededor de ±10 km/s en la mayoría de las regiones. En una órbita circular, respecto al sistema de la galaxia, la componente observada es v sin(i) cos(θ), con i desde la vista frontal y θ en el plano desde el semieje mayor que se aleja. No introduzcas estas lecturas como velocidades circulares.</p>
+<p>En 1980 Rubin, Ford y Thonnard describieron 21 espirales Sc. La mayoría de las curvas seguían subiendo lentamente en el último punto. Una ley estrictamente plana sirve para explorar el argumento. No es un ajuste de ese catálogo.</p></section>
+<details open><summary>Física, unidades y límites</summary>
+<p>Para órbitas circulares y simetría esférica newtoniana, v²/r = GM(&lt;r)/r². Usamos G ≈ 4,30091 × 10⁻⁶ kpc (km/s)² por masa solar. Un kpc equivale a 3,08568 × 10¹⁶ km. Periodo = 2πr/v. Un millón de años julianos equivale a 3,15576 × 10¹³ s.</p>
+<p>Con x = r / (10 kpc), M = M₀ xᵅ y v = v₀ x^((α−1)/2). M₀ se deduce de v₀. Solo representamos 10–40 kpc. En un disco aplanado, anillos exteriores también ejercen fuerza. La masa esférica equivalente reproduce el campo radial local, pero puede diferir de la masa realmente encerrada.</p>
+<p>Para contrastar un halo hay que modelar gas, disco estelar y posible bulbo, además de distancia e inclinación. La masa estelar por unidad de luz es incierta. Las propuestas de dinámica modificada también deben explicar otros sistemas. Las lentes son una observación distinta de la gravedad, con geometría y supuestos propios. Una curva no identifica la naturaleza microscópica de la materia oscura.</p></details></main>
+<footer><h2>Fuentes y créditos</h2>
+<p><a href="https://www.physics.rutgers.edu/~saurabh/690/Rubin-Ford-1970.pdf">Rubin y Ford, ApJ 159, 379 (1970)</a>, resumen y apéndice A1. <a href="https://articles.adsabs.harvard.edu/pdf/1980ApJ...238..471R">Rubin, Ford y Thonnard, ApJ 238, 471 (1980)</a>, resumen de la primera página. <a href="https://science.nasa.gov/mission/roman-space-telescope/dark-matter/">NASA Roman, materia oscura y lentes gravitatorias</a>. Ilustraciones originales. Los dos registros históricos se transcriben como hechos numéricos.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),F=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2}),G=4.30091e-6
+$('controls').innerHTML=[['Radio · kpc',10,40,1],['Rapidez inicial · km/s',50,300,5],['Exponente α',0,3,.1]].map(([s,a,b,h],i)=>'<label for=x'+i+'>'+s+'　<output id=v'+i+'></output><input type=range id=x'+i+' min='+a+' max='+b+' step='+h+'></label>').join('')
+function model(r,v,a){let u=v*(r/10)**((a-1)/2);return [u,u*u*r/G/1e9,2*Math.PI*r*3.08568e16/u/3.15576e13]}
+let time=0,run=false,prev=0,r,v,a
+function motion(){
+let s='<circle cx="240" cy="125" r="5" fill="white"/>'
+for(let [x,c] of [[10,'#94efdc'],[r,'#ffcb8a']]){
+let R=112*x/r,m=time*2*Math.PI/model(x,v,a)[2]
+s+='<circle cx="240" cy="125" r="'+R+'" stroke="'+c+'" fill="none"/><circle cx="'+(240+R*Math.cos(m))+'" cy="'+(125-R*Math.sin(m))+'" r="'+(c=='#ffcb8a'?5:8)+'" fill="'+c+'"/>'}
+$('orbits').innerHTML=s;$('clock').textContent=F(Math.floor(time))+' millones de años · 50 millones por segundo de reproducción.'+(r===10?' Ambas estrellas coinciden.':'')}
+function tick(t){if(!run)return;if(prev)time+=(t-prev)*.05;prev=t;motion();requestAnimationFrame(tick)}
+function pause(){run=false;prev=0;$('play').textContent='Iniciar órbitas'}
+$('play').onclick=()=>{if(run)return pause();run=true;$('play').textContent='Pausar';requestAnimationFrame(tick)}
+$('zero').onclick=()=>{pause();time=0;motion()}
+function preset(...args){args.forEach((n,i)=>$('x'+i).value=n);draw()}
+function draw(){
+pause();time=0;[r,v,a]=[0,1,2].map(i=>{let x=+$('x'+i).value;$('v'+i).value=F(x);return x});motion()
+let q=model(r,v,a),k=$('mode').selectedIndex
+$('result').innerHTML=['Velocidad · km/s','Masa · miles de millones de soles','Periodo · millones de años'].map((s,i)=>'<article>'+s+'<strong>'+F(q[i])+'</strong></article>').join('')
+$('desc').textContent='Masa equivalente × '+F((r/10)**a)+' y periodo × '+F(q[2]/model(10,v,a)[2])+' respecto a 10 kpc.'
+let z=[0,1,a],max=Math.max(...z.map(b=>model(40,v,b)[k]))*1.1,X=x=>84+13*(x-10),Y=y=>255-210*y/max,txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="16" fill="white">'+s+'</text>'
+let s=txt(84,22,k?'Miles de millones de masas solares':'km/s')+'<path d="M84 40V255H480" fill="none" stroke="white"/>'
+for(let j=0;j<=3;j++)s+=txt(76+j*130,280,10+10*j)+txt(3,Y(j*max/3),F(j*max/3))
+for(let j of [2,0,1])s+='<polyline fill="none" stroke="'+['#83bffa','#94efdc','#ffcb8a'][j]+'" stroke-width="'+(j===2?6:3)+'" stroke-dasharray="'+['3 4','11 6','none'][j]+'" points="'+Array.from({length:121},(_,i)=>X(10+i/4)+','+Y(model(10+i/4,v,z[j])[k])).join(' ')+'"/>'
+$('plot').innerHTML=s+txt(223,305,'Radio en kpc')+'<circle fill="white" stroke="#112233" cx="'+X(r)+'" cy="'+Y(q[k])+'" r="6"/>'
+$('cap').textContent='A '+r+' kpc · modelos sintéticos'
+$('rows').innerHTML=z.map((b,i)=>'<tr><th>'+['Kepler','Plana','Selección'][i]+'</th>'+model(r,v,b).slice(0,2).map(n=>'<td>'+F(n)+'</td>').join('')+'</tr>').join('')
+manual()}
+function manual(){let u=+($('v').value=$('speed').value);$('manual').textContent='A '+r+' kpc · '+F(u*u*r/G/1e9)+' miles de millones de masas solares.'+(u?'':' Límite formal, sin órbita circular en movimiento.')}
+document.oninput=e=>e.target.id==='speed'?manual():draw();preset(40,200,1)
+</script></html>

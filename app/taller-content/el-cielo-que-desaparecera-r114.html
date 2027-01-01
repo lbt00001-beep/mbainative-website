@@ -1,0 +1,64 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El cielo que desaparecerá</title>
+<style>
+*{box-sizing:border-box}body{background:#060e20;color:#f6f2ea;margin:auto;max-width:990px;padding:4%;font:18px/1.55 system-ui}h1,h2{font:normal clamp(34px,6vw,62px)/1.1 Georgia;margin:20px 0}h2{font-size:32px}b,a,output{color:#89ebda}small{color:#ffca85;letter-spacing:2px}section,aside{background:#102541;padding:18px;border-radius:18px;margin:20px 0}button,summary{padding:11px;border-radius:10px;background:#304667;color:white;border:1px solid #7096ad;font:inherit;cursor:pointer;margin:4px}button:hover,:focus-visible{outline:3px solid orange}input{width:100%;accent-color:#81ecdc}#controls,#tanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}#tanks{grid-template-columns:repeat(3,1fr);text-align:center;font-size:16px;gap:6px}.box{height:158px;border:2px solid #b0bacb;border-radius:9px;display:flex;align-items:end;margin-top:6px}.box div{width:100%;transition:height .35s}svg{width:100%}footer{font-size:15px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #4e627a} @media(max-width:600px){#controls{grid-template-columns:1fr}body{font-size:16px}section{padding:12px}}
+</style>
+<style>label{display:block}h1{color:#ffe1ac}button{margin:3px}input:focus-visible{outline:3px solid orange}footer{margin-top:20px}article{margin:12px 0;border-left:3px solid #80e6d5;padding-left:14px}strong{color:#ffca85}</style>
+<small>COSMOLOGÍA　 /　 SEÑALES EMITIDAS HOY</small>
+<h1>El cielo que desaparecerá</h1>
+¿Puede llegarnos una señal que al principio se aleja? Manda un pulso hacia la Tierra. En este universo plano imaginamos una fuente en reposo respecto de la expansión. Usamos miles de millones de años luz para las distancias y miles de millones de años para los tiempos.
+<section>
+<button onclick="preset(16)">Desde 16</button><button onclick="preset(20)">Desde 20</button><button onclick="preset(16,1000)">Solo materia</button>
+<label>H₀ · km/s/Mpc　<output></output><input type=range id=h min=50 max=90 step=.1 value=67.4></label>
+<label>Ωm · fracción de materia　<output></output><input type=range id=m min=100 max=1000 step=5 value=315></label>
+<label>Distancia actual　<output></output><input type=range id=d min=0 max=30 value=16 step=.1></label>
+<div id=radii></div>
+<article id=verdict role=status></article>
+<label>Vista <select id=mode><option>Distancia propia</option><option>Distancia comóvil</option></select></label>
+<svg id=plot viewBox="0 0 400 255" role=img aria-label="Distancia del pulso y radio de Hubble durante los próximos cien mil millones de años"></svg>
+<strong>— Pulso</strong>　<b>┄ Radio de Hubble</b><br>Horizontal · tiempo desde hoy. Vertical · distancia al observador. La escala vertical se reajusta y el trazo del pulso termina al llegar.
+<label>Instante futuro　<output></output><input id=t type=range min=0 max=1000 value=0></label>
+<div id=state></div></section>
+<h2>Dos mensajes y una sorpresa</h2>
+<details open><summary>¿Qué ocurre desde 16?</summary>Al comenzar, la expansión aumenta la separación a más de c. La luz avanza siempre hacia nosotros en coordenadas comóviles. En distancia propia D = aχ cumple dD/dt = H D − c. Al cruzar c/H alcanza su máximo, cerca de 16,24 tras 5,27 unidades de tiempo. Cambia de vista para ver por qué el signo inicial depende de qué distancia midas.</details>
+<details><summary>¿Puede verse hoy la galaxia de 20?</summary>Su posición comóvil queda dentro del horizonte de partículas del ejemplo. Podría llegarnos luz antigua si ya emitía cuando nuestro cono de luz pasado atravesó su trayectoria. El pulso nuevo solo puede recorrer unas 16,68 unidades comóviles. Quedarán unas 3,32 incluso en el límite. Las imágenes antiguas no se apagan de golpe. Se enrojecen y debilitan. La detectabilidad depende también de la fuente y el instrumento.</details>
+<details><summary>¿Y si desaparece la constante cosmológica?</summary>Elige «Solo materia». Existe una esfera de Hubble finita pero no un horizonte de sucesos finito. El recorrido futuro es 2(c/H₀)(√a − 1), sin límite al crecer a. Con las fracciones fijas, duplicar H₀ dividiría por dos los radios finitos de la aproximación tardía. Variar estos parámetros es un ejercicio de sensibilidad, no un ajuste a datos.</details>
+<h2>Tres preguntas distintas</h2>
+<p><b>Pasado.</b> El horizonte de partículas mide el máximo recorrido comóvil desde el comienzo del modelo hasta hoy. No identifica la superficie de última dispersión ni garantiza galaxias visibles en cada punto.</p>
+<p><b>Presente.</b> El radio propio de Hubble es c/H(t). La recesión H D compara separaciones sobre cortes de igual tiempo cósmico. Puede superar c sin que un objeto local adelante a la luz. En la vista comóvil el radio se divide por a.</p>
+<p><b>Futuro.</b> El horizonte de sucesos de hoy limita los mensajes enviados ahora que podrán alcanzarnos en tiempo finito. En la frontera exacta la llegada sería solo asintótica. Su existencia depende de la historia futura de la expansión. Los radios se miden desde el observador, sin señalar un centro universal.</p>
+<h2>Cómo reproducirlo</h2>
+Modelo FLRW plano. a₀ = 1. Para el futuro omitimos radiación y fijamos ΩΛ = 1 − Ωm. E(a) = H(a)/H₀ = √(Ωm/a³ + ΩΛ). Usamos c = 299 792,458 km/s y 1 Mpc ≈ 0,00326156 miles de millones de años luz. En estas unidades c vale uno y D₀ = c/H₀ coincide numéricamente con el tiempo de Hubble.
+<aside>R sucesos = D₀ ∫₁^∞ da / [a² E(a)]. Con x = 1/a se convierte en D₀ ∫₀¹ dx / √(Ωm x³ + ΩΛ). Integramos por Simpson compuesto con 512 intervalos. Para ΩΛ = 0 tratamos la divergencia analíticamente.</aside>
+<p>Hasta a solo se integra de 1/a a 1. Restamos ese recorrido a la distancia inicial y buscamos la llegada por bisección. Para el reloj usamos t = D₀ ∫₁ᵃ da / [a E(a)], con solución mediante seno hiperbólico para Λ positiva. La curva muestra 100 unidades de tiempo. El veredicto usa el futuro completo.</p>
+<p>Para el pasado añadimos radiación efectiva Ωr ≈ 0,000092 × (67,4/H₀)², aproximando fotones y neutrinos relativistas y restando Ωr de ΩΛ para mantener planitud. Integramos D₀ ∫₀¹ da / √(Ωr + Ωm a + ΩΛ a⁴) con a = u². Esta estimación orientativa omite la transición detallada de neutrinos masivos. En el extremo de solo materia mostramos el límite matemático sin radiación, 2D₀. Las aproximaciones de pasado y futuro no son una única solución de precisión.</p>
+<h2>Fuentes y alcance</h2>
+<a href="https://arxiv.org/abs/1807.06209">Planck 2018, VI · parámetros cosmológicos</a> da H₀ = 67,4 ± 0,5 y Ωm = 0,315 ± 0,007 en el modelo base. <a href="https://arxiv.org/abs/astro-ph/0310808">Davis y Lineweaver, Expanding Confusion</a> distinguen los tres radios y la recesión superlumínica. Los tiempos, trayectorias y radios aquí calculados son ilustraciones condicionales. Se ignoran estructuras ligadas, movimientos peculiares y evolución de la energía oscura.
+<footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),{sqrt,asinh,sinh}=Math,F=x=>Number.isFinite(x)?x.toLocaleString('es-ES',{maximumFractionDigits:3}):'∞'
+function sim(f,l,r,n=512){let s=f(l)+f(r),h=(r-l)/n;for(let i=1;i<n;i++)s+=(i%2?4:2)*f(l+i*h);return h*s/3}
+function model(H,m,d){
+let D=299792.458/H*.003261563777,L=1-m,R=.000092*(67.4/H)**2
+let f=x=>1/sqrt(m*x**3+L),S=L?D*sim(f,0,1):Infinity,P=L?D*sim(u=>2*u/sqrt(R+m*u*u+(L-R)*u**8),0,1,2048):2*D
+let reach=a=>L?D*sim(f,1/a,1):2*D*(sqrt(a)-1)
+let factor=t=>L?(sinh(asinh(sqrt(L/m))+1.5*sqrt(L)*t/D)/sqrt(L/m))**(2/3):(1+1.5*t/D)**(2/3)
+let A=Infinity
+if(d<S){let lo=0,hi=D;while(reach(factor(hi))<d)hi*=2;for(let j=0;j<60;j++){let mid=(lo+hi)/2;if(reach(factor(mid))<d)lo=mid;else hi=mid}A=d?hi:0}
+function at(t){let a=factor(t),x=Math.max(0,d-reach(a));return {a,x,y:x*a,h:D*f(1/a)}}
+return {D,S,P,A,at}}
+function preset(d,m=315){$('d').value=d;$('m').value=m;$('h').value=67.4;$('t').value=0;$('mode').selectedIndex=0;draw()}
+function draw(){
+let [H,m,d,t]=['h','m','d','t'].map((id,j)=>{let e=$(id),v=e.value/[1,1000,1,10][j];e.previousElementSibling.value=F(v);return v})
+let {D,S,P,A,at}=model(H,m,d),co=$('mode').selectedIndex
+$('radii').innerHTML=[['Partículas ≈ ',P],['Hubble · ',D],['Sucesos · ',S]].map(([s,v])=>s+'<b>'+F(v)+'</b><div style="height:8px;margin:5px 0 12px;background:#81ecdc;width:'+(isFinite(v)?100*v/Math.max(D,P,isFinite(S)?S:0):0)+'%"></div>').join('')
+$('verdict').textContent='Recesión inicial '+F(d/D)+' c. '+(isFinite(A)?'Llegada en '+F(A)+' miles de millones de años.':'Sin llegada en tiempo finito. Quedan al menos '+F(d-S)+' unidades comóviles.')
+let list=Array.from({length:301},(_,i)=>[i/3,at(i/3)]),max=Math.max(...list.map(([s,q])=>Math.max(q.h,q.y)/(co?q.a:1)))*1.05
+let X=s=>50+s*3.25,Y=v=>219-195*v/max,points=(l,h)=>l.map(([s,q])=>X(s)+','+Y((h?q.h:q.y)/(co?q.a:1))).join(' ')
+let path=list.filter(([s])=>s<A);if(A<=100)path.push([A,at(A)])
+let q=at(t)
+$('plot').innerHTML='<path stroke="#6288a0" fill="none" d="M50 24V219H375"/><g fill="white" font-size="14"><text x="3" y="18">'+F(max)+'</text><text x="37" y="240">0</text><text x="198" y="240">50</text><text x="350" y="240">100</text></g><polyline fill="none" stroke="#81ecdc" stroke-width="3" stroke-dasharray="6 4" points="'+points(list,true)+'"/><polyline fill="none" stroke="#ffca85" stroke-width="3" points="'+points(path,false)+'"/><path stroke="white" d="M'+X(t)+' 22V219"/>'+(t>A?'':'<circle fill="white" r="5" cx="'+X(t)+'" cy="'+Y(co?q.x:q.y)+'"/>')
+$('state').textContent='a = '+F(q.a)+' · Radio propio de Hubble '+F(q.h)+(t>=A?' · Pulso recibido.':' · Distancia propia '+F(q.y)+' · Comóvil '+F(q.x))
+}
+document.oninput=draw;draw()
+</script></html>

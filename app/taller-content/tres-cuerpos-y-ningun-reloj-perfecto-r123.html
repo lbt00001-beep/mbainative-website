@@ -1,0 +1,80 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tres cuerpos y ningún reloj perfecto · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{background:#081728;color:#f5f5f1;max-width:1120px;margin:auto;padding:4%;font:17px/1.55 system-ui}h1,h2{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:.4em 0}h2{font-size:29px}p{max-width:78ch}small,a,output,summary{color:#94efdc}button,select{background:#ffcb8a;padding:12px;border:0;border-radius:7px;color:#102438;font:inherit;margin:3px}button,summary{cursor:pointer}section,details,article{padding:18px;border:1px solid #41617a;border-radius:16px;margin:14px 0;background:#102338}#controls,#result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(227px,100%),1fr));gap:12px}input{width:100%;height:36px;accent-color:#ffcb8a}strong{display:block;font:38px Georgia;color:#ffcb8a}i{background:#94efdc;display:block;height:10px;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #41617a}.scroll{overflow:auto}b{color:#ffcb8a}summary{padding:7px;font-weight:bold}:focus-visible{outline:3px solid white;outline-offset:2px}footer{font-size:15px}span{display:inline-block;margin:3px;border:1px solid #8ba5bc;border-radius:30px;padding:5px 11px}.yes{background:#ffcb8a;color:#071626}
+</style>
+<style>select{max-width:96%}canvas{width:100%}#duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px}figure{margin:0}strong{font-size:26px}p{overflow-wrap:anywhere}</style>
+<header><small>GRAVEDAD NEWTONIANA　 /　 SIMULACIONES SINTÉTICAS</small><h1>Tres cuerpos y ningún reloj perfecto</h1><p>¿Durante cuánto tiempo son indistinguibles dos historias casi iguales? Sigue la masa dorada. Las ventanas comparten reloj, origen y escala. Los puntos son masas ideales, dibujadas más grandes para que puedas seguirlas.</p></header>
+<main><section><label>Configuración <select id=kind><option>Encuentros sensibles</option><option>Ocho periódico de referencia</option></select></label>
+<label>Perturbación δ <select id=eps><option value=0>0</option><option value=".0001">0,0001</option><option selected value=".001">0,001</option><option value=".002">0,002</option></select></label>
+<p id=note></p><div id=duo><figure><figcaption>A · Referencia</figcaption><canvas width=500 height=500 id=left aria-label="Trayectorias A"></canvas></figure><figure><figcaption>B · Con perturbación</figcaption><canvas width=500 height=500 id=right aria-label="Trayectorias B"></canvas></figure></div>
+<button id=play>Reproducir</button><button onclick="go(0)">Inicio</button><button onclick="go(450)">Final</button>
+<p><label for=time>Tiempo del modelo　<output id=clock></output></label><input id=time type=range min=0 max=450 value=100></p>
+<div id=result></div><p id=positions></p>
+<canvas id=chart width=900 height=210 aria-label="Separación de la masa dorada desde el comienzo hasta el final. La línea blanca marca el instante seleccionado."></canvas>
+<p id=legend></p></section>
+<details open><summary>¿Me puedo fiar del cálculo?</summary>
+<p id=quality></p><p>La separación física compara A y B al paso fino. La discrepancia de refinamiento compara cada ensayo consigo mismo al pasar de h = 0,001 a h = 0,0005. Mostramos el mayor desplazamiento de cualquiera de las tres masas entre ambos pasos, en cualquiera de las dos ventanas, en el instante seleccionado. Es un diagnóstico, sin garantía rigurosa del error.</p>
+<p>La energía E suma ½|v|² para cada masa y resta 1/r por cada pareja. Indicamos la mayor desviación relativa absoluta respecto al inicio de cada ensayo fino en el instante mostrado. Incluso una trayectoria desfasada puede conservar energía. Si δ cambia, las energías iniciales no tienen por qué coincidir.</p></details>
+<details><summary>Tres experimentos</summary>
+<p>1. Pon δ = 0. Las dos ejecuciones siguen las mismas instrucciones y coinciden, aunque el error por discretización siga existiendo.</p>
+<p>2. Vuelve a los encuentros con δ = 0,001. Compara t = 10, 20, 40 y 45. La distancia no crece monótonamente. Cambia a 0,0001. ¿Se reduce siempre en la misma proporción? Una amplificación finita también puede aparecer en una órbita inestable sin demostrar caos sostenido.</p>
+<p>3. Selecciona el ocho y δ = 0. Observa el cruce sin choque. Con δ distinta de cero solo A parte de la aproximación al ocho periódico. Un trazo parecido durante unas vueltas no prueba estabilidad indefinida.</p></details>
+<details><summary>Reproducción y límites físicos</summary>
+<p>Unidades normalizadas, G = 1 y tres masas iguales a 1. Sin rozamiento, suavizado ni fuerzas externas. En ambas configuraciones las posiciones iniciales son (0,97000436, −0,24308753), su opuesta y el origen, en orden dorado, azul y verde. Las componentes horizontales de las dos primeras velocidades cambian en +δ y −δ solo en B, conservando el momento lineal total.</p>
+<p>Encuentros · velocidades (−0,48, −1,21), (0,17, 0,99), (0,31, 0,22). Ocho · las dos primeras comparten (0,466203685, 0,43236573) y la tercera lleva el doble en sentido opuesto. Los datos redondeados aproximan la solución matemática. El tiempo máximo es 45 en los encuentros y 12,6 en el ocho.</p>
+<p>Sumamos para cada vecino su vector de separación dividido por el cubo de su distancia. Integración Runge–Kutta clásica de cuarto orden. El cálculo se interrumpe si una etapa baja de 0,03 unidades de separación. Los tamaños gráficos no son radios físicos. El vídeo usa DOP853 adaptativo con tolerancias relativa 2 × 10⁻¹² y absoluta 2 × 10⁻¹⁴ para las órbitas triples. Los esquemas de dos cuerpos y de Lagrange se dibujan aparte.</p>
+<p>En el modelo restringido circular, una tercera masa despreciable no altera a las dos principales. Los puntos triangulares son linealmente estables para una fracción suficientemente pequeña de masa secundaria (por debajo de aproximadamente 0,03852). No se debe aplicar esa conclusión a nuestro sistema de masas iguales.</p></details></main>
+<footer><h2>Lecturas y créditos</h2><p><a href="https://annals.math.princeton.edu/articles/12364">Chenciner y Montgomery, Annals of Mathematics (2000)</a> · existencia de la órbita periódica en ocho. <a href="https://science.nasa.gov/solar-system/resources/faq/what-are-lagrange-points/">NASA, What Are Lagrange Points?</a> · equilibrios del problema restringido. Los encuentros sensibles son un ejemplo numérico propio.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),F=x=>x.toFixed(5).replace('.',','),sci=x=>x.toExponential(2).replace('.',','),colors=['#ffcb8a','#83bffa','#94efdc']
+function solve(o,e,n){
+let z=[.97000436,-.24308753,-.97000436,.24308753,0,0,...(o?[.466203685,.43236573,.466203685,.43236573,-.93240737,-.86473146]:[-.48,-1.21,.17,.99,.31,.22])]
+z[6]+=e;z[8]-=e
+let min=Infinity,h=.1/n,out=[],a=new Float64Array(12),b=a.slice(),c=a.slice(),d=a.slice(),u=a.slice()
+function deriv(v,w){
+for(let i=0;i<6;i++){w[i]=v[i+6];w[i+6]=0}
+for(let i=0;i<6;i+=2)for(let j=i+2;j<6;j+=2){
+let x=v[j]-v[i],y=v[j+1]-v[i+1],r=Math.sqrt(x*x+y*y)
+if(!(r>.03))throw Error('Cálculo detenido por proximidad')
+min=Math.min(min,r);let g=1/(r*r*r)
+w[i+6]+=x*g;w[i+7]+=y*g;w[j+6]-=x*g;w[j+7]-=y*g}}
+function stage(k,l,t){for(let j=0;j<12;j++)u[j]=z[j]+t*k[j];deriv(u,l)}
+for(let i=0;i<=(o?126:450);i++){
+if(i)for(let m=0;m<n;m++){deriv(z,a);stage(a,b,h/2);stage(b,c,h/2);stage(c,d,h)
+for(let j=0;j<12;j++)z[j]+=h*(a[j]+2*b[j]+2*c[j]+d[j])/6}
+out.push(z.slice())}
+return {out,min}}
+function E(z){let v=0;for(let i=0;i<6;i+=2){v+=(z[i+6]**2+z[i+7]**2)/2;for(let j=i+2;j<6;j+=2)v-=1/Math.hypot(z[i]-z[j],z[i+1]-z[j+1])}return v}
+const dist=(a,b,j=0)=>Math.hypot(a[j]-b[j],a[j+1]-b[j+1])
+let sets,o,kmax,run=false,prev=0,series,peak
+function init(){
+stop();o=$('kind').selectedIndex;kmax=o?126:450;$('time').max=kmax
+const e=+$('eps').value
+sets=[solve(o,0,200),solve(o,e,200),solve(o,0,100),solve(o,e,100)]
+series=sets[0].out.map((z,k)=>dist(z,sets[1].out[k]));peak=Math.max(...series)
+$('note').textContent='En B se modifica la velocidad horizontal de la masa dorada en +'+F(e)+' y la azul en −'+F(e)+'. Cuadrícula de '+(o?'0,25':'1')+' unidad. Colas de hasta 6,4 unidades de tiempo.'
+draw()}
+function draw(){
+let k=+$('time').value
+$('clock').value=(k/10).toFixed(1).replace('.',',')
+for(let j=0;j<2;j++){
+let ctx=$(j?'right':'left').getContext('2d'),s=o?200:57,pt=x=>250+x*s,p=sets[j].out
+ctx.fillStyle='#071423';ctx.fillRect(0,0,500,500);ctx.fillStyle='#223749'
+for(let m=-4;m<=4;m++){let r=pt(m*(o?.25:1));ctx.fillRect(r,0,1,500);ctx.fillRect(0,r,500,1)}
+for(let i=0;i<6;i+=2){ctx.strokeStyle=ctx.fillStyle=colors[i/2];ctx.lineWidth=2;ctx.beginPath()
+for(let l=Math.max(0,k-64);l<=k;l++)ctx.lineTo(pt(p[l][i]),pt(-p[l][i+1]))
+ctx.stroke();ctx.beginPath();ctx.arc(pt(p[k][i]),pt(-p[k][i+1]),8,0,2*Math.PI);ctx.fill()}}
+let err=0,en=0
+for(let i=0;i<2;i++){let a=sets[i].out,b=sets[i+2].out;for(let j of [0,2,4])err=Math.max(err,dist(a[k],b[k],j));en=Math.max(en,Math.abs(E(a[k])/E(a[0])-1))}
+$('result').innerHTML=['Separación dorada','Discrepancia de paso','Desvío relativo de E'].map((s,i)=>'<article>'+s+'<strong>'+sci([series[k],err,en][i])+'</strong></article>').join('')
+$('positions').textContent='Posiciones doradas (x / y) · '+[0,1].map(j=>(j?'B ':'A ')+sets[j].out[k].slice(0,2).map(F).join(' / ')).join(' · ')
+$('quality').textContent='Mínima distancia entre masas en todo el intervalo, entre las etapas evaluadas de los cuatro cálculos: '+F(Math.min(...sets.map(x=>x.min)))+'.'
+let g=$('chart').getContext('2d');g.fillStyle='#061521';g.fillRect(0,0,900,210);g.strokeStyle=colors[0];g.lineWidth=4;g.beginPath();series.forEach((v,j)=>g.lineTo(10+880*j/kmax,195-180*v/(peak||1)));g.stroke();g.fillStyle='white';g.fillRect(10+880*k/kmax,0,3,210)
+$('legend').textContent='Separación dorada · tiempo de 0 a '+kmax/10+'. Escala vertical lineal reajustada en cada ensayo. Máximo muestreado: '+sci(peak)+'.'}
+function stop(){run=false;prev=0;$('play').textContent='Reproducir'}
+function go(k){stop();$('time').value=Math.min(k,kmax);draw()}
+function tick(t){if(!run)return;if(!prev)prev=t;if(t-prev>=70){prev=t;$('time').stepUp();draw();if(+$('time').value>=kmax)return stop()}requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(run)return stop();if(+$('time').value>=kmax)go(0);run=true;$('play').textContent='Pausar';requestAnimationFrame(tick)}
+$('time').oninput=()=>go(+$('time').value);$('kind').onchange=$('eps').onchange=init;init()
+</script></html>

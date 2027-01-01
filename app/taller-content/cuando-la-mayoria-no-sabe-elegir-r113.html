@@ -1,0 +1,71 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Condorcet · Cuando la mayoría no sabe elegir</title>
+<style>
+*{box-sizing:border-box}body{background:#141428;color:#f6f2ea;margin:auto;max-width:990px;padding:4%;font:18px/1.55 system-ui}h1,h2{font:normal clamp(34px,6vw,62px)/1.1 Georgia;margin:20px 0}h2{font-size:32px}b,a,output{color:#89ebda}small{color:#ffca85;letter-spacing:2px}section,aside{background:#252843;padding:18px;border-radius:18px;margin:20px 0}button,summary{padding:11px;border-radius:10px;background:#304667;color:white;border:1px solid #7096ad;font:inherit;cursor:pointer;margin:4px}button:hover,:focus-visible{outline:3px solid orange}input{width:100%;accent-color:#81ecdc}#controls,#tanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}#tanks{grid-template-columns:repeat(3,1fr);text-align:center;font-size:16px;gap:6px}.box{height:158px;border:2px solid #b0bacb;border-radius:9px;display:flex;align-items:end;margin-top:6px}.box div{width:100%;transition:height .35s}svg{width:100%}footer{font-size:15px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #4e627a} @media(max-width:600px){#controls{grid-template-columns:1fr}body{font-size:16px}section{padding:12px}}
+</style>
+<style>h1{color:#ffdcac}label{display:block}#controls{grid-template-columns:repeat(3,1fr)}@media(max-width:630px){#controls{grid-template-columns:1fr 1fr}}button{margin:3px}input:focus-visible,select:focus-visible{outline:3px solid orange}td,th{text-align:center;padding:6px 2px}svg{max-height:265px}footer{margin-top:30px}strong{color:#ffca85}.row{padding:14px 0;border-top:1px solid #678}#msg{font:26px Georgia;color:#ffca85}select{max-width:96%}</style>
+<small>ELECCIÓN SOCIAL　/　LABORATORIO</small>
+<h1>Cuando la mayoría no sabe elegir</h1>
+Un edificio vacío, tres inversiones posibles. A es un auditorio, B una biblioteca y C un centro deportivo. En esta asamblea ficticia todos votan en cada duelo por el proyecto que prefieren entre los dos presentes. No se anticipan jugadas estratégicas.
+<section>
+<button onclick="preset(0)">Asamblea del vídeo</button><button onclick="preset(1)">Cambiar un voto</button><button onclick="preset(2)">Empate triple</button><button onclick="preset(3)">Vaciar</button><button onclick="reverseAll()">Invertir preferencias</button>
+<p>De izquierda a derecha, de mejor a peor. Cada control indica cuántas personas tienen ese orden. Usa las flechas del teclado para sumar o restar una.</p>
+<div id=controls></div>
+<p id=msg role=status></p>
+<svg id=map viewBox="0 0 360 248" role=img aria-label="Mayorías entre proyectos"></svg>
+Una flecha apunta al perdedor. Una línea discontinua indica empate. Las etiquetas dan primero los votos de la opción vencedora.
+<table><caption>Votos que prefieren la fila a la columna</caption><thead><tr><th>Fila</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id=rows></tbody></table>
+<details><summary>Ver la suma de cada duelo</summary><div id=sums></div></details>
+</section>
+<h2>El orden del día</h2>
+El primer duelo elimina un proyecto. Quien pasa se enfrenta al que esperaba. Un empate no crea una mayoría. Puedes dejar la decisión pendiente o fijar antes de votar qué opción tiene prioridad.
+<section><label>En caso de empate <select id=tie><option value="">Suspender la votación</option><option value="ABC">Prioridad A, B, C</option><option value="CBA">Prioridad C, B, A</option></select></label>
+<div id=agendas></div><p id=comment></p></section>
+<h2>Prueba tres conjeturas</h2>
+<details><summary>¿Son siempre los mismos seis quienes mandan?</summary>En el ejemplo inicial, A vence a B con los cuatro ABC y los dos CAB. B vence a C con los cuatro ABC y los tres BCA. C vence a A con los tres BCA y los dos CAB. Cada mayoría es una coalición distinta. Nadie vota de forma incoherente.</details>
+<details><summary>¿Basta con cambiar una papeleta?</summary>Pasa un voto CAB a ACB. La comparación entre A y C se invierte y las otras dos quedan iguales. A derrota a ambos rivales. Un ganador de Condorcet estricto sobrevive a cualquier agenda de este tipo si los votos son sinceros y estables.</details>
+<details><summary>¿Puede haber empate sin ciclo?</summary>Con una persona de cada tipo todos los duelos quedan tres a tres. Cambiar la prioridad altera la decisión y deja intacta la matriz. Con cero participantes ni siquiera aplicamos el desempate. También puede existir un ganador estricto aunque empaten sus dos rivales entre sí.</details>
+<h2>Lo que demuestra el círculo</h2>
+<p>La transitividad individual significa que quien prefiere A a B y B a C también prefiere A a C. El ciclo muestra que la mayoría por parejas puede incumplir esa propiedad. No prueba fraude, ni que todos los perfiles produzcan ciclos, ni que la ganadora por eliminación sea la más popular por cualquier criterio.</p>
+<p>En el <a href="https://www.hist-math.fr/textes/Condorcet1785_ProbabiliteDecisions.pdf#page=180">Essai de Condorcet (1785), discurso preliminar, p. CLXXIV</a> se trata la posibilidad de proposiciones colectivas contradictorias. Los proyectos, vecinos y reglas de desempate de esta pieza son inventados.</p>
+<p>En su <a href="https://www.nobelprize.org/uploads/2018/06/arrow-lecture.pdf">conferencia Nobel del 12 de diciembre de 1972</a>, Kenneth Arrow expone una cuestión más general. Para un conjunto finito de al menos dos votantes y tres o más alternativas, se pide una regla que admita cualquier perfil de preferencias individuales completas y transitivas y devuelva una ordenación social completa y transitiva. Se exige además que respete la unanimidad estricta, que la comparación social de cada pareja solo dependa de las comparaciones individuales de esa pareja y que ningún individuo imponga siempre sus preferencias estrictas.</p>
+<aside>El teorema de Arrow establece que no hay regla que reúna todas esas propiedades. El contraejemplo de la mayoría solo descarta una regla concreta. Aquí usamos órdenes individuales estrictos y la agenda elige una opción, sin intentar producir una clasificación colectiva completa.</aside>
+<footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),r=['ABC','ACB','BAC','BCA','CAB','CBA'],abc=['A','B','C'],pairs=['AB','BC','CA']
+$('controls').innerHTML=r.map(x=>'<label>'+x.split('').join(' › ')+' · <output></output><input type=range min=0 max=50></label>').join('')
+const inputs=[...document.querySelectorAll('input')]
+function preset(j){inputs.forEach((x,i)=>x.value=[[4,0,0,3,2,0],[4,1,0,3,1,0],[1,1,1,1,1,1],[0,0,0,0,0,0]][j][i]);$('tie').value='';draw()}
+function reverseAll(){let a=inputs.map(x=>x.value);r.forEach((s,i)=>inputs[i].value=a[r.indexOf([...s].reverse().join(''))]);draw()}
+function solve(v,tie){
+let n=v.reduce((a,b)=>a+b,0),m={},wins={}
+for(let a of abc){wins[a]=0;for(let b of abc)m[a+b]=v.reduce((z,x,i)=>z+x*(r[i].indexOf(a)<r[i].indexOf(b)),0)}
+for(let a of abc)for(let b of abc)if(m[a+b]>m[b+a])wins[a]++
+let winner=abc.find(a=>wins[a]==2)||null,cycle=abc.every(a=>wins[a]==1)
+function duel(a,b){let x=m[a+b],y=m[b+a];return {a,b,x,y,w:x>y?a:y>x?b:!n||!tie?null:tie.indexOf(a)<tie.indexOf(b)?a:b}}
+let routes=['ABC','BCA','CAB'].map(([a,b,c])=>{let first=duel(a,b),last=first.w?duel(first.w,c):null;return {first,last,w:last?.w||null}})
+return {n,m,winner,cycle,routes}}
+function draw(){
+let v=inputs.map(x=>+(x.previousElementSibling.value=x.value)),{n,m,winner,cycle,routes}=solve(v,$('tie').value)
+$('msg').textContent=!n?'Sin votantes. No hay decisión.':n+' votos · '+(cycle?'Ciclo estricto':winner?'Ganador de Condorcet · '+winner:'Sin ganador estricto ni ciclo')
+$('rows').innerHTML=abc.map(a=>'<tr><th>'+a+'</th>'+abc.map(b=>'<td>'+(a==b?'—':m[a+b]>n/2?'<b>'+m[a+b]+'</b>':m[a+b])+'</td>').join('')+'</tr>').join('')
+let pos={A:[180,32],B:[312,192],C:[48,192]},g=''
+for(let [a,b] of pairs){
+if(m[a+b]<m[b+a])[a,b]=[b,a]
+let [x,y]=pos[a],[X,Y]=pos[b],h=Math.atan2(Y-y,X-x),p=X-31*Math.cos(h),q=Y-31*Math.sin(h),eq=m[a+b]==m[b+a]
+let label=Math.max(m[a+b],m[b+a])+' – '+Math.min(m[a+b],m[b+a])
+g+='<path stroke="#89ebda" stroke-width="3" fill="none" '+(eq?'stroke-dasharray="5 5"':'')+' d="M'+x+' '+y+'L'+p+' '+q+'"/>'
+if(!eq)g+='<path fill="#89ebda" transform="translate('+p+' '+q+') rotate('+h*180/Math.PI+')" d="M0 0L-15 8V-8Z"/>'
+g+='<text x="'+((x+X)/2+(y==Y?0:x+X>360?42:-42))+'" y="'+(y==Y?233:107)+'" fill="white" font-size="15" text-anchor="middle">'+label+'</text>'
+}
+$('map').innerHTML=!n?'':g+abc.map((a,j)=>'<circle cx="'+pos[a][0]+'" cy="'+pos[a][1]+'" r="26" fill="'+['#81ecdc','#ffc276','#cfabff'][j]+'"/><text x="'+pos[a][0]+'" y="'+(pos[a][1]+7)+'" text-anchor="middle" font-size="21">'+a+'</text>').join('')
+$('map').style.display=n?'block':'none'
+$('map').setAttribute('aria-label',pairs.map(([a,b])=>a+' contra '+b+' '+m[a+b]+' a '+m[b+a]).join('. '))
+function sum(a,b){return a+' · '+r.map((s,i)=>s.indexOf(a)<s.indexOf(b)?s+' ('+v[i]+')':'').filter(Boolean).join(' + ')+' = '+m[a+b]}
+$('sums').innerHTML=pairs.map(([a,b])=>'<p>'+sum(a,b)+'<br>'+sum(b,a)+'</p>').join('')
+function desc(o){return o.a+' contra '+o.b+' · '+o.x+'–'+o.y+(o.x==o.y?(o.w?' (desempate)':' (empate)'):'')+' → '+(o.w||'pendiente')}
+$('agendas').innerHTML=n?routes.map(({first,last,w})=>'<div class=row>'+desc(first)+(last?'<br>Final · '+desc(last):'')+'<br><b>Resultado · '+(w||'pendiente')+'</b></div>').join(''):'Sin participantes.'
+$('comment').textContent=!n?'':cycle?'Las tres agendas dan tres resultados distintos.':winner?'Las agendas completadas eligen a '+winner+'.':'Comprueba qué duelos requieren desempate.'
+}
+document.oninput=draw;preset(0)
+</script></html>

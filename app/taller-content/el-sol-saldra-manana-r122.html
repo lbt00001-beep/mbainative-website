@@ -1,0 +1,65 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hume · El sol saldrá mañana · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{background:#081728;color:#f5f5f1;max-width:1120px;margin:auto;padding:4%;font:17px/1.55 system-ui}h1,h2{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:.4em 0}h2{font-size:29px}p{max-width:78ch}small,a,output,summary{color:#94efdc}button,select{background:#ffcb8a;padding:12px;border:0;border-radius:7px;color:#102438;font:inherit;margin:3px}button,summary{cursor:pointer}section,details,article{padding:18px;border:1px solid #41617a;border-radius:16px;margin:14px 0;background:#102338}#controls,#result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(227px,100%),1fr));gap:12px}input{width:100%;height:36px;accent-color:#ffcb8a}strong{display:block;font:38px Georgia;color:#ffcb8a}i{background:#94efdc;display:block;height:10px;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #41617a}.scroll{overflow:auto}b{color:#ffcb8a}summary{padding:7px;font-weight:bold}:focus-visible{outline:3px solid white;outline-offset:2px}footer{font-size:15px}span{display:inline-block;margin:3px;border:1px solid #8ba5bc;border-radius:30px;padding:5px 11px}.yes{background:#ffcb8a;color:#071626}
+select{max-width:96%;font-size:16px}p,details{overflow-wrap:anywhere}</style>
+<header><small>DAVID HUME　 /　 FILOSOFÍA DE LA CIENCIA</small><h1>El sol saldrá mañana</h1><p>Una caja, un sello. Veinte aciertos seguidos. ¿Qué sabes de la siguiente caja? Antes de pedir una cifra, decide qué tendría que mantenerse para que el pasado fuese una buena guía.</p></header>
+<main><section><h2>01　El taller de los dos cabezales</h2>
+<p>Ejemplo ficticio. A es el cabezal antiguo y B el instalado después. Predice el siguiente intento de B. Los mandos cambian los recuentos, sin atribuirles un orden dentro de cada etapa.</p>
+<button onclick="preset(20,0,0,0)">Antes de probar B</button><button onclick="preset(20,0,1,4)">Caso del vídeo</button><button onclick="preset(0,0,0,0)">Sin datos</button>
+<div id=controls></div><button onclick="add(2)">B · añadir acierto</button><button onclick="add(3)">B · añadir fallo</button>
+<p><label>Distribución inicial <select id=prior><option value=1>Beta(1, 1) · uniforme</option><option value=5>Beta(5, 5) · hacia el centro</option><option value=0.5>Beta(½, ½) · hacia los extremos</option></select></label></p>
+<p>Las tres distribuciones iniciales tienen media ½. Expresan ideas distintas sobre qué probabilidades son plausibles antes de observar. Cada botón de escenario restablece la uniforme.</p></section>
+<h2>02　¿Una historia o dos?</h2>
+<div id=result aria-live=polite></div>
+<p id=diff></p>
+<section><h2>03　Los próximos diez sellos</h2>
+<p>Altura de cada barra = probabilidad de obtener exactamente ese número de aciertos en diez intentos de B. Escala común ajustada a la mayor barra. Toca un número para comparar.</p>
+<svg viewBox="0 0 500 230" width="100%" role=img aria-label="Distribuciones predictivas. Barras turquesas para el historial completo y ámbar para el nuevo cabezal. Tabla equivalente debajo."><g id=plot></g></svg>
+<label for=k>Aciertos futuros seleccionados　<output id=pick></output></label><input type=range min=0 max=10 id=k value=8>
+<p id=single aria-live=polite></p>
+<details><summary>Tabla de probabilidades</summary><table><thead><tr><th>Aciertos</th><th>Todo</th><th>Solo B</th></tr></thead><tbody id=rows></tbody></table></details></section>
+<section><h2>04　¿Se sigue necesariamente?</h2>
+<p>En este ejercicio fijo, las veinte cajas observadas salieron correctas. Elige la conclusión que negarías solo a costa de contradecir el registro.</p>
+<button onclick="reply(0)">Ninguna de las veinte falló</button><button onclick="reply(1)">La siguiente saldrá bien</button><button onclick="reply(2)">La máquina es infalible</button><p role=status id=feedback></p>
+<details><summary>¿Y si añadimos una regla universal?</summary>Si todo sello realizado bajo las condiciones C sale bien y la próxima caja cumple C, entonces el próximo sello saldrá bien. La deducción es válida. Para aplicarla al mundo hay que justificar la regla y comprobar que C incluye todo lo relevante. Una serie de veinte éxitos no establece por sí misma esa premisa universal.</details></section>
+<details open><summary>Cómo reconstruir los números</summary>
+<p>Condicionados a una probabilidad fija θ, los resultados son ensayos de Bernoulli independientes. El modelo común comparte θ entre A y B. El modelo de cambio asigna a cada cabezal su propia θ independiente, con el mismo punto de partida. El cambio se conoce de antemano. Aquí no se detecta estadísticamente ni se calcula cuál de los modelos es más probable.</p>
+<p>Partimos de Beta(h,h). Con e éxitos y f fallos, la distribución posterior es Beta(a,b), donde a = h + e y b = h + f. La probabilidad del próximo éxito es a/(a+b). Con la uniforme y veinte aciertos, da 21/22 si mantenemos el mecanismo. Antes de probar un cabezal independiente, da 1/2 para ese nuevo mecanismo.</p>
+<p>Para diez intentos integramos la distribución binomial sobre la incertidumbre en θ. P(K=k) = C(10,k) × (a)ₖ × (b)₁₀₋ₖ / (a+b)₁₀. Aquí (x)ₙ multiplica n factores consecutivos desde x y vale 1 para n = 0. Tras integrar, los intentos comparten incertidumbre y en general ya no son independientes. Los porcentajes se redondean al final.</p>
+<p>Una racha de fallos puede aparecer por azar. El desgaste gradual, las cajas de distintos tamaños o la dependencia entre intentos exigirían otros modelos. El taller tampoco asigna una probabilidad astronómica al amanecer.</p></details>
+<details><summary>Hume y dos objeciones</summary>
+<p><b>Sección IV.</b> Negar una relación aritmética demostrada contradice las premisas. La negación de una expectativa empírica es concebible. Apelar a que la experiencia funcionó antes para garantizar que seguirá funcionando presupone el mismo paso que se quiere justificar.</p>
+<p><b>Sección V.</b> La costumbre explica que la repetición engendre expectativas útiles para actuar. Hume distingue la explicación de esa disposición de una demostración de la uniformidad futura.</p>
+<p><b>¿Exigimos demasiado?</b> Una respuesta contemporánea permite justificar provisionalmente creencias comparando predicciones y revisando supuestos. La réplica es que las reglas de actualización no eligen por sí solas qué rasgos del pasado seguirán siendo relevantes.</p>
+<p><b>¿Basta conocer la causa?</b> Un parte de mantenimiento puede justificar separar las muestras mejor que una mera racha. La dificultad se desplaza a por qué esperamos que las relaciones causales investigadas sigan vigentes. ¿Qué inspección pedirías antes de descartar los veinte aciertos?</p></details></main>
+<footer><h2>Lectura y créditos</h2><p>David Hume, <i>An Enquiry concerning Human Understanding</i>, <a href="https://davidhume.org/texts/e/4">IV, §§ 1–2 y 18–21</a> y <a href="https://davidhume.org/texts/e/5">V, §§ 5–6</a>. Paráfrasis propias. La máquina, la actualización bayesiana y las objeciones son recursos docentes contemporáneos.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),pct=x=>(100*x).toFixed(2).replace('.',',')+' %'
+$('controls').innerHTML=['A · aciertos','A · fallos','B · aciertos','B · fallos'].map((s,i)=>'<label for=x'+i+'>'+s+'　<output id=v'+i+'></output><input type=range min=0 max=100 id=x'+i+'></label>').join('')
+function preset(...v){v.forEach((n,i)=>$('x'+i).value=n);$('prior').value=1;draw()}
+function add(i){$('x'+i).stepUp();draw()}
+function calc(e,f,h){
+let a=e+h,b=f+h,r=[1]
+for(let j=0;j<10;j++)r[0]*=(b+j)/(a+b+j)
+for(let j=0;j<10;j++)r.push(r[j]*(10-j)/(j+1)*(a+j)/(b+9-j))
+return {p:a/(a+b),r,a,b}}
+function draw(){
+let [e,f,g,l]=[0,1,2,3].map(i=>+($('v'+i).value=$('x'+i).value)),h=+$('prior').value,k=+$('k').value
+document.querySelectorAll('button[onclick^=add]').forEach((b,i)=>b.disabled=[g,l][i]===100)
+let m=[calc(e+g,f+l,h),calc(g,l,h)],max=Math.max(...m.flatMap(j=>j.r))
+$('result').innerHTML=m.map((j,i)=>'<article>'+(i?'Solo B · parámetro nuevo':'Todo · parámetro estable')+'<strong style="color:'+(i?'#ffcb8a':'#94efdc')+'">'+pct(j.p)+'</strong>Próximo acierto · '+j.a+' / '+(j.a+j.b)+'<br>Media en diez · '+(10*j.p).toFixed(2).replace('.',',')+'</article>').join('')
+$('diff').textContent='Diferencia absoluta de predicción · '+(100*Math.abs(m[0].p-m[1].p)).toFixed(2).replace('.',',')+' puntos porcentuales. Ambos cálculos dependen de cómo agrupes las observaciones.'
+$('pick').value=k
+$('single').textContent='Todo · '+pct(m[0].r[k])+'　/　Solo B · '+pct(m[1].r[k])
+let s='',r=''
+for(let i=0;i<=10;i++){
+s+='<g onclick="choose('+i+')" style="cursor:pointer"><rect x="'+(6+i*44)+'" width="44" height="230" fill="'+(i===k?'#31516b':'transparent')+'"/>'
+m.forEach((j,z)=>{let y=175*j.r[i]/max;s+='<rect x="'+(12+44*i+17*z)+'" width="15" height="'+y+'" y="'+(190-y)+'" fill="'+(z?'#ffcb8a':'#94efdc')+'"/>'})
+s+='<text x="'+(28+44*i)+'" y="216" text-anchor="middle" font-size="19" fill="white">'+i+'</text></g>'
+r+='<tr><th>'+i+'</th><td>'+pct(m[0].r[i])+'</td><td>'+pct(m[1].r[i])+'</td></tr>'}
+$('plot').innerHTML=s;$('rows').innerHTML=r}
+function choose(i){$('k').value=i;draw()}
+function reply(i){$('feedback').textContent=['Sí. Un fallo entre las veinte contradiría directamente el registro.','Es una expectativa. Los veinte datos también son compatibles con que se averíe justo después.','Infalible abarca todos los casos posibles. El registro solo describe veinte.'][i]}
+document.oninput=draw;preset(20,0,1,4)
+</script></html>

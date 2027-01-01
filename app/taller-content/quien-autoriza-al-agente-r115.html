@@ -1,0 +1,40 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>¿Quién autoriza al agente? · Facturas duplicadas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3eb;color:#122e3d;font:17px/1.5 system-ui;max-width:1150px;padding:4%}header{border-top:6px solid #137165;padding:22px 0}small,summary,a{color:#006459;font-weight:bold}h1,h2{font: bold clamp(29px,5vw,56px)/1.1 Georgia;margin:.4em 0}h2{font-size:26px}section,details{padding:20px;background:white;border-radius:15px;margin:16px 0}#controls,#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}input{display:block;width:100%;accent-color:#006459;height:30px}button{background:#123343;color:white;border:0;padding:13px;font:inherit;border-radius:8px;margin:4px}button,summary{cursor:pointer}:focus-visible{outline:4px solid #c54b13}output{font-weight:bold;color:#006459}article{background:#103246;color:white;padding:19px;border-radius:12px}strong{display:block;font: bold 30px Georgia;color:#ffda96;margin:9px 0}i{display:block;height:9px;background:#75e2cf;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:8px;border-bottom:1px solid #ddd}th:first-child{text-align:left}.scroll{overflow:auto}p{max-width:80ch}summary{padding:6px}footer{font-size:15px}
+</style>
+<header><small>MBA NATIVE　 /　 CONTROL INTERNO　 •　 CASO SINTÉTICO</small><h1>¿Quién autoriza al agente?</h1>Las facturas duplicadas · Distribuciones Faro · Una semana de 1.000 facturas</header>
+<main>El agente señala posibles duplicados. Todo proveedor nuevo requiere revisión y autorización humana individual. Finanzas autoriza los lotes de habituales y Tesorería ejecutaría los pagos por separado. Aquí solo se calculan expectativas.
+<section><h2>01　Decide qué revisar</h2><p>Prueba primero el umbral 60. Bájalo a 20 y comprueba cuánto cuesta cubrir el exceso de trabajo. Después activa la deriva, que desplaza doce duplicados a la banda menos sospechosa.</p>
+<div id="controls"></div><button onclick="reset()">Caso inicial</button><button onclick="set('dr',12)">Deriva máxima</button><button onclick="set('k',0)">Sin equipo interno</button></section>
+<h2>02　Compara la misma semana</h2><p>Importes esperados en euros. Barra proporcional al coste máximo de las tres políticas. FP y FN indican, respectivamente, facturas válidas bloqueadas y duplicados que pasarían el control final.</p>
+<div id="cards" aria-live="polite"></div>
+<section><h2>03　Audita la política ajustable</h2><div class=scroll tabindex=0 role=region aria-label="Detalle por banda"><table><caption>Recuento y riesgo observado en el lote ficticio</caption><thead><tr><th>Proveedor</th><th>Señal</th><th>Casos</th><th>Duplicados</th><th>Frecuencia</th><th>Ruta</th></tr></thead><tbody id=rows></tbody></table></div><p id="diag"></p>
+<p>La señal es una sospecha declarada sobre 100. Si fuese una probabilidad bien calibrada, entre muchos casos con señal 90 esperaríamos alrededor del 90 % de duplicados. Compara esa cifra con la frecuencia de esa banda. Un lote pequeño también fluctúa. Aquí no se entrena ni calibra nada. Para ajustar probabilidades haría falta otra muestra y reservar una prueba posterior intacta.</p></section>
+<section><h2>04　¿Compensa ampliar la revisión?</h2><div id=sens></div><p>Cada línea recalcula el coste al incluir las señales iguales o superiores al umbral. Dos cortes entre las mismas bandas dan idéntica decisión. Una factura nueva siempre pasa por una persona.</p></section>
+<details open><summary>Reproducir las cuentas</summary>
+<p>Solo altas revisa únicamente nuevos proveedores. Integral revisa todo. En las tres opciones, fuera de revisión se propone tramitar y suponemos que la firma del lote no detecta otros errores. El alta de un proveedor la valida una persona por separado, sin coste diferencial. El coste fijo compartido se excluye.</p>
+<p>R revisiones incluyen E = máximo(0, R − capacidad) cubiertas por refuerzo humano autorizado a 15 € adicionales cada una. Todos los expedientes se resuelven. Sin refuerzo habría que retener E expedientes y recalcular demoras. El modelo no permite saltarse la autorización.</p>
+<p>Si D son duplicados revisados, FN = 30 − D + D × tasa de omisión humana. FP = (R − D) × tasa de bloqueo erróneo. Coste = R × tarifa + 15 E + FN × pérdida neta + 25 FP. El último término representa resolver un bloqueo y la demora, aparte de la revisión inicial. Un duplicado detenido no causa pérdida. Los decimales son medias esperadas.</p>
+<p>El mismo error humano medio se aplica a cada banda y al refuerzo. No suponemos independencia entre una alerta y la verdad. Ignoramos fatiga, fraude coordinado y variación de importes. La deriva intercambia duplicados de señal 90 por válidas de señal 5 entre habituales, sin alterar el total.</p></details>
+<details><summary>Decisión y reversión</summary><p>Defiende una política bajo dos pérdidas distintas. ¿Quién puede detener un lote? Registra versión, señal, regla, evidencia, persona responsable y motivo de cada excepción. Si falta una firma de alta, bloquea el lote, vuelve al control manual y revisa los pendientes. Un pago ejecutado exigiría gestión de recuperación.</p></details></main>
+<footer>Ejercicio original ficticio. Marco de referencia voluntario, sin certificación ni conexión bancaria. <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">NIST AI RMF 1.0 (2023), funciones GOVERN, MAP, MEASURE y MANAGE</a>. Solo el enlace requiere red.</footer>
+<script>
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2,minimumFractionDigits:2}),params=[['u','Umbral',60,100],['k','Capacidad semanal',160,1000],['dr','Duplicados desplazados',0,12],['c','Revisión · €',5,40],['l','Pérdida neta · €',800,5000],['o','Omisión humana · %',10,100],['b','Bloqueo erróneo · %',2,100]]
+$('controls').innerHTML=params.map(([id,name,v,max])=>'<label for="'+id+'">'+name+' <output id="v'+id+'"></output><input type=range min=0 max='+max+' value='+v+' id='+id+'></label>').join('')
+function reset(){params.forEach(([id,n,v])=>$(id).value=v);draw()}
+function set(id,v){$(id).value=v;draw()}
+function calc({u,k,dr,c,l,o,b}){
+let data=[[90,20,12-dr],[60,100,10],[20,180,4],[5,660,2+dr],[5,40,2]],r=0,d=0,a=0,t=0
+data.forEach(([s,n,z],i)=>{if(s>=u){a+=n;t+=z}if(i===4||s>=u){r+=n;d+=z}})
+let e=Math.max(0,r-k),fn=30-d+d*o/100,fp=(r-d)*b/100,x=r*c+15*e,y=fn*l,z=25*fp
+return {data,r,d,a,t,e,fn,fp,x,y,z,total:x+y+z}}
+function draw(){
+let p={};params.forEach(([id])=>$('v'+id).value=p[id]=+$(id).value)
+let list=[101,p.u,0].map(u=>calc({...p,u})),q=list[1],max=Math.max(1,...list.map(j=>j.total))
+$('cards').innerHTML=list.map((j,i)=>`<article>${['Solo altas','Umbral '+p.u,'Integral'][i]}<strong>${fmt(j.total)} €</strong><i style="width:${100*j.total/max}%"></i>${j.r} revisiones · ${j.e} extras<br>FP ${fmt(j.fp)} · FN ${fmt(j.fn)}<hr>Revisión y extra　${fmt(j.x)} €<br>Duplicados　${fmt(j.y)} €<br>Bloqueos　${fmt(j.z)} €</article>`).join('')
+$('rows').innerHTML=q.data.map(([s,n,z],i)=>`<tr><th>${i===4?'Nuevo':'Habitual'}</th><td>${s}</td><td>${n}</td><td>${z}</td><td>${fmt(100*z/n)} %</td><td>${s>=p.u||i===4?'Revisar':'A lote'}</td></tr>`).join('')
+$('diag').textContent='Agente antes de aplicar la regla de altas y la revisión humana · '+q.a+' alertas, '+(q.a-q.t)+' falsos positivos y '+(30-q.t)+' falsos negativos. Sensibilidad del agente '+fmt(100*q.t/30)+' %. Sensibilidad final '+fmt(100*(30-q.fn)/30)+' %.'
+$('sens').innerHTML=[100,90,60,20,5].map(u=>{let j=calc({...p,u});return '<p>≥ '+u+'　·　'+j.r+' revisiones　·　'+fmt(j.total)+' €</p>'}).join('')
+}
+document.oninput=draw;draw()
+</script></html>

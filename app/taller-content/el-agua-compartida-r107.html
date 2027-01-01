@@ -1,0 +1,60 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El agua compartida · Elinor Ostrom</title>
+<style>
+*{box-sizing:border-box}body{background:#092329;color:#f6f2ea;margin:auto;max-width:990px;padding:4%;font:18px/1.55 system-ui}h1,h2{font:normal clamp(34px,6vw,62px)/1.1 Georgia;margin:20px 0}h2{font-size:32px}b,a,output{color:#89ebda}small{color:#ffca85;letter-spacing:2px}section,aside{background:#15383b;padding:18px;border-radius:18px;margin:20px 0}button,summary{padding:11px;border-radius:10px;background:#304667;color:white;border:1px solid #7096ad;font:inherit;cursor:pointer;margin:4px}button:hover,:focus-visible{outline:3px solid orange}input{width:100%;accent-color:#81ecdc}#controls,#tanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}#tanks{grid-template-columns:repeat(3,1fr);text-align:center;font-size:16px;gap:6px}.box{height:158px;border:2px solid #b0bacb;border-radius:9px;display:flex;align-items:end;margin-top:6px}.box div{width:100%;transition:height .35s}svg{width:100%}footer{font-size:15px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #4e627a} @media(max-width:600px){#controls{grid-template-columns:1fr}body{font-size:16px}section{padding:12px}}
+</style>
+<style>svg{display:block}#controls{column-gap:35px}td,th{padding:5px}footer{margin-top:32px}h1{color:#ffce8e}</style>
+<small>BIENES COMUNES　 /　 ELINOR OSTROM</small>
+<h1>El agua compartida</h1>
+Cuatro familias, una acequia y una balsa. ¿Qué acuerdo aceptarías si tu parcela fuese la última? Prueba una regla antes de conocer tu turno.
+<section><b>Aldea ficticia · 12 meses</b><p>Una unidad equivale a 1 000 m³. Reserva inicial de 100 unidades y capacidad de 120. La entrada y la demanda se mantienen constantes en cada ensayo.</p>
+<button onclick="set(0)">Acuerdo</button><button onclick="set(1)">Cumplimiento parcial</button><button onclick="set(2)">Sequía</button><button onclick="set(3)">Agua abundante</button>
+<div id=controls></div>
+<label>Respuesta a la vigilancia <select id=response><option value=1>Según la hipótesis</option><option value=0>Ninguna</option></select></label>
+<p id=rule></p>
+<small>RESERVA AL CIERRE　 /　 MILES DE m³</small>
+<svg viewBox="0 0 430 240" role=img aria-label="Evolución mensual de reservas, valores en la tabla" id=plot></svg>
+<span style="color:#ffc276">┄ Sin cuota</span>　<b>━ Con acuerdo</b>
+<p id=balance aria-live=polite></p>
+<label>Inspeccionar mes <output id=num></output><input type=range min=1 max=12 value=6 id=month></label><div id=detail></div>
+</section>
+<h2>¿Quién recibe el agua?</h2>
+<label>Reparto cuando falta agua <select id=order><option>Igualitario</option><option>Primero aguas arriba</option></select></label>
+<p id=shares></p>
+<div style="overflow:auto"><table><thead><tr><th>Mes</th><th>Saldo libre</th><th>Saldo pactado</th><th>Riego libre</th><th>Riego pactado</th></tr></thead><tbody id=rows></tbody></table></div>
+<p>«Libre» representa acceso abierto sin cuota ni exclusión efectiva. Mantenemos cuatro familias incluso cuando otras podrían entrar. Así aislamos el efecto del límite y dejamos fuera el posible crecimiento del número de usuarios. En el pacto, solo riegan las cuatro familias reconocidas.</p>
+<aside><b>Tres pruebas para la asamblea</b>
+<details><summary>¿Puede haber acuerdo y agotamiento?</summary>En «Sequía» entran 10 y se piden 20 incluso con cumplimiento total. La reserva se agota en el décimo mes. Baja la cuota a 2,5 por familia para igualar la entrada. La solución conserva la reserva, pero deja necesidades sin cubrir.</details>
+<details><summary>¿Cuándo sobra la vigilancia?</summary>Con «Agua abundante» la demanda conjunta es 16 y entran 20. Ambas reglas permiten lo mismo y vigilar consume horas. También puedes desactivar la respuesta a la vigilancia para poner en duda el supuesto de conducta.</details>
+<details><summary>¿Conservar basta para ser justos?</summary>En «Acuerdo», mes 6, observa el acceso libre. Se reparten 20. A partes iguales reciben 5 cada uno. Con prioridad reciben 10, 10, 0 y 0. La curva de reserva es idéntica. ¿Qué criterio defenderías si una parcela alimentase a más personas?</details></aside>
+<h2>Auditar el modelo</h2>
+Cada mes sumamos la reposición al saldo anterior. El exceso sobre 120 rebosa y no se aprovecha. La extracción es el menor valor entre el agua disponible y cuatro veces la petición individual. Restarla deja la reserva siguiente. No hay pérdidas, retornos, incertidumbre ni intercambios entre familias.
+<p>Sin acuerdo cada familia pide su demanda D. Con cuota Q pide D − c × máx(0, D − Q). La fracción del recorte que se respeta es c = mín(1, cumplimiento inicial + respuesta × horas de vigilancia / 10). La respuesta vale uno o cero. Cada hora cuesta 15 € ficticios. Se ignoran otros costes. No se descuenta dinero del volumen de agua ni se asigna precio a la justicia.</p>
+<h2>Lo que aporta Ostrom</h2>
+Un recurso de uso común combina dificultad de exclusión y rivalidad. La propiedad común se refiere a los derechos de un grupo. En acceso abierto no hay exclusión efectiva. Poder extraer agua no implica poder vender el canal ni modificar sus reglas.
+<p>En su <a href="https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf">conferencia Nobel del 8 de diciembre de 2009</a>, Ostrom sintetiza regularidades de instituciones duraderas. En nuestra aldea se traducirían en delimitar usuarios y canal, adaptar turnos al agua y cargas a los beneficios, participar en cambios, vigilar usos y estado de la balsa con responsables que rindan cuentas, graduar sanciones, mediar a bajo coste, reconocer la autonomía local y coordinar aldeas en la cuenca. Son orientaciones que dependen del contexto. El simulador solo cuantifica algunas y no demuestra que funcionen en la realidad.</p>
+<p>Sobre la separación entre derechos y recursos, véase Ostrom y Hess, <a href="https://dlc.dlib.indiana.edu/dlc/items/fac01db2-a81b-4b2a-a493-1a4f65f8b7ba">Private and Common Property Rights</a>, archivo de bienes comunes de Indiana University. Los gráficos y las cifras de esta aldea son originales.</p><footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),f=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2})
+$('controls').innerHTML=['Entrada mensual','Demanda por familia y mes','Cuota por familia y mes','Cumplimiento inicial (%)','Horas de vigilancia al mes'].map((s,i)=>'<label>'+s+' · <output></output><input type=range min=0 max='+[60,15,15,100,10][i]+' step='+[1,.5,.5,5,1][i]+'></label>').join('')
+let ins=[...document.querySelectorAll('#controls input')]
+function set(j){ins.forEach((e,k)=>e.value=[[20,10,5,50,5],[20,10,5,0,5],[10,10,5,50,5],[20,4,5,50,5]][j][k]);$('response').selectedIndex=$('order').selectedIndex=0;$('month').value=6;draw()}
+function run(a,p){
+let s=100,w=0,b=0,v=[100],r=[]
+for(let j=1;j<=12;j++){let o=Math.max(0,s+a-120),x=Math.min(s+a-o,4*p);s=s+a-o-x;v.push(s);w+=x;b+=o;r.push(x)}
+return {v,r,w,b,s,err:Math.abs(100+12*a-w-b-s)}}
+function draw(){
+let [a,d,q,c,h]=ins.map(e=>+e.value),m=+$('month').value
+ins.forEach(e=>e.previousElementSibling.value=f(+e.value));$('num').value=m
+c=Math.min(1,c/100+h*$('response').value/10)
+let p=d-c*Math.max(0,d-q),A=run(a,d),B=run(a,p)
+$('rule').textContent='Recorte respetado al '+f(c*100)+' %. Petición individual con pacto de '+f(p)+' unidades al mes. Vigilancia anual de '+h*12+' horas ('+h*180+' €).'
+let X=j=>48+j*30,Y=v=>205-v*1.5
+$('plot').innerHTML=[0,30,60,90,120].map(l=>'<path stroke="#527676" d="M46 '+Y(l)+'h370"/><text x="4" fill="white" y="'+(Y(l)+5)+'">'+l+'</text>').join('')+[0,3,6,9,12].map(l=>'<text fill="white" x="'+(X(l)-8)+'" y="232">'+l+'</text>').join('')+'<path stroke="white" d="M'+X(m)+' 20v190"/>'+[B,A].map((z,k)=>'<polyline fill="none" stroke="'+(k?'#ffc276':'#89ebda')+'" stroke-width="4" stroke-dasharray="'+(k?'7 6':'none')+'" points="'+z.v.map((v,j)=>X(j)+','+Y(v)).join(' ')+'"/>').join('')
+$('balance').innerHTML=[A,B].map((z,k)=>'<b>'+(k?'Pacto':'Libre')+'</b> · Riego anual '+f(z.w)+' · Rebose '+f(z.b)+' · Reserva final '+f(z.s)).join('<br>')+'<br>Descuadre máximo del balance anual · '+f(Math.max(A.err,B.err))+' unidades (redondeado).'
+$('detail').innerHTML=[A,B].map((z,k)=> (k?'Pacto':'Libre')+' · '+f(z.v[m-1])+' + '+a+' de entrada − '+f(Math.max(0,z.v[m-1]+a-120))+' de rebose − '+f(z.r[m-1])+' de riego = '+f(z.v[m])).join('<br>')
+$('shares').innerHTML='Mes '+m+' · De la primera a la última parcela<br>'+[A,B].map((z,k)=>(k?'Pacto':'Libre')+' · '+[0,1,2,3].map(i=>{let v=k?p:d,x=z.r[m-1];return f($('order').selectedIndex?Math.min(v,Math.max(0,x-i*v)):x/4)}).join(' / ')).join('<br>')
+$('rows').innerHTML=A.r.map((v,i)=>'<tr>'+[i+1,A.v[i+1],B.v[i+1],v,B.r[i]].map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('')
+}
+document.oninput=draw;set(0)
+</script></html>

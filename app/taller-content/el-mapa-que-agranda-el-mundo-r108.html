@@ -1,0 +1,54 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Del globo a Mercator</title>
+<style>
+*{box-sizing:border-box}body{background:#071425;color:#f6f2ea;margin:auto;max-width:990px;padding:4%;font:18px/1.55 system-ui}h1,h2{font:normal clamp(34px,6vw,62px)/1.1 Georgia;margin:20px 0}h2{font-size:32px}b,a,output{color:#89ebda}small{color:#ffca85;letter-spacing:2px}section,aside{background:#102f46;padding:18px;border-radius:18px;margin:20px 0}button,summary{padding:11px;border-radius:10px;background:#304667;color:white;border:1px solid #7096ad;font:inherit;cursor:pointer;margin:4px}button:hover,:focus-visible{outline:3px solid orange}input{width:100%;accent-color:#81ecdc}#controls,#tanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}#tanks{grid-template-columns:repeat(3,1fr);text-align:center;font-size:16px;gap:6px}.box{height:158px;border:2px solid #b0bacb;border-radius:9px;display:flex;align-items:end;margin-top:6px}.box div{width:100%;transition:height .35s}svg{width:100%}footer{font-size:15px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #4e627a} @media(max-width:600px){#controls{grid-template-columns:1fr}body{font-size:16px}section{padding:12px}}
+</style>
+<style>.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center}figure{margin:0}svg{display:block}button{margin:1px}h1{color:#ffca85}label{display:block} @media(max-width:600px){.pair{grid-template-columns:1fr}figure{max-width:370px;margin:auto;width:100%}}</style>
+<small>CARTOGRAFÍA　 /　 UN BOSQUE IMAGINARIO</small>
+<h1>El mapa que agranda el mundo</h1>
+Desplaza el bosque hacia el norte sin cambiar su tamaño. ¿Qué pasa con la forma y el área? Los dos dibujos usan la misma escala de papel. Las líneas de la cuadrícula están separadas 15°.
+<section><label>Latitud del centro · <output id=lat></output><input type=range id=a min=-80 max=80 value=60></label>
+<label>Radio sobre la esfera · <output id=rad></output><input type=range id=b min=1 max=4 step=.5 value=2></label>
+<button onclick="go(0)">Ecuador</button><button onclick="go(60)">60° N</button><button onclick="go(80)">80° N</button><button onclick="go(-60)">60° S</button>
+<p id=area></p>
+<div class=pair><figure>Mercator · conforme<svg viewBox="0 0 360 380" id=M role=img aria-label="Cuadrícula Mercator hasta 85 grados"></svg><div id=mt></div></figure>
+<figure>Lambert · equivalente<svg viewBox="0 0 360 380" id=L role=img aria-label="Cuadrícula equivalente completa"></svg><div id=lt></div></figure></div>
+<p>Arriba, la parcela sobre cada mapa. Abajo, su contorno ampliado con el mismo aumento en ambos dibujos. El aumento se ajusta al mover los controles. El círculo blanco es la referencia plana de radio Rρ. Mercator se corta a ±85°.</p>
+<div id=read aria-live=polite></div></section>
+<h2>La prueba del lápiz</h2>
+<p>Sobre la esfera, recorre un grado de longitud. A 60° de latitud el trayecto por el paralelo mide la mitad que en el ecuador. En ambos mapas ocupa la misma anchura. Así aparece un factor horizontal de dos. Mercator duplica también la altura local para conservar ángulos. Lambert la reduce a la mitad para conservar áreas.</p>
+<details><summary>¿Por qué al norte y al sur sale lo mismo?</summary>El coseno es par. Al reflejar el bosque respecto del ecuador cambia el signo de la coordenada vertical, pero las escalas y el área permanecen iguales. Prueba ±60°.</details>
+<details><summary>¿El bosque crece exactamente 33,16 veces a 80°?</summary>Ese factor corresponde a un punto. Cambia el radio manteniendo la latitud. El borde más próximo al polo se estira más. La razón entre las áreas del bosque completo tiene en cuenta todo el contorno.</details>
+<details><summary>¿Qué mapa usarías para navegar?</summary>En Mercator las líneas de rumbo constante respecto del norte geográfico son rectas. En general no dan la distancia mínima sobre una esfera, que sigue un arco menor de círculo máximo. Para comparar superficies interesa una equivalente. Para una vista general, un compromiso como Robinson reparte deformaciones sin garantizar ni ángulos ni áreas. Este ejercicio no es una carta de navegación.</details>
+<h2>De la esfera al papel</h2>
+El geoide es una superficie equipotencial de la gravedad terrestre próxima al nivel medio del mar. El elipsoide de referencia es una figura matemática regular. Aquí elegimos una esfera de radio R = 6 371 km para aislar la geometría. Se omiten relieve, achatamiento y ondulaciones del geoide.
+<p>Longitud λ desde el meridiano central y latitud φ en radianes. Coordenadas en km, sin reducir para imprimir. En ambos mapas x = Rλ. El elemento de área esférica es R² cos φ dλ dφ.</p>
+<ul><li><b>Mercator.</b> y = R ln tan(π/4 + φ/2). Su derivada respecto de φ vale R/cos φ. Escalas horizontal y vertical 1/cos φ. Factor de área 1/cos² φ. En los polos no hay coordenada finita.</li>
+<li><b>Cilíndrica equivalente de Lambert.</b> y = R sen φ. Escalas 1/cos φ y cos φ. Producto uno fuera de los polos. Cada polo se representa convencionalmente por una línea en el borde, sin escala local regular allí.</li></ul>
+<p>El bosque es un disco geodésico de radio angular ρ. Su área en la esfera es 2πR²(1 − cos ρ). Para medir su huella se proyectan 4 096 puntos a distancia angular ρ del centro y se suma el área del polígono por productos cruzados. Las razones son numéricas y adimensionales. El vídeo usa círculos locales ampliados y una transición ilustrativa entre superficies.</p>
+<footer>Fuentes · John P. Snyder, <a href="https://pubs.usgs.gov/publication/pp1395">Map Projections — A Working Manual</a>, USGS Professional Paper 1395 (1987), <a href="https://pubs.usgs.gov/pp/1395/report.pdf#page=51">cap. 7</a> y <a href="https://pubs.usgs.gov/pp/1395/report.pdf#page=88">cap. 10</a>. <a href="https://oceanservice.noaa.gov/facts/geoid.html">NOAA, What is the geoid?</a>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),{PI,sin,cos,asin,atan2,asinh,tan}=Math,D=PI/180,R=6371,N=4096,F=(x,d=2)=>x.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d})
+function go(x){$('a').value=x;draw()}
+function draw(){
+let a=+$('a').value,p=a*D,r=$('b').value*D,A=2*PI*(1-cos(r)),k=1/cos(p)
+$('lat').value=Math.abs(a)+'° '+(a<0?'S':a?'N':'')
+$('rad').value=F(r/D,1)+'° · '+F(R*r)+' km'
+$('area').textContent='Área esférica · '+F(A*R*R,0)+' km²'
+let pts=Array.from({length:N},(_,i)=>{let t=2*PI*i/N;return [atan2(sin(r)*sin(t),cos(p)*cos(r)-sin(p)*sin(r)*cos(t)),asin(sin(p)*cos(r)+cos(p)*sin(r)*cos(t))]})
+return ['M','L'].map((id,j)=>{
+let y=j?sin:x=>asinh(tan(x)),q=pts.map(([x,v])=>[x,y(v)]),z=0,s=32,h=s*y((j?90:85)*D),c=j?'#81ecdc':'#ffc276'
+let g='<rect x="'+(180-PI*s)+'" y="'+(106-h)+'" width="'+(2*PI*s)+'" height="'+(2*h)+'" fill="#071425"/>'
+for(let l=-180;l<=180;l+=15){
+g+='<path stroke="#47637a" d="M'+(180+l*D*s)+' '+(106-h)+'v'+2*h+'"/>'
+if(Math.abs(l)<90)g+='<path stroke="#47637a" d="M'+(180-PI*s)+' '+(106-s*y(l*D))+'h'+(2*PI*s)+'"/>'}
+for(let i=0;i<N;i++){let [x,v]=q[i],[u,w]=q[(i+1)%N];z+=x*w-u*v}
+let ratio=Math.abs(z)/(2*A)
+function poly(o,m,b){return '<polygon fill="'+c+'" points="'+q.filter((_,i)=>i%16===0).map(([x,v])=>(180+x*m)+','+(o-(v-b)*m)).join(' ')+'"/>'}
+$('read').textContent='Escala horizontal × '+F(k)+' en ambos. Vertical × '+F(k)+' en Mercator y × '+F(1/k)+' en Lambert.'
+let m=74/Math.max(...pts.map(([x,v])=>Math.max(Math.abs(x),Math.abs(asinh(tan(v))-asinh(tan(p))))))
+$(id).innerHTML=g+poly(106,s,0)+poly(297,m,y(p))+'<circle cx="180" cy="297" r="'+m*r+'" stroke="white" stroke-dasharray="3 2" fill="none"/>'
+$(j?'lt':'mt').innerHTML='Área local × '+F(j?1:k*k)+'<br><b>Bosque × '+F(ratio,4)+'</b>'
+return ratio})}
+$('a').oninput=$('b').oninput=draw;draw()
+</script></html>

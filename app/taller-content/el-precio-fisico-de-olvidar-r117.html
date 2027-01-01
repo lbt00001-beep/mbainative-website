@@ -1,0 +1,49 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>El precio físico de olvidar · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{background:#081728;color:#f5f5f1;max-width:1120px;margin:auto;padding:4%;font:17px/1.55 system-ui}h1,h2{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:.4em 0}h2{font-size:29px}p{max-width:78ch}small,a,output,summary{color:#94efdc}button,select{background:#ffcb8a;padding:12px;border:0;border-radius:7px;color:#102438;font:inherit;margin:3px}button,summary{cursor:pointer}section,details,article{padding:18px;border:1px solid #41617a;border-radius:16px;margin:14px 0;background:#102338}#controls,#result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(227px,100%),1fr));gap:12px}input{width:100%;height:36px;accent-color:#ffcb8a}strong{display:block;font:38px Georgia;color:#ffcb8a}i{background:#94efdc;display:block;height:10px;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #41617a}.scroll{overflow:auto}b{color:#ffcb8a}summary{padding:7px;font-weight:bold}:focus-visible{outline:3px solid white;outline-offset:2px}footer{font-size:15px}span{display:inline-block;margin:3px;border:1px solid #8ba5bc;border-radius:30px;padding:5px 11px}.yes{background:#ffcb8a;color:#071626}
+</style>
+<header><small>TERMODINÁMICA　 /　 LABORATORIO DE INFORMACIÓN</small><h1>El precio físico de olvidar</h1><p>¿Cuánto calor tendría que recibir el entorno para dejar una memoria en cero? Empieza con un bit al azar. Después cambia lo que sabes de antemano.</p></header>
+<main><section><h2>01　Una memoria de dos estados</h2>
+<p><button onclick="preset(300,0,50)">Un bit al azar</button><button onclick="preset(300,12,10)">Un billón con sesgo</button><button onclick="preset(300,0,100)">Uno seguro</button></p>
+<div id=controls>
+<label for=temp>Temperatura · K　<output id=T></output><input type=range min=1 max=900 value=300 id=temp></label>
+<label for=num>Bits · 10 elevado a　<output id=N></output><input type=range min=0 max=21 value=0 id=num></label>
+<label for=prob>Probabilidad de uno · %　<output id=P></output><input type=range min=0 max=100 value=50 id=prob></label></div>
+<label>Operación <select id=op><option>Dejar en cero</option><option>Invertir</option></select></label>
+<p id=route></p><div id=result aria-live=polite></div><p id=units></p></section>
+<section><h2>02　La curva de la incertidumbre</h2>
+<svg viewBox="0 0 500 220" role=img aria-labelledby="alt" width="100%"><title id=alt>Entropía inicial en bits según probabilidad de uno. Máximo en la mitad y cero en los extremos.</title><path d="M40 20V180H460" fill="none" stroke="#a8c1da"/><path id=curve fill="none" stroke="#94efdc" stroke-width="4"/><circle id=pt fill="#ffcb8a" r="7"/><g fill="white" font-size="16"><text x="12" y="30">1</text><text x="10" y="183">0</text><text x="40" y="207">0 %</text><text x="230" y="207">50 %</text><text x="410" y="207">100 %</text></g></svg>
+<p id=desc></p><p>Invertir conserva las dos posibilidades distinguibles. Si siempre entra un uno, invertir basta para dejarlo en cero. La cota cero significa que la información perdida no exige calor adicional. La electrónica real todavía puede disiparlo.</p></section>
+<section><h2>03　¿Y un ordenador real?</h2>
+<p>En noviembre de 2024, <a href="https://www.top500.org/lists/top500/2024/11/">TOP500</a> publicó para El Capitan 58,89 gigaflops por vatio en la prueba HPL. Dividiendo un julio por 58,89 × 10⁹ operaciones de coma flotante se obtienen unos <b>16,98 picojulios por operación</b> como promedio del sistema.</p>
+<p id=compare></p><p>Es una comparación de escalas. HPL mide trabajo numérico e incluye costes del equipo en el perímetro de la prueba. No conocemos los bits descartados por operación. No se puede deducir de aquí una eficiencia frente al límite, la energía de una GPU ni el consumo por token.</p>
+<label for=watt>Potencia media de ejemplo · W　<output id=W></output><input id=watt type=range min=1 max=500 value=100></label>
+<p id=time></p>Ejemplo hipotético de un segundo. Para medir tu propio proceso harían falta potencia y tiempo sobre el mismo sistema, una referencia en reposo y una definición verificable de qué información se elimina.</section>
+<details open><summary>Cómo se calcula y cuándo vale</summary>
+<p>Bits clásicos independientes, misma distribución conocida, sin copias correlacionadas utilizables, estados simétricos con igual entropía interna, borrado perfecto a un valor fijo. Un único baño a T kelvin. El dispositivo de control vuelve a su estado y la memoria recupera el mismo potencial.</p>
+<p>H(p) = −p log₂ p − (1−p) log₂(1−p), con 0 log 0 = 0 por continuidad. El borrado reduce la entropía de la memoria en N k<sub>B</sub> ln(2) H(p). La segunda ley exige que el baño gane al menos esa entropía. Como su ganancia es Q/T, el calor medio mínimo ideal es N k<sub>B</sub> T ln(2) H(p). Al invertir, H(1−p) = H(p) y la diferencia es cero.</p>
+<p>El sesgo solo se aprovecha con un protocolo adecuado. La igualdad es un límite termodinámicamente reversible ideal. La reversibilidad lógica por sí sola no garantiza alcanzarlo. Una realización individual puede fluctuar. En este ciclo simétrico la energía interna media no cambia, por lo que el trabajo neto aportado coincide en promedio con el calor cedido. Se excluyen refrigeración y equipos auxiliares.</p>
+<p><a href="https://physics.nist.gov/cgi-bin/cuu/Value?k">NIST</a> · k<sub>B</sub> = 1,380649 × 10⁻²³ J/K exactos. 1 zJ = 10⁻²¹ J. 1 pJ = 10⁻¹² J. 1 nJ = 10⁻⁹ J. La escala térmica es absoluta. Un incremento de un kelvin equivale a un grado Celsius.</p></details>
+<details><summary>Tres pruebas con solución</summary><p>1. Con p = 50 % pasa de 300 a 600 K. La cota por bit pasa de 2,87 a 5,74 zJ por proporcionalidad directa.</p><p>2. Compara 10 % y 90 %. Cambia el estado más frecuente, pero ambos dan 0,469 bits de incertidumbre. A 300 K un billón de esas posiciones da unos 1,35 nJ.</p><p>3. Invierte dos veces un dato al azar. Recuperas la entrada. Dos puestas a cero consecutivas solo pierden la incertidumbre inicial una vez si entre ellas no se escribe otro dato.</p></details>
+</main><footer><h2>Del principio al experimento</h2>
+<p><a href="https://www.nature.com/articles/nature10872">Bérut et al., Nature 483, 187–189 (2012)</a>. El calor medio disipado por una partícula coloidal en un potencial de dos pozos se aproximó a la cota en ciclos largos. El paisaje y la tendencia animados son esquemas propios. No se han digitalizado datos del artículo.</p>
+<p><a href="https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html">C. H. Bennett, Logical Reversibility of Computation (1973)</a>. Conservar resultados intermedios, copiar la salida y recorrer el cálculo al revés permite recuperar la entrada y liberar memoria auxiliar. Esto no da el coste de un procesador concreto.</p>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),fmt=(v,n=3)=>v.toLocaleString('es-ES',{maximumFractionDigits:n}),sci=v=>v===0?'0':v.toExponential(4).replace('.',',').replace('e',' × 10^'),H=p=>p===0||p===1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)
+function calc(t,n,p,inv){let h=H(p),q=inv?0:1.380649e-23*t*Math.LN2*h;return [h,q,q*10**n]}
+$('curve').setAttribute('d',Array.from({length:101},(_,j)=>(j?'L':'M')+(40+j*4.2)+' '+(180-155*H(j/100))).join(' '))
+function preset(t,n,p){$('temp').value=t;$('num').value=n;$('prob').value=p;$('op').selectedIndex=0;draw()}
+function draw(){
+let t=+$('temp').value,n=+$('num').value,p=+$('prob').value/100,inv=$('op').selectedIndex,w=+$('watt').value,[h,q,Q]=calc(t,n,p,inv)
+$('T').value=t;$('P').value=Math.round(100*p);$('N').value=n;$('W').value=w
+$('route').textContent=inv?'0 → 1　•　1 → 0　Resultado reversible':'0 → 0　•　1 → 0　Dos entradas posibles, una salida'
+$('result').innerHTML='<article>Entropía inicial por posición<strong>'+fmt(h,5)+'</strong>bits de información</article><article>Cota media por posición<strong>'+fmt(q*1e21,5)+'</strong>zeptojulios</article><article>Calor mínimo total<strong style="font: bold 20px system-ui;overflow-wrap:anywhere">'+sci(Q)+'</strong>julios</article>'
+$('units').textContent=fmt(t-273.15,2)+' °C　•　'+sci(Q*1e9)+' nJ para 10^'+n+' posiciones.'
+$('pt').setAttribute('cx',40+420*p);$('pt').setAttribute('cy',180-155*h)
+$('desc').textContent='A '+fmt(100*p)+' % de unos, la incertidumbre pasa de '+fmt(h)+' a '+fmt(inv?h:0)+' bits por posición.'
+$('compare').textContent='Tu cálculo ideal por posición equivale a '+sci(q*1e12)+' pJ.'
+$('time').textContent=w+' W durante 1 s equivalen a '+w+' J de consumo eléctrico. La cota del lote elegido es '+sci(Q)+' J de calor.'
+}
+document.oninput=draw;draw()
+</script></html>

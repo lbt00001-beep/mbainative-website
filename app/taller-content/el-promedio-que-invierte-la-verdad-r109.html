@@ -1,0 +1,61 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La paradoja de Simpson</title>
+<style>
+*{box-sizing:border-box}body{background:#111625;color:#f6f2ea;margin:auto;max-width:990px;padding:4%;font:18px/1.55 system-ui}h1,h2{font:normal clamp(34px,6vw,62px)/1.1 Georgia;margin:20px 0}h2{font-size:32px}b,a,output{color:#89ebda}small{color:#ffca85;letter-spacing:2px}section,aside{background:#202b40;padding:18px;border-radius:18px;margin:20px 0}button,summary{padding:11px;border-radius:10px;background:#304667;color:white;border:1px solid #7096ad;font:inherit;cursor:pointer;margin:4px}button:hover,:focus-visible{outline:3px solid orange}input{width:100%;accent-color:#81ecdc}#controls,#tanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}#tanks{grid-template-columns:repeat(3,1fr);text-align:center;font-size:16px;gap:6px}.box{height:158px;border:2px solid #b0bacb;border-radius:9px;display:flex;align-items:end;margin-top:6px}.box div{width:100%;transition:height .35s}svg{width:100%}footer{font-size:15px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #4e627a} @media(max-width:600px){#controls{grid-template-columns:1fr}body{font-size:16px}section{padding:12px}}
+</style>
+<style>label{display:block}fieldset{min-width:0;border:1px solid #557089;border-radius:14px}legend{color:#ffc276}i{height:13px;display:block;border-radius:8px;background:#81ecdc}.track{background:#121a2c;margin:6px 0}.track+i{background:#ffc276}h1{color:#ffcf8e}footer{margin-top:24px}</style>
+<small>ESTADÍSTICA　 /　 CASO FICTICIO</small><h1>El promedio que invierte la verdad</h1>
+Dos centros de reparación, un mismo plazo y una propuesta para ampliar plantilla. ¿Quién trabaja mejor? Antes de elegir, averigua qué encargos recibió cada equipo.
+<section><button onclick="preset(0)">Paradoja inicial</button><button onclick="preset(1)">Mezcla idéntica</button><button onclick="preset(2)">Empate global</button><button onclick="preset(3)">Grupo vacío</button><p>Los controles fijan casos y tasa deseada. Redondeamos los éxitos al entero más próximo, con las mitades hacia arriba. El diagnóstico usa los recuentos exactos. Un guion indica falta de datos.</p>
+<div id=controls></div>
+<p id=status role=status></p>
+<label>Peso común de casos sencillos · <output id=weight></output><input type=range id=w min=0 max=100 value=50></label>
+<div id=bars></div>
+<svg viewBox="0 0 360 250" id=plot role=img aria-label="Tasas por mezcla de casos, círculos para datos agregados y cuadrados para pesos comunes"></svg>
+<p>De izquierda a derecha, del 0 al 100 % de casos sencillos. Cada círculo marca la mezcla observada. Los cuadrados comparan ambos centros con una proporción común. El eje vertical representa éxito en porcentaje.</p>
+<div id=math></div></section>
+<h2>Comprueba la inversión</h2>
+Elige «Paradoja inicial». A supera a B en diez puntos tanto en sencillas como en difíciles. Pero la proporción de sencillas es del 20 % en A y del 80 % en B. Las dos tasas siguen las rectas 50 + 40w y 40 + 40w, en porcentaje, con w entre cero y uno. Al usar el mismo w la ventaja de A siempre vale diez puntos.
+<details><summary>¿Dónde cambia el orden?</summary>Conserva las cuatro tasas iniciales y deja el peso de A en 0,2. Para empatar, B necesita 40 + 40w = 58. Sale w = 0,45. Compruébalo en «Empate global». Por encima del 45 % de sencillas, B gana en conjunto. Un empate no cuenta como inversión estricta.</details>
+<details><summary>¿Qué pasa si falta una tasa?</summary>Sin casos no hay proporción observable. El total de un centro puede seguir existiendo. Solo estandarizamos cuando todas las tasas con peso positivo existen. Prueba «Grupo vacío» y mueve el peso al 0 %.</details>
+<h2>¿Qué comparación responde a tu pregunta?</h2>
+<p><b>Describir.</b> En el ejemplo inicial, B entregó 72 aparatos a tiempo y A entregó 58. La tasa agregada divide los éxitos totales entre todos los casos de cada centro. Cada caso cuenta una vez.</p>
+<p><b>Comparar.</b> La estandarización mantiene las tasas de cada grupo y sustituye las proporciones observadas por las de una población elegida. Al 50 % da 70 % y 60 %. Estos porcentajes no son entregas adicionales observadas.</p>
+<p><b>Explicar.</b> Si la dificultad previa determina la asignación y afecta al resultado, puede confundir la comparación. Para interpretar el ajuste como causal habría que descartar otras diferencias relevantes entre centros dentro de cada nivel, contar con ambos centros para cada grupo objetivo y definir un servicio comparable. La clasificación puede ser demasiado gruesa. Con pocos casos, además, una tasa cambia mucho con una sola reparación.</p>
+<p><b>Evitar ajustes engañosos.</b> Si el centro organiza revisiones que mejoran el resultado, igualar revisiones puede borrar parte del efecto total. Si tanto el centro como un defecto oculto influyen en que se revise un aparato, seleccionar solo los revisados puede incluso crear una asociación espuria entre centro y defecto.</p>
+<aside>Decisión de dirección · ¿Qué ocurriría al añadir un técnico? Pide datos sobre saturación, coste marginal, tiempos y consignación de casos. Propón una prueba con refuerzos asignados al azar entre turnos comparables y mide entregas adicionales bajo la misma demanda. El efecto de ampliar plantilla es otra pregunta.</aside>
+<h2>Lecturas</h2>
+E. H. Simpson (1951), <a href="https://doi.org/10.1111/j.2517-6161.1951.tb00088.x">The Interpretation of Interaction in Contingency Tables</a>, sobre los límites de analizar mecánicamente tablas de contingencia. Judea Pearl (2014), <a href="https://ftp.cs.ucla.edu/pub/stat_ser/r414.pdf">Understanding Simpson’s Paradox</a>, sobre el papel de los supuestos causales. El caso y sus gráficos son originales.
+<footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x==null?'—':(100*x).toLocaleString('es-ES',{maximumFractionDigits:3})+' %'
+$('controls').innerHTML=['A · Sencillas','A · Difíciles','B · Sencillas','B · Difíciles'].map(x=>'<fieldset><legend>'+x+'</legend><label>Casos <output></output><input type=range min=0 max=200></label><label>Objetivo <output></output><input type=range min=0 max=100></label><b></b></fieldset>').join('')
+let ins=[...document.querySelectorAll('fieldset input')]
+function preset(i){let n=[[20,80,80,20],[50,50,50,50],[20,80,90,110],[0,80,80,20]][i];ins.forEach((x,j)=>x.value=j%2?[90,50,80,40][j>>1]:n[j>>1]);$('w').value=50;draw()}
+function compare(a,b){return a.n*b.n?Math.sign(a.h*b.n-b.h*a.n):null}
+function analyze(q,w){
+let add=(a,b)=>({n:a.n+b.n,h:a.h+b.h}),A=add(q[0],q[1]),B=add(q[2],q[3]),s=compare(q[0],q[2]),d=compare(q[1],q[3]),g=compare(A,B)
+let rev=s===null||d===null?null:!!s&&s===d&&s===-g
+let mix=(a,b)=>w&&!a.n||w<1&&!b.n?null:(w?w*a.h/a.n:0)+(w<1?(1-w)*b.h/b.n:0)
+return {A,B,rev,s,d,g,ma:mix(q[0],q[1]),mb:mix(q[2],q[3])}}
+function draw(){
+let w=$('w').value/100;$('weight').value=fmt(w)
+ins.forEach((e,j)=>e.previousElementSibling.value=e.value+(j%2?' %':''))
+let rate=x=>x.n?x.h/x.n:null,desc=x=>x.h+' / '+x.n+' · '+fmt(rate(x))
+let q=Array.from(document.querySelectorAll('fieldset'),(f,j)=>{let n=+ins[j*2].value,h=Math.floor((n*ins[j*2+1].value+50)/100);f.querySelector('b').textContent=desc({n,h});return {n,h}})
+let {A,B,rev,s,d,g,ma,mb}=analyze(q,w)
+$('status').textContent=rev===null?'Faltan casos para comprobar la inversión.':rev?'Inversión estricta. '+(s>0?'A':'B')+' gana en ambos grupos y pierde en conjunto.':g===0?'Empate global. Sin inversión estricta.':'Sin inversión estricta. Se exige el mismo ganador en ambos grupos y el contrario en el total.'
+let colors=['#81ecdc','#ffc276']
+$('bars').innerHTML=[['Sencillas',rate(q[0]),rate(q[2])],['Difíciles',rate(q[1]),rate(q[3])],['Agregadas',rate(A),rate(B)],['Estandarizadas',ma,mb]].map(([title,...v])=>'<p>'+title+'</p>'+v.map((x,j)=>'AB'[j]+' · '+fmt(x)+'<div class=track><i style="width:'+100*x+'%;background:'+colors[j]+'"></i></div>').join('')).join('')
+let X=x=>44+292*x,Y=y=>214-190*y
+let p=[0,.25,.5,.75,1].map(v=>'<path stroke="#516175" d="M44 '+Y(v)+'h292"/><text fill="white" x="4" y="'+(Y(v)+4)+'">'+100*v+'</text><text fill="white" x="'+(X(v)-8)+'" y="241">'+100*v+'</text>').join('')
+for(let j=0;j<2;j++){
+let a=q[2*j],b=q[2*j+1],t=j?B:A,m=j?mb:ma,c=colors[j]
+if(a.n&&b.n)p+='<path stroke="'+c+'" stroke-width="3" d="M44 '+Y(rate(b))+'L336 '+Y(rate(a))+'"/>'
+if(t.n)p+='<circle cx="'+X(a.n/t.n)+'" cy="'+Y(rate(t))+'" r="8" fill="none" stroke="'+c+'" stroke-width="3"/>'
+if(m!=null)p+='<rect x="'+(X(w)-4)+'" y="'+(Y(m)-4)+'" width="8" height="8" fill="'+c+'"/>'
+}
+$('plot').innerHTML=p;$('math').innerHTML='Totales · A '+desc(A)+'<br>B '+desc(B)+'<br>Peso real de sencillas · A '+fmt(A.n?q[0].n/A.n:null)+' · B '+fmt(B.n?q[2].n/B.n:null)
+}
+document.oninput=draw;preset(0)
+</script></html>

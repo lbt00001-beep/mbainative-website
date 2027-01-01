@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dos medidas para la expansión del universo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui;background:#0a1024;color:#e9edf8}main,header>div,footer{width:min(1160px,93%);margin:auto}header{background:radial-gradient(ellipse at top right,#403779,transparent 64%),#111b38;padding:46px 0 37px;border-bottom:1px solid #404c74}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.1;margin:13px 0}h1{font-size:clamp(39px,6vw,75px);max-width:890px}h2{font-size:clamp(29px,3vw,42px)}h3{font-size:26px}header p{max-width:760px;font-size:19px}small{font-size:14px;color:#89e5e2;letter-spacing:.09em;font-weight:700}p{margin:12px 0}main{display:grid;gap:18px;padding-top:23px}.grid,.trio,.duo{display:grid;gap:16px;grid-template-columns:1fr 1.7fr}.trio{grid-template-columns:repeat(3,1fr);margin-top:22px}.duo{grid-template-columns:1fr 1fr}section,aside,article{border-radius:18px;border:1px solid #394469;background:#141e3b;padding:clamp(15px,2.4vw,28px);min-width:0}article{background:#101832}label{display:block;margin-top:18px;font-weight:bold}output{float:right;color:#ffd498}input,select{width:100%;accent-color:#79e1df;min-height:42px}select,button{border:1px solid #7585af;background:#1f3052;color:white;padding:10px;font:inherit;border-radius:10px;margin:3px 0;cursor:pointer}button:hover{background:#175669}*:focus-visible{outline:3px solid #ffce8b;outline-offset:3px}svg{width:100%;display:block}a{color:#9deee6}b,strong{color:#ffd598;font-variant-numeric:tabular-nums}.big{font-size:clamp(23px,3vw,38px);display:block}summary{cursor:pointer;font-weight:600;color:#a9eae9;padding:10px 0}.eq{padding:14px;background:#090f21;border-left:3px solid #87e7db;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #46537b;text-align:right;padding:8px 5px}th:first-child,td:first-child{text-align:left}tr.sel{background:#294465}footer{padding:30px 0;font-size:15px;overflow-wrap:anywhere}.scroll{overflow:auto}.dim{font-size:15px;color:#c3cee7}hr{border:0;border-top:1px solid #43527c;margin:24px 0} @media(max-width:840px){.grid,.duo,.trio{grid-template-columns:1fr}body{font-size:16px}header{padding:24px 0}td,th{font-size:14px;padding:6px 2px}}
+</style>
+<header><div><small>ASTRONOMÍA　/　LABORATORIO DE DISTANCIAS</small><h1>Dos medidas para la expansión del universo</h1><p>Una galaxia se mueve dentro de su vecindario. Otra posibilidad es que nuestra regla de distancias cambie para todas. ¿Cómo distinguirías ambas huellas?</p><a href="#datos">Ver los tres trabajos publicados</a>　<a href="#reto">Probar los retos</a></div></header>
+<main>
+<div class="grid"><aside><small>01　/　DATOS SINTÉTICOS</small><h2>Mueve la regla</h2>
+<label for="dm">Δμ <output id="dv"></output></label><input type="range" id="dm" min="-300" max="300" value="0" aria-describedby="help">
+<div><button onclick="shiftBy(-176)">−0,176</button> <button onclick="shiftBy(0)">Cero</button> <button onclick="shiftBy(176)">+0,176</button></div>
+<p class="dim" id="help">Desplazamiento común del módulo de distancia, en magnitudes. Un paso equivale a 0,001 mag.</p>
+<hr><label for="pick">Galaxia con movimiento local</label><select id="pick"></select>
+<label for="vel">Velocidad peculiar <output id="vv"></output></label><input type="range" id="vel" min="-600" max="600" step="10" value="0">
+<button onclick="local(0)">Cercana +300</button> <button onclick="local(6)">Lejana +300</button>
+<p class="dim">Estas dos pruebas ponen Δμ a cero. Un signo positivo añade velocidad de alejamiento a una sola galaxia.</p>
+<button onclick="resetAll()">Restablecer todo</button></aside>
+<section><small>02　/　VELOCIDAD Y DISTANCIA</small><h2>La pendiente del cielo</h2>
+<div aria-live="polite" id="summary"></div>
+<svg id="plot" role="img" viewBox="0 0 540 355" aria-label="Diagrama de velocidades y distancias. Tabla numérica a continuación."></svg>
+<p class="dim">○ Azul y línea discontinua = inicio (queda detrás si coinciden). ● Dorado y recta continua = nuevo ajuste. ◆ Turquesa = galaxia elegida. Las líneas finas indican los cambios.</p>
+<p id="insight"></p>
+</section></div>
+<section><small>03　/　LO QUE CAMBIA EN CADA PELDAÑO</small><h2>Seguir la calibración</h2>
+<p>Imagina que revisamos una escala geométrica entera por un factor común. Mantenemos fijos los brillos aparentes corregidos. Una misma estrella, si está más lejos, ha de ser más luminosa. Eso reduce su magnitud absoluta, porque la escala de magnitudes está invertida.</p>
+<div class="trio" id="chain"></div>
+<details><summary>Ver cómo se transmite el cambio una sola vez</summary>
+<p>m es la magnitud aparente corregida y M la que tendría la fuente a 10 pársecs. Para el modelo usamos la distancia de luminosidad d, la que conecta luminosidad y flujo. Un megapársec equivale a un millón de pársecs, unos 3,26 millones de años luz.</p>
+<p class="eq">μ = m − M = 5 log₁₀(d / 10 pc) = 25 + 5 log₁₀(d en Mpc)<br>f = 10<sup>Δμ/5</sup>　·　d nueva = f d　·　M nueva = M − Δμ</p>
+<p>En la maqueta comparamos cefeidas del mismo periodo con magnitudes aparentes 6 y 26. La segunda comparte galaxia con una supernova estandarizada de magnitud aparente 10,7. La supernova calibra las demás. Los años de observaciones y correcciones de un ajuste real se reducen aquí a una transferencia exacta. El mismo cambio se hereda en cada peldaño, nunca se multiplica tres veces. Esta perturbación global es hipotética y no implica que todas las medidas geométricas reales estén sesgadas.</p></details></section>
+<section><small>04　/　CUADERNO NUMÉRICO</small><h2>Una galaxia frente al conjunto</h2>
+<div class="scroll"><table><thead><tr><th>Objeto</th><th>d inicial<br>Mpc</th><th>d nueva<br>Mpc</th><th>v<br>km/s</th><th>v/d<br>km/s/Mpc</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="eq" id="fit"></p>
+<p>Fijamos H de partida en 73,04 para comparar escalas. Cada velocidad sintética es 73,04 × distancia inicial, más la velocidad peculiar seleccionada solo en una fila. La pendiente ajustada minimiza la suma de los cuadrados de los residuos verticales, sin intercepto y con pesos iguales. Las galaxias lejanas tienen más influencia sobre esta pendiente. No es el método de ajuste de los artículos.</p>
+<p>Para z pequeño, el corrimiento relativo de longitud de onda permite aproximar v ≈ cz. Usamos v ≈ H₀ d + v peculiar en el eje de visión. Ignoramos evolución cosmológica, errores de distancia y correlaciones de los movimientos locales. A z grande hay que calcular la relación distancia–corrimiento con un modelo.</p>
+</section>
+<section id="datos"><small>05　/　RESULTADOS PUBLICADOS EN km/s/Mpc</small><h2>Dos rutas, tres análisis concretos</h2>
+<div class="trio"><article><small>LOCAL　/　SH0ES</small><strong class="big">73,04 ± 1,04</strong><p>Riess et al. (2022). Las paralajes de Gaia, los máseres de NGC 4258 y las binarias eclipsantes en la Gran Nube de Magallanes anclan las cefeidas. Las anfitrionas de 42 supernovas Ia conectan esas estrellas con las supernovas estandarizadas.</p><a href="https://doi.org/10.3847/2041-8213/ac5c5b">Artículo y resultado base</a></article>
+<article><small>FONDO CÓSMICO　/　PLANCK</small><strong class="big">67,36 ± 0,54</strong><p>Planck 2018 VI, publicado en 2020. Ecuación 14, TT, TE, EE + lowE + lente gravitatoria. El resumen redondea a 67,4 ± 0,5. Es una inferencia dentro del modelo plano ΛCDM de seis parámetros.</p><a href="https://arxiv.org/abs/1807.06209">Artículo de Planck</a></article>
+<article><small>LOCAL　/　CCHP</small><strong class="big">70,39</strong><p>±1,22 estadístico, ±1,33 sistemático y ±0,70 adicional (σ<sub>SN</sub>). Freedman et al., versión publicada el 27 de mayo de 2025. Extremo de la rama de gigantes rojas (TRGB), Hubble y Webb, 24 calibradoras Ia y muestra CSP en banda B. El término del 1 % cubre incertidumbre en velocidades y calibración fotométrica de supernovas. Se conserva separado.</p><a href="https://doi.org/10.3847/1538-4357/adce78">Resultado adoptado y §10.4</a></article></div>
+<h3>¿Qué observa Planck?</h3>
+<p>En el plasma del universo temprano se propagaban ondas de presión. Su alcance hasta la última dispersión de la luz define una escala acústica. El patrón de temperaturas y polarización permite medir su tamaño angular. El modelo predice la longitud de la regla y la distancia comóvil transversal que la convierte en ángulo. Ajustar el patrón completo permite inferir H₀ hoy. La regla acústica no pasa por las cefeidas y los controles de arriba no modifican el resultado de Planck.</p>
+<p>Los estudios locales pueden compartir el ancla de NGC 4258, objetos y fuentes de incertidumbre. Polvo, composición estelar, mezcla de imágenes y fotometría importan. Aquí no promediamos valores ni calculamos una significación suponiendo independencia. Son trabajos seleccionados, sin pretensión de inventario actualizado. La discrepancia por sí sola no establece una explicación física.</p></section>
+<section id="reto"><small>06　/　TRES RETOS</small><h2>Predice antes de probar</h2>
+<details><summary>¿Cuánto habría que alargar la regla para conectar 73,04 y 67,36?</summary><p>Restablece y pulsa +0,176. El cociente 73,04 / 67,36 es 1,084323. La diferencia exacta de módulos para esos valores centrales es 5 log₁₀(1,084323…) ≈ 0,175793 mag. Al redondear a 0,176, sale 67,354. Es una comparación algebraica. No atribuye un error a Planck ni a la escalera.</p></details>
+<details><summary>¿Qué pasa al invertir el signo?</summary><p>Con −0,176 las distancias disminuyen y H sube a unas 79,21 unidades. Los factores de distancia para desplazamientos opuestos son recíprocos. Los porcentajes de cambio no son simétricos.</p></details>
+<details><summary>¿Es más importante el movimiento de la galaxia cercana?</summary><p>Depende de qué estés midiendo. Compara las dos pruebas de +300. En el cociente de una sola galaxia el cambio es 30 a 10 Mpc y 3 a 100 Mpc. En la pendiente conjunta sucede lo contrario. El término adicional del numerador es d × 300 y pesa más cuando d es mayor.</p></details>
+</section></main>
+<footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y atenuado 3 dB para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=s=>document.getElementById(s),D=[10,25,40,55,70,85,100],fmt=(x,n=2)=>x.toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n})
+$('pick').innerHTML=D.map((d,i)=>'<option value="'+i+'">G'+(i+1)+' · '+d+' Mpc iniciales</option>').join('')
+function model(dm,k,v){
+ const f=10**(dm/5),points=D.map((d,i)=>[d*f,d*73.04+(i===k?v:0)])
+ const a=points.reduce((s,[x,y])=>s+x*y,0),b=points.reduce((s,[x])=>s+x*x,0)
+ return {f,points,a,b,h:a/b,base:73.04/f,mc:-4-dm,ms:-19.3-dm}
+}
+function shiftBy(n){$('dm').value=n;draw()}
+function local(k){$('vel').value=300;$('pick').value=k;shiftBy(0)}
+function resetAll(){$('pick').value=0;$('vel').value=0;shiftBy(0)}
+function draw(){
+ const dm=+$('dm').value/1000,k=+$('pick').value,v=+$('vel').value
+ const {f,points,a,b,h,base,mc,ms}=model(dm,k,v)
+ $('dv').textContent=fmt(dm,3)+' mag';$('vv').textContent=v+' km/s'
+ $('dm').setAttribute('aria-valuetext',$('dv').textContent);$('vel').setAttribute('aria-valuetext',$('vv').textContent)
+ $('summary').innerHTML='<b class="big">'+fmt(h,3)+' km/s/Mpc</b>Solo calibración · '+fmt(base,3)+'　|　Distancias × '+fmt(f,5)
+ $('insight').textContent='En G'+(k+1)+' la velocidad peculiar cambia v/d en '+fmt(v/points[k][0],3)+' km/s/Mpc. En el conjunto cambia la pendiente en '+fmt(h-base,3)+' km/s/Mpc respecto a la misma calibración sin movimiento local.'
+ $('chain').innerHTML='<article><small>1　 GEOMETRÍA</small><h3>Ancla</h3>1 kpc → <b>'+fmt(f,4)+' kpc</b><p>μ = '+fmt(10+dm,3)+' mag. La cefeida con m = 6 tiene M = '+fmt(mc,3)+'.</p></article><article><small>2　 CEFEIDAS</small><h3>Galaxia anfitriona</h3>10 Mpc → <b>'+fmt(10*f,3)+' Mpc</b><p>Con m = 26 resulta μ = '+fmt(30+dm,3)+'. La supernova de m = 10,7 tiene M = '+fmt(ms,3)+'.</p></article><article><small>3　 SUPERNOVAS Ia</small><h3>Galaxia G7</h3>100 Mpc → <b>'+fmt(100*f,3)+' Mpc</b><p>Para m = 15,7 resulta μ = '+fmt(35+dm,3)+'. Su velocidad es '+fmt(points[6][1],1)+' km/s.</p></article>'
+ $('rows').innerHTML=points.map(([x,y],i)=>'<tr class="'+(i===k?'sel':'')+'"><th scope="row">G'+(i+1)+'</th><td>'+D[i]+'</td><td>'+fmt(x)+'</td><td>'+fmt(y,1)+'</td><td>'+fmt(y/x)+'</td></tr>').join('')
+ $('fit').textContent='H ajustada = Σ(d v) / Σ(d²) = '+fmt(a,2)+' / '+fmt(b,2)+' ≈ '+fmt(h,3)+' km/s/Mpc'
+ const X=d=>72+3.7*d,Y=v=>295-v*.032
+ let s='<g fill="#c9d7ed" font-size="18"><text x="12" y="23">km/s</text>'
+ for(let i=0;i<=4;i++){
+ let y=Y(i*2000),x=X(i*30)
+ s+='<path stroke="#445475" d="M72 '+y+'H516 M'+x+' 39V295"/><text x="62" y="'+(y+6)+'" text-anchor="end">'+i*2000+'</text><text text-anchor="middle" x="'+x+'" y="320">'+i*30+'</text>'
+ }
+ s+='<text x="250" y="348">Distancia (Mpc)</text></g>'
+ for(const [idx,slope] of [73.04,h].entries()){
+ let x=Math.min(120,8000/slope)
+ s+='<path stroke="'+(idx===1?'#ffd598':'#91b9ff')+'" stroke-width="3" stroke-dasharray="'+(idx===1?'none':'8 5')+'" d="M72 295L'+X(x)+' '+Y(slope*x)+'"/>'
+ }
+ points.forEach(([x,y],i)=>{
+ const l=X(D[i]),m=Y(73.04*D[i]),r=X(x),b=Y(y)
+ s+='<path stroke="#b9c3d5" stroke-width="2" d="M'+l+' '+m+'L'+r+' '+b+'"/><circle fill="none" stroke="#91b9ff" stroke-width="2" cx="'+l+'" cy="'+m+'" r="8"/>'
+ s+=i===k?'<path d="M'+r+' '+(b-9)+'l9 9 -9 9 -9 -9Z" fill="#71ffe7" stroke="#0a1024"/>':'<circle fill="#ffd598" cx="'+r+'" cy="'+b+'" r="5"/>'
+ })
+ $('plot').innerHTML=s
+}
+document.oninput=draw;$('pick').onchange=draw;draw()
+</script></html>

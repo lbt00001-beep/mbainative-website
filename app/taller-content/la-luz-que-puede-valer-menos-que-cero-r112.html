@@ -1,0 +1,66 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>La luz que puede valer menos que cero</title>
+<style>
+*{box-sizing:border-box}body{background:#071723;color:#f6f2ea;margin:auto;max-width:990px;padding:4%;font:18px/1.55 system-ui}h1,h2{font:normal clamp(34px,6vw,62px)/1.1 Georgia;margin:20px 0}h2{font-size:32px}b,a,output{color:#89ebda}small{color:#ffca85;letter-spacing:2px}section,aside{background:#112e41;padding:18px;border-radius:18px;margin:20px 0}button,summary{padding:11px;border-radius:10px;background:#304667;color:white;border:1px solid #7096ad;font:inherit;cursor:pointer;margin:4px}button:hover,:focus-visible{outline:3px solid orange}input{width:100%;accent-color:#81ecdc}#controls,#tanks{display:grid;grid-template-columns:1fr 1fr;gap:16px}#tanks{grid-template-columns:repeat(3,1fr);text-align:center;font-size:16px;gap:6px}.box{height:158px;border:2px solid #b0bacb;border-radius:9px;display:flex;align-items:end;margin-top:6px}.box div{width:100%;transition:height .35s}svg{width:100%}footer{font-size:15px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #4e627a} @media(max-width:600px){#controls{grid-template-columns:1fr}body{font-size:16px}section{padding:12px}}
+</style>
+<style>label{display:block}fieldset{border:1px solid #57778a;min-width:0;border-radius:12px}legend{font-weight:bold}td,th{padding:5px 2px}footer{margin-top:28px}button{margin:3px}summary{list-style:revert}h1{color:#ffda98}#status{border-left:3px solid #ffbe71;padding-left:15px;font-size:21px}input:focus-visible{outline:3px solid orange} @media(max-width:540px){table{font-size:14px}section{padding:9px}#controls{grid-template-columns:1fr 1fr;gap:5px}fieldset{padding:6px}fieldset label{font-size:14px}}</style>
+<small>ECONOMÍA DE LA ENERGÍA　/　15 MINUTOS</small>
+<h1>La luz que puede valer menos que cero</h1>
+¿Quién fija el precio de la electricidad? Decide cuánta energía se necesita y mueve las ofertas hasta que cambie la última aceptada. Los cuatro vendedores y todos los precios son ficticios.
+<section>
+<button onclick="preset(0)">Caso inicial</button><button onclick="preset(1)">Más sol</button><button onclick="preset(2)">Precio cero</button><button onclick="preset(3)">Precio negativo</button><button onclick="preset(4)">Frontera</button><button onclick="preset(5)">Falta oferta</button>
+<p><label>Demanda constante · <output id=dem></output><input type=range min=0 max=500 value=180 id=d></label></p>
+<div id=status role=status></div>
+<svg id=chart viewBox="0 0 410 280" role=img aria-label="Escalones de oferta por precio creciente. Cantidades y precios detallados en la tabla."></svg>
+Línea blanca vertical = demanda. Trazo grueso = potencia aceptada. Trazo fino = resto. El punto marca la casación.
+<table><thead><tr><th>Orden</th><th>€/MWh</th><th>MW<br>oferta</th><th>MW<br>entran</th><th>MWh<br>entran</th></tr></thead><tbody id=rows></tbody></table>
+<p id=money></p>
+<h2>Tu subasta</h2>
+Elige potencia disponible y precio mínimo por vendedor. Suponemos que se oferta toda la potencia disponible. Con el teclado usa las flechas para cambios de una unidad.
+<div id=controls></div>
+</section>
+<h2>Cómo se decide</h2>
+<p>Ordenamos por precio creciente y admitimos de cada vendedor el menor valor entre sus MW y lo que falta. Al cubrir exactamente la demanda, el precio es el de la última cantidad positiva admitida. Si dos ofertas empatan, damos prioridad al orden de los controles. La selección entre iguales es una convención del juego. En un salto exacto elegimos el precio del escalón inferior. Un sistema real puede aplicar otras reglas.</p>
+<p>Los compradores de este ejemplo aceptan cualquier precio dentro del ejercicio. Una oferta de venta expresa el mínimo solicitado, que puede diferir del coste técnico. A un precio inferior al marginal faltaría potencia dispuesta a vender. Al precio de casación se pagan por igual todos los MWh aceptados en la zona.</p>
+<aside><b>Las tres cuentas</b><p>Para cada bloque aceptado, energía E = MW × 0,25 h. La media ponderada es Σ(precio ofertado × E) / ΣE. El importe de la liquidación es precio común × ΣE. Los importes se expresan desde el lado vendedor.</p>
+Valorar cada bloque a su oferta es una referencia aritmética. No mide los costes contables, el beneficio ni el resultado de otra subasta en la que los vendedores podrían cambiar de estrategia. Sin demanda no se fija precio. Si la oferta es insuficiente anulamos la sesión ficticia, sin inventar un precio de escasez.</aside>
+<h2>Tres pruebas</h2>
+<details><summary>¿Cuánto cambia el precio por un MW?</summary>En «Frontera» hacen falta exactamente 160 MW. La hidráulica completa el pedido a 40 €/MWh. Sube la demanda a 161. Un MW de gas lleva el precio común a 90 €/MWh. En el caso inicial sube el viento de 40 a 60 MW y observa cómo se evita el gas.</details>
+<details><summary>¿Basta con mucho sol para tener precios negativos?</summary>Compara «Precio cero» y «Precio negativo». Solo cambia una oferta. A −5 €/MWh y 100 MW durante un cuarto de hora, el vendedor paga 125 € y los compradores los reciben en esta liquidación. Si pides 121 MW, entra el viento a 10 €/MWh. Una oferta negativa por sí sola tampoco basta. Evitar una parada costosa o contar con ingresos externos puede alterar la disposición a pagar por producir. No se presupone que todas las renovables lo hagan.</details>
+<details><summary>¿Quién cobra más de lo que pidió?</summary>En el caso inicial se adjudican 20, 10, 10 y 5 MWh. A sus ofertas suman 950 €. La media es 950/45 ≈ 21,11 €/MWh. La liquidación uniforme de 45 × 90 asciende a 4 050 €. El bloque marginal recibe su oferta y los demás la superan.</details>
+<h2>Del mercado al enchufe</h2>
+<p>El mercado diario real cruza compras y ventas para la entrega del día siguiente. Este ejercicio representa una sola zona aislada con demanda fija y ofertas divisibles. Omite interconexiones, límites de transporte, pérdidas, condiciones complejas entre periodos, mercados intradiarios y ajustes de operación. La energía programada puede diferir de la finalmente producida. Los límites de los controles son didácticos.</p>
+<p>En un contrato fijo se mantiene el precio acordado de la energía durante el periodo pactado. En uno indexado manda su fórmula, que puede combinar varias referencias. El PVPC español incorpora también señales a plazo. A la compra de energía se añaden otros conceptos, entre ellos ajustes y balance, peajes para las redes, cargos, potencia contratada e impuestos. Algunos se integran en el precio contratado. Un valor mayorista negativo no determina el signo del recibo. Este ejercicio no calcula facturas.</p>
+<h2>Fuentes</h2>
+<ul><li><a href="https://energy.ec.europa.eu/topics/markets-and-consumers/electricity-market-design_en">Comisión Europea · diseño y precio marginal</a>.</li><li><a href="https://www.omie.es/sites/default/files/2025-10/2501001_go_live_mtu15_md_es_vf.pdf">OMIE · entrega en intervalos de 15 minutos desde el 1 de octubre de 2025</a>. La primera subasta se realizó el día anterior.</li><li><a href="https://blog.cnmc.es/2024/06/11/precio-cero-factura-luz/">CNMC · precio mayorista y factura, 11 de junio de 2024</a>. El ejemplo del vídeo usa la granularidad posterior.</li><li><a href="https://www.boe.es/eli/es/rd/2023/06/13/446">Real Decreto 446/2023 · referencias a plazo en el PVPC</a>.</li></ul>
+<footer>
+<p>Guion, geometría y animación originales. Locución sintética creada localmente con <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD">es_ES Sharvard medium, locutora 1</a>. Corpus <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke (2014), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> según la ficha. Modelo afinado desde hifi_tts_92 medium, voz base Cori Samuel, lectora 92 de <a href="https://www.openslr.org/109/">Hi-Fi TTS</a>, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang, corpus <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texto nuevo sintetizado y normalizado para el montaje. Sin música ni distribución de grabaciones de entrenamiento o pesos. Funciona sin red salvo los enlaces.</p></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2}),names=['Solar','Eólica','Hidráulica','Gas'],colors=['#ffca85','#89ebda','#83bffa','#ff9981']
+$('controls').innerHTML=names.map((s,j)=>'<fieldset><legend style="color:'+colors[j]+'">'+s+'</legend><label>MW · <output></output><input type=range min=0 max=200></label><label>€/MWh · <output></output><input type=range min=-60 max=180></label></fieldset>').join('')
+const ins=[...document.querySelectorAll('#controls input')]
+function preset(j){$('d').value=[180,180,100,100,160,300][j];ins.forEach((el,k)=>el.value=[[80,120,120,120,80,80][j],j===3?-5:0,40,10,40,40,80,90][k]);draw()}
+function clearMarket(d,v){
+let a=names.map((name,i)=>({i,q:v[i*2],p:v[i*2+1]})).sort((x,y)=>x.p-y.p||x.i-y.i)
+let total=a.reduce((s,x)=>s+x.q,0),gap=Math.max(0,d-total),left=gap?0:d,price=null,cost=0
+for(let x of a){x.take=Math.min(left,x.q);left-=x.take;if(x.take)price=x.p;cost+=x.p*x.take/4}
+return {a,price,total,gap,cost,avg:price===null?null:cost*4/d,pay:price===null?null:price*d/4}}
+function draw(){
+let d=+$('d').value,{a,price,total,gap,cost,avg,pay}=clearMarket(d,ins.map(x=>{x.previousElementSibling.value=x.value;return +x.value}))
+$('dem').value=d+' MW = '+fmt(d/4)+' MWh'
+$('status').textContent=!d?'Sin demanda · sin precio':gap?'Faltan '+gap+' MW · sin casación ni adjudicación':'Precio común '+price+' €/MWh · marginal '+names[a.filter(x=>x.take).slice(-1)[0].i]
+$('rows').innerHTML=a.map(x=>'<tr><th style="color:'+colors[x.i]+'">'+names[x.i]+'</th><td>'+x.p+'</td><td>'+x.q+'</td><td>'+x.take+'</td><td>'+fmt(x.take/4)+'</td></tr>').join('')
+$('money').innerHTML=price===null?'Sin liquidación ni media.':'Media de ofertas aceptadas · <b>'+fmt(avg)+' €/MWh</b><br>Valor a precios ofertados · '+fmt(cost)+' €<br>Liquidación uniforme · '+fmt(d/4)+' × '+price+' = <b>'+fmt(pay)+' €</b>'
+let M=Math.max(10,total,d),X=q=>54+334*q/M,Y=p=>184-p*.85
+let g='<g fill="white" font-size="14"><text x="4" y="16">€/MWh</text><text x="51" y="265">0</text><text x="182" y="265">MW</text><text x="358" y="265">'+M+'</text>'
+for(let p of [-60,0,60,120,180])g+='<path stroke="'+(p?'#496377':'#ffffff')+'" d="M54 '+Y(p)+'h334"/><text x="6" y="'+(Y(p)+4)+'">'+p+'</text>'
+let q=0,last=null
+for(let x of a){if(!x.q)continue
+let y=Y(x.p)
+if(last!==null)g+='<path stroke="#7797ac" d="M'+X(q)+' '+last+'V'+y+'"/>'
+g+='<path stroke="'+colors[x.i]+'" stroke-width="2" d="M'+X(q)+' '+y+'H'+X(q+x.q)+'"/>'
+if(x.take)g+='<path stroke="'+colors[x.i]+'" stroke-width="7" d="M'+X(q)+' '+y+'H'+X(q+x.take)+'"/>'
+last=y;q+=x.q}
+$('chart').innerHTML=g+'<path stroke="white" stroke-width="2" stroke-dasharray="5 3" d="M'+X(d)+' 24V243"/>'+(price===null?'':'<circle cx="'+X(d)+'" cy="'+Y(price)+'" r="5" stroke="#172739"/>')+'</g>'
+}
+document.oninput=draw;preset(0)
+</script></html>
